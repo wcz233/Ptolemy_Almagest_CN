@@ -1,0 +1,27 @@
+% Book IV.5 Fig 3 — Heiberg I.1 H299: 仅比例相等时的旋转偏心圆构型
+\begin{tikzpicture}[geom, scale=1.12]
+  \def\Re{1.22}
+  \def\ee{0.42}
+  \coordinate (M) at (0,0);
+  \coordinate (L) at (0,\ee);
+  \coordinate (Th) at (0,{\ee+\Re});
+  \coordinate (bot) at (0,{\ee-\Re});
+  \coordinate (K) at ($(L)+(152:\Re)$);
+
+  \path[name path=ecc] (L) circle (\Re);
+  \path[name path=mh] (M) -- (62:2.2);
+  \path[name intersections={of=ecc and mh, by=H}];
+
+  \draw[eccentric] (L) circle (\Re);
+  \draw[mainline] (bot) -- (Th);
+  \draw[mainline] (M) -- (H);
+  \draw[mainline] (L) -- (K);
+  \draw[mainline] (M) -- (K);
+
+  \foreach \p in {H,Th,K,L,M} \node[pt] at (\p) {};
+  \node[lbl, above] at (Th) {$\gTh$};
+  \node[lbl, above right=1pt] at (H) {$\gH$};
+  \node[lbl, left=2pt] at (K) {$\gK$};
+  \node[lbl, below left=1.5pt] at (L) {$\gL$};
+  \node[lbl, below right=1pt] at (M) {$\gM$};
+\end{tikzpicture}

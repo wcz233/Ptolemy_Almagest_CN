@@ -1,0 +1,63 @@
+% book/figures/book05/fig_b05_ch13_01.tex
+% Book V Ch. 13 (H410): Geocentric lunar parallax diagram (Earth AB, Moon GD, Heaven EZHT)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Three concentric circles centered at K(0,0):
+  % Earth AB (R1=1.05), Moon GD (R2=1.72), Celestial sphere EZHT (R3=2.35)
+  \def\Rone{1.05}
+  \def\Rtwo{1.72}
+  \def\Rthree{2.35}
+  \def\zdeg{60} % Visually clear zenith distance angle GKD = 60° (from vertical 90° -> ray at 30°)
+
+  \coordinate (K) at (0,0);
+  \coordinate (A) at (0,\Rone);
+  \coordinate (G) at (0,\Rtwo);
+  \coordinate (E) at (0,\Rthree);
+  \coordinate (B) at ({90-\zdeg}:\Rone);
+  \coordinate (D) at ({90-\zdeg}:\Rtwo);
+  \coordinate (H) at ({90-\zdeg}:\Rthree);
+
+  % L = foot of perpendicular from A onto ray K-D
+  \coordinate (L) at ($(K)!(A)!(D)$);
+
+  % Z = intersection of line through A parallel to K-H with outer circle R3
+  % A + t*(cos(30), sin(30)), |A + t*u|^2 = R3^2 -> t^2 + 2*R1*sin(30)*t + (R1^2 - R3^2) = 0
+  \pgfmathsetmacro{\angKH}{90 - \zdeg}
+  \pgfmathsetmacro{\bZ}{\Rone * sin(\angKH)}
+  \pgfmathsetmacro{\tZ}{-\bZ + sqrt(\bZ*\bZ + \Rthree*\Rthree - \Rone*\Rone)}
+  \coordinate (Z) at ($(A) + (\angKH:\tZ)$);
+
+  % Th = intersection of ray A->D extended with outer circle R3
+  \pgfmathsetmacro{\dx}{\Rtwo*cos(\angKH) - 0}
+  \pgfmathsetmacro{\dy}{\Rtwo*sin(\angKH) - \Rone}
+  \pgfmathsetmacro{\lenAD}{sqrt(\dx*\dx + \dy*\dy)}
+  \pgfmathsetmacro{\ux}{\dx / \lenAD}
+  \pgfmathsetmacro{\uy}{\dy / \lenAD}
+  \pgfmathsetmacro{\bT}{\Rone * \uy}
+  \pgfmathsetmacro{\tT}{-\bT + sqrt(\bT*\bT + \Rthree*\Rthree - \Rone*\Rone)}
+  \coordinate (Th) at ($(A) + ({\tT*\ux}, {\tT*\uy})$);
+
+  % Concentric circles
+  \draw[eccentric] (K) circle (\Rone);
+  \draw[epicycle] (K) circle (\Rtwo);
+  \draw[circleline] (K) circle (\Rthree);
+
+  % Main segments
+  \draw[mainline] (0,-\Rthree) -- (E);
+  \draw[mainline] (K) -- (H);
+  \draw[mainline] (A) -- (Th);
+  \draw[mainline] (A) -- (Z);
+  \draw[thinaux] (A) -- (L);
+
+  % Points & Labels matching Heiberg H410
+  \foreach \p in {K,A,G,E,B,D,H,Z,Th,L} \node[pt] at (\p) {};
+  \node[lbl, left=2pt] at (K) {$\gK$};
+  \node[lbl, below left=-1pt] at (A) {$\gA$};
+  \node[lbl, above left=-1pt] at (G) {$\gG$};
+  \node[lbl, above left=-1pt] at (E) {$\gE$};
+  \node[lbl, below right=0pt] at (B) {$\gB$};
+  \node[lbl, below=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, above right=1pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, below=2pt] at (L) {$\gL$};
+\end{tikzpicture}

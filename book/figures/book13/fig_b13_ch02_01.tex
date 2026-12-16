@@ -1,0 +1,90 @@
+% book/figures/book13/fig_b13_ch02_01.tex
+% Book XIII Ch. 2 (H529–H532): Translator's explanatory schematic of small auxiliary circles (κυκλίσκοι)
+\begin{tikzpicture}[geom, scale=0.90]
+  % Left panel: Inclination oscillation of epicycle diameter via small vertical circle at perigee
+  \begin{scope}[shift={(-3.9,0)}]
+    \node[font=\small\heiti\bfseries, color=ptolnavy] at (0, 2.25) {（甲）倾斜（\grk{ἔγκλισις}）驱动小圆};
+
+    % Deferent plane (parallelogram)
+    \fill[ptolbg] (-2.9,-1.05) -- (2.1,-1.05) -- (2.9,0.75) -- (-2.1,0.75) -- cycle;
+    \draw[thinaux] (-2.9,-1.05) -- (2.1,-1.05) -- (2.9,0.75) -- (-2.1,0.75) -- cycle;
+    \node[font=\scriptsize\kaishu, color=ptolgray] at (-0.65,0.48) {均轮（偏心圆）平面};
+
+    % Reference apogee-perigee line in deferent plane
+    \draw[auxline] (-2.05,-0.18) -- (1.85,-0.18);
+    \coordinate (C)  at (-0.15,-0.18);
+    \coordinate (P0) at (1.30,-0.18);
+    \coordinate (A0) at (-1.60,-0.18);
+
+    % Tilted epicycle & tilted diameter
+    \draw[epicycle, rotate around={16:(C)}] (C) ellipse (1.48 and 0.40);
+    \coordinate (P1) at ($(P0) + (0.04, 0.42)$);
+    \coordinate (A1) at ($(A0) + (-0.04, -0.42)$);
+    \draw[mainline, ptolteal] (A1) -- (P1);
+
+    % Small auxiliary circle (κυκλίσκος) vertical at P0
+    \draw[eccentric, thick] (P0) ellipse (0.24 and 0.56);
+    \draw[->, ptolnavy, line width=0.7pt] ($(P0)+(0.24,0.02)$) arc (3:72:0.24 and 0.56);
+    \draw[thinaux] (P0) -- (P1);
+
+    % Points
+    \node[pt] at (C) {};
+    \node[pt] at (P0) {};
+    \node[pt, fill=ptolteal] at (P1) {};
+    \node[pt, fill=ptolteal] at (A1) {};
+
+    % Non-overlapping labels with clean callouts
+    \node[font=\scriptsize, below=3pt] at (C) {本轮中心};
+    \node[font=\scriptsize, below=3pt, color=ptolnavy] at ($(P0)+(0,-0.58)$) {南极限};
+    \node[font=\scriptsize, above=2pt, color=ptolnavy] at ($(P0)+(0,0.58)$) {北极限};
+    \node[font=\scriptsize\kaishu, color=ptolnavy] at (1.25,1.45) {垂直小圆（\grk{κυκλίσκος}）};
+    \draw[->, thinaux, ptolteal] (2.75,0.45) -- ($(P1)+(0.08,0.03)$);
+    \node[font=\scriptsize, color=ptolteal, right] at (2.75,0.45) {近地点};
+    \draw[->, thinaux, ptolteal] (-2.30,-0.80) -- ($(A1)+(-0.08,-0.04)$);
+    \node[font=\scriptsize, color=ptolteal, below] at (-2.30,-0.80) {远地点};
+  \end{scope}
+
+  % Right panel: Slant oscillation of transverse diameter (Venus & Mercury)
+  \begin{scope}[shift={(3.9,0)}]
+    \node[font=\small\heiti\bfseries, color=ptolnavy] at (0, 2.25) {（乙）偏斜（\grk{λόξωσις}）驱动小圆};
+
+    % Ecliptic plane
+    \fill[ptolbg] (-2.9,-1.05) -- (2.1,-1.05) -- (2.9,0.75) -- (-2.1,0.75) -- cycle;
+    \draw[thinaux] (-2.9,-1.05) -- (2.1,-1.05) -- (2.9,0.75) -- (-2.1,0.75) -- cycle;
+    \node[font=\scriptsize\kaishu, color=ptolgray] at (-1.20,0.48) {黄道平面};
+
+    % Reference lines
+    \coordinate (C2) at (-0.15,-0.18);
+    \draw[auxline] (-2.05,-0.18) -- (1.85,-0.18);
+    \draw[auxline] (-0.75,-0.78) -- (0.45,0.42);
+    \coordinate (E0) at (1.30,-0.18);
+    \coordinate (W0) at (-1.60,-0.18);
+
+    % Tilted transverse diameter & epicycle
+    \coordinate (E1) at ($(E0) + (0.04, 0.42)$);
+    \coordinate (W1) at ($(W0) + (-0.04, -0.42)$);
+    \draw[epicycle, rotate around={16:(C2)}] (C2) ellipse (1.48 and 0.42);
+    \draw[mainline, ptolteal] (W1) -- (E1);
+
+    % Small auxiliary circle vertical at evening end E0
+    \draw[eccentric, thick] (E0) ellipse (0.24 and 0.56);
+    \draw[->, ptolnavy, line width=0.7pt] ($(E0)+(0.24,0.02)$) arc (3:72:0.24 and 0.56);
+    \draw[thinaux] (E0) -- (E1);
+
+    % Points
+    \node[pt] at (C2) {};
+    \node[pt] at (E0) {};
+    \node[pt, fill=ptolteal] at (E1) {};
+    \node[pt, fill=ptolteal] at (W1) {};
+
+    % Non-overlapping labels with clean callouts
+    \node[font=\scriptsize, below=3pt] at (C2) {本轮中心};
+    \node[font=\scriptsize, below=3pt, color=ptolnavy] at ($(E0)+(0,-0.58)$) {南极限};
+    \node[font=\scriptsize, above=2pt, color=ptolnavy] at ($(E0)+(0,0.58)$) {北极限};
+    \node[font=\scriptsize\kaishu, color=ptolnavy] at (1.25,1.45) {垂直小圆（金、水星）};
+    \draw[->, thinaux, ptolteal] (2.75,0.45) -- ($(E1)+(0.08,0.03)$);
+    \node[font=\scriptsize, color=ptolteal, right] at (2.75,0.45) {昏见侧};
+    \draw[->, thinaux, ptolteal] (-2.30,-0.80) -- ($(W1)+(-0.08,-0.04)$);
+    \node[font=\scriptsize, color=ptolteal, below] at (-2.30,-0.80) {晨见侧};
+  \end{scope}
+\end{tikzpicture}

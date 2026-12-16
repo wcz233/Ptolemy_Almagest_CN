@@ -1,0 +1,69 @@
+% book/figures/book11/fig_b11_ch07_01.tex
+% Book XI Ch. 7 (H421): Correction of Saturn's periodic motions (229 BC Mar 1 Chaldean observation)
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{2.18}
+  \def\e{0.48}
+  \def\repi{0.72}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % Mean Sun direction EL before perigee G (lower-left, angle 202 deg, schematic for 106°50' ccw from A)
+  \def\angSun{202}
+  \path[name path=deferent] (D) circle (\R);
+  \path[name path=rayEL]    (E) -- ($(E)+(\angSun:3.2)$);
+  \path[name intersections={of=deferent and rayEL, by={L}}];
+
+  % Epicycle center B before apogee A (right side, 18 deg from +x, so Xi stays cleanly inside deferent)
+  \coordinate (B) at (18:\R);
+
+  % Epicycle around B; mean apogee H on ZB extended
+  \path[name path=epi] (B) circle (\repi);
+  \path[name path=rayZBH] (B) -- ($(Z)!1.65!(B)$);
+  \path[name intersections={of=epi and rayZBH, by={H}}];
+
+  % Planet Theta on epicycle such that B-Theta is strictly parallel to E-Lambda!
+  \coordinate (Th) at ($(B)+(\angSun:\repi)$);
+
+  % Perpendiculars: ZK perp DB, DM perp ETh, BN perp ETh extended, DXi perp BN extended (forming exact rectangle DMNXi)
+  \coordinate (K)  at ($(D)!(Z)!(B)$);
+  \coordinate (M)  at ($(E)!(D)!(Th)$);
+  \coordinate (N)  at ($(E)!(B)!(Th)$);
+  \coordinate (Xi) at ($(B)!(D)!(N)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle]  (B) circle (\repi);
+
+  % Main lines
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (E) -- (L);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (B) -- (Th);
+  \draw[mainline] (E) -- (N);
+
+  % Perpendiculars & rectangle DMNXi
+  \draw[thinaux] (Z) -- (K);
+  \draw[thinaux] (D) -- (M);
+  \draw[thinaux] (B) -- (Xi);
+  \draw[thinaux] (D) -- (Xi);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {A,L,Z,D,E,G,B,H,Th,K,M,N,Xi} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (A)  {$\gA$};
+  \node[lbl, below left=0pt]   at (L)  {$\gL$};
+  \node[lbl, left=2pt]         at (Z)  {$\gZ$};
+  \node[lbl, left=2pt]         at (D)  {$\gD$};
+  \node[lbl, left=2pt]         at (E)  {$\gE$};
+  \node[lbl, below=1pt]        at (G)  {$\gG$};
+  \node[lbl, below right=0pt]  at (B)  {$\gB$};
+  \node[lbl, right=2pt]        at (H)  {$\gH$};
+  \node[lbl, below=2pt]        at (Th) {$\gTh$};
+  \node[lbl, below right=1pt]  at (K)  {$\gK$};
+  \node[lbl, below right=0pt]  at (M)  {$\gM$};
+  \node[lbl, above right=0pt]  at (N)  {$\gN$};
+  \node[lbl, above left=0pt]   at (Xi) {$\gXi$};
+\end{tikzpicture}

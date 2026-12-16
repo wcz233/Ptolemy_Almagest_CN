@@ -1,0 +1,159 @@
+% =============================================================================
+% public_chapters/book02/b02_ch07.tex
+% 卷二第七章：论斜球上黄道与赤道的同升（升度）（全章完整直译，含全部 5 幅矢量重绘图）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 117–133 (H117–H133)
+% 文风标准：现代雅洁书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\section{论斜球上黄道与赤道的同升（升度）}
+\almagestmark{II.7.ObliqueAscensions}{H117}
+
+在详述了关于不同地理纬度倾斜的总体特征之后，接下来应当阐明：在每一个地理纬度带上，如何求出与黄道各段弧同时升起的赤道时间度（\textbf{斜球升度}，\grk{συναναφοραί}）；后续的各项具体推算都将由此按部就班地展开。
+
+需要说明的是，我们将借用黄道十二星座的名称来指代斜圈（黄道）本身的十二个等分宫（\grk{δωδεκατημόρια}），并约定以二分点与二至点作为起点：\hpage{H118}从春分点起沿着宇宙整体运转的后随方向（顺行，自西向东）数出的第一个黄道宫称为\textbf{白羊宫}（\grk{Κριός}），第二个称为\textbf{金牛宫}（\grk{Ταῦρος}），其余各宫都依传统流传的十二宫次序依次命名。\transnote{即白羊、金牛、双子、巨蟹、狮子、室女、天秤（托勒密按古希腊习惯称“蝎螯”\grk{Χηλαί}）、天蝎、人马、摩羯、宝瓶、双鱼十二黄道宫，每宫固定占黄经 $30^\circ$，是以回归春分点为原点的纯几何坐标划分，区别于受岁差推移的实际恒星星座。}
+
+% ---- 引理 1 ----
+\begin{ptolprop}{引理 1：黄道上距同一二分点等距的两弧具有相等的斜球升度}
+\almagestid{II.7.Lemma1}
+\leanref{Almagest.Book2.Ch7.equidistant_from_equinox_equal_ascensions}
+
+我们首先证明：\textbf{黄道上距同一二分点相等的两段弧，总是与相等的赤道弧同时升起。}
+
+设子午圈为大圆 $\gA\gB\gG\gD$，地平半圆为 $\gB\gE\gD$，赤道半圆为 $\gA\gE\gG$；在黄道上取两段弧 $\widehat{\gZ\gH}$ 与 $\widehat{\gTh\gK}$，使点 $\gZ$ 与点 $\gTh$ 分别表示春分点（处于先后两个时刻的位置），而分别向春分点两侧截取的相等黄道弧 $\widehat{\gZ\gH}$ 与 $\widehat{\gTh\gK}$ 恰好分别经过地平圈上的点 $\gH$ 与点 $\gK$ 升起（见图~\ref{fig:b02_ch07_01}）。\textbf{我断言}：与这两段黄道弧分别同升的赤道弧 $\widehat{\gZ\gE}$ 与 $\widehat{\gTh\gE}$ 彼此相等。
+
+\ptolfigpair{figures/book02/fig_b02_ch07_01.tex}{引理 1：距同分点等距黄道弧同升弧相等（据海伯格 \textsf{H118}）}{fig:b02_ch07_01}{figures/book02/fig_b02_ch07_02.tex}{引理 2：距同至点等距两弧斜球升度之和等于正球升度之和（据海伯格 \textsf{H120}）}{fig:b02_ch07_02}
+
+\textbf{证明}：设赤道的两极为点 $\gL$ 与点 $\gM$，\hpage{H119}过它们作大圆弧 $\widehat{\gL\gE\gM}$、$\widehat{\gL\gTh}$、$\widehat{\gL\gK}$、$\widehat{\gM\gZ}$ 与 $\widehat{\gM\gH}$。因为 $\widehat{\gZ\gH} = \widehat{\gTh\gK}$，所以经过点 $\gK$ 与点 $\gH$ 的两条平行圈在赤道两侧距赤道相等；由此可知 $\widehat{\gL\gK} = \widehat{\gM\gH}$，且由卷 II.3 已证的对称性（\textsf{H96–H97}）得 $\widehat{\gE\gK} = \widehat{\gE\gH}$。于是球面三角形 $\triangle \gL\gK\gTh$ 与 $\triangle \gM\gH\gZ$ 三边对应相等，球面三角形 $\triangle \gL\gE\gK$ 与 $\triangle \gM\gE\gH$ 也三边对应相等。因此，$\angle \gK\gL\gE = \angle \gH\gM\gE$，且整个 $\angle \gK\gL\gTh = \angle \gH\gM\gZ$；两式相减，余角 $\angle \gE\gL\gTh = \angle \gE\gM\gZ$。因此所对赤道底弧 $\widehat{\gE\gTh} = \widehat{\gE\gZ}$。证毕。
+\end{ptolprop}
+
+% ---- 引理 2 ----
+\begin{ptolprop}{引理 2：距同一至点等距的两黄道弧斜球升度之和等于其正球升度之和}
+\almagestid{II.7.Lemma2}
+\leanref{Almagest.Book2.Ch7.equidistant_from_solstice_sum_ascensions}
+
+其次我们证明：\textbf{与黄道上相等且距同一至点等距的两段弧同时升起的赤道弧之和，等于这两段黄道弧在正球上的升度之和。}
+
+仍设子午圈为 $\gA\gB\gG\gD$，地平半圆为 $\gB\gE\gD$，赤道半圆为 $\gA\gE\gG$；作黄道上相等且距冬至点等距的两段弧 $\widehat{\gZ\gH}$ 与 $\widehat{\gTh\gH}$，\hpage{H120}其中 $\gZ$ 代表秋分点，$\gTh$ 代表春分点（处于两个不同时刻），使点 $\gH$ 成为两弧在地平圈上的共同升起点——因为 $\widehat{\gZ\gH}$ 与 $\widehat{\gTh\gH}$ 的终点落在同一条赤道平行圈上（见图~\ref{fig:b02_ch07_02}）。显然，与 $\widehat{\gTh\gH}$ 同升的赤道弧是 $\widehat{\gTh\gE}$，与 $\widehat{\gZ\gH}$ 同升的赤道弧是 $\widehat{\gE\gZ}$。
+
+由此立刻可以看出：总弧 $\widehat{\gTh\gE\gZ}$ 等于 $\widehat{\gZ\gH}$ 与 $\widehat{\gTh\gH}$ 在正球上的升度之和。因为只要取赤道南极 $\gK$，过 $\gK$、$\gH$ 作大圆象限弧 $\widehat{\gK\gH\gL}$（其作用等价于正球上的地平圈），那么 $\widehat{\gTh\gL}$ 就是 $\widehat{\gTh\gH}$ 在正球上的升度，$\widehat{\gL\gZ}$ 就是 $\widehat{\gZ\gH}$ 在正球上的升度；而两段正球升度之和 $\widehat{\gTh\gL} + \widehat{\gL\gZ}$ 与两段斜球升度之和 $\widehat{\gTh\gE} + \widehat{\gE\gZ}$ 同为同一段总弧 $\widehat{\gTh\gZ}$，因此必然相等。证毕。
+\end{ptolprop}
+
+由以上两条引理显而易见：在每一个地理纬度上，只要算出黄道\textbf{一个象限}内的各段细弧升度，\hpage{H121}其余三个象限的升度就都随之完全确定。
+
+% ---- 直接法范例：罗得岛十二宫升度 ----
+\begin{ptolprop}{方法一（直接推导）：罗得岛纬度（$\varphi = 36^\circ$）各黄道宫的斜球升度}
+\almagestid{II.7.RhodesSigns}
+\leanref{Almagest.Book2.Ch7.rhodes_zodiacal_ascensions}
+
+明确上述原理后，我们仍以\textbf{罗得岛平行圈}为例（最长白昼 $14\frac{1}{2}$ 分点小时，北天极高度 $36^\circ$）。设子午圈为 $\gA\gB\gG\gD$，地平半圆为 $\gB\gE\gD$，赤道半圆为 $\gA\gE\gG$，黄道半圆为 $\gZ\gH\gTh$，并使点 $\gH$ 为春分点；取赤道北极 $\gK$，过 $\gK$ 以及黄道与地平圈的交点 $\gL$ 作大圆象限弧 $\widehat{\gK\gL\gM}$（见图~\ref{fig:b02_ch07_03}）。已知黄道弧 $\widehat{\gH\gL}$，要求出与之同升的赤道弧 $\widehat{\gE\gH}$。
+
+\ptolfig{figures/book02/fig_b02_ch07_03.tex}{罗得岛白羊宫与金牛宫斜球升度直接推导图（据海伯格 \textsf{H121}）}{fig:b02_ch07_03}
+
+\textbf{一、白羊宫（$\widehat{\gH\gL} = 30^\circ$）}：先设弧 $\widehat{\gH\gL}$ 为整个白羊宫（$30^\circ$）。在大圆弧图形中，向两弧 $\widehat{\gE\gG}$ 与 $\widehat{\gG\gK}$ 引出了两弧 $\widehat{\gE\gD}$ 与 $\widehat{\gK\gM}$，交于点 $\gL$；由球面梅涅劳斯定理分比形式（\textsf{H74}），有\hpage{H122}
+\[
+  \frac{\operatorname{crd}(2\widehat{\gK\gD})}{\operatorname{crd}(2\widehat{\gD\gG})}
+  = \frac{\operatorname{crd}(2\widehat{\gK\gL})}{\operatorname{crd}(2\widehat{\gL\gM})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gM\gE})}{\operatorname{crd}(2\widehat{\gE\gG})}\text{。}
+\]
+其中：$2\widehat{\gK\gD} = 72^\circ$，弦为 $\sexp{70;32,04}$；$2\widehat{\gG\gD} = 108^\circ$，弦为 $\sexp{97;04,56}$；$2\widehat{\gK\gL} = 156^\circ 41'$（由 $180^\circ - 23^\circ 19' 59''$ 取整），弦为 $\sexp{117;31,15}$；$2\widehat{\gL\gM} = 23^\circ 19' 59''$，弦为 $\sexp{24;15,57}$。从比值 $\sex{70;32,04} : \sex{97;04,56}$ 中消去比值 $\sex{117;31,15} : \sex{24;15,57}$，余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gM\gE})}{\operatorname{crd}(2\widehat{\gE\gG})}
+  = \frac{\sex{18;00,05}}{120}\text{。}
+\]
+因为 $\operatorname{crd}(2\widehat{\gE\gG}) = 120^{\mathrm{p}}$，所以 $\operatorname{crd}(2\widehat{\gM\gE}) = \sexp{18;00,05}$。反查弦表得 $2\widehat{\gM\gE} \approx 17^\circ 16'$，因此 $\widehat{\gM\gE} = 8^\circ 38'$\variantnote{First1KGreek XML OCR 将 \grk{η λη}（$8^\circ 38'$）误识作 \grk{ιη λη}（$18^\circ 38'$），经核海伯格印本 \textsf{H122} 第 17 行清晰印作 \grk{η λη}。}。而整段 $\widehat{\gH\gM}$ 是白羊宫在正球上的升度，前文已经证明为 $27^\circ 50'$（\textsf{H84}）；相减即得白羊宫在罗得岛的斜球升度：
+\[
+  \widehat{\gE\gH} = 27^\circ 50' - 8^\circ 38' = 19^\circ 12'\text{。}
+\]
+\hpage{H123}由引理 1 与引理 2 同步推知：\textbf{双鱼宫}同样与 $19^\circ 12'$ 同升，而\textbf{室女宫}与\textbf{天秤宫（蝎螯宫）}各自与补足两倍正球升度（$2 \times 27^\circ 50' = 55^\circ 40'$）余下的 $36^\circ 28'$ 同升。
+
+\medskip
+\textbf{二、白羊宫与金牛宫合弧（$\widehat{\gH\gL} = 60^\circ$）}：再设弧 $\widehat{\gH\gL} = 60^\circ$。其余各量不变，而 $2\widehat{\gK\gL} = 138^\circ 59' 42''$，弦为 $\sexp{112;23,56}$；$2\widehat{\gL\gM} = 41^\circ 00' 18''$\variantnote{海伯格印本 \textsf{H123} 第 11 行据抄本 A、B、D 印作 \grk{μα θ ιη}（$41^\circ 09' 18''$），抄本 A\textsuperscript{4}、B\textsuperscript{3}、C\textsuperscript{2} 已改作 \grk{ο}（$41^\circ 00' 18''$），与卷 I.14（\textsf{H78}）及后文弦长 $42;01,48^{\mathrm{p}}$ 完全一致。}，弦为 $\sexp{42;01,48}$。从比值 $\sex{70;32,04} : \sex{97;04,56}$ 中消去比值 $\sex{112;23,56} : \sex{42;01,48}$，余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gM\gE})}{\operatorname{crd}(2\widehat{\gE\gG})}
+  = \frac{\sex{32;36,04}}{120}\text{。}
+\]
+因此 $\operatorname{crd}(2\widehat{\gM\gE}) = \sexp{32;36,04}$，反查弦表得 $2\widehat{\gM\gE} \approx 31^\circ 32'$，从而 $\widehat{\gM\gE} = 15^\circ 46'$。而正球升度总弧 $\widehat{\gH\gM}$ 前文已经证明为 $57^\circ 44'$（\textsf{H84}），相减得白羊宫与金牛宫合弧的斜球升度 $\widehat{\gH\gE} = 41^\circ 58'$。扣除已证的白羊宫升度 $19^\circ 12'$，\hpage{H124}余下\textbf{金牛宫}单独的斜球升度为 $22^\circ 46'$。由此同样推知：\textbf{宝瓶宫}同升 $22^\circ 46'$，而\textbf{狮子宫}与\textbf{天蝎宫}各自同升补足两倍正球升度（$2 \times 29^\circ 54' = 59^\circ 48'$）余下的 $37^\circ 02'$。
+
+\medskip
+\textbf{三、其余四宫（双子、摩羯、巨蟹、人马）}：由于罗得岛最长白昼为 $14\frac{1}{2}^{\mathrm{h}}$、最短白昼为 $9\frac{1}{2}^{\mathrm{h}}$，显然从巨蟹宫到人马宫的半圆与 $217^\circ 30'$ 同升，从摩羯宫到双子宫的半圆与 $142^\circ 30'$ 同升；因此春分点两侧的每个象限各与 $71^\circ 15'$ 同升，秋分点两侧的每个象限各与 $108^\circ 45'$ 同升。于是：\textbf{双子宫}与\textbf{摩羯宫}各自与补足 $71^\circ 15'$ 余下的 $29^\circ 17'$ 同升；\textbf{巨蟹宫}与\textbf{人马宫}各自与补足 $108^\circ 45'$ 余下的 $35^\circ 15'$ 同升。
+\end{ptolprop}
+
+% ---- 捷径法：跨所有地理纬度通用的升度差比例定理 ----
+\hpage{H125}显然，按照上述方法也能逐段求出黄道更小弧段的升度；不过，我们还可以用下面这种更为简便且系统的方法来批量推算。
+
+\begin{ptolprop}{引理 3 与方法二（跨纬度通用捷径）：正球与斜球升度差 $\widehat{\gE\gN}$ 的统一比例算法}
+\almagestid{II.7.UniversalShortcut}
+\leanref{Almagest.Book2.Ch7.universal_ascensional_difference_ratio}
+
+\textbf{一、升度差几何引理}：设子午圈为 $\gA\gB\gG\gD$，地平半圆为 $\gB\gE\gD$，赤道半圆为 $\gA\gE\gG$，黄道半圆为 $\gZ\gE\gH$，交点 $\gE$ 为春分点；在黄道上任取弧 $\widehat{\gE\gTh}$，作过 $\gTh$ 的赤道平行圈弧 $\widehat{\gTh\gK}$（交地平圈于 $\gK$），取赤道极点 $\gL$，过 $\gL$ 作大圆象限弧 $\widehat{\gL\gTh\gM}$、$\widehat{\gL\gK\gN}$ 与 $\widehat{\gL\gE}$（见图~\ref{fig:b02_ch07_04}）。
+
+\ptolfigpair{figures/book02/fig_b02_ch07_04.tex}{引理 3：正球升度 $\widehat{\gE\gM}$ 与斜球升度 $\widehat{\gN\gM}$ 之差 $\widehat{\gE\gN}$（据海伯格 \textsf{H125}）}{fig:b02_ch07_04}{figures/book02/fig_b02_ch07_05.tex}{跨所有纬度通用的升度差比例图（据海伯格 \textsf{H126}）}{fig:b02_ch07_05}
+
+显然，黄道弧 $\widehat{\gE\gTh}$ 在正球上与赤道弧 $\widehat{\gE\gM}$ 同升，而在斜球上则与等于 $\widehat{\gN\gM}$ 的赤道弧同升——因为与 $\widehat{\gE\gTh}$ 同升的平行圈弧 $\widehat{\gK\gTh}$ 相似于赤道弧 $\widehat{\gN\gM}$，而平行圈的相似弧在任何地方都于相等时间内升起。因此，\hpage{H126}斜球升度比正球升度恰好小一段弧 $\widehat{\gE\gN}$；普遍地说，凡按此方式作出的赤经圈 $\widehat{\gL\gK\gN}$，所截赤道弧 $\widehat{\gE\gN}$ 都恰好等于从 $\gE$ 到过 $\gK$ 平行圈的黄道弧在正球与斜球上的\textbf{升度之差}（即现代天文学中的“升差”）。证毕。
+
+\medskip
+\textbf{二、跨纬度不变比例定理}：在此基础上，仅画出子午圈、地平半圆与赤道半圆；过赤道南极 $\gZ$ 作两条大圆象限弧 $\widehat{\gZ\gH\gTh}$ 与 $\widehat{\gZ\gK\gL}$，其中点 $\gH$ 为冬至平行圈与地平圈的交点，点 $\gK$ 为过黄道象限内某一给定分点（例如双鱼宫起点，或其他十度分点）的平行圈与地平圈的交点（见图~\ref{fig:b02_ch07_05}）。\hpage{H127}在两弧 $\widehat{\gZ\gTh}$ 与 $\widehat{\gE\gTh}$ 被两弧 $\widehat{\gZ\gK\gL}$ 与 $\widehat{\gE\gK\gH}$ 截于 $\gK$ 所成的球面图形中，由球面梅涅劳斯定理分比形式（\textsf{H74}），有
+\[
+  \frac{\operatorname{crd}(2\widehat{\gTh\gH})}{\operatorname{crd}(2\widehat{\gZ\gH})}
+  = \frac{\operatorname{crd}(2\widehat{\gTh\gE})}{\operatorname{crd}(2\widehat{\gE\gL})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gK\gL})}{\operatorname{crd}(2\widehat{\gK\gZ})}\text{。}
+\]
+关键在于：\textbf{在所有地理纬度上}，$2\widehat{\gTh\gH}$ 恒等于两至点间弧（$47^\circ 42' 40''$），余弧 $2\widehat{\gH\gZ}$ 也恒定不变；同理，对于黄道上同一个给定分点，$2\widehat{\gL\gK}$ 在所有纬度上都相同且由《黄赤偏角表》给定，余弧 $2\widehat{\gK\gZ}$ 也恒定不变。因此，\textbf{对于象限内同一个黄道分点，比值 $\operatorname{crd}(2\widehat{\gTh\gE}) : \operatorname{crd}(2\widehat{\gE\gL})$ 在所有地理纬度上都是同一个恒定常数}！
+
+\medskip
+\textbf{三、每十度通用比值常数的预先计算}：既然按每 $10^\circ$ 分段（从春分点向冬至点方向递增）已足够实用，下面我们一次算出全部八个十度分点（$10^\circ\text{--}80^\circ$）的通用常数。\hpage{H128–H130}始终有 $2\widehat{\gTh\gH} = 47^\circ 42' 40''$（弦 $\sexp{48;31,55}$）与 $2\widehat{\gH\gZ} = 132^\circ 17' 20''$（弦 $\sexp{109;44,53}$）。对各十度分点，从比值 $\sex{48;31,55} : \sex{109;44,53}$ 中消去对应的 $\operatorname{crd}(2\widehat{\gL\gK}) : \operatorname{crd}(2\widehat{\gK\gZ})$，即可得跨所有纬度通用的比值 $\operatorname{crd}(2\widehat{\gTh\gE}) : \operatorname{crd}(2\widehat{\gE\gL}) = 60 : r_k$（详见下表）：
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{黄道弧} & $2\widehat{\gL\gK}$ & $\operatorname{crd}(2\widehat{\gL\gK})$ & $2\widehat{\gK\gZ}$ & $\operatorname{crd}(2\widehat{\gK\gZ})$ & \textbf{通用比} $60 : r_k$ \\
+\midrule
+$10^\circ$ & $8^\circ 03' 16''$  & $\sex{8;25,39}$  & $171^\circ 56' 44''$ & $\sex{119;42,14}$ & $60 : \sex{9;33}$ \\
+$20^\circ$ & $15^\circ 54' 06''$ & $\sex{16;35,56}$ & $164^\circ 05' 54''$ & $\sex{118;50,47}$ & $60 : \sex{18;57}$ \\
+$30^\circ$ & $23^\circ 19' 58''$ & $\sex{24;15,56}$ & $156^\circ 40' 02''$ & $\sex{117;31,15}$ & $60 : \sex{28;01}$ \\
+$40^\circ$ & $30^\circ 08' 08''$ & $\sex{31;11,43}$ & $149^\circ 51' 52''$ & $\sex{115;52,19}$ & $60 : \sex{36;33}$ \\
+$50^\circ$ & $36^\circ 05' 46''$ & $\sex{37;10,39}$ & $143^\circ 54' 14''$ & $\sex{114;05,44}$ & $60 : \sex{44;12}$ \\
+$60^\circ$ & $41^\circ 00' 18''$ & $\sex{42;01,48}$ & $138^\circ 59' 42''$ & $\sex{112;23,57}$ & $60 : \sex{50;44}$ \\
+$70^\circ$ & $44^\circ 40' 22''$ & $\sex{45;36,18}$ & $135^\circ 19' 38''$ & $\sex{110;59,47}$ & $60 : \sex{55;45}$ \\
+$80^\circ$ & $46^\circ 56' 32''$ & $\sex{47;47,40}$ & $133^\circ 03' 28''$ & $\sex{110;04,16}$ & $60 : \sex{58;55}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{四、通用捷径在罗得岛（$\varphi = 36^\circ$）的演示}：在任意纬度上，由于 $2\widehat{\gTh\gE}$ 恰好等于昼夜平分日（$12^{\mathrm{h}}$）超过最短白昼的赤道时间度，只需将当地的 $\operatorname{crd}(2\widehat{\gTh\gE})$ 按上述通用比 $60 : r_k$ 缩放，即得各分点的 $\operatorname{crd}(2\widehat{\gE\gL})$，反查弦表取半得升度差 $\widehat{\gE\gL}$，再从已知的正球升度中减去 $\widehat{\gE\gL}$，便立得该纬度的斜球升度。
+
+\hpage{H131–H132}以罗得岛为例：$2\widehat{\gE\gTh} = 37^\circ 30'$，其弦 $\operatorname{crd}(2\widehat{\gE\gTh}) \approx \sexp{38;34}$。逐项按 $60 : \sex{38;34} = r_k : \operatorname{crd}(2\widehat{\gE\gL})$ 缩放，反查升度差 $\widehat{\gE\gL}$，再从正球累计升度（\textsf{H84–H85}）中扣除，即得罗得岛第一象限全部九段十度弧的累计升度与分段升度：
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{十度分点} & $\operatorname{crd}(2\widehat{\gE\gL})$ & \textbf{升度差} $\widehat{\gE\gL}$ & \textbf{正球累计升度} & \textbf{罗得岛累计升度} & \textbf{每十度分段升度} \\
+\midrule
+$10^\circ$ & $\sex{6;08}$  & $2^\circ 56'$  & $9^\circ 10'$  & $6^\circ 14'$  & $6^\circ 14'$ \\
+$20^\circ$ & $\sex{12;11}$ & $5^\circ 50'$  & $18^\circ 25'$ & $12^\circ 35'$ & $6^\circ 21'$ \\
+$30^\circ$ & $\sex{18;00}$ & $8^\circ 38'$  & $27^\circ 50'$ & $19^\circ 12'$ & $6^\circ 37'$ \\
+$40^\circ$ & $\sex{23;29}$ & $11^\circ 17'$ & $37^\circ 30'$ & $26^\circ 13'$ & $7^\circ 01'$ \\
+$50^\circ$ & $\sex{28;25}$ & $13^\circ 42'$ & $47^\circ 28'$ & $33^\circ 46'$ & $7^\circ 33'$ \\
+$60^\circ$ & $\sex{32;36}$ & $15^\circ 46'$ & $57^\circ 44'$ & $41^\circ 58'$ & $8^\circ 12'$ \\
+$70^\circ$ & $\sex{35;52}$ & $17^\circ 24'$ & $68^\circ 18'$ & $50^\circ 54'$ & $8^\circ 56'$ \\
+$80^\circ$ & $\sex{37;52}$ & $18^\circ 24'$ & $79^\circ 05'$ & $60^\circ 41'$ & $9^\circ 47'$ \\
+$90^\circ$ & $\sex{38;34}$ & $18^\circ 45'$ & $90^\circ 00'$ & $71^\circ 15'$ & $10^\circ 34'$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{ptolprop}
+
+\hpage{H133}既然已经算出第一象限各十度弧的斜球升度，借助前述两条对称引理，其余三个象限的升度也就随之全部确定。按照完全相同的方法，我们也算出了其余各实用平行纬度带的每十度升度——从赤道正球（最长白昼 $12^{\mathrm{h}}$）起步，一直算到最长白昼为 $17^{\mathrm{h}}$ 的平行圈，并以\textbf{半小时}为递增步长（因为相邻半小时之间的内插值与均匀线性变化之差微乎其微）。下面我们在卷 II.8 中将黄道全部 36 个十度段按序列表，在每一段旁同步列出各纬度带的本段升度与累计升度。
+
+\begin{modernnote}[卷 II.7 跨纬度通用捷径的现代数学精华]
+托勒密在卷 II.7 后半章发明的算法堪称古代计算数学的杰作！令 $\Delta\alpha(\lambda,\varphi) = \alpha(\lambda) - \rho(\lambda,\varphi)$ 为赤经与斜球升度之差（升差，即图中 $\widehat{\gE\gL}$），在现代球面三角学中有 $\sin\Delta\alpha = \tan\delta(\lambda)\tan\varphi$。由于 $\tan\varphi = \frac{\sin\Delta\alpha_{\max}(\varphi)}{\tan\varepsilon}$（其中 $\Delta\alpha_{\max} = \widehat{\gTh\gE}$ 为夏至半昼差），消去 $\tan\varphi$ 即得托勒密的跨纬度变量分离公式：
+\[
+  \sin\Delta\alpha(\lambda,\varphi) = \underbrace{\frac{\tan\delta(\lambda)}{\tan\varepsilon}}_{\text{与纬度 }\varphi\text{ 无关！}} \cdot \sin\Delta\alpha_{\max}(\varphi)\text{。}
+\]
+托勒密表格中的通用常数 $r_k / 60$ 正是 $\tan\delta(10^\circ k)/\tan\varepsilon$！凭借这一分离变量巧思，他把原本需要重复做 $10 \times 8 = 80$ 次球面梅涅劳斯消比的庞大工程，瞬间压缩为仅需 8 次通用比值加简单比例乘法。
+\end{modernnote}

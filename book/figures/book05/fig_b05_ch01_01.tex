@@ -1,0 +1,72 @@
+% book/figures/book05/fig_b05_ch01_01.tex
+% Book V Ch. 1 (H351-H354): Explanatory schematic of Ptolemy's 7-Ring Armillary Astrolabon
+\begin{tikzpicture}[geom, scale=1.0]
+  % Base pedestal and horizon line
+  \draw[line width=0.6pt, ptolgray, dashed] (-3.55,-2.95) -- (3.55,-2.95)
+    node[right, font=\scriptsize, ptolgray] {地平线};
+  \draw[line width=1.1pt, ptolnavy!75] (-1.35,-3.35) -- (1.35,-3.35) -- (0.85,-2.95) -- (-0.85,-2.95) -- cycle;
+  \draw[line width=0.9pt, ptolnavy!75] (-0.18,-2.95) -- (-0.18,-2.72) (0.18,-2.95) -- (0.18,-2.72);
+
+  % Ring 1: Outer fixed Meridian Ring (in paper plane, R = 2.75)
+  \draw[line width=1.6pt, ptolnavy] (0,0) circle (2.75);
+  \draw[line width=0.6pt, ptolnavy!60] (0,0) circle (2.58);
+
+  % Equatorial axis P_N - P_S tilted by Alexandria latitude phi ~ 31° above North horizon
+  % North on right: angle = 31° -> P_N at (31°), P_S at (211°)
+  \coordinate (PN) at (31:2.66);
+  \coordinate (PS) at (211:2.66);
+  \draw[auxline, ptolnavy!70] (211:2.95) -- (31:2.95);
+  \node[pt, fill=ptolnavy] at (PN) {};
+  \node[pt, fill=ptolnavy] at (PS) {};
+  \node[font=\scriptsize, ptolnavy, above right=1pt] at (31:2.82) {北天极 $P_N$};
+  \node[font=\scriptsize, ptolnavy, below left=1pt] at (211:2.82) {南天极 $P_S$};
+
+  % Ring 2: Rotating Solstitial Colure Ring (slightly inside Ring 1, R = 2.42)
+  \begin{scope}[rotate=31]
+    \draw[line width=1.1pt, black!80] (0,0) ellipse (2.42 and 2.15);
+  \end{scope}
+
+  % Ecliptic poles Pi_N, Pi_S offset by obliquity ~24° from equatorial poles (at 55° and 235°)
+  \coordinate (PiN) at (55:2.35);
+  \coordinate (PiS) at (235:2.35);
+  \draw[auxline, ptolamber] (235:2.92) -- (55:2.92);
+  \node[pt, fill=ptolamber] at (PiN) {};
+  \node[pt, fill=ptolamber] at (PiS) {};
+  \node[font=\scriptsize, ptolamber, above right=1pt] at (55:2.92) {北黄极 $\Pi_N$};
+  \node[font=\scriptsize, ptolamber, below left=1pt] at (235:2.92) {南黄极 $\Pi_S$};
+
+  % Ring 3: Ecliptic Ring (perpendicular to Pi_N - Pi_S axis, i.e., major axis along -35° / 145°)
+  \begin{scope}[rotate=-35]
+    \draw[line width=1.25pt, ptolamber] (0,0) ellipse (2.32 and 0.68);
+    % Tick marks suggesting 360° graduation on front half
+    \foreach \ang in {195,210,...,345} {
+      \draw[ptolamber, line width=0.5pt] (\ang:2.32 and 0.68) -- (\ang:2.18 and 0.63);
+    }
+  \end{scope}
+
+  % Ring 4: Outer Astrolabe Longitude Ring (pivoted at Pi_N, Pi_S outside Ring 2/3)
+  \begin{scope}[rotate=55]
+    \draw[line width=1.1pt, ptolteal] (0,0) ellipse (2.38 and 1.25);
+  \end{scope}
+
+  % Ring 5: Inner Astrolabe Longitude Ring (pivoted at Pi_N, Pi_S inside Ring 2/3, graduated)
+  \begin{scope}[rotate=55]
+    \draw[line width=1.05pt, ptolnavy!70!ptolteal] (0,0) ellipse (2.15 and 0.56);
+    % Ring 6: Innermost Sighting Ringlet with two diametrically opposite pinnules (holes)
+    \draw[line width=0.8pt, black!75, densely dashed] (0,0) ellipse (1.92 and 0.44);
+    \coordinate (H1) at (38:1.92 and 0.44);
+    \coordinate (H2) at (218:1.92 and 0.44);
+    \draw[fill=white, draw=black, line width=0.7pt] (H1) circle (2.2pt);
+    \draw[fill=white, draw=black, line width=0.7pt] (H2) circle (2.2pt);
+    \draw[line width=0.65pt, ptolamber!90, ->] (H2) -- ($(H1)+(38:0.75)$);
+  \end{scope}
+
+  % Right-side clean legend callouts (non-overlapping, crisp scholarly layout)
+  \draw[thin, ptolnavy] (115:2.75) -- (-3.15,2.45) node[left, font=\scriptsize, ptolnavy] {① 固定子午环};
+  \draw[thin, black!80] (150:2.28) -- (-3.15,1.45) node[left, font=\scriptsize, black!85] {② 二至经圈（承轴环）};
+  \draw[thin, ptolamber] (145:2.32) -- (-3.15,0.45) node[left, font=\scriptsize, ptolamber] {③ 黄道刻度环（$360^\circ$）};
+
+  \draw[thin, ptolteal] (-12:1.62) -- (3.25,1.20) node[right, font=\scriptsize, ptolteal] {④ 外经度环（对日/基准星）};
+  \draw[thin, ptolnavy!70!ptolteal] (-28:1.08) -- (3.25,0.20) node[right, font=\scriptsize, ptolnavy!70!ptolteal] {⑤ 内经度环（对月/待测星）};
+  \draw[thin, black!75] (H1) -- (3.25,-0.80) node[right, font=\scriptsize, black!85] {⑥ 内置双窥孔黄纬细环};
+\end{tikzpicture}

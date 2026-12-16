@@ -1,0 +1,70 @@
+% book/figures/book05/fig_b05_ch07_01.tex
+% Book V Ch. 7 (H386): Computation of Col. 6 interpolation sixtieths at 2*eta = 120°
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric circle ABG centered at D(0,0), radius R = 2.25; Earth E at (0, -e), e = 0.58
+  % Angle AEB = 120° -> ray EB goes down-left at angle 90 + 120 = 210° (slightly shallower 192° like H386 for visual clarity)
+  \def\R{2.25}
+  \def\e{0.58}
+  \def\r{0.92}
+  \def\phiB{195} % angle AEB = 105° (obtuse, clearly separating L to the right of E as in H386)
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % B on eccentric circle along ray from E at angle phiB
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(E) + (\phiB:\tB)$);
+
+  % L = foot of perpendicular from D onto line BE extended past E
+  \coordinate (L) at ($(B)!(D)!(E)$);
+
+  % True apogee Z and inner point Th on line E-B-Z
+  \coordinate (Z) at ($(B) + (\phiB:\r)$);
+  \coordinate (Th) at ($(B) + (\phiB-180:\r)$);
+
+  % Line D-B extended through epicycle: K inner intersection, H outer intersection
+  \pgfmathsetmacro{\angDB}{atan2(-\e + \tB*sin(\phiB), \tB*cos(\phiB))}
+  \coordinate (H) at ($(B) + (\angDB:\r)$);
+  \coordinate (K) at ($(B) + (\angDB-180:\r)$);
+
+  % Tangent EMN from E to lower side of epicycle centered at B (distance EB = tB)
+  \pgfmathsetmacro{\angTan}{asin(\r / \tB)}
+  \pgfmathsetmacro{\EMlen}{sqrt(\tB*\tB - \r*\r)}
+  \pgfmathsetmacro{\angEM}{\phiB + \angTan}
+  \coordinate (M) at ($(E) + (\angEM:\EMlen)$);
+  \coordinate (N) at ($(E) + (\angEM:\EMlen + 0.55)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\r);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (Z) -- (L);
+  \draw[mainline] (H) -- (D);
+  \draw[mainline] (E) -- (N);
+  \draw[mainline] (B) -- (M);
+
+  % Perpendicular DL
+  \draw[thinaux] (D) -- (L);
+
+  % Subtle right-angle mark at M
+  \draw[thinaux] ($(M)!5.5pt!(E)$) -- ($($(M)!5.5pt!(E)$) + ($(M)!5.5pt!(B)$) - (M)$) -- ($(M)!5.5pt!(B)$);
+
+  % Points & Labels matching Heiberg H386
+  \foreach \p in {A,D,E,G,B,Z,Th,H,K,L,M} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above left=0pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, below right=-1pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (H) {$\gH$};
+  \node[lbl, above=2pt] at (K) {$\gK$};
+  \node[lbl, right=2pt] at (L) {$\gL$};
+  \node[lbl, below right=1pt] at (M) {$\gM$};
+  \node[lbl, below left=0pt] at (N) {$\gN$};
+\end{tikzpicture}

@@ -1,0 +1,67 @@
+% book/figures/book10/fig_b10_ch09_01.tex
+% Book X Ch. 9 (H353): Correction of Mars's periodic motions (272 BC Jan 18 Dionysius obs)
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.35}
+  \def\e{0.36}
+  \def\r{1.38}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (Z) at (0, \e);
+  \coordinate (E) at (0, -\e);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, -\R);
+
+  \draw[circleline, name path=cDef] (D) circle (\R);
+  \draw[mainline] (A) -- (G);
+
+  \path[name path=rayB] (Z) -- ($(Z)+(163:1.5*\R)$);
+  \path[name intersections={of=rayB and cDef, by=B}];
+
+  \draw[epicycle] (B) circle (\r);
+
+  % Exact epicycle apogee H on Z-B extended at distance \r cm!
+  \coordinate (H) at ($(B)!-\r cm!(Z)$);
+
+  % Mean Sun direction E-Lambda (strictly parallel to B-Theta!)
+  \path[name path=rayEL] (E) -- ($(E)+(278:1.4*\R)$);
+  \path[name intersections={of=rayEL and cDef, by=Lam}];
+  \coordinate (Th) at ($(B) + (278:\r)$);
+
+  % Exact orthogonal projections forming rectangle D-M-N-Xi
+  \coordinate (K)  at ($(D)!(Z)!(B)$);
+  \coordinate (M)  at ($(E)!(D)!(Th)$);
+  \coordinate (N)  at ($(E)!(B)!(Th)$);
+  \coordinate (Xi) at ($(B)!(D)!(N)$);
+
+  \draw[mainline]  (Z) -- (H);
+  \draw[mainline]  (D) -- (B);
+  \draw[mainline]  (B) -- (Th);
+  \draw[mainline]  (E) -- (Lam);
+  \draw[mainline]  (Th) -- (M);
+  \draw[eccentric] (Z) -- (K);
+  \draw[eccentric] (D) -- (M);
+  \draw[eccentric] (B) -- (N);
+  \draw[eccentric] (D) -- (Xi);
+
+  \draw[thinaux] ($(K)!3.5pt!(B)$)  -- ($($(K)!3.5pt!(B)$)  + ($(K)!3.5pt!(Z)$)  - (K)$)  -- ($(K)!3.5pt!(Z)$);
+  \draw[thinaux] ($(M)!3.5pt!(E)$)  -- ($($(M)!3.5pt!(E)$)  + ($(M)!3.5pt!(D)$)  - (M)$)  -- ($(M)!3.5pt!(D)$);
+  \draw[thinaux] ($(N)!3.5pt!(E)$)  -- ($($(N)!3.5pt!(E)$)  + ($(N)!3.5pt!(B)$)  - (N)$)  -- ($(N)!3.5pt!(B)$);
+  \draw[thinaux] ($(Xi)!3.5pt!(B)$) -- ($($(Xi)!3.5pt!(B)$) + ($(Xi)!3.5pt!(D)$) - (Xi)$) -- ($(Xi)!3.5pt!(D)$);
+
+  \foreach \p in {A,G,Z,D,E,B,H,Lam,Th,K,M,N,Xi}
+    \node[pt] at (\p) {};
+
+  \node[lbl, above]                   at (A)   {$\gA$};
+  \node[lbl, below]                   at (G)   {$\gG$};
+  \node[lbl, below right=0.5pt]       at (Lam) {$\gL$};
+  \node[lbl, right=2.5pt, yshift=2pt] at (Z)   {$\gZ$};
+  \node[lbl, right=2.5pt]             at (D)   {$\gD$};
+  \node[lbl, below left=1pt]          at (E)   {$\gE$};
+  \node[lbl, above=2pt]               at (B)   {$\gB$};
+  \node[lbl, left=2.5pt]              at (H)   {$\gH$};
+  \node[lbl, left=2.5pt, yshift=-2pt] at (Th)  {$\gTh$};
+  \node[lbl, above left=0.5pt]        at (K)   {$\gK$};
+  \node[lbl, below right=1pt]         at (M)   {$\gM$};
+  \node[lbl, below right=1.5pt, xshift=2pt] at (N) {$\gN$};
+  \node[lbl, above right=1pt]         at (Xi)  {$\gX$};
+\end{tikzpicture}

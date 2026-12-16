@@ -1,0 +1,47 @@
+% book/figures/book11/fig_b11_ch05_02.tex
+% Book XI Ch. 5 (H397): Finding eccentric center K and apogee Lambda (Saturn Iteration 1)
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.25}
+  \coordinate (K) at (0,0);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+  \coordinate (D) at (0,-0.62);
+
+  % Points A (before apogee L, upper-right), B (after L, upper-left), G (further after L, left)
+  \coordinate (A) at (36:\R);
+  \coordinate (B) at (120:\R);
+  \coordinate (G) at (158:\R);
+
+  % Chord G-D-E intersecting circle at E (lower-right)
+  \path[name path=circ] (K) circle (\R);
+  \path[name path=rayGD] (D) -- ($(G)!2.6!(D)$);
+  \path[name intersections={of=circ and rayGD, by={E}}];
+
+  % Perpendicular from K to GE (foot N between G and D) extended to circle at Xi
+  \coordinate (N) at ($(G)!(K)!(E)$);
+  \path[name path=rayKN] (K) -- ($(K)!5.5!(N)$);
+  \path[name intersections={of=circ and rayKN, by={Xi}}];
+
+  % Eccentric circle
+  \draw[eccentric] (K) circle (\R);
+
+  % Main lines
+  \draw[mainline] (L) -- (M);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (D);
+  \draw[thinaux]  (K) -- (Xi);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,M,K,D,A,B,G,E,N,Xi} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (L)  {$\gL$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, above right=0pt]  at (K)  {$\gK$};
+  \node[lbl, below right=1pt]  at (D)  {$\gD$};
+  \node[lbl, above right=1pt]  at (A)  {$\gA$};
+  \node[lbl, above left=1pt]   at (B)  {$\gB$};
+  \node[lbl, left=2pt]         at (G)  {$\gG$};
+  \node[lbl, below right=1pt]  at (E)  {$\gE$};
+  \node[lbl, below left=1pt]   at (N)  {$\gN$};
+  \node[lbl, below left=1pt]   at (Xi) {$\gXi$};
+\end{tikzpicture}

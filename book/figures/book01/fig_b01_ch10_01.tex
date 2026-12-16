@@ -1,0 +1,28 @@
+% Book I.10 Fig 1 — Heiberg I.1 H32: 正十边形与正五边形边长构造
+\begin{tikzpicture}[geom, scale=1.25]
+  \def\R{1.65}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (-\R,0);
+  \coordinate (G) at (\R,0);
+  \coordinate (B) at (0,\R);
+  \coordinate (E) at (\R/2,0);
+  % EZ = EB = sqrt(R^2 + (R/2)^2) = R*sqrt(5)/2 => Z is at (R/2 - R*sqrt(5)/2, 0)
+  \pgfmathsetmacro{\zx}{\R*(0.5 - sqrt(5)/2)}
+  \coordinate (Z) at (\zx,0);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (Z) -- (B);
+  % Right angle mark at D
+  \draw[thinaux] (0,0.16) -- (0.16,0.16) -- (0.16,0);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, above] at (B) {$\gB$};
+  \node[lbl, right] at (G) {$\gG$};
+  \node[lbl, below] at (D) {$\gD$};
+  \node[lbl, below] at (E) {$\gE$};
+  \node[lbl, below] at (Z) {$\gZ$};
+\end{tikzpicture}

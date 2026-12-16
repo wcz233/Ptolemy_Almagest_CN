@@ -1,0 +1,47 @@
+% book/figures/book10/fig_b10_ch07_03.tex
+% Book X Ch. 7 (H330): Eccentricity DK & apsidal line L-K-D-M from chord GE
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.10}
+
+  \coordinate (K) at (0,0);
+
+  % Horizontal chord G-E in lower half
+  \coordinate (G)  at (205:\R);
+  \coordinate (E)  at (-25:\R);
+  \coordinate (Xi) at (270:\R);
+  \coordinate (N)  at (0, {-\R*sin(25)});
+
+  % Point D on segment GN
+  \coordinate (D)  at ($(G)!0.52!(N)$);
+
+  % Diameter L-K-D-M passing through K and D
+  \path let \p1 = (D) in coordinate (M) at ({atan2(\y1,\x1)}:\R);
+  \path let \p1 = (D) in coordinate (L) at ({atan2(\y1,\x1)+180}:\R);
+
+  % Points A and B on upper arc matching H330
+  \coordinate (B) at (78:\R);
+  \coordinate (A) at (24:\R);
+
+  \draw[circleline] (K) circle (\R);
+
+  \draw[mainline]  (G) -- (E);
+  \draw[mainline]  (L) -- (M);
+  \draw[eccentric] (K) -- (Xi);
+
+  % Right-angle mark at N
+  \draw[thinaux] ($(N)+(4.5pt,0)$) -- ($(N)+(4.5pt,4.5pt)$) -- ($(N)+(0,4.5pt)$);
+
+  \foreach \p in {K,G,E,Xi,N,D,L,M,A,B}
+    \node[pt] at (\p) {};
+
+  \node[lbl, above left=0.5pt]  at (K) {$\gK$};
+  \node[lbl, left=2pt]          at (G) {$\gG$};
+  \node[lbl, right=2pt]         at (E) {$\gE$};
+  \node[lbl, below]             at (Xi) {$\gX$};
+  \node[lbl, below right=0.5pt] at (N) {$\gN$};
+  \node[lbl, below=2pt]         at (D) {$\gD$};
+  \node[lbl, above right]       at (L) {$\gL$};
+  \node[lbl, below left]        at (M) {$\gM$};
+  \node[lbl, above]             at (B) {$\gB$};
+  \node[lbl, right=2pt]         at (A) {$\gA$};
+\end{tikzpicture}

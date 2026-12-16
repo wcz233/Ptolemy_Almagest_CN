@@ -1,0 +1,28 @@
+% 卷二第 10 章图 2（引理 2：距同一至点等距之黄道点与子午圈交角互补，海伯格 H148）
+\begin{tikzpicture}[geom, scale=0.95]
+  \coordinate (Z) at (0, 2.70);
+  \coordinate (G) at (-1.95, 0.10);
+  \coordinate (A) at (1.95, 0.12);
+  % 黄道弧 Γ-Ε-Β-Δ-Α（向上微凸，中点为至点 Β）
+  \path[name path=ec] (G) .. controls (-0.85, 0.56) and (0.85, 0.56) .. (A);
+  \coordinate (B) at (0, 0.44);
+  % 两侧子午圈弧 Ζ-Ε 与 Ζ-Δ
+  \path[name path=mL] (Z) .. controls (-0.80, 1.78) and (-1.16, 1.05) .. (-1.36, 0.15);
+  \path[name path=mR] (Z) .. controls (0.80, 1.78) and (1.16, 1.05) .. (1.36, 0.15);
+
+  \path[name intersections={of=mL and ec, by=E}];
+  \path[name intersections={of=mR and ec, by=D}];
+
+  \draw[mainline] (G) .. controls (-0.85, 0.56) and (0.85, 0.56) .. (A);
+  \draw[mainline] (Z) .. controls (-0.80, 1.78) and (-1.16, 1.05) .. (E);
+  \draw[mainline] (Z) .. controls (0.80, 1.78) and (1.16, 1.05) .. (D);
+
+  \foreach \p in {Z,E,B,D}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above] at (Z) {$\gZ$};
+  \node[lbl, left] at (G) {$\gG$};
+  \node[lbl, right] at (A) {$\gA$};
+  \node[lbl, above right=0.5pt] at (E) {$\gE$};
+  \node[lbl, below=1.5pt] at (B) {$\gB$};
+  \node[lbl, above left=0.5pt] at (D) {$\gD$};
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+% Book III.7 Fig 1 — Heiberg I.1 H254: 由秋分实测反求太阳平运动历元位置
+\begin{tikzpicture}[geom, scale=1.22]
+  \def\R{1.45}
+  \def\e{0.44}
+  \coordinate (D) at (0,0);
+  \coordinate (Th) at (0,\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (E) at (0,{\e+\R});
+  \coordinate (H) at (0,{\e-\R});
+  \coordinate (B) at (-142:\R);
+
+  \path[name path=ecc] (Th) circle (\R);
+  \path[name path=bd] (B) -- (D);
+  \path[name intersections={of=ecc and bd, by=Z}];
+  \coordinate (K) at ($(B)!(Th)!(D)$);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[eccentric] (Th) circle (\R);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (B) -- (K);
+  \draw[mainline] (Z) -- (Th);
+  \draw[thinaux] (Th) -- (K);
+
+  % Right-angle mark at K
+  \coordinate (k1) at ($(K)!0.13cm!(D)$);
+  \coordinate (k2) at ($(K)!0.13cm!(Th)$);
+  \draw[thinaux] (k1) -- ($(k1)+(k2)-(K)$) -- (k2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (A) {$\gA$};
+  \node[lbl, left=1pt] at (Th) {$\gTh$};
+  \node[lbl, below right=1.5pt] at (D) {$\gD$};
+  \node[lbl, above left=1pt] at (H) {$\gH$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, below left=1pt] at (B) {$\gB$};
+  \node[lbl, below=2.5pt, xshift=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=1pt] at (K) {$\gK$};
+\end{tikzpicture}

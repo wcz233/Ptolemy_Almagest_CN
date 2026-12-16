@@ -1,0 +1,46 @@
+% fig_b01_ch13_07.tex — 卷一第 13 章球面梅涅劳斯定理证明图（据海伯格 H75）
+\begin{tikzpicture}[geom, scale=0.95]
+  % Exact geometric incidences matching Heiberg H75:
+  % H = sphere center, Th-K-L horizontal collinear line (y=1.45)
+  % Th-D-A collinear, Th-B-H collinear, D-K-G collinear, A-L-G collinear
+  % H-K-Z vertical collinear, H-L-E collinear
+  \coordinate (H)  at (0, 0);
+  \coordinate (Th) at (-4.0, 1.45);
+  \coordinate (A)  at (-0.25, 3.65);
+  \coordinate (D)  at ($(Th)!0.62!(A)$);
+  \coordinate (B)  at ($(Th)!0.50!(H)$);
+  \coordinate (G)  at (1.105, 0.55);
+  \coordinate (ThR) at (2.0, 1.45);
+  \coordinate (K)  at (intersection of D--G and Th--ThR);
+  \coordinate (L)  at (intersection of A--G and Th--ThR);
+  \coordinate (Z)  at (0, 2.58);
+  \coordinate (E)  at ($(H)!1.62!(L)$);
+
+  % Straight lines (plane intersection & chords & radii)
+  \draw[mainline] (Th) -- (A);
+  \draw[mainline] (Th) -- (H);
+  \draw[mainline] (Th) -- (L);
+  \draw[mainline] (D)  -- (G);
+  \draw[mainline] (A)  -- (G);
+  \draw[mainline] (H)  -- (Z);
+  \draw[mainline] (H)  -- (E);
+
+  % Spherical great-circle arcs (highlighted softly in ptolnavy for clarity)
+  \draw[eccentric] (A) to[bend right=12] (D) to[bend right=18] (B);
+  \draw[eccentric] (A) to[bend left=18]  (E) to[bend left=14]  (G);
+  \draw[eccentric] (D) to[bend left=14]  (Z) to[bend left=12]  (G);
+  \draw[eccentric] (B) to[bend left=22]  (Z) to[bend left=14]  (E);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+  \node[lbl, above]          at (A)  {$\gA$};
+  \node[lbl, below left]     at (B)  {$\gB$};
+  \node[lbl, below right]    at (G)  {$\gG$};
+  \node[lbl, above left=1pt] at (D)  {$\gD$};
+  \node[lbl, right=2pt]      at (E)  {$\gE$};
+  \node[lbl, below left=1pt] at (Z)  {$\gZ$};
+  \node[lbl, below]          at (H)  {$\gH$};
+  \node[lbl, left]           at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (K)  {$\gK$};
+  \node[lbl, above left=0pt, xshift=-2pt] at (L) {$\gL$};
+\end{tikzpicture}

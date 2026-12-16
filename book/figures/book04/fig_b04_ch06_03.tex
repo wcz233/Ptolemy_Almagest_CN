@@ -1,0 +1,24 @@
+% Book IV.6 Fig 3 — Heiberg I.1 H311: 巴比伦三次月食求地心距 ΔΚ（圆幂定理）
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\r{1.00}
+  \coordinate (K) at (0,2.45);
+  \coordinate (D) at (0,0);
+  \coordinate (L) at (0,{2.45+\r});
+  \coordinate (M) at (0,{2.45-\r});
+
+  \path[name path=epi] (K) circle (\r);
+  \path[name path=sec] (D) -- (78:3.8);
+  \path[name intersections={of=epi and sec, by={B,E}}];
+
+  \draw[epicycle] (K) circle (\r);
+  \draw[mainline] (D) -- (L);
+  \draw[mainline] (D) -- (B);
+
+  \foreach \p in {L,B,K,M,E,D} \node[pt] at (\p) {};
+  \node[lbl, above] at (L) {$\gL$};
+  \node[lbl, above right=1pt] at (B) {$\gB$};
+  \node[lbl, left=1.5pt] at (K) {$\gK$};
+  \node[lbl, below left=1pt] at (M) {$\gM$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+  \node[lbl, below] at (D) {$\gD$};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+sign_idx,sign_en,sign_grk,sign_zh,lam_deg,ven_er_d,ven_er_m,ven_es_d,ven_es_m,ven_mr_d,ven_mr_m,ven_ms_d,ven_ms_m,mer_er_d,mer_er_m,mer_es_d,mer_es_m,mer_mr_d,mer_mr_m,mer_ms_d,mer_ms_m,heiberg_page,ms_note
+1,Aries,Κριοῦ,白羊座,0,5,10,4,9,3,0,10,28,9,58,9,43,23,58,23,38,H607,"Ven MR: γ ο (3;00) BDH vs α ζ (1;07) K (exact iterated 1;12); Mer ES: μγ DHK vs νγ Ba"
+2,Taurus,Ταύρου,金牛座,30,5,8,4,16,6,16,9,40,10,4,10,15,22,15,22,15,H607,"Mer MS: ιε HKB2 vs ιθ BDa; Mer Taurus MR/MS 22;15 exceeds XII.10 max morning elong 22;13 (missing phase)"
+3,Gemini,Διδύμων,双子座,60,5,12,5,7,9,15,7,36,10,18,11,47,18,0,16,44,H607,"Ven ES: ζ DH vs ιζ Ba, κζ K; Ven MR: ιε BD vs ιθ HB2a, λ K; Mer MR: ιη HKa vs ιζ D, ι B"
+4,Cancer,Καρκίνου,巨蟹座,90,5,36,8,23,9,50,5,59,12,22,15,34,14,4,12,30,H607,"Mer ER: 12;22 in table vs 11;30 in XIII.7 (H593)"
+5,Leo,Λέοντος,狮子座,120,6,16,13,3,8,2,5,5,13,43,19,59,11,25,10,21,H607,"Mer MS: κα HK vs κθ Ba, μγ D"
+6,Virgo,Παρθένου,室女座,150,7,22,18,2,6,38,4,54,18,1,23,13,10,21,9,59,H607,"Ven ES 18;02 and MR 6;38 match XIII.8 (H601) verbatim; Mer ES 23;13 exceeds max evening elong"
+7,Libra,Χηλῶν,天秤座,180,7,53,17,43,5,41,4,54,22,49,23,16,9,51,10,0,H607,"Mer ES: ις DHK vs ιβ Ba; Mer ER 22;49 and ES 23;16 exceed XII.10 max evening elong 21;12"
+8,Scorpius,Σκορπίου,天蝎座,210,8,20,13,47,5,28,4,55,20,1,22,1,9,44,10,19,H607,"Mer ER: Heiberg prints κ α (20;01, BD2a), whereas HK preserve κβ α (22;01), matching XIII.8 (H603) and exceeding XII.10 max evening elong 20;58"
+9,Sagittarius,Τοξότου,人马座,240,7,49,8,1,4,39,5,16,18,11,17,25,9,25,11,19,H607,"Ven ES: η DH vs ν Ba, ζ K; Mer ES: ιζ vs ζ Ba"
+10,Capricornus,Αἰγόκερω,摩羯座,270,6,52,4,8,2,43,6,35,13,54,12,10,9,36,14,5,H607,"Ven ER: νβ D vs νε Ba, ν H, μθ K; Mer ER: ιγ DHK vs ι Ba"
+11,Aquarius,Ὑδροχόου,宝瓶座,300,5,51,3,16,0,30,8,33,11,10,9,50,12,27,17,50,H607,"Ven MR: ο λ (0;30) vs α ο D, ο ιε K"
+12,Pisces,Ἰχθύων,双鱼座,330,5,22,3,38,0,24,10,16,10,11,9,43,19,15,21,46,H607,"Ven ES 3;38 and MR 0;24 (east of Sun!) match XIII.8 (H599) verbatim"

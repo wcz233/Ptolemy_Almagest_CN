@@ -1,0 +1,99 @@
+% book/figures/book05/fig_b05_ch15_01.tex
+% Book V Ch. 15 (H423): The Hipparchus-Ptolemy Eclipse Diagram (Sun, Moon, Earth & Shadow Cone)
+\begin{tikzpicture}[geom, scale=0.92]
+  % Geometrically exact collinear shadow cone & lunar-solar visual cone!
+  % Apex Xi at (0, 0). Shadow cone half-angle: let outer tangents have x = +/- m * y
+  % Choose Earth center N at yN = 4.0, Earth radius rE = 0.72 -> slope m = rE / yN = 0.18
+  %Wait: make rS larger for clean vertical diagram matching H423:
+  % Let Xi = (0, 0), slope m = 0.155
+  % Shadow section P at yP = 2.6 -> rP = m*2.6 = 0.403
+  % Earth center N at yN = 4.3 -> rE = m*4.3 = 0.6665
+  % Moon center Th at yTh = yN + (yN - yP) = 6.0 (so ThN = NP = 1.70 exact!)
+  % Sun center D at yD = 9.2 -> rS = m*9.2 = 1.426
+  % Visual cone from Earth center N(0, 4.3) tangent to Sun edges (+/- rS, yD):
+  % At yTh = 6.0, half-width rM = rS * (yTh - yN) / (yD - yN) = 1.426 * 1.7 / 4.9 = 0.4947!
+  % Outer cone at yTh = 6.0 has half-width xS = m * 6.0 = 0.930 -> point Sigma at (0.930, 6.0)!
+  \def\m{0.155}
+  \def\yP{2.55}
+  \def\yN{4.25}
+  \def\yTh{5.95} % yN + 1.70 = 5.95 -> ThN = NP = 1.70 exact!
+  \def\yD{9.20}
+
+  \pgfmathsetmacro{\rP}{\m * \yP}
+  \pgfmathsetmacro{\rE}{\m * \yN}
+  \pgfmathsetmacro{\rS}{\m * \yD}
+  \pgfmathsetmacro{\xSig}{\m * \yTh}
+  \pgfmathsetmacro{\rM}{\rS * (\yTh - \yN) / (\yD - \yN)}
+
+  \coordinate (Xi) at (0, 0);
+  \coordinate (P) at (0, \yP);
+  \coordinate (O) at (-\rP, \yP);
+  \coordinate (R) at (\rP, \yP);
+
+  \coordinate (N) at (0, \yN);
+  \coordinate (K) at (-\rE, \yN);
+  \coordinate (M) at (\rE, \yN);
+  \coordinate (L) at (0, \yN - \rE);
+
+  \coordinate (Th) at (0, \yTh);
+  \coordinate (E) at (-\rM, \yTh);
+  \coordinate (H) at (\rM, \yTh);
+  \coordinate (Z) at (0, \yTh - \rM);
+  \coordinate (Sig) at (\xSig, \yTh);
+
+  \coordinate (D) at (0, \yD);
+  \coordinate (A) at (-\rS, \yD);
+  \coordinate (G) at (\rS, \yD);
+  \coordinate (B) at (0, \yD - \rS);
+
+  % Three celestial circles: Sun (ABG), Moon (EZH), Earth (KLM)
+  \draw[eccentric] (D) circle (\rS);
+  \draw[epicycle] (Th) circle (\rM);
+  \draw[circleline] (N) circle (\rE);
+
+  % Common central axis
+  \draw[mainline] (0, \yD + \rS) -- (Xi);
+
+  % Four parallel diameters / cross-sections
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (E) -- (Sig); % E-Th-H extended to Sigma
+  \draw[mainline] (K) -- (M);
+  \draw[mainline] (O) -- (R);
+
+  % Outer shadow cone tangents A-K-O-Xi and G-Sig-M-R-Xi
+  \draw[mainline] (A) -- (Xi);
+  \draw[mainline] (G) -- (Xi);
+
+  % Visual cone rays from Earth center N to Sun/Moon limbs A-E-N and G-H-N
+  \draw[thinaux] (A) -- (N);
+  \draw[thinaux] (G) -- (N);
+
+  % Points & Labels matching Heiberg H423
+  \foreach \p in {A,B,G,D,E,Z,H,Th,Sig,K,L,M,N,O,P,R,Xi} \node[pt] at (\p) {};
+  \node[lbl, left=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (G) {$\gG$};
+  \node[lbl, above left=-1pt] at (D) {$\gD$};
+  \node[lbl, below left=-1pt] at (B) {$\gB$};
+
+  \node[lbl, below left=-1pt] at (E) {$\gE$};
+  \node[lbl, above left=-1pt] at (Th) {$\gTh$};
+  \node[lbl, below right=-1pt] at (H) {$\gH$};
+  \node[lbl, below left=-1pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (Sig) {$\gS$};
+
+  \node[lbl, left=2pt] at (K) {$\gK$};
+  \node[lbl, below right=-1pt] at (N) {$\gN$};
+  \node[lbl, right=2pt] at (M) {$\gM$};
+  \node[lbl, below left=-1pt] at (L) {$\gL$};
+
+  \node[lbl, left=2pt] at (O) {$\gO$};
+  \node[lbl, above right=-1pt] at (P) {$\gP$};
+  \node[lbl, right=2pt] at (R) {$\gR$};
+  \node[lbl, below=2pt] at (Xi) {$\gX$};
+
+  % Subtle right-side body annotations
+  \node[font=\scriptsize, ptolnavy, right=16pt] at (G) {太阳（$\gA\gB\gG$）};
+  \node[font=\scriptsize, ptolteal, right=16pt] at (Sig) {月球（$\gE\gZ\gH$）};
+  \node[font=\scriptsize, black!80, right=16pt] at (M) {地球（$\gK\gL\gM$）};
+  \node[font=\scriptsize, ptolgray, right=16pt] at (R) {地影截面（$\gO\gP\gR$）};
+\end{tikzpicture}

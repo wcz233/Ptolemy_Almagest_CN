@@ -1,0 +1,85 @@
+% book/figures/book09/fig_b09_ch06_04.tex
+% Book IX Ch. 6 (Heiberg H260): Symmetry theorem for Mercury's model
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\e{0.92}     % AB = BG = GTh = GK = e
+  \def\ang{56}     % angle GBD = GBE = 56 deg from vertical upward
+  \def\rBD{2.55}   % BD = BE
+  \def\repi{0.58}
+
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (0, \e);
+  \coordinate (G) at (0, 2*\e);
+
+  % Symmetric rays BD (up-left, angle 90+ang) and BE (up-right, angle 90-ang)
+  \coordinate (D) at ($(B) + ({90+\ang}:\rBD)$);
+  \coordinate (E) at ($(B) + ({90-\ang}:\rBD)$);
+
+  % Parallel rays GZ (angle 90+ang) and GH (angle 90-ang), with GTh = GK = e
+  \coordinate (Th) at ($(G) + ({90+\ang}:\e)$);
+  \coordinate (K)  at ($(G) + ({90-\ang}:\e)$);
+
+  % Feet of perpendiculars:
+  % From G onto BD (foot N) and BE (foot Xi): projection of (G-B)=(0,e) onto u_L = (-sin a, cos a) is e cos a
+  \coordinate (N)  at ($(B) + ({90+\ang}:{\e*cos(\ang)})$);
+  \coordinate (Xi) at ($(B) + ({90-\ang}:{\e*cos(\ang)})$);
+  % From D onto GZ (foot Z) and from E onto GH (foot H):
+  % (D - G) = rBD * u_L - (0, e); projection onto u_L is rBD - e cos a
+  \coordinate (Z)  at ($(G) + ({90+\ang}:{\rBD - \e*cos(\ang)})$);
+  \coordinate (H)  at ($(G) + ({90-\ang}:{\rBD - \e*cos(\ang)})$);
+
+  % Tangency points L (outer left on epicycle D) and M (outer right on epicycle E) from A
+  \pgfmathsetmacro{\Dx}{-\rBD*sin(\ang)}
+  \pgfmathsetmacro{\Dy}{\e + \rBD*cos(\ang)}
+  \pgfmathsetmacro{\dAD}{sqrt(\Dx*\Dx + \Dy*\Dy)}
+  \pgfmathsetmacro{\angAD}{atan2(\Dy, \Dx)}
+  \pgfmathsetmacro{\angTan}{asin(\repi / \dAD)}
+  \pgfmathsetmacro{\tLen}{sqrt(\dAD*\dAD - \repi*\repi)}
+  \coordinate (L) at ($(A) + ({\angAD + \angTan}:\tLen)$);
+  \pgfmathsetmacro{\angAE}{180 - \angAD}
+  \coordinate (M) at ($(A) + ({\angAE - \angTan}:\tLen)$);
+
+  % Epicycles around D and E
+  \draw[epicycle] (D) circle (\repi);
+  \draw[epicycle] (E) circle (\repi);
+
+  % Main lines
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (B) -- (E);
+  \draw[mainline] (G) -- (Z);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (A) -- (L);
+  \draw[mainline] (A) -- (M);
+
+  % Auxiliary construction lines (BTh, BK, ThD, KE, GN, GXi, DZ, EH, DL, EM)
+  \draw[thinaux] (B) -- (Th);
+  \draw[thinaux] (B) -- (K);
+  \draw[thinaux] (Th) -- (D);
+  \draw[thinaux] (K) -- (E);
+  \draw[thinaux] (G) -- (N);
+  \draw[thinaux] (G) -- (Xi);
+  \draw[thinaux] (D) -- (Z);
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (D) -- (L);
+  \draw[thinaux] (E) -- (M);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N,Xi} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H260
+  \node[lbl, below] at (A) {$\gA$};
+  \node[lbl, below right=1pt, xshift=1pt] at (B) {$\gB$};
+  \node[lbl, above=3pt] at (G) {$\gG$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, above left=1pt] at (Z) {$\gZ$};
+  \node[lbl, above right=1pt] at (H) {$\gH$};
+  \node[lbl, above=2pt] at (Th) {$\gTh$};
+  \node[lbl, above=2pt] at (K) {$\gK$};
+  \node[lbl, below left=1pt] at (L) {$\gL$};
+  \node[lbl, below right=1pt] at (M) {$\gM$};
+  \node[lbl, below left=1pt] at (N) {$\gN$};
+  \node[lbl, below right=1pt] at (Xi) {$\gXi$};
+\end{tikzpicture}

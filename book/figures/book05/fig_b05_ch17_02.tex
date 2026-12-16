@@ -1,0 +1,48 @@
+% book/figures/book05/fig_b05_ch17_02.tex
+% Book V Ch. 17 (H433): Epicycle distance interpolation (Cols. 7 & 8)
+\begin{tikzpicture}[geom, scale=0.95]
+  % Epicycle ABGD centered at E(0, 4.0), radius r = 1.35; Earth Z at (0, 0)
+  % Secant Z-G-B at slight angle to right so B is near +60° from A (top) and G is near -60° from D (bottom)
+  \def\yE{4.20}
+  \def\r{1.30}
+
+  \coordinate (Z) at (0, 0);
+  \coordinate (E) at (0, \yE);
+  \coordinate (A) at (0, \yE + \r);
+  \coordinate (D) at (0, \yE - \r);
+
+  % Secant from Z(0,0) at angle phi from vertical (+x = t sin(phi), y = t cos(phi))
+  % Intersect circle x^2 + (y - yE)^2 = r^2 -> t^2 - 2 yE cos(phi) t + (yE^2 - r^2) = 0
+  \def\phiS{9.5}
+  \pgfmathsetmacro{\bcoef}{\yE * cos(\phiS)}
+  \pgfmathsetmacro{\disc}{sqrt(\bcoef*\bcoef - (\yE*\yE - \r*\r))}
+  \pgfmathsetmacro{\tG}{\bcoef - \disc}
+  \pgfmathsetmacro{\tB}{\bcoef + \disc}
+
+  \coordinate (G) at ({\tG * sin(\phiS)}, {\tG * cos(\phiS)});
+  \coordinate (B) at ({\tB * sin(\phiS)}, {\tB * cos(\phiS)});
+  \coordinate (H) at (0, {\tB * cos(\phiS)});
+  \coordinate (Th) at (0, {\tG * cos(\phiS)});
+
+  % Epicycle
+  \draw[epicycle] (E) circle (\r);
+
+  % Lines
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (Z) -- (B);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (E) -- (G);
+  \draw[thinaux] (B) -- (H);
+  \draw[thinaux] (G) -- (Th);
+
+  % Points & Labels matching Heiberg H433
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above right=0pt] at (B) {$\gB$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, below left=1pt] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, below=2pt] at (Z) {$\gZ$};
+  \node[lbl, left=2pt] at (H) {$\gH$};
+  \node[lbl, above left=-1pt] at (Th) {$\gTh$};
+\end{tikzpicture}

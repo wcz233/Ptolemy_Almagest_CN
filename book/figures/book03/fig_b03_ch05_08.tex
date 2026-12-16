@@ -1,0 +1,42 @@
+% Book III.5 Fig 8 — Heiberg I.1 H250: 本轮近地点侧逆求垂线 ΑΛ
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.36}
+  \def\r{0.64}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (E) at (0,{\R+\r});
+  \coordinate (Th) at (0,{\R-\r});
+  \coordinate (H) at ($(A)+(-58:\r)$);
+
+  \path[name path=conc] (D) circle (\R);
+  \path[name path=epi] (A) circle (\r);
+  \path[name path=dh] (D) -- ($(D)!2.2!(H)$);
+  \path[name intersections={of=conc and dh, by=B}];
+  \path[name path=dh_far] ($(D)!1.1!(H)$) -- ($(D)!2.2!(H)$);
+  \path[name intersections={of=epi and dh_far, by=Z}];
+  \coordinate (L) at ($(D)!(A)!(Z)$);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (A) -- (H);
+  \draw[thinaux] (A) -- (L);
+
+  % Right-angle mark at L
+  \coordinate (l1) at ($(L)!0.13cm!(H)$);
+  \coordinate (l2) at ($(L)!0.13cm!(A)$);
+  \draw[thinaux] (l1) -- ($(l1)+(l2)-(L)$) -- (l2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,L} \node[pt] at (\p) {};
+  \node[lbl, above] at (E) {$\gE$};
+  \node[lbl, above left=1.5pt] at (A) {$\gA$};
+  \node[lbl, below left=1pt] at (Th) {$\gTh$};
+  \node[lbl, right=1pt] at (D) {$\gD$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above right=1.5pt] at (Z) {$\gZ$};
+  \node[lbl, above left=1pt] at (B) {$\gB$};
+  \node[lbl, right=2.5pt, yshift=-1pt] at (L) {$\gL$};
+  \node[lbl, below right=1pt] at (H) {$\gH$};
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+% book/figures/book13/fig_b13_ch08_03.tex
+% Book XIII Ch. 8 (Heiberg H600): Venus evening setting (and morning rising) at Virgo 0°
+% Venus is 6°20' SOUTH of ecliptic at Th (ThL perp GD), so total elongation DL = DE + EL!
+% Evening setting: BED = 34°30' (69°/2), DE = 8°49', LE = 9°13', DL = 18°02'.
+% Morning rising:  BED = 77°00' (154°/2), DE = 5°08', LE = 1°30', DL = 6°38'.
+\begin{tikzpicture}[geom, scale=1.02]
+  \def\ang{34.5} % evening setting angle BED = 34°30' (69°/2)
+  \coordinate (E)  at (0,0);
+  \coordinate (A)  at (-2.65, 0);
+  \coordinate (B)  at (2.25, 0);
+  \coordinate (Z)  at (2.25, 1.35);
+  \coordinate (D)  at (2.25, {-2.25*tan(\ang)});
+  \coordinate (G)  at (-2.45, {2.45*tan(\ang)});
+
+  % Southern planet at Th on AE (with ThL perp GD -> EL = 9°13' comparable to DE = 8°49'!)
+  \coordinate (Th) at (-1.85, 0);
+  \coordinate (L)  at ({-1.85*cos(\ang)*cos(\ang)}, {1.85*cos(\ang)*sin(\ang)});
+
+  % North reference H & K preserved per Heiberg H600
+  \coordinate (H)  at (1.20, 0);
+  \coordinate (K)  at ({1.20*cos(\ang)*cos(\ang)}, {-1.20*cos(\ang)*sin(\ang)});
+
+  % Right-angle markers
+  \draw[thinaux] ($(B)+(-0.15,0)$) -- ($(B)+(-0.15,-0.15)$) -- ($(B)+(0,-0.15)$);
+  \coordinate (K1) at ($(K)!0.14cm!(E)$);
+  \coordinate (K2) at ($(K)!0.14cm!(H)$);
+  \draw[thinaux] (K1) -- ($(K1)+(K2)-(K)$) -- (K2);
+  \coordinate (L1) at ($(L)!0.15cm!(E)$);
+  \coordinate (L2) at ($(L)!0.15cm!(Th)$);
+  \draw[thinaux] (L1) -- ($(L1)+(L2)-(L)$) -- (L2);
+
+  % Lines
+  \draw[mainline]  (A) -- (B);
+  \draw[eccentric] (G) -- (D);
+  \draw[epicycle]  (Z) -- (D);
+  \draw[mainline, ptolamber] (Th) -- (L);
+  \draw[thinaux]   (H) -- (K);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H600
+  \node[lbl, left]                at (A)  {$\gA$};
+  \node[lbl, right]               at (B)  {$\gB$};
+  \node[lbl, above left]          at (G)  {$\gG$};
+  \node[lbl, below right]         at (D)  {$\gD$};
+  \node[lbl, below left=1.5pt]    at (E)  {$\gE$};
+  \node[lbl, above]               at (Z)  {$\gZ$};
+  \node[lbl, above=2pt]           at (H)  {$\gH$};
+  \node[lbl, below=2pt]           at (Th) {$\gTh$};
+  \node[lbl, below left=1.5pt]    at (K)  {$\gK$};
+  \node[lbl, above right=1.5pt]   at (L)  {$\gL$};
+\end{tikzpicture}

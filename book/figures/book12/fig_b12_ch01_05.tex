@@ -1,0 +1,57 @@
+% book/figures/book12/fig_b12_ch01_05.tex
+% Book XII Ch. 1 (H462): Apollonius's main theorem — perigee-side arc KH is retrograde
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.90}
+  \def\yZ{-4.45}
+  \def\angK{-131}  % Station K (with LK/2 : KZ = v_e : v_a)
+  \def\angH{-112}  % Point H closer to perigee G than K
+
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (Z) at (0,\yZ);
+  \coordinate (K) at (\angK:\R);
+  \coordinate (H) at (\angH:\R);
+
+  % Exact second intersection L of ray Z->K with circle(E, R)
+  \pgfmathsetmacro{\xK}{\R*cos(\angK)}
+  \pgfmathsetmacro{\yK}{\R*sin(\angK)}
+  \pgfmathsetmacro{\tL}{(\yZ*\yZ - \R*\R)/(\xK*\xK + (\yK-\yZ)*(\yK-\yZ))}
+  \pgfmathsetmacro{\xL}{\tL*\xK}
+  \pgfmathsetmacro{\yL}{\yZ + \tL*(\yK-\yZ)}
+  \coordinate (L) at (\xL, \yL);
+  \coordinate (M) at (-\xL, \yL); % Symmetric AM = AL so chord K--M passes through eccentric center Th on AG
+
+  % Exact second intersection B of ray Z->H with circle(E, R)
+  \pgfmathsetmacro{\xH}{\R*cos(\angH)}
+  \pgfmathsetmacro{\yH}{\R*sin(\angH)}
+  \pgfmathsetmacro{\tB}{(\yZ*\yZ - \R*\R)/(\xH*\xH + (\yH-\yZ)*(\yH-\yZ))}
+  \coordinate (B) at ({\tB*\xH}, {\yZ + \tB*(\yH-\yZ)});
+
+  % Intersection Th of chord K--M with vertical axis AG (x = 0)
+  \pgfmathsetmacro{\yTh}{(\yL*(-\xK) + \yK*(-\xL))/((-\xL) - \xK)}
+  \coordinate (Th) at (0, \yTh);
+
+  % Draw circle & lines matching Heiberg H462
+  \draw[epicycle] (E) circle (\R);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (Z) -- (L);
+  \draw[mainline] (Z) -- (B);
+  \draw[mainline] (K) -- (M);
+  \draw[thinaux] (L) -- (H);
+  \draw[thinaux] (E) -- (K);
+  \draw[thinaux] (E) -- (H);
+
+  % Points & Labels matching Heiberg H462
+  \foreach \p in {A,B,G,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, above left] at (L) {$\gL$};
+  \node[lbl, above right] at (M) {$\gM$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (K) {$\gK$};
+  \node[lbl, below right=-1pt] at (H) {$\gH$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, below] at (Z) {$\gZ$};
+\end{tikzpicture}

@@ -1,0 +1,201 @@
+% =============================================================================
+% public_chapters/book05/b05_ch07_10.tex
+% 卷五第 7–10 章（H383–H400）：
+%   第 7 章：月球总体异常表的编算方法（H383–H389）
+%   第 8 章：月球总体异常表（H390–H391，CSV 自动生成）
+%   第 9 章：论月球总体位置的推算步骤（H392–H393）
+%   第 10 章：证明月球偏心圆在朔望位置不会产生值得计较的偏差（H394–H400）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 383–400 (H383–H400)
+% 文风标准：现代雅洁书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\section{月球总体异常表的编算方法}
+\almagestmark{V.7.TableMeth}{H383–H389}
+
+为了使人们能够再次借助现成数表迅速查出月球在任意位置的逐点加减均差，我们扩充了先前在简单假说下编制的《月球第一异常表》（卷 IV.10），仍沿用上述几何作图方法增设若干栏位，从而使双异常修正一目了然、查算便捷。
+
+\subsection*{一、第 3、4、5 栏的编算含义}
+
+首先，在列出公共引数的头两栏（第 1 栏与第 2 栏）之后，我们增设\textbf{第 3 栏}，\hpage{H384}收录施加于月球平异常度数的定向加减改正数，以便将由平运动表算得的、自\textbf{平远地点 $\gM$} 起算的异常度数，换算为自\textbf{真远地点 $\gZ$} 起算的真异常度数。例如，在前章所举双倍距角 $2\bar{\eta} = 90^\circ 30'$ 的算例中，我们证得定向改正弧 $\gZ\gM = 12^\circ 01'$，从而将月球自平远地点 $\gM$ 起算的平异常 $333^\circ 12'$ 换算为自真远地点 $\gZ$ 起算的真异常 $345^\circ 13'$（此后须按此真异常度数来求本轮对平黄经的加减均差）。为了避免逐项冗述，我们对双倍距角的其余各个适度分点均以同一几何法逐一算得相应的定向改正值，依次填入第 3 栏。
+
+在随后的两栏中：
+\begin{itemize}
+  \item \textbf{第 4 栏}收录先前《月球第一异常表》中已列出的本轮异常加减均差（按朔望时半径比 $60 : 5;15$ 计算，最大均差约达 $5^\circ 01'$），对应本轮位于偏心圆\textbf{远地点}（朔望）时的情形；
+  \item \textbf{第 5 栏}收录第二异常（弦月位置）超出第一异常的\textbf{净增量}\hpage{H385}（此时本轮位于偏心圆\textbf{近地点}，地心距与本轮半径之比约合 $60 : 8$\transnote{按卷 V.4 证得数据，弦月时地心至本轮中心的距离为 $39;22^{\mathrm{p}}$、本轮半径为 $5;15^{\mathrm{p}}$，换算至 $60^{\mathrm{p}}$ 尺度恰为 $5;15 \times 60 / 39;22 = 8;00,06^{\mathrm{p}} \approx 8^{\mathrm{p}}$，最大总均差 $\arcsin(8/60) = 7^\circ 39'45'' \approx 7^\circ 40'$（$7\frac{2}{3}^\circ$）。}，最大总均差为 $7\frac{2}{3}^\circ = 7^\circ 40'$，故最大净增量为 $2^\circ 39'$）。
+\end{itemize}
+
+\subsection*{二、第 6 栏（内插六十分）的几何推算示范}
+
+为了在偏心圆远地点与近地点之间的任意中间位置，都能按比例折取第 5 栏净增量的相应份额，我们又增设\textbf{第 6 栏}，列出对应于每一个双倍距角引数的\textbf{六十分数}（$0;00$ 至 $60;00$）——计算时，将第 5 栏所列净增量乘以该六十分数（再除以 $60$），恒加于第 4 栏的第一异常均差之上。第 6 栏各数的具体算定方法如下。
+
+\begin{ptolprop}{第 6 栏内插六十分的几何算例（以双倍距角 $120^\circ$ 为例，\texttt{V.7.Col6Demo}）}
+设月球偏心圆仍为 $\gA\gB\gG$（图~\ref{fig:b05_ch07_01}），圆心为 $\gD$，直径为 $\gA\gD\gG$，黄道中心（地心）为 $\gE$；自远地点 $\gA$ 截取弧 $\gA\gB$，以 $\gB$ 为圆心作本轮 $\gZ\gH\gTh\gK$，并连接直线 $\gE\gB\gZ$。
+
+作为算例，设日月平距角为 $60^\circ$，于是按前文证明，其两倍角 $\angle\gA\gE\gB = 120^\circ$。\hpage{H386}延长 $\gB\gE$ 并自 $\gD$ 作垂线 $\gD\gL$，再连接直线 $\gH\gB\gK\gD$；同时自地心 $\gE$ 引本轮切线 $\gE\gM\gN$（以取得该位置下的最大本轮异常差），并连接半径 $\gB\gM$。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/book05/fig_b05_ch07_01.tex}
+  \caption{第 6 栏内插六十分的几何推导（$2\bar{\eta} = 120^\circ$；海伯格本 \textsf{H386} 原图）}
+  \label{fig:b05_ch07_01}
+\end{figure}
+
+\begin{enumerate}
+  \item 在直角三角形 $\triangle\gD\gE\gL$ 中：已知 $\angle\gA\gE\gB = 120^\circ$（以 $2$ 直角 $=360^\circ$ 计为 $240^\circ$），故补角 $\angle\gD\gE\gL = 120^\circ$（以 $2$ 直角 $=360^\circ$ 计）。因此，在 $\triangle\gD\gE\gL$ 的外接圆上，$\operatorname{arc}(\gD\gL) = 120^\circ$，$\operatorname{arc}(\gE\gL) = 60^\circ$（《几何原本》III.31）。查弦表得（以斜边 $\gD\gE = 120^{\mathrm{p}}$ 计）：
+  \[
+    \gE\gL = 60^{\mathrm{p}}\text{，}\qquad \gD\gL = \sexp{103;55}\text{。}
+  \]
+  \item 换算至 $\gD\gE = \sexp{10;19}$、$\gD\gB = \sexp{49;41}$ 的标准尺度：\hpage{H387}
+  \[
+    \gE\gL \approx \sexp{5;10}\text{，}\qquad \gD\gL \approx \sexp{8;56}\text{。}
+  \]
+  由勾股定理（《几何原本》I.47），得：
+  \[
+    \gB\gE\gL = \sqrt{\gB\gD^2 - \gD\gL^2} = \sexp{48;53}\text{，}\qquad \gE\gB = \gB\gE\gL - \gE\gL = \mathbf{\sexp{43;43}}\text{。}
+  \]
+  \item 在直角三角形 $\triangle\gB\gE\gM$ 中，本轮半径 $\gM\gB = \sexp{5;15}$。转而以斜边 $\gE\gB = 120^{\mathrm{p}}$ 计：
+  \[
+    \gB\gM = \frac{\sexp{5;15} \times 120^{\mathrm{p}}}{\sexp{43;43}} = \sexp{14;25}\text{，}
+  \]
+  反查弦表得外接圆上 $\operatorname{arc}(\gB\gM) = 13^\circ 48'$。故此位置下的最大异常均差角 $\angle\gB\gE\gM$ 为：以 $2$ 直角 $=360^\circ$ 计为 $13^\circ 48'$，以 $4$ 直角 $=360^\circ$ 计为 \textbf{$6^\circ 54'$}。
+  \item 该最大均差较远地点处的第一最大均差（$5^\circ 01'$）高出 $6^\circ 54' - 5^\circ 01' = \mathbf{1^\circ 53'}$，而从远地点至近地点的全部最大净增量为 $7^\circ 40' - 5^\circ 01' = \mathbf{2^\circ 39'}$。将此全部净增量分为 60 等份，则 $1^\circ 53'$ 所占的六十分数为：
+  \[
+    \frac{1^\circ 53'}{2^\circ 39'} \times 60 = \frac{113}{159} \times 60 = \mathbf{\sex{42;38}}\text{。}
+  \]
+\end{enumerate}
+于是我们便把 $\sex{42;38}$ 填入第 6 栏中对应于双倍距角引数 $120^\circ$ 的一行。\hpage{H388}
+\end{ptolprop}
+
+对其余各个分点，我们均循同一方法算得各自占全部净增量的六十分数，并依次填入第 6 栏；显然，当双倍距角为 $180^\circ$（即日月平距角 $90^\circ$，本轮位于偏心圆近地点）时，对应填入满额的 $\sex{60;00}$。
+
+\subsection*{三、第 7 栏（月球黄纬表）的编算}
+
+最后，我们又增设了\textbf{第 7 栏}，收录月球沿黄经圈（过黄道两极的大圆）偏离黄道向北或向南的\textbf{黄纬}度数——即对于月球在倾斜白道上的各个位置，黄经圈夹在黄道与同心白道之间的圆弧长度。此处所用推算方法，与我们在卷 I.14–15 推算黄道赤纬（《倾角表》）时完全相同，只不过这里的白道北极限或南极限与黄道之间的最大倾角为 \textbf{$5^\circ 00'$}——因为正如希帕恰斯与我们自己根据月球在最北与最南位置附近的天象所共同测定的，\hpage{H389}月球在黄道南北两侧的最大黄纬偏离恰约 $5^\circ$，而且几乎所有涉及月掩恒星及仪器实测的观测记录，均与 $5^\circ$ 的最大黄纬严密相合（后文各章还将进一步印证这一点）。
+
+下面完整列出《月球总体异常表》。
+
+% =============================================================================
+\clearpage
+\section{月球总体异常表}
+\almagestmark{V.8.FullTable}{H390–H391}
+
+\noindent\kaishu\small
+【编者按】海伯格底本卷五第八章原题作《月球总体异常表》（\grk{Κανόνιον τῆς καθόλου σεληνιακῆς ἀνωμαλίας}，\textsf{H390–H391}），共 45 行、7 栏。下表由单一事实源 \texttt{book05\_ch08\_moon\_full\_anomaly.csv} 自动生成并完成全表 225 项几何模型审计。
+\normalfont
+
+\input{public_chapters/book05/generated_b05_ch08_moon_full_anomaly.tex}
+
+% =============================================================================
+\clearpage
+\section{论月球总体位置的推算步骤}
+\almagestmark{V.9.CalcProc}{H392–H393}
+
+每当我们打算利用上表推算月球在任意给定时刻的精确位置时，按以下六个步骤依次操作：
+\begin{enumerate}
+  \item \textbf{查取四项平运动}：按照卷 IV.4 所述方法，先查出对应于所求亚历山大里亚时刻的月球四项平运动值——\textbf{平黄经 $\bar{\lambda}$}、\textbf{平距角 $\bar{\eta}$}、\textbf{平异常 $\bar{\alpha}$} 与\textbf{平黄纬角距 $\bar{\omega}$}（自白道北极限起算）。
+  \item \textbf{定向改正（第 3 栏）}：始终将平距角 $\bar{\eta}$ 加倍（若超过 $360^\circ$ 则减去整周 $360^\circ$），以所得\textbf{双倍距角 $2\bar{\eta}$} 入表查第 3 栏的定向改正数 $c_3(2\bar{\eta})$：
+  \begin{itemize}
+    \item 若 $2\bar{\eta} \le 180^\circ$（落于第 1 栏），则将其\textbf{加于}平异常 $\bar{\alpha}$；
+    \item 若 $2\bar{\eta} > 180^\circ$（落于第 2 栏），则将其\textbf{减自}平异常 $\bar{\alpha}$；
+  \end{itemize}
+  由此即得自本轮真远地点起算的\textbf{真异常 $\alpha$}。
+  \item \textbf{查取远点均差与近点增量（第 4、5 栏）}：以真异常 $\alpha$ 入表，分别录出第 4 栏对应的本轮远点均差 $c_4(\alpha)$ 与第 5 栏对应的近点净增量 $c_5(\alpha)$。
+  \item \textbf{内插合成总异常差（第 6 栏）}：再次以双倍距角 $2\bar{\eta}$ 入表，查出第 6 栏对应的六十分数 $c_6(2\bar{\eta})$，取第 5 栏净增量 $c_5(\alpha)$ 的该六十分份额，\textbf{恒加于}第 4 栏的均差 $c_4(\alpha)$ 之上，\hpage{H393}即得最终的总异常均差 $q = c_4(\alpha) + \frac{c_6(2\bar{\eta})}{60}\,c_5(\alpha)$。
+  \item \textbf{定真黄经与真黄纬角距}：根据真异常 $\alpha$ 的区间决定总异常差 $q$ 的符号，同时施加于平黄经 $\bar{\lambda}$ 与平黄纬角距 $\bar{\omega}$：
+  \begin{itemize}
+    \item 若 $\alpha \le 180^\circ$（落于第 1 栏），则自 $\bar{\lambda}$ 与 $\bar{\omega}$ 中\textbf{减去} $q$；
+    \item 若 $\alpha > 180^\circ$（落于第 2 栏），则向 $\bar{\lambda}$ 与 $\bar{\omega}$ 中\textbf{加上} $q$。
+  \end{itemize}
+  将改正后的经度增量自纳波纳萨尔历元位置（金牛座 $11^\circ 22'$）起算，所落的黄道度数即为该时刻月球的\textbf{真黄经}。
+  \item \textbf{查定真黄纬（第 7 栏）}：将改正后的真黄纬角距 $\omega$（自白道北极限起算）入表，查出第 7 栏对应的黄纬度数 $c_7(\omega)$，即得月球中心沿黄经圈偏离黄道的角距：
+  \begin{itemize}
+    \item 若 $\omega$ 落于表前 15 行（$0^\circ\text{--}90^\circ$ 或 $270^\circ\text{--}360^\circ$），则月球位于\textbf{黄道以北}；
+    \item 若 $\omega$ 落于其后 30 行（$90^\circ\text{--}270^\circ$），则月球位于\textbf{黄道以南}。
+  \end{itemize}
+  同时，引数第 1 栏（$0^\circ\text{--}180^\circ$）对应月球自北向南运动（下行段），第 2 栏（$180^\circ\text{--}360^\circ$）对应月球自南向北运动（上行段）。
+\end{enumerate}
+
+% =============================================================================
+\section[朔望处偏心圆不致显著偏差的证明]{证明月球偏心圆在朔望位置不会产生值得计较的偏差}
+\almagestmark{V.10.SyzygyErr}{H394–H400}
+
+鉴于人们很自然会产生如下疑虑：在合朔、满月以及其间发生的日月食中，月球偏心圆的引入是否也会造成某种值得计较的偏差？毕竟，本轮中心并非在每一次\textbf{真朔望}时都恰好严格位于偏心圆的最远地点，而是可能偏离远地点相当一段弧距——因为本轮中心恰居最远地点仅发生于\textbf{平朔望}，而\textbf{真朔望}必须同时计入太阳与月球各自的异常差！为此，下面我们将严格证明：即便在朔望计算中完全不计入偏心圆的偏心率效应，由此引起的偏差也绝不足以在朔望天象上造成任何值得计较的误差。
+
+\subsection*{一、两类误差机制的分离分析}
+
+设月球偏心圆为 $\gA\gB\gG$（图~\ref{fig:b05_ch10_01}），圆心为 $\gD$，直径为 $\gA\gD\gG$，黄道中心（地心）为 $\gE$，\hpage{H395}与 $\gD$ 对称的本轮定向点为 $\gZ$（$\gE\gZ = \gD\gE = \sexp{10;19}$）。自偏心圆远地点 $\gA$ 截取弧 $\gA\gB$，以 $\gB$ 为圆心作月球本轮 $\gH\gTh\gK\gL$，连接 $\gB\gD$、$\gH\gB\gK\gE$ 及定向线 $\gB\gL\gZ$。
+
+与本轮恰好位于远地点 $\gA$ 时相比，本轮偏离 $\gA$ 后可能通过\textbf{两种途径}改变异常均差的大小：
+\begin{enumerate}
+  \item \textbf{第一途径（地心距缩短效应）}：本轮移至更近地点的位置 $\gB$，因而本轮在地心 $\gE$ 处所张视角增大；
+  \item \textbf{第二途径（本轮定向偏移效应）}：过本轮平远地点与平近地点的直径不再指向地心 $\gE$，而是指向对称点 $\gZ$。
+\end{enumerate}
+
+妙处在于，这两类误差的极大值\textbf{彼此互斥、绝不同时出现}：
+\begin{itemize}
+  \item 第一途径（距离效应）达到极大时，月球必位于本轮的切点附近（月球第一异常本身最大）；此时月球处于切线附近，沿本轮圆周的微小角偏移几乎完全不改变地心视角，\hpage{H396}故第二途径（定向效应）彻底微不足道！与此同时，真朔望偏离平朔望的最大角距，可达太阳最大异常与月球最大异常之和（两者符号相反，即一加一减）。
+  \item 第二途径（定向效应）达到极大时，月球必位于本轮的远地点或近地点附近；此时月球自身的第一异常为零或近乎为零，故第一途径（距离效应）彻底微不足道！与此同时，真朔望偏离平朔望的角距便\textbf{仅等于太阳异常差本身}。
+\end{itemize}
+下面我们分别计算这两类极端情形下的误差上限。
+
+\subsection*{二、极端情形一：地心距缩短效应上限（不超过 $0^\circ 02'$）}
+
+\begin{ptolprop}{真朔望时偏心圆距离缩短效应的最大偏差（\texttt{V.10.Case1}）}
+首先假设太阳处于最大相加异常 $+2^\circ 23'$，同时月球处于最大相减异常 $-5^\circ 01'$，于是真朔望时日月平距角偏离零（或 $180^\circ$）的最大值为 $2^\circ 23' + 5^\circ 01' = 7^\circ 24'$，从而双倍距角 $\angle\gA\gE\gB = \mathbf{14^\circ 48'}$。如图~\ref{fig:b05_ch10_01}，自 $\gE$ 引本轮切线 $\gE\gTh$，连接垂径 $\gB\gTh$（《几何原本》III.18），再自 $\gD$ 向 $\gB\gE$ 作垂线 $\gD\gM$\transnote{海伯格印本 \textsf{H395} 的木刻插图此处有误，将切线画成由 $\gD$ 引向 $\gTh$、且将 $\gD\gM$ 错落于 $\gB\gZ$ 上；图~\ref{fig:b05_ch10_01} 严格依托勒密 \textsf{H396} 古希腊文原证明重绘，使 $\gE\gTh$ 自 $\gE$ 相切于本轮且 $\gD\gM \perp \gB\gE$。}。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/book05/fig_b05_ch10_01.tex}
+  \caption{真朔望极端情形一：偏心圆地心距缩短效应上限（依 \textsf{H395–H396} 证明重绘）}
+  \label{fig:b05_ch10_01}
+\end{figure}
+
+\begin{enumerate}
+  \item 在直角三角形 $\triangle\gD\gE\gM$ 中，$\angle\gA\gE\gB = 14^\circ 48'$（以 $2$ 直角 $=360^\circ$ 计为 $29^\circ 36'$），故外接圆上\hpage{H397} $\operatorname{arc}(\gD\gM) = 29^\circ 36'$，$\operatorname{arc}(\gE\gM) = 150^\circ 24'$。查弦表得（以 $\gD\gE = 120^{\mathrm{p}}$ 计）：
+  \[
+    \gD\gM = \sexp{30;39}\text{，}\qquad \gE\gM = \sexp{116;01}\text{。}
+  \]
+  换算至 $\gD\gE = \sexp{10;19}$、$\gB\gD = \sexp{49;41}$ 的标准尺度，得：
+  \[
+    \gD\gM = \sexp{2;38}\text{，}\qquad \gE\gM = \sexp{9;59}\text{。}
+  \]
+  \item 由勾股定理得 $\gB\gM = \sqrt{\gB\gD^2 - \gD\gM^2} = \sexp{49;37}$，从而全长 $\gB\gM\gE = \gB\gM + \gE\gM = \mathbf{\sexp{59;36}}$（仅比最远距 $60^{\mathrm{p}}$ 缩短了 $\sexp{0;24}$！）。
+  \item 在直角三角形 $\triangle\gB\gE\gTh$ 中，本轮半径 $\gB\gTh = \sexp{5;15}$。转而以斜边 $\gE\gB = 120^{\mathrm{p}}$ 计：
+  \[
+    \gB\gTh = \frac{\sexp{5;15} \times 120^{\mathrm{p}}}{\sexp{59;36}} = \sexp{10;34}\text{，}
+  \]
+  反查弦表得外接圆上 $\operatorname{arc}(\gB\gTh) = 10^\circ 06'$。故最大异常均差角 $\angle\gB\gE\gTh$ 为：以 $2$ 直角 $=360^\circ$ 计为 $10^\circ 06'$，以 $4$ 直角 $=360^\circ$ 计为 \textbf{$5^\circ 03'$}——仅比本轮位于远地点 $\gA$ 时的 $5^\circ 01'$\hpage{H398}多出短短 \textbf{$0^\circ 02'$（2 角分）}！
+\end{enumerate}
+区区 2 角分的黄经差，折合月食时刻甚至连 $\frac{1}{16}$ 小时（不足 4 分钟）都不到！
+\end{ptolprop}
+
+\subsection*{三、极端情形二：本轮定向偏移效应上限（不超过 $0^\circ 04'$）}
+
+\begin{ptolprop}{真朔望时本轮定向偏移效应的最大偏差（\texttt{V.10.Case2}）}
+其次，假设月球恰好位于本轮的平近地点 $\gL$（此时定向偏移造成的视角偏折最大，而月球自身无异常差），从而 $\angle\gA\gE\gB$ 仅等于太阳最大异常（$2^\circ 23'$）的两倍，即 \textbf{$4^\circ 46'$}。如图~\ref{fig:b05_ch10_02}，连接 $\gE\gL$，并分别自 $\gL$、$\gD$ 向 $\gB\gE$ 作垂线 $\gL\gN$、$\gD\gM$，自 $\gZ$ 向 $\gB\gE$ 的延长线作垂线 $\gZ\gX$。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/book05/fig_b05_ch10_02.tex}
+  \caption{真朔望极端情形二：本轮定向偏移效应上限（海伯格本 \textsf{H398} 原图）}
+  \label{fig:b05_ch10_02}
+\end{figure}
+
+\begin{enumerate}[itemsep=0.05em, topsep=0.15em]
+  \item 在全等直角三角形 $\triangle\gE\gD\gM$ 与 $\triangle\gE\gZ\gX$ 中，点 $\gE$ 处的对顶角均为 $4^\circ 46'$（以 $2$ 直角 $=360^\circ$ 计为 $9^\circ 32'$），故在各自外接圆上，$\operatorname{arc}(\gD\gM) = \operatorname{arc}(\gZ\gX) = 9^\circ 32'$，\hpage{H399} $\operatorname{arc}(\gE\gM) = \operatorname{arc}(\gE\gX) = 170^\circ 28'$。查弦表得（以 $\gD\gE = \gE\gZ = 120^{\mathrm{p}}$ 计）：$\gD\gM = \gZ\gX = \sexp{9;58}$，$\gM\gE = \gE\gX = \sexp{119;35}$；换算至 $\gD\gE = \gE\gZ = \sexp{10;19}$、$\gD\gB = \sexp{49;41}$ 的标准尺度，得 $\gD\gM = \gZ\gX = \sexp{0;51}$，$\gM\gE = \gE\gX = \sexp{10;17}$。
+  \item 由勾股定理，$\gB\gM = \sqrt{\gB\gD^2 - \gD\gM^2} \approx \sexp{49;41}$，故 $\gB\gE = \gB\gM + \gM\gE = \sexp{59;58}$，$\gB\gX = \gB\gE + \gE\gX = \sexp{70;15}$，斜边 $\gB\gZ \approx \sexp{70;15}$。
+  \item 由相似三角形 $\triangle\gB\gL\gN \sim \triangle\gB\gZ\gX$（《几何原本》VI.4），代入本轮半径 $\gB\gL = \sexp{5;15}$，得 $\gL\gN = \sexp{0;04}$，$\gB\gN \approx \sexp{5;15}$，$\gN\gE = \gB\gE - \gB\gN = \sexp{54;43}$。
+  \item \hpage{H400}因斜边 $\gE\gL$ 与 $\gN\gE = \sexp{54;43}$ 毫无可辨的差别，转而以 $\gE\gL = 120^{\mathrm{p}}$ 计，得 $\gL\gN \approx \sexp{0;08}$，反查弦表得 $\operatorname{arc}(\gL\gN) = 0^\circ 08'$。于是月球因指向点 $\gZ$ 而产生的最大偏移角 $\angle\gB\gE\gL$ 为：以 $2$ 直角 $=360^\circ$ 计为 $0^\circ 08'$，以 $4$ 直角 $=360^\circ$ 计仅为 \textbf{$0^\circ 04'$（4 角分）}！
+\end{enumerate}
+这区区 4 角分的黄经偏差，同样绝不可能在朔望天象上引发任何显著误差——折合月食时刻还不足 $\frac{1}{8}$ 小时（约 $7\frac{1}{2}$ 分钟），而在实际月食观测本身中，出现这么一点时间偏差本就是司空见惯的事！证毕。
+\end{ptolprop}
+
+需要说明的是，我们之所以作此论证，并非意指今后推算朔望时不能把这些极微小的偏心圆差值一并计入（按第 8 章总表依然可以轻易计入）；而是为了向读者确证：\textbf{我们在第四卷中完全依据月食推导月球第一异常与平运动参数时，虽尚未引入偏心圆修正，却绝未因此招致任何可察觉的误差！}
+
+\begin{modernnote}[卷 V.7–10 评述：古代数值表插值工程与自洽误差审计]
+卷 V.7–10 将双异常月球几何模型彻底转化为高效的实用星历算法，并完成了精彩的理论自洽验证：
+\begin{enumerate}[itemsep=0.05em, topsep=0.15em]
+  \item \textbf{双变量降维插值技术}：托勒密的完整月球异常是二元非线性函数 $q(2\bar{\eta},\,\bar{\alpha})$。为避免编制庞大二维数表，他先用第 3 栏将定向效应吸收进引数 $\alpha = \bar{\alpha} \pm c_3(2\bar{\eta})$，再借第 6 栏“内插六十分”将剩余二维曲面精确分解为 $c_4(\alpha) + \frac{c_6(2\bar{\eta})}{60}c_5(\alpha)$——现代数值验证表明，该近似在整个 $(2\bar{\eta},\,\bar{\alpha})$ 平面上与严格几何解的偏差不超过约 $2'$！
+  \item \textbf{逻辑自洽与误差上界证明}：卷 V.10 主动直面读者可能提出的“循环论证”质疑（“既然卷 V 发现了偏心圆与定向，卷 IV 忽略它们用月食反演出的 $r = 5;15^{\mathrm{p}}$ 是否作废？”），通过严格上界估计证明两类效应在真朔望处至多各致 $2'$ 与 $4'$（均低于肉眼月食测时误差），堪称古代数理天文学严谨方法论的典范。
+\end{enumerate}
+\end{modernnote}

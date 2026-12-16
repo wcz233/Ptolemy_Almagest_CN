@@ -1,0 +1,21 @@
+% book/figures/book05/fig_b05_ch19_02.tex
+% Book V Ch. 19 (H453): Special case when ecliptic coincides with altitude circle
+\begin{tikzpicture}[geom, scale=1.0]
+  \coordinate (A) at (0, 2.75);
+  \coordinate (B) at (0, 0.80);
+  \coordinate (G) at (0, -0.45);
+  \coordinate (D) at (-1.35, 0.80);
+  \coordinate (E) at (1.35, 0.80);
+
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (A) -- (E);
+
+  \foreach \p in {A,B,G,D,E} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, below left=0pt] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+\end{tikzpicture}

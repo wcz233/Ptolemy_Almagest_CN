@@ -1,0 +1,52 @@
+% book/figures/book12/fig_b12_ch09_04.tex
+% Book XII Ch. 9 (H516, MS A fig. 16): Mercury evening greatest elongation at kappa = 3° past apogee
+\begin{tikzpicture}[geom, scale=1.0]
+  % Vertical apsidal line ABGD on right; ray BEZ tilted left (exaggerated from 3° to 22° for clarity)
+  \def\dGB{0.85}   % Exaggerated equant offset GB
+  \def\dBE{2.65}   % BE
+  \def\rep{1.05}   % Epicycle radius EH
+  \def\angABE{22.0}
+
+  \coordinate (G) at (0, 0);
+  \coordinate (D) at (0, -0.75);
+  \coordinate (B) at (0, \dGB);
+  \coordinate (A) at (0, 4.15);
+
+  \coordinate (E) at ({-\dBE*sin(\angABE)}, {\dGB + \dBE*cos(\angABE)});
+  \coordinate (Z) at ({-(\dBE+\rep)*sin(\angABE)}, {\dGB + (\dBE+\rep)*cos(\angABE)});
+
+  % Exact tangent point H on left (evening) side of epicycle from G
+  \pgfmathsetmacro{\ex}{-\dBE*sin(\angABE)}
+  \pgfmathsetmacro{\ey}{\dGB + \dBE*cos(\angABE)}
+  \pgfmathsetmacro{\dGE}{sqrt(\ex*\ex + \ey*\ey)}
+  \pgfmathsetmacro{\angAGE}{atan2(-\ex, \ey)}
+  \pgfmathsetmacro{\angEGH}{asin(\rep/\dGE)}
+  \pgfmathsetmacro{\angAGH}{\angAGE + \angEGH}
+  \pgfmathsetmacro{\dGH}{sqrt(\dGE*\dGE - \rep*\rep)}
+  \coordinate (H) at ({-\dGH*sin(\angAGH)}, {\dGH*cos(\angAGH)});
+
+  % Draw epicycle
+  \draw[epicycle] (E) circle (\rep);
+
+  % Main lines
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (E) -- (H);
+
+  % Right-angle mark at H
+  \coordinate (ra1) at ($(H)!0.13cm!(E)$);
+  \coordinate (ra2) at ($(H)!0.13cm!(G)$);
+  \draw[thinaux] (ra1) -- ($(ra1)+(ra2)-(H)$) -- (ra2);
+
+  % Points & exact Heiberg H516 labels
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, right=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, above right=-1pt] at (E) {$\gE$};
+  \node[lbl, above left=0pt]  at (Z) {$\gZ$};
+  \node[lbl, left=2pt]        at (H) {$\gH$};
+\end{tikzpicture}

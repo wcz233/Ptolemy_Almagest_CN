@@ -1,0 +1,84 @@
+% figures/appendices/fig_app_c_theon_sqrt.tex
+% 亚历山大里亚的赛翁《天文学大成注》卷一第十章（1538 巴塞尔首印本第 44 页）
+% 六十进制几何折尺（gnomon）开方图：sqrt(4500) ≈ 67;04,55
+\begin{tikzpicture}[geom, scale=0.88]
+  % 示意图尺寸（仿 1538 巴塞尔首印本第 44 页木刻比例，非严格按 67 : 4' : 55'' 缩放）
+  % 原点设于左下角 B(0,0)，左上角 A(0,7.0)，右上角 D(7.0,7.0)，右下角 G(7.0,0)
+  \def\L{7.0}
+  \def\a{4.2}   % 第一段：67
+  \def\b{5.6}   % 第一+二段：67;04
+
+  % 浅色分层底纹，直观呈现“初始正方形 + 第一折尺 + 第二折尺”三层递进
+  \fill[ptolbg] (0,\L-\a) rectangle (\a,\L);
+  \fill[ptolmodbg] (0,\L-\b) rectangle (\a,\L-\a);
+  \fill[ptolmodbg] (\a,\L-\a) rectangle (\b,\L);
+  \fill[ptolteal!12] (\a,\L-\b) rectangle (\b,\L-\a);
+  \fill[ptolobsbg] (0,0) rectangle (\b,\L-\b);
+  \fill[ptolobsbg] (\b,\L-\b) rectangle (\L,\L);
+  \fill[ptolamber!18] (\b,0) rectangle (\L,\L-\b);
+
+  % 外框正方形 ABGD
+  \draw[mainline] (0,0) rectangle (\L,\L);
+
+  % 内部折尺分割线
+  \draw[mainline] (\a,\L) -- (\a,\L-\b);
+  \draw[mainline] (0,\L-\a) -- (\b,\L-\a);
+  \draw[mainline] (\b,\L) -- (\b,0);
+  \draw[mainline] (0,\L-\b) -- (\L,\L-\b);
+
+  % 顶点黑点与海伯格/1538 巴塞尔原典大写希腊字母（A, B, G, D, E, Z, H, Th, K, L）
+  \coordinate (A) at (0,\L);
+  \coordinate (H) at (\a,\L);
+  \coordinate (K) at (\b,\L);
+  \coordinate (D) at (\L,\L);
+  \coordinate (E) at (0,\L-\a);
+  \coordinate (Z) at (\a,\L-\a);
+  \coordinate (Th) at (0,\L-\b);
+  \coordinate (Lpt) at (\b,\L-\b);
+  \coordinate (B) at (0,0);
+  \coordinate (G) at (\L,0);
+
+  \foreach \p in {A,H,K,D,E,Z,Th,Lpt,B,G}
+    \node[pt] at (\p) {};
+
+  \node[lbl, above left=2pt]  at (A)  {$\gA$};
+  \node[lbl, above=2pt]       at (H)  {$\gH$};
+  \node[lbl, above=2pt]       at (K)  {$\gK$};
+  \node[lbl, above right=2pt] at (D)  {$\gD$};
+  \node[lbl, left=2pt]        at (E)  {$\gE$};
+  \node[lbl, above left=1pt]  at (Z)  {$\gZ$};
+  \node[lbl, left=2pt]        at (Th) {$\gTh$};
+  \node[lbl, below left=1pt]  at (Lpt){$\gL$};
+  \node[lbl, below left=2pt]  at (B)  {$\gB$};
+  \node[lbl, below right=2pt] at (G)  {$\gG$};
+
+  % 顶边与左边分段长度标注（模仿 1538 巴塞尔木刻置于方格内顶/左侧）
+  \node[font=\footnotesize, color=ptolnavy] at (\a/2, \L-0.42) {$67$（\grk{ξζ}）};
+  \node[font=\footnotesize, color=ptolteal] at ({(\a+\b)/2}, \L-0.42) {$4'$（\grk{δʹ}）};
+  \node[font=\scriptsize, color=ptolamber]  at ({(\b+\L)/2}, \L-0.42) {$55''$（\grk{νεʺ}）};
+
+  % 各区域面积标注（严格依 1538 巴塞尔首印本第 44 页木刻）
+  % 1. 主正方形 AZ
+  \node[font=\small, align=center] at (\a/2, \L-\a/2 - 0.15)
+    {$\mathbf{4489}$\\[2pt]{\footnotesize （\grk{͵δυπθ}）}};
+
+  % 2. 第一折尺右矩形 ZK 与下矩形 ThZ、角块 ZL
+  \node[font=\footnotesize, align=center] at ({(\a+\b)/2}, {\L-\a/2 - 0.15})
+    {$268'$\\[1pt]{\scriptsize （\grk{σξηʹ}）}};
+  \node[font=\footnotesize, align=center] at ({\a/2}, {\L - (\a+\b)/2})
+    {$4'$（\grk{δʹ}）\qquad $268'$（\grk{σξηʹ}）};
+  \node[font=\footnotesize, align=center] at ({(\a+\b)/2}, {\L - (\a+\b)/2 + 0.08})
+    {$16''$\\[-1pt]{\scriptsize （\grk{ιςʺ}）}};
+
+  % 3. 第二折尺右长条 LD 与下长条 BL、末角正方形 LG
+  \node[font=\scriptsize, align=center, rotate=90] at ({(\b+\L)/2}, {\L-\b/2 - 0.25})
+    {$3688''\,40'''$（\grk{͵γχπηʺ\ μʹʹʹ}）};
+  \node[font=\scriptsize, align=center] at ({\b/2}, {(\L-\b)/2})
+    {$55''$（\grk{νεʺ}）\quad $3688''\,40'''$（\grk{͵γχπηʺ\ μʹʹʹ}）};
+  \node[font=\scriptsize, align=center, color=ptolamber] at ({(\b+\L)/2}, {(\L-\b)/2})
+    {$\gL\gG$\\[-1pt]{\tiny $(55'')^2$}};
+
+  % 右侧总面积括注说明
+  \node[font=\scriptsize\kaishu, anchor=north, align=center] at (\L/2, -0.35)
+    {总正方形 $\gA\gB\gG\gD = 4500$（\grk{͵δφ}）；折尺递减后得近似边长 $\gA\gB = \gA\gD \approx \sex{67;04,55}$};
+\end{tikzpicture}

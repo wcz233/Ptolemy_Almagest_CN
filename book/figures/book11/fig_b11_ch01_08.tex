@@ -1,0 +1,41 @@
+% book/figures/book11/fig_b11_ch01_08.tex
+% Book XI Ch. 1 (H380): Verification of 3rd opposition on deferent alone
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.05}
+  \def\e{0.48}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+
+  % Point G after perigee M (ray from Z at 306 deg = 36 deg after M, schematic for 30°36')
+  \def\angRay{306}
+  \path[name path=deferent] (D) circle (\R);
+  \path[overlay, name path=rayZG] (Z) -- ($(Z)+(\angRay:3.2)$);
+  \path[name intersections={of=deferent and rayZG, by={G}}];
+
+  % Perpendiculars from D and E onto ZG
+  \coordinate (H)  at ($(Z)!(D)!(G)$);
+  \coordinate (Th) at ($(Z)!(E)!(G)$);
+
+  % Circle & lines
+  \draw[eccentric] (D) circle (\R);
+  \draw[mainline]  (L) -- (M);
+  \draw[mainline]  (Z) -- (G);
+  \draw[mainline]  (D) -- (G);
+  \draw[mainline]  (E) -- (G);
+  \draw[thinaux]   (D) -- (H);
+  \draw[thinaux]   (E) -- (Th);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,Z,D,E,M,G,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (L)  {$\gL$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, left=2pt]         at (Z)  {$\gZ$};
+  \node[lbl, left=2pt]         at (D)  {$\gD$};
+  \node[lbl, left=2pt]         at (E)  {$\gE$};
+  \node[lbl, below right=1pt]  at (G)  {$\gG$};
+  \node[lbl, above right=0pt]  at (H)  {$\gH$};
+  \node[lbl, above right=0pt]  at (Th) {$\gTh$};
+\end{tikzpicture}

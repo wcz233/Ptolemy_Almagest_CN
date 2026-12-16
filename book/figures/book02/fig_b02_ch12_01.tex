@@ -1,0 +1,33 @@
+% 卷二第 12 章图 1（引理 1：距同一至点等距且距子午圈等时之东西两点天顶距相等、高弧交角互补，海伯格 H161）
+\begin{tikzpicture}[geom, scale=0.88]
+  \coordinate (A) at (-1.50, 0.22);
+  \coordinate (B) at (-0.42, 0.40);
+  \coordinate (G) at (2.40, -0.22);
+  \coordinate (Z) at (-1.15, 1.12);
+  \coordinate (H) at (-0.84, 1.52);
+  \coordinate (D) at (-1.04, -0.60);
+  \coordinate (E) at (-0.68, -0.96);
+
+  % 子午圈 Α-Β-Γ
+  \draw[mainline] (A) .. controls (-0.98, 0.34) and (-0.70, 0.38) .. (B)
+                      .. controls (0.55, 0.45) and (1.55, 0.20) .. (G);
+  % 黄道两段 Α-Ζ-Η 与 Α-Δ-Ε
+  \draw[mainline] (A) .. controls (-1.38, 0.68) and (-1.28, 0.92) .. (Z) -- (H);
+  \draw[mainline] (A) .. controls (-1.34, -0.20) and (-1.18, -0.42) .. (D) -- (E);
+  % 极距弧 Γ-Ζ 与 Γ-Δ
+  \draw[mainline] (G) .. controls (1.35, 0.85) and (0.10, 1.32) .. (Z);
+  \draw[mainline] (G) .. controls (1.15, 0.05) and (-0.05, -0.20) .. (D);
+  % 高弧圈 Β-Ζ 与 Β-Δ
+  \draw[mainline] (B) .. controls (-0.74, 0.72) and (-0.96, 0.92) .. (Z);
+  \draw[mainline] (B) .. controls (-0.72, -0.05) and (-0.90, -0.35) .. (D);
+
+  \foreach \p in {A,B,G,Z,D}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, left=1pt] at (A) {$\gA$};
+  \node[lbl, above right=0.5pt] at (B) {$\gB$};
+  \node[lbl, right=1pt] at (G) {$\gG$};
+  \node[lbl, left=1.5pt] at (Z) {$\gZ$};
+  \node[lbl, above right=0.5pt] at (H) {$\gH$};
+  \node[lbl, left=1.5pt] at (D) {$\gD$};
+  \node[lbl, below right=0.5pt] at (E) {$\gE$};
+\end{tikzpicture}

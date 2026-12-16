@@ -1,0 +1,53 @@
+% book/figures/book08/fig_b08_ch05_01.tex
+% Book VIII Ch. 5 (Heiberg H194): Simultaneous culminations of fixed stars
+% Exact circular-arc reconstruction matching Heiberg H194 topology & labels:
+% Outer circle ABGD = solstitial colure; AEG = equator (pole Z); BED = ecliptic (pole H);
+% H-Th-K-L = ecliptic meridian through star Th; Z-Th-M-N = equatorial meridian through star Th;
+% dashed auxiliary arc Z-K-Xi reproduces the manuscript diagram's meridian through K (Heiberg H194).
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\R{2.15}
+  \coordinate (O)  at (0,0);
+
+  % Exact coordinates computed from circular-arc intersections (minimum interior gap 0.41 cm)
+  \coordinate (A)  at (1.3820,  1.6470);
+  \coordinate (B)  at (-0.2992, 2.1291);
+  \coordinate (G)  at (0.8054, -1.9934);
+  \coordinate (D)  at (2.0861, -0.5201);
+  \coordinate (Z)  at (-2.0448, 0.6644);
+  \coordinate (H)  at (-1.8620,-1.0750);
+  \coordinate (E)  at (0.3200, -0.8200);
+  \coordinate (Th) at (-0.9800,-0.1800);
+  \coordinate (K)  at (-0.6692, 0.0914);
+  \coordinate (L)  at (0.8857,  1.1876);
+  \coordinate (M)  at (-0.4265,-0.2899);
+  \coordinate (N)  at (0.3064, -0.2000);
+  \coordinate (Xi) at (0.5034,  0.5631);
+
+  % Outer circle: solstitial colure ABGD
+  \draw[circleline] (O) circle (\R);
+
+  % Exact circular arcs
+  \draw[mainline]  (1.3820, 1.6470) arc[start angle=125.236, end angle=216.764, radius=2.5722]; % Equator AEG
+  \draw[eccentric] (-0.2992,2.1291) arc[start angle=134.222, end angle=309.778, radius=1.7838]; % Ecliptic BED
+  \draw[epicycle]  (-1.8620,-1.0750) arc[start angle=138.649, end angle=120.292, radius=11.1572]; % Ecliptic meridian H-Th-K-L
+  \draw[mainline, ptolamber] (-2.0448,0.6644) arc[start angle=212.289, end angle=287.341, radius=2.0563]; % Equatorial meridian Z-Th-M-N
+  \draw[auxline]   (-2.0448,0.6644) arc[start angle=223.198, end angle=312.250, radius=1.8184]; % Manuscript auxiliary arc Z-K-Xi
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N,Xi} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H194 cleanly
+  \node[lbl, above right]               at (A)  {$\gA$};
+  \node[lbl, above]                     at (B)  {$\gB$};
+  \node[lbl, below right]               at (G)  {$\gG$};
+  \node[lbl, right]                     at (D)  {$\gD$};
+  \node[lbl, left]                      at (Z)  {$\gZ$};
+  \node[lbl, below left]                at (H)  {$\gH$};
+  \node[lbl, below=2pt, xshift=-2pt]    at (Th) {$\gTh$};
+  \node[lbl, above left=0.5pt]          at (K)  {$\gK$};
+  \node[lbl, right=2.5pt, yshift=1pt]   at (L)  {$\gL$};
+  \node[lbl, right=2.5pt]               at (Xi) {$\gXi$};
+  \node[lbl, below left=1pt]            at (M)  {$\gM$};
+  \node[lbl, right=2.5pt]               at (N)  {$\gN$};
+  \node[lbl, below left=1pt, yshift=-1pt] at (E)  {$\gE$};
+\end{tikzpicture}

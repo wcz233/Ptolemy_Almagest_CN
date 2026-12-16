@@ -1,0 +1,48 @@
+% book/figures/book12/fig_b12_ch05_01.tex
+% Book XII Ch. 5 (H483, MS A fig. 11): Venus retrogradation geometry (largest epicycle r = 43;10)
+\begin{tikzpicture}[geom, scale=0.84]
+  \def\R{1.72}
+  \def\yG{0.00}
+  \def\rep{1.15}  % Largest epicycle reflecting Venus r/R = 43;10 / 60 = 0.719
+  \def\alp{29.0}  % Close to Venus actual angle AGTh = 28°14'
+
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (B) at (0,-\R);
+  \coordinate (G) at (0,\yG);
+  \coordinate (D) at (0,{\R+\rep});
+  \coordinate (H) at (0,{\R-\rep});
+
+  \pgfmathsetmacro{\GA}{\R - \yG}
+  \pgfmathsetmacro{\ux}{-sin(\alp)}
+  \pgfmathsetmacro{\uy}{cos(\alp)}
+  \pgfmathsetmacro{\dGT}{\GA*cos(\alp)}
+  \pgfmathsetmacro{\dAT}{\GA*sin(\alp)}
+  \pgfmathsetmacro{\hch}{sqrt(\rep*\rep - \dAT*\dAT)}
+
+  \coordinate (Th) at ({\dGT*\ux}, {\yG + \dGT*\uy});
+  \coordinate (Z)  at ({(\dGT-\hch)*\ux}, {\yG + (\dGT-\hch)*\uy});
+  \coordinate (E)  at ({(\dGT+\hch)*\ux}, {\yG + (\dGT+\hch)*\uy});
+
+  \draw[eccentric] (O) circle (\R);
+  \draw[epicycle] (A) circle (\rep);
+
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (G) -- (E);
+  \draw[thinaux] (A) -- (Th);
+  \draw[thinaux] (A) -- (Z);
+
+  \coordinate (r1) at ($(Th)!0.15cm!(A)$);
+  \coordinate (r2) at ($(Th)!0.15cm!(Z)$);
+  \draw[thinaux] (r1) -- ($(r1)+(r2)-(Th)$) -- (r2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above] at (D) {$\gD$};
+  \node[lbl, above left] at (E) {$\gE$};
+  \node[lbl, above right=0pt] at (A) {$\gA$};
+  \node[lbl, below left=1pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, above right=0pt] at (H) {$\gH$};
+  \node[lbl, below right=0pt] at (G) {$\gG$};
+  \node[lbl, below] at (B) {$\gB$};
+\end{tikzpicture}

@@ -1,0 +1,55 @@
+% book/figures/book09/fig_b09_ch06_02.tex
+% Book IX Ch. 6 (Heiberg H256): Mercury's counter-rotating eccentric (crank) mechanism
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{1.90}
+  \def\e{0.48}      % ED = DZ = ZH = e
+  \def\angA{132}    % apsidal ray D -> A (upper-left apogee, matching Heiberg H256)
+  \def\alphaM{48}   % equal & opposite angle from apogee: DB at angA+alphaM, ZH at angA-alphaM
+  \def\angB{180}    % angA + alphaM = 132 + 48 = 180
+  \def\angH{84}     % angA - alphaM = 132 - 48 = 84
+  \def\repi{0.62}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (A) at (\angA:\R);
+  \coordinate (G) at ({\angA+180}:\R);
+  \coordinate (E) at ({\angA+180}:\e);
+  \coordinate (Z) at (\angA:\e);
+  \coordinate (B) at (\angB:\R);
+  \coordinate (H) at ($(Z) + (\angH:\e)$);
+  \coordinate (Th) at ($(H) + (\angH:\R)$);
+
+  % Compute K = intersection of ray D->B (angle angB) with moving eccentric (center H, radius R)
+  % Let H = (Hx, Hy), unit ray u = (cos angB, sin angB)
+  \pgfmathsetmacro{\Hx}{\e*cos(\angA) + \e*cos(\angH)}
+  \pgfmathsetmacro{\Hy}{\e*sin(\angA) + \e*sin(\angH)}
+  \pgfmathsetmacro{\proj}{\Hx*cos(\angB) + \Hy*sin(\angB)}
+  \pgfmathsetmacro{\Hsq}{\Hx*\Hx + \Hy*\Hy}
+  \pgfmathsetmacro{\tK}{\proj + sqrt(\proj*\proj + \R*\R - \Hsq)}
+  \coordinate (K) at (\angB:\tK);
+
+  % Fixed equant circle ABG (center D), small crank circle (center Z, radius e, dashed),
+  % moving eccentric ThK (center H, radius R), epicycle centered at K
+  \draw[circleline] (D) circle (\R);
+  \draw[auxline] (Z) circle (\e);
+  \draw[eccentric] (H) circle (\R);
+  \draw[epicycle] (K) circle (\repi);
+
+  % Lines: apsidal diameter AG, equant ray DBK, crank ray ZHTh
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (K);
+  \draw[mainline] (Z) -- (Th);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H256
+  \node[lbl, above left=1pt] at (A) {$\gA$};
+  \node[lbl, above right=1pt] at (B) {$\gB$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, above right=1pt] at (D) {$\gD$};
+  \node[lbl, above right=1pt] at (E) {$\gE$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, above right=1pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (K) {$\gK$};
+\end{tikzpicture}

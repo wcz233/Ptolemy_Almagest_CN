@@ -1,0 +1,36 @@
+% Book IV.6 Fig 4 — Heiberg I.1 H313: 巴比伦第二食远地点距角 ΛΒ 与异常差 ∠ΚΔΝ
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\r{1.00}
+  \coordinate (K) at (0,2.45);
+  \coordinate (D) at (0,0);
+  \coordinate (L) at (0,{2.45+\r});
+  \coordinate (M) at (0,{2.45-\r});
+
+  \path[name path=epi] (K) circle (\r);
+  \path[name path=sec] (D) -- (77:3.8);
+  \path[name intersections={of=epi and sec, by={B,E}}];
+  \coordinate (N) at ($(D)!(K)!(B)$);
+  \path[name path=kn] (K) -- ($(K)!2.6!(N)$);
+  \path[name intersections={of=epi and kn, by=Xi}];
+
+  \draw[epicycle] (K) circle (\r);
+  \draw[mainline] (D) -- (L);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (K) -- (B);
+  \draw[thinaux] (K) -- (Xi);
+
+  % Right-angle mark at N
+  \coordinate (n1) at ($(N)!0.12cm!(E)$);
+  \coordinate (n2) at ($(N)!0.12cm!(K)$);
+  \draw[thinaux] (n1) -- ($(n1)+(n2)-(N)$) -- (n2);
+
+  \foreach \p in {L,B,K,N,Xi,M,E,D} \node[pt] at (\p) {};
+  \node[lbl, above] at (L) {$\gL$};
+  \node[lbl, above right=1pt] at (B) {$\gB$};
+  \node[lbl, left=1.5pt] at (K) {$\gK$};
+  \node[lbl, below left=1pt] at (N) {$\gN$};
+  \node[lbl, right=1.5pt] at (Xi) {$\gX$};
+  \node[lbl, below left=1pt] at (M) {$\gM$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+  \node[lbl, below] at (D) {$\gD$};
+\end{tikzpicture}

@@ -1,0 +1,63 @@
+% book/figures/book05/fig_b05_ch10_02.tex
+% Book V Ch. 10 (H398): Proof 2 — Negligible prosneusis effect at syzygy (2*eta = 4°46')
+\begin{tikzpicture}[geom, scale=0.86]
+  % Eccentric circle ABG centered at D(0,0), radius R = 2.25
+  % Earth E at (0, -e), Prosneusis point Z at (0, -2e), e = 0.56
+  % B in upper-left near apogee A (angle AEB ~ 36° visually exaggerated from 4°46' as in Heiberg H398)
+  \def\R{2.25}
+  \def\e{0.56}
+  \def\r{0.78}
+  \def\phiB{126}
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (Z) at (0,-2*\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(E) + (\phiB:\tB)$);
+
+  % True apogee H along E->B extended
+  \coordinate (H) at ($(B) + (\phiB:\r)$);
+
+  % Line B-Z: L is mean perigee on epicycle
+  \pgfmathsetmacro{\angBZ}{atan2(-2*\e - (-\e + \tB*sin(\phiB)), 0 - \tB*cos(\phiB))}
+  \coordinate (L) at ($(B) + (\angBZ:\r)$);
+
+  % Perpendiculars onto line H-B-E extended:
+  % M from D onto BE; Xi from Z onto BE extended past E; N from L onto BE
+  \coordinate (M) at ($(B)!(D)!(E)$);
+  \coordinate (Xi) at ($(B)!(Z)!(E)$);
+  \coordinate (N) at ($(B)!(L)!(E)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\r);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (H) -- (Xi);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (E) -- (L);
+
+  % Perpendiculars LN, DM, ZXi
+  \draw[thinaux] (L) -- (N);
+  \draw[thinaux] (D) -- (M);
+  \draw[thinaux] (Z) -- (Xi);
+
+  % Points & Labels matching Heiberg H398
+  \foreach \p in {A,D,E,Z,G,B,H,L,M,N,Xi} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above=2pt] at (B) {$\gB$};
+  \node[lbl, above left=0pt] at (H) {$\gH$};
+  \node[lbl, below left=1pt] at (L) {$\gL$};
+  \node[lbl, above left=1pt] at (M) {$\gM$};
+  \node[lbl, above right=2pt] at (N) {$\gN$};
+  \node[lbl, right=2pt] at (Xi) {$\gX$};
+\end{tikzpicture}

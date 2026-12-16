@@ -1,0 +1,45 @@
+% book/figures/book05/fig_b05_ch19_01.tex
+% Book V Ch. 19 (H449): Parallax resolution into longitude & latitude components with lunar latitude
+\begin{tikzpicture}[geom, scale=1.0]
+  % Ecliptic G-B-K-Z-A sloping gently downward-right, Zenith E at top-middle
+  % Altitude circle E-D-H-Z vertical (matching Heiberg H449!)
+  % Wait: let E = (0, 3.3), Z = (0, 0), D = (0, 1.35), H = (0, 0.72)
+  % Ecliptic line passes through Z(0,0) sloping down-right at angle -22°
+  \coordinate (E) at (0, 3.20);
+  \coordinate (Z) at (0, 0);
+  \coordinate (D) at (0, 1.38);
+  \coordinate (H) at (0, 0.74);
+
+  % Ecliptic direction u = (cos(-22°), sin(-22°))
+  \def\angEcl{-22}
+  \coordinate (A) at (\angEcl:2.15);
+  \coordinate (G) at ({\angEcl+180}:2.85);
+
+  % B = foot of perpendicular from D onto ecliptic G-A
+  \coordinate (B) at ($(G)!(D)!(A)$);
+  % K = foot of perpendicular from H onto ecliptic G-A
+  \coordinate (K) at ($(G)!(H)!(A)$);
+  % Th = foot of perpendicular from H onto BD
+  \coordinate (Th) at ($(B)!(H)!(D)$);
+
+  % Main segments
+  \draw[mainline] (G) -- (A);
+  \draw[mainline] (A) -- (D); % Inclined lunar orbit AD
+  \draw[mainline] (E) -- (Z); % Altitude circle through Moon EDHZ
+  \draw[mainline] (E) -- (B); % Altitude circle through ecliptic point B
+  \draw[mainline] (B) -- (D); % True latitude arc BD
+  \draw[thinaux] (H) -- (Th); % Longitude parallax component H-Th
+  \draw[thinaux] (H) -- (K);  % Apparent latitude arc KH
+
+  % Points & Labels matching Heiberg H449
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, below right=0pt] at (A) {$\gA$};
+  \node[lbl, below left=0pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (G) {$\gG$};
+  \node[lbl, above right=0pt] at (D) {$\gD$};
+  \node[lbl, above=2pt] at (E) {$\gE$};
+  \node[lbl, below=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, above=2pt] at (Th) {$\gTh$};
+  \node[lbl, below left=0pt] at (K) {$\gK$};
+\end{tikzpicture}

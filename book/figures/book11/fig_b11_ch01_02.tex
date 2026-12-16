@@ -1,0 +1,44 @@
+% book/figures/book11/fig_b11_ch01_02.tex
+% Book XI Ch. 1 (H365): Determining eccentric center K and apsidal diameter Lambda-K-Delta-M
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.15}
+  \coordinate (K) at (0,0);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+  % Zodiac center Delta below K on diameter LM
+  \coordinate (D) at (0,-0.62);
+
+  % Point E at 132 deg; chord E-D extended to circle gives G
+  \coordinate (E) at (132:\R);
+  \path[name path=circ] (K) circle (\R);
+  \path[overlay, name path=chord] (D) -- ($(E)!3.0!(D)$);
+  \path[name intersections={of=circ and chord, by={G}}];
+
+  % Perpendicular KN from K to EG, extended to Xi on circle
+  \coordinate (N) at ($(E)!(K)!(G)$);
+  \path[overlay, name path=perp] (K) -- ($(K)!9.0!(N)$);
+  \path[name intersections={of=circ and perp, by={Xi}}];
+
+  % Schematic positions of oppositions A and B matching Heiberg H365
+  \coordinate (A) at (164:\R);
+  \coordinate (B) at (238:\R);
+
+  % Eccentric circle & lines
+  \draw[eccentric] (K) circle (\R);
+  \draw[mainline] (L) -- (M);
+  \draw[mainline] (E) -- (G);
+  \draw[thinaux]  (K) -- (Xi);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,M,K,D,E,A,Xi,B,G,N} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]      at (L)  {$\gL$};
+  \node[lbl, below=1pt]      at (M)  {$\gM$};
+  \node[lbl, right=2pt]      at (K)  {$\gK$};
+  \node[lbl, right=2pt]      at (D)  {$\gD$};
+  \node[lbl, above left=1pt] at (E)  {$\gE$};
+  \node[lbl, left=2pt]       at (A)  {$\gA$};
+  \node[lbl, below left=1pt] at (Xi) {$\gXi$};
+  \node[lbl, below left=1pt] at (B)  {$\gB$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, left=3pt, above=1pt] at (N) {$\gN$};
+\end{tikzpicture}

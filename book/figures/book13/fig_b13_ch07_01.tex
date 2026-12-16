@@ -1,0 +1,57 @@
+% book/figures/book13/fig_b13_ch07_01.tex
+% Book XIII Ch. 7 (Heiberg H591): General geometric diagram of planetary phases and disappearances
+% AB = horizon, GD = ecliptic, ZBD = vertical circle through horizon pole Z and Sun D.
+% E = common intersection; H = planet north of ecliptic (HK perp GD); Th = planet south of ecliptic (ThL perp GD).
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\ang{31} % clean visual angle BED for general demonstration
+  \coordinate (E)  at (0,0);
+  \coordinate (A)  at (-2.35, 0);
+  \coordinate (B)  at (2.45, 0);
+  \coordinate (Z)  at (2.45, 1.55);
+  \coordinate (D)  at (2.45, {-2.45*tan(\ang)});
+  \coordinate (G)  at (-2.25, {2.25*tan(\ang)});
+
+  % Planet north of ecliptic at H on EB, foot K on ED (HK perp GD)
+  \coordinate (H)  at (1.42, 0);
+  \coordinate (K)  at ({1.42*cos(\ang)*cos(\ang)}, {-1.42*cos(\ang)*sin(\ang)});
+
+  % Planet south of ecliptic at Th on AE, foot L on GE (ThL perp GD)
+  \coordinate (Th) at (-1.30, 0);
+  \coordinate (L)  at ({-1.30*cos(\ang)*cos(\ang)}, {1.30*cos(\ang)*sin(\ang)});
+
+  % Right-angle markers at B, K, L
+  \draw[thinaux] ($(B)+(-0.17,0)$) -- ($(B)+(-0.17,-0.17)$) -- ($(B)+(0,-0.17)$);
+  \coordinate (K1) at ($(K)!0.16cm!(E)$);
+  \coordinate (K2) at ($(K)!0.16cm!(H)$);
+  \draw[thinaux] (K1) -- ($(K1)+(K2)-(K)$) -- (K2);
+  \coordinate (L1) at ($(L)!0.16cm!(E)$);
+  \coordinate (L2) at ($(L)!0.16cm!(Th)$);
+  \draw[thinaux] (L1) -- ($(L1)+(L2)-(L)$) -- (L2);
+
+  % Main lines matching Heiberg H591
+  \draw[mainline]  (A) -- (B);
+  \draw[eccentric] (G) -- (D);
+  \draw[epicycle]  (Z) -- (D);
+  \draw[thinaux]   (H) -- (K);
+  \draw[thinaux]   (Th) -- (L);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+  % Vertex labels matching Heiberg H591
+  \node[lbl, left]                      at (A)  {$\gA$};
+  \node[lbl, right]                     at (B)  {$\gB$};
+  \node[lbl, above left]                at (G)  {$\gG$};
+  \node[lbl, below right]               at (D)  {$\gD$};
+  \node[lbl, below left=1.5pt]          at (E)  {$\gE$};
+  \node[lbl, above]                     at (Z)  {$\gZ$};
+  \node[lbl, above=2pt]                 at (H)  {$\gH$};
+  \node[lbl, below=2pt]                 at (Th) {$\gTh$};
+  \node[lbl, below left=1.5pt]          at (K)  {$\gK$};
+  \node[lbl, above right=1.5pt]         at (L)  {$\gL$};
+
+  % Subtle geometric role annotations
+  \node[font=\scriptsize\kaishu, ptolgray, below] at (-1.85, -0.08) {地平圈};
+  \node[font=\scriptsize\kaishu, ptolnavy, above right] at (-1.95, 1.18) {黄道};
+  \node[font=\scriptsize\kaishu, ptolteal, right] at (2.48, 0.82) {地平经圈};
+\end{tikzpicture}

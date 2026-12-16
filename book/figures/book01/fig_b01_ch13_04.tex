@@ -1,0 +1,26 @@
+% fig_b01_ch13_04.tex — 卷一第 13 章引理 3 推论：由合弧与倍弧弦比求分弧（据海伯格 H71）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.65}
+  \coordinate (D) at (0,0);
+  \coordinate (B) at (0,\R);
+  \coordinate (A) at (180:\R);
+  \coordinate (G) at (50:\R);
+  \coordinate (E) at (intersection of A--G and D--B);
+  % Z = foot of perpendicular from D to AG (midpoint of chord AG)
+  \coordinate (Z) at ($(A)!0.5!(G)$);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (D) -- (A);
+  \draw[mainline] (A) -- (G);
+  \draw[thinaux]  (D) -- (Z);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+
+  \node[lbl, left]        at (A) {$\gA$};
+  \node[lbl, above]       at (B) {$\gB$};
+  \node[lbl, above right] at (G) {$\gG$};
+  \node[lbl, below right=1pt] at (D) {$\gD$};
+  \node[lbl, right=2pt, yshift=-2pt] at (E) {$\gE$};
+  \node[lbl, above left=1pt] at (Z) {$\gZ$};
+\end{tikzpicture}

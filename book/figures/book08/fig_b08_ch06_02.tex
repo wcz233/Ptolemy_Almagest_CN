@@ -1,0 +1,45 @@
+% book/figures/book08/fig_b08_ch06_02.tex
+% Book VIII Ch. 6 (Heiberg H200): Normal solar depression (arcus visionis Z-Th) via spherical Menelaus
+% Outer circle ABGD = meridian through zenith H and nadir K;
+% BED = horizon (with Th = foot of vertical circle); AEZG = ecliptic; H-Th-Z-K = vertical circle through Sun Z.
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\R{2.05}
+  \coordinate (O) at (0,0);
+
+  % Outer circle points matching Heiberg H200 exact orientation
+  \coordinate (H) at (90:\R);
+  \coordinate (K) at (270:\R);
+  \coordinate (D) at (42:\R);
+  \coordinate (A) at (146:\R);
+  \coordinate (B) at (186:\R);
+  \coordinate (G) at (314:\R);
+
+  % Outer circle: meridian passing through zenith H and nadir K
+  \draw[circleline] (O) circle (\R);
+
+  % Horizon semicircle B-E-Th-D
+  \draw[mainline,  name path=hor]  (B) to[bend right=30] (D);
+  % Ecliptic semicircle A-E-Z-G
+  \draw[eccentric, name path=ecl]  (A) to[bend right=26] (G);
+  % Vertical semicircle H-Th-Z-K through horizon poles H, K and Sun Z
+  \draw[epicycle,  name path=vert] (H) to[bend right=26] (K);
+
+  % Exact intersections E, Th, Z
+  \path[name intersections={of=hor and ecl,  by=E}];
+  \path[name intersections={of=hor and vert, by=Th}];
+  \path[name intersections={of=ecl and vert, by=Z}];
+
+  % Draw points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H200
+  \node[lbl, above]                 at (H)  {$\gH$};
+  \node[lbl, below]                 at (K)  {$\gK$};
+  \node[lbl, above right]           at (D)  {$\gD$};
+  \node[lbl, above left]            at (A)  {$\gA$};
+  \node[lbl, left]                  at (B)  {$\gB$};
+  \node[lbl, below right]           at (G)  {$\gG$};
+  \node[lbl, above=2.5pt, xshift=-3pt] at (E)  {$\gE$};
+  \node[lbl, above right=1.5pt]        at (Th) {$\gTh$};
+  \node[lbl, below left=1.5pt]         at (Z)  {$\gZ$};
+\end{tikzpicture}

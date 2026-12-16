@@ -1,0 +1,55 @@
+% fig_b02_ch03_01.tex — 卷二第 3 章末：等距平行圈对称性证明图（据海伯格 H96）
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{1.90}
+  \coordinate (O) at (0,0);
+  % Exact orientation matching Heiberg H96:
+  % Outer circle = meridian ABGD
+  % A ~ 138 deg (upper-left equator), G ~ 328 deg (lower-right equator)
+  % B ~ 170 deg (left horizon), D ~ 2 deg (right horizon)
+  % N ~ 65 deg (north pole), Z ~ 245 deg (south pole)
+  % L ~ 153 deg (parallel point between A and B), M ~ 344 deg (parallel point between D and G)
+  \coordinate (A)  at (138:\R);
+  \coordinate (G)  at (328:\R);
+  \coordinate (B)  at (170:\R);
+  \coordinate (D)  at (2:\R);
+  \coordinate (N)  at (65:\R);
+  \coordinate (Z)  at (245:\R);
+  \coordinate (L)  at (154:\R);
+  \coordinate (M)  at (344:\R);
+
+  % Interior intersections matching Heiberg H96:
+  \coordinate (E)  at (-0.02, 0.04);
+  \coordinate (Th) at (-0.82, 0.56);
+  \coordinate (H)  at (-0.88, 0.08);
+  \coordinate (K)  at (0.86, 0.06);
+  \coordinate (Xi) at (0.76, -0.44);
+
+  \draw[circleline] (O) circle (\R);
+  % Horizon B - H - E - K - D
+  \draw[mainline]  (B) to[bend right=3] (H) to[bend right=2] (E) to[bend right=2] (K) to[bend right=3] (D);
+  % Equator A - Th - E - Xi - G
+  \draw[eccentric] (A) to[bend right=2] (Th) to[bend right=2] (E) to[bend right=2] (Xi) to[bend right=2] (G);
+  % South pole meridian Z - H - Th
+  \draw[epicycle]  (Z) to[bend left=4] (H) to[bend left=3] (Th);
+  % North pole meridian N - K - Xi
+  \draw[epicycle]  (N) to[bend left=4] (K) to[bend left=3] (Xi);
+  % Small parallel arcs L - H and K - M
+  \draw[thinaux]   (L) to[bend right=6] (H);
+  \draw[thinaux]   (K) to[bend left=6]  (M);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N,Xi} \node[pt] at (\p) {};
+
+  \node[lbl, above left]         at (A)  {$\gA$};
+  \node[lbl, left]               at (L)  {$\gL$};
+  \node[lbl, left]               at (B)  {$\gB$};
+  \node[lbl, below left]         at (Z)  {$\gZ$};
+  \node[lbl, above right]        at (N)  {$\gN$};
+  \node[lbl, right]              at (D)  {$\gD$};
+  \node[lbl, right]              at (M)  {$\gM$};
+  \node[lbl, below right]        at (G)  {$\gG$};
+  \node[lbl, above=2pt]          at (E)  {$\gE$};
+  \node[lbl, above right=0pt]    at (Th) {$\gTh$};
+  \node[lbl, below right=0pt]    at (H)  {$\gH$};
+  \node[lbl, above right=0pt]    at (K)  {$\gK$};
+  \node[lbl, below right=0pt]    at (Xi) {$\gXi$};
+\end{tikzpicture}

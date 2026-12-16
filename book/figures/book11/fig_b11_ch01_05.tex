@@ -1,0 +1,49 @@
+% book/figures/book11/fig_b11_ch01_05.tex
+% Book XI Ch. 1 (H373): Third opposition difference (after perigee)
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{1.95}
+  \def\e{0.46}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+  \coordinate (N) at (0,\e-\R);
+
+  % Ray from Z downward-right (310 deg = 40 deg after perigee, schematic for 32°51')
+  \def\angRay{314}
+  \coordinate (Xi) at ($(Z)+(\angRay:\R)$);
+  \path[name path=deferent] (D) circle (\R);
+  \path[overlay, name path=rayZG] (Z) -- ($(Z)+(\angRay:3.2)$);
+  \path[name intersections={of=deferent and rayZG, by={G}}];
+
+  % Perpendiculars from D and E onto ZG
+  \coordinate (H)  at ($(Z)!(D)!(G)$);
+  \coordinate (Th) at ($(Z)!(E)!(G)$);
+
+  % Circles
+  \draw[circleline] (Z) circle (\R);
+  \draw[eccentric]  (D) circle (\R);
+
+  % Lines
+  \draw[mainline] (0,\R+\e) -- (M);
+  \draw[mainline] (Z) -- (G);
+  \draw[mainline] (D) -- (G);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (E) -- (Xi);
+  \draw[thinaux]  (D) -- (H);
+  \draw[thinaux]  (E) -- (Th);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,Z,D,E,N,M,G,Xi,H,Th} \node[pt] at (\p) {};
+  \node[lbl, below right=1pt]  at (L)  {$\gL$};
+  \node[lbl, left=2pt]         at (Z)  {$\gZ$};
+  \node[lbl, left=2pt]         at (D)  {$\gD$};
+  \node[lbl, left=2pt]         at (E)  {$\gE$};
+  \node[lbl, above right=0pt]  at (N)  {$\gN$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, below right=1pt]  at (G)  {$\gG$};
+  \node[lbl, above=3pt, right=1pt] at (Xi) {$\gXi$};
+  \node[lbl, above right=0pt]  at (H)  {$\gH$};
+  \node[lbl, above right=0pt]  at (Th) {$\gTh$};
+\end{tikzpicture}

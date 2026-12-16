@@ -1,0 +1,41 @@
+% book/figures/book08/fig_b08_ch06_01.tex
+% Book VIII Ch. 6 (Heiberg H199): Factors governing heliacal risings and settings of fixed stars
+% Outer circle ABGD = meridian; AEZG = ecliptic; BED = horizon (pole/zenith H);
+% E = rising point of ecliptic; Z = Sun below horizon at ecliptic depression EZ.
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\R{2.05}
+  \coordinate (O) at (0,0);
+
+  % Outer circle points matching Heiberg H199 exact orientation
+  \coordinate (A) at (94:\R);
+  \coordinate (H) at (66:\R);
+  \coordinate (B) at (142:\R);
+  \coordinate (D) at (352:\R);
+  \coordinate (G) at (298:\R);
+
+  % Outer circle: meridian ABGD
+  \draw[circleline] (O) circle (\R);
+
+  % Ecliptic semicircle AEZG and horizon semicircle BED
+  \draw[eccentric, name path=ecl] (A) to[bend right=34] (G);
+  \draw[mainline,  name path=hor] (B) to[bend right=36] (D);
+
+  % Exact intersection E
+  \path[name intersections={of=ecl and hor, by=E}];
+
+  % Point Z (Sun below horizon on ecliptic arc EG)
+  \path[name path=rayZ] (O) -- (254:2.5);
+  \path[name intersections={of=ecl and rayZ, by=Z}];
+
+  % Draw points
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H199
+  \node[lbl, above]            at (A) {$\gA$};
+  \node[lbl, above right]      at (H) {$\gH$};
+  \node[lbl, above left]       at (B) {$\gB$};
+  \node[lbl, right]            at (D) {$\gD$};
+  \node[lbl, below right]      at (G) {$\gG$};
+  \node[lbl, below left=1pt]   at (E) {$\gE$};
+  \node[lbl, below left=1.5pt] at (Z) {$\gZ$};
+\end{tikzpicture}

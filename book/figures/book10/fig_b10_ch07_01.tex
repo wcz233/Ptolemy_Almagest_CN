@@ -1,0 +1,95 @@
+% book/figures/book10/fig_b10_ch07_01.tex
+% Book X Ch. 7 (H323): Three equal circles (equant EZH, deferent ABG, concentric KLM)
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{2.25}
+  \def\e{0.62}
+
+  % Centers: N (ecliptic) at (0,0), Delta (deferent) at (0,e), Theta (equant) at (0,2e)
+  \coordinate (N)  at (0, 0);
+  \coordinate (D)  at (0, \e);
+  \coordinate (Th) at (0, 2*\e);
+
+  % Common diameter endpoints
+  \coordinate (Xi) at (0, 2*\e + \R);
+  \coordinate (O)  at (0, \R);
+  \coordinate (Pi) at (0, 2*\e - \R);
+  \coordinate (P)  at (0, -\R);
+
+  % Three equal circles
+  \draw[eccentric, name path=cEq]   (Th) circle (\R);
+  \draw[circleline, name path=cDef] (D)  circle (\R);
+  \draw[thinaux, name path=cEcl]    (N)  circle (\R);
+
+  % Vertical diameter Xi-O-Pi-P
+  \draw[mainline] (Xi) -- (P);
+
+  % Points E, Z, H on equant circle (centered at Th)
+  \coordinate (E) at ($(Th) + (50:\R)$);
+  \coordinate (Z) at ($(Th) + (130:\R)$);
+  \coordinate (H) at ($(Th) + (222:\R)$);
+
+  % Rays from Th intersecting deferent at A, B, G
+  \path[name path=ray1] (Th) -- ($(Th) + (50:1.5*\R)$);
+  \path[name path=ray2] (Th) -- ($(Th) + (130:1.5*\R)$);
+  \path[name path=ray3] (Th) -- ($(Th) + (222:1.5*\R)$);
+
+  \path[name intersections={of=ray1 and cDef, by=A}];
+  \path[name intersections={of=ray2 and cDef, by=B}];
+  \path[name intersections={of=ray3 and cDef, by=G}];
+
+  % Rays from N through A, E, B, Z, G, H intersecting ecliptic circle
+  \path[name path=nA] (N) -- ($(N)!1.8!(A)$);
+  \path[name path=nE] (N) -- ($(N)!1.8!(E)$);
+  \path[name path=nB] (N) -- ($(N)!1.8!(B)$);
+  \path[name path=nZ] (N) -- ($(N)!1.8!(Z)$);
+  \path[name path=nG] (N) -- ($(N)!1.8!(G)$);
+  \path[name path=nH] (N) -- ($(N)!1.8!(H)$);
+
+  \path[name intersections={of=nA and cEcl, by=K}];
+  \path[name intersections={of=nE and cEcl, by=Sig}];
+  \path[name intersections={of=nB and cEcl, by=Lam}];
+  \path[name intersections={of=nZ and cEcl, by=T}];
+  \path[name intersections={of=nG and cEcl, by=M}];
+  \path[name intersections={of=nH and cEcl, by=Ups}];
+
+  % Draw rays matching Heiberg H323
+  \draw[mainline] (Th) -- (E);
+  \draw[mainline] (Th) -- (Z);
+  \draw[mainline] (Th) -- (G);
+
+  \draw[mainline] (N) -- (A);
+  \draw[mainline] (N) -- (B);
+  \draw[mainline] (N) -- (M);
+
+  \draw[auxline]  (N) -- (E);
+  \draw[auxline]  (N) -- (Z);
+  \draw[auxline]  (N) -- (Ups);
+
+  % Points
+  \foreach \p in {Xi,O,Th,D,N,Pi,P,E,Z,H,A,B,G,K,Sig,Lam,T,M,Ups}
+    \node[pt] at (\p) {};
+
+  % Labels cleanly separated matching Heiberg H323
+  \node[lbl, above]                  at (Xi)  {$\gX$};
+  \node[lbl, above left=0.5pt]       at (O)   {$\gO$};
+  \node[lbl, left=2pt]               at (Th)  {$\gTh$};
+  \node[lbl, left=2pt]               at (D)   {$\gD$};
+  \node[lbl, right=2pt]              at (N)   {$\gN$};
+  \node[lbl, below right=0.5pt]      at (Pi)  {$\gP$};
+  \node[lbl, below]                  at (P)   {$\gR$};
+
+  \node[lbl, above right]            at (E)   {$\gE$};
+  \node[lbl, above left]             at (Z)   {$\gZ$};
+  \node[lbl, above=2pt, xshift=-2pt] at (H)   {$\gH$};
+
+  \node[lbl, left=3pt, yshift=2pt]   at (A)   {$\gA$};
+  \node[lbl, right=3pt, yshift=2pt]  at (B)   {$\gB$};
+  \node[lbl, below right=1pt]        at (G)   {$\gG$};
+
+  \node[lbl, below=3pt, xshift=1pt]  at (K)   {$\gK$};
+  \node[lbl, right=2.5pt]            at (Sig) {$\gS$};
+  \node[lbl, below=3pt, xshift=-1pt] at (Lam) {$\gL$};
+  \node[lbl, left=2.5pt]             at (T)   {$\gT$};
+  \node[lbl, below left]             at (M)   {$\gM$};
+  \node[lbl, left=2.5pt]             at (Ups) {$\gU$};
+\end{tikzpicture}

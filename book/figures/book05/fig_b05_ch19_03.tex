@@ -1,0 +1,54 @@
+% book/figures/book05/fig_b05_ch19_03.tex
+% Book V Ch. 19 (H454): General oblique ecliptic latitude correction to zenith distance and angle
+\begin{tikzpicture}[geom, scale=1.0]
+  % Zenith Z at top; ecliptic A-H-B-Th-G sloping down-right at -24°
+  % Perpendicular lunar latitude line D-B-E perpendicular to ecliptic (at angle 66° / 246°!)
+  \coordinate (B) at (0, 0);
+  \def\angEcl{-24}
+  \def\angLat{66} % perpendicular to ecliptic (-24 + 90 = 66°)
+
+  % Place Z slightly to the right-top so angle ABZ is acute (matching Heiberg H454!)
+  \coordinate (Z) at (0.65, 3.35);
+
+  % Lunar latitude points E (toward zenith side, +angLat) and D (away from zenith side, angLat+180)
+  \def\latLen{1.22}
+  \coordinate (E) at (\angLat:\latLen);
+  \coordinate (D) at ({\angLat+180}:\latLen);
+
+  % Ecliptic ends A (upper-left) and G (lower-right)
+  \coordinate (A) at ({\angEcl+180}:2.15);
+  \coordinate (G) at (\angEcl:1.75);
+
+  % Intersection H = line ZD with ecliptic A-G; Th = line ZE with ecliptic A-G
+  \path[name path=ecl] (A) -- (G);
+  \path[name path=lZD] (Z) -- (D);
+  \path[name path=lZE] (Z) -- ($(Z)!1.6!(E)$);
+  \path[name intersections={of=ecl and lZD, by=H}];
+  \path[name intersections={of=ecl and lZE, by=Th}];
+
+  % Perpendiculars EL and DK onto line ZB (extended past B to K)
+  \coordinate (L) at ($(Z)!(E)!(B)$);
+  \coordinate (K) at ($(Z)!(D)!(B)$);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (Z) -- (K);
+  \draw[mainline] (Z) -- (D);
+  \draw[mainline] (Z) -- (Th);
+  \draw[thinaux] (E) -- (L);
+  \draw[thinaux] (D) -- (K);
+
+  % Points & Labels matching Heiberg H454
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+  \node[lbl, left=2pt] at (A) {$\gA$};
+  \node[lbl, below right=0pt] at (B) {$\gB$};
+  \node[lbl, right=2pt] at (G) {$\gG$};
+  \node[lbl, below left=0pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, above=2pt] at (Z) {$\gZ$};
+  \node[lbl, above left=-1pt] at (H) {$\gH$};
+  \node[lbl, below=2pt] at (Th) {$\gTh$};
+  \node[lbl, right=2pt] at (K) {$\gK$};
+  \node[lbl, left=2pt] at (L) {$\gL$};
+\end{tikzpicture}

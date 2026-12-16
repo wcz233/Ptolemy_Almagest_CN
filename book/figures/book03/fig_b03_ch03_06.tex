@@ -1,0 +1,52 @@
+% Book III.3 Fig 6 — Heiberg I.1 H228: 任意相似比例下的大/小偏心圆与本轮等价性证明
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.4}
+  \def\e{0.52}
+  \def\phi{66} % angle ADB from vertical (top to left)
+  % Larger eccentric scale k1 = 1.45, smaller eccentric scale k2 = 0.62
+  \pgfmathsetmacro{\Rbig}{1.45*\R}
+  \pgfmathsetmacro{\ebig}{1.45*\e}
+  \pgfmathsetmacro{\Rsm}{0.62*\R}
+  \pgfmathsetmacro{\esm}{0.62*\e}
+
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (B) at ({90+\phi}:\R);
+  \coordinate (E) at ({90+\phi}:{\R+\e});
+  \coordinate (Z) at ($(B)+(0,\e)$);
+  \coordinate (K) at (0,\ebig);
+  \coordinate (N) at (0,\esm);
+  \coordinate (H) at (0,{\ebig+\Rbig});
+  \coordinate (L) at (0,{\esm+\Rsm});
+  % Exact points Th and M on ray DZ: Th = 1.45 * Z, M = 0.62 * Z!
+  \coordinate (Th) at ($1.45*(Z)$);
+  \coordinate (M) at ($0.62*(Z)$);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (B) circle (\e);
+  % Draw upper-left arcs of larger (H-Th) and smaller (L-M) eccentrics as in Heiberg H228
+  \draw[eccentric] (H) arc (90:168:\Rbig);
+  \draw[eccentric] (L) arc (90:195:\Rsm);
+
+  \draw[mainline] (H) -- (G);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (D) -- (Th);
+  \draw[mainline] (K) -- (Th);
+  \draw[mainline] (N) -- (M);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N} \node[pt] at (\p) {};
+  \node[lbl, above right=1pt] at (A) {$\gA$};
+  \node[lbl, below] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, left] at (E) {$\gE$};
+  \node[lbl, above left=0.5pt] at (Z) {$\gZ$};
+  \node[lbl, above] at (H) {$\gH$};
+  \node[lbl, left] at (Th) {$\gTh$};
+  \node[lbl, right] at (K) {$\gK$};
+  \node[lbl, right] at (L) {$\gL$};
+  \node[lbl, above right=0.5pt] at (M) {$\gM$};
+  \node[lbl, right] at (N) {$\gN$};
+\end{tikzpicture}

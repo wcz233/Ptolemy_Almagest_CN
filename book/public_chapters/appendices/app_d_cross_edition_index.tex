@@ -1,0 +1,104 @@
+% =============================================================================
+% public_chapters/appendices/app_d_cross_edition_index.tex
+% 附录四：全书十三卷跨版本页码与结构总索引
+% 全部页码与叶码均直接核对自本地归档之五大公有领域版本原件 PDF
+% =============================================================================
+
+\chapter{全书十三卷跨版本页码与结构总索引}
+\almagestid{App.D.CrossIndex}
+
+由于《天文学大成》传世千年，学界在引证原典段落、恒星表目与天文数表时，常同时援引多部历史标准版本；且不同版本在卷一、卷三与卷十二的分章细目上也偶有出入（例如 1515 年威尼斯热拉尔拉丁本与 1813 年哈尔马本在卷一将“前言”与“目录序”合章、在卷十二将第十章最大距角表并入第九章等）。为便于海内外读者与后续 Lean 4 形式化工程在不同版本间实现零误差精准定位，本附录据五大公有领域底本原件逐一核对，编制《十三卷跨版本页码总索引》与《全书核心定理与大型天文数表跨版本对照索引》。
+
+% -----------------------------------------------------------------------------
+\section{五大公有领域标准版本书目提要}
+
+\begin{enumerate}
+  \item \textbf{海伯格批判本（Heiberg, 1898–1903）}：J.\,L.\,Heiberg 编，\textit{Claudii Ptolemaei Opera quae exstant omnia}, Vol.\,I: \textit{Syntaxis Mathematica}, Pars I（卷 I–VI，莱比锡 Teubner，1898 年，正文第 3–546 页）与 Pars II（卷 VII–XIII，莱比锡 Teubner，1903 年，正文第 1–608 页）；国际学界唯一标准希腊原典引文页码（本译本页边 \textsf{[H\dots]} 即此页码）。
+  \item \textbf{马尼提乌斯德译本（Manitius, 1912–1913）}：Karl Manitius 译注，\textit{Des Claudius Ptolemäus Handbuch der Astronomie}，Band I（卷 I–VI，莱比锡 Teubner，1912 年，正文第 1–413 页，附注第 414–462 页）与 Band II（卷 VII–XIII，莱比锡 Teubner，1913 年，正文第 3–395 页，附注与索引第 396–446 页）；严格依海伯格批判本逐章对应并附大量近代天文学验算注记。
+  \item \textbf{哈尔马希法本（Halma, 1813–1816）}：Abbé Nicolas Halma 编校并法译（附德朗布尔 Delambre 数学评注），\textit{Composition Mathématique de Claude Ptolémée}，Tome I（卷 I–VI，巴黎，1813 年，正文第 1–454 页）与 Tome II（卷 VII–XIII，巴黎，1816 年，正文第 1–432 页）；希腊语与法语双栏对照，分章循古本略异于海伯格。
+  \item \textbf{1538 年巴塞尔希腊文首印本（Basel 1538）}：Simon Grynaeus 编校，\grk{Κλαυδίου Πτολεμαίου Μεγάλης Συντάξεως βιβλ.\ ΙΓ. Θέωνος Ἀλεξανδρέως εἰς τὰ αὐτὰ ὑπομνημάτων βιβλ.\ ΙΑ}，巴塞尔 Johannes Walder 印坊，1538 年对开本；前半册为托勒密十三卷全文（第 1–327 页），后半册另起页码附印赛翁《大成注》十一卷（第 1–425 页）。
+  \item \textbf{1515 年威尼斯热拉尔拉丁首印本（Venice 1515）}：Gerard of Cremona（约 1175 年据阿拉伯译本转译），Petrus Liechtenstein 刊印，\textit{Almagestum Cl.\,Ptolemei Pheludiensis Alexandrini Astronomorum Principis}，威尼斯，1515 年 1 月 10 日；采用哥特体双栏叶码（正背面合为一叶，共 \textit{fol.}\,1r–152v），代表中世纪阿拉伯—拉丁传本传统。
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{全书十三卷跨版本页码与分章总表}
+
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{3.15cm}cccccc@{}}
+\toprule
+\textbf{卷次} & \textbf{核心主题} & \textbf{章数} & \textbf{海伯格（1898/03）} & \textbf{马尼提乌斯（1912/13）} & \textbf{哈尔马（1813/16）} & \textbf{巴塞尔 1538} & \textbf{威尼斯 1515} \\
+\midrule
+卷 I    & 宇宙论奠基、弦表与球面预备     & 16\textsuperscript{a} & I.1, H3–H85    & I, pp.\,1–57    & I, pp.\,1–64    & pp.\,1–24    & fol.\,1r–11r   \\
+卷 II   & 气候带、斜球升度与黄道交角     & 13                    & I.1, H86–H189  & I, pp.\,58–129  & I, pp.\,65–148  & pp.\,25–58   & fol.\,11r–25v  \\
+卷 III  & 回归年、太阳运动与均时差       & 9\textsuperscript{b}  & I.1, H190–H263 & I, pp.\,130–190 & I, pp.\,149–210 & pp.\,59–81   & fol.\,26r–34v  \\
+卷 IV   & 月球周期与第一（简单）异常     & 11                    & I.1, H264–H348 & I, pp.\,191–253 & I, pp.\,211–282 & pp.\,82–107  & fol.\,35r–45v  \\
+卷 V    & 浑仪、月球出差、日地距与视差   & 19                    & I.1, H349–H459 & I, pp.\,254–336 & I, pp.\,283–372 & pp.\,108–135 & fol.\,46r–59v  \\
+卷 VI   & 朔望、交食食限、日月食与食向   & 13                    & I.1, H460–H546 & I, pp.\,337–413 & I, pp.\,373–454 & pp.\,136–163 & fol.\,60r–72v  \\
+\midrule
+卷 VII  & 恒星不变、岁差与北天/黄道星表  & 5                     & I.2, H1–H105   & II, pp.\,3–48   & II, pp.\,1–57   & pp.\,164–186 & fol.\,73r–84v  \\
+卷 VIII & 黄道后半/南天星表、银河与球仪  & 6                     & I.2, H106–H204 & II, pp.\,49–91  & II, pp.\,58–113 & pp.\,187–208 & fol.\,85r–92v  \\
+卷 IX   & 五星导论、平运动表与水星模型   & 11                    & I.2, H205–H294 & II, pp.\,92–155 & II, pp.\,114–192& pp.\,209–238 & fol.\,93r–108v \\
+卷 X    & 金星模型与火星三冲日模型       & 10                    & I.2, H295–H358 & II, pp.\,156–203& II, pp.\,193–242& pp.\,239–254 & fol.\,109r–117v\\
+卷 XI   & 木星、土星模型与行星经度总表   & 12                    & I.2, H359–H448 & II, pp.\,204–266& II, pp.\,243–311& pp.\,255–279 & fol.\,118r–131r\\
+卷 XII  & 阿波罗尼奥斯定理、留逆与大距   & 10\textsuperscript{c} & I.2, H449–H522 & II, pp.\,267–324& II, pp.\,312–366& pp.\,280–299 & fol.\,131r–140v\\
+卷 XIII & 五星黄纬、伏见现象与全书结语   & 11                    & I.2, H523–H608 & II, pp.\,325–395& II, pp.\,367–432& pp.\,300–327 & fol.\,141r–152v\\
+\midrule
+\multicolumn{8}{@{}p{15.4cm}@{}}{\scriptsize\kaishu 合计：全书十三卷共 146 章（海伯格标准分章）。异章注：\textsuperscript{a} 哈尔马本卷一将总序不计章序、且弦表与偏角表不单设章号（作 13 章），1515 威尼斯本卷一将原第 9–10 章合并、弦表列为第 11 章、合偏角表共 14 章；\textsuperscript{b} 1515 威尼斯本卷三拆出第 6 章“异常表编排”共 10 章；\textsuperscript{c} 哈尔马本与 1515 威尼斯本卷十二将第 10 章最大距角表并入第 9 章（作 9 章）。} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% -----------------------------------------------------------------------------
+\section{核心定理、仪器与全部大型天文数表跨版本定位总索引}
+
+下表汇录《天文学大成》全书最具里程碑意义的几何定理、观测仪器、大型六十进制数表与全天星表在五大公有版本中的精确起讫页码，并同步标出本译本 \texttt{book/data/} 中对应的单一事实源 CSV 数据文件，便于读者溯源比勘与后续 Lean 4 形式化机器索引。
+
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{2.0pt}
+\newcommand{\csvfn}[1]{{\tiny\ttfamily #1}}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{2.95cm}ccccc>{\raggedright\arraybackslash}p{3.60cm}@{}}
+\toprule
+\textbf{卷章} & \textbf{核心定理 / 仪器 / 数表名称} & \textbf{海伯格} & \textbf{马尼提乌斯} & \textbf{哈尔马} & \textbf{巴塞尔 1538} & \textbf{威尼斯 1515} & \textbf{本版 CSV 数据源} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{卷章} & \textbf{核心定理 / 仪器 / 数表名称} & \textbf{海伯格} & \textbf{马尼提乌斯} & \textbf{哈尔马} & \textbf{巴塞尔 1538} & \textbf{威尼斯 1515} & \textbf{本版 CSV 数据源} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+I.10   & 托勒密定理与圆内弦长构造       & I.1 H31–47   & I, 24–36   & I, 26–37   & 6–12    & fol.\,5v–7r    & （几何证明） \\
+I.11   & 《圆内弦表》（360 行，$0.5^\circ$ 步长） & I.1 H48–55   & I, 36–40   & I, 38–45   & 13–16   & fol.\,7v–8v    & \csvfn{book01\_ch11\_chords\_full360.csv} \\
+I.13   & 梅涅劳斯球面截线定理           & I.1 H68–76   & I, 45–50   & I, 50–55   & 18–21   & fol.\,9v–10r   & （球面证明） \\
+I.15   & 《黄赤偏角表》（$1^\circ\text{--}90^\circ$） & I.1 H80      & I, 53      & I, 59      & 22      & fol.\,10v      & \csvfn{book01\_ch15\_inclination.csv} \\
+II.8   & 《正球与十气候带斜球升度表》   & I.1 H134–141 & I, 98–102  & I, 103–108 & 37–40   & fol.\,17r–18v  & \csvfn{book02\_ch08\_ascensions.csv} \\
+II.13  & 《七气候带黄道交角与天顶距总表》 & I.1 H174–187 & I, 121–129 & I, 134–148 & 51–58   & fol.\,22r–25v  & \csvfn{book02\_ch13\_angles.csv} \\
+III.2  & 《太阳平运动表》（18 年周期至日时） & I.1 H210–215 & I, 148–150 & I, 167–169 & 65–66   & fol.\,28r–29r  & \csvfn{book03\_ch02\_sun\_mean\_motion.csv} \\
+III.3  & 偏心圆与本轮运动学等价定理     & I.1 H216–232 & I, 148–165 & I, 170–182 & 67–72   & fol.\,29r–31r  & （几何证明） \\
+III.6  & 《太阳异常（均差）表》（45 行）& I.1 H253     & I, 182     & I, 201     & 78      & fol.\,33r      & \csvfn{book03\_ch06\_sun\_anomaly.csv} \\
+IV.4   & 《月球四项平运动总表》         & I.1 H282–293 & I, 206–211 & I, 226–237 & 87–91   & fol.\,37v–39v  & \csvfn{book04\_ch04\_moon\_mean\_motion.csv} \\
+IV.10  & 《月球第一（简单）异常表》     & I.1 H337     & I, 245     & I, 273     & 104     & fol.\,45r      & \csvfn{book04\_ch10\_moon\_simple\_\allowbreak anomaly.csv} \\
+V.1    & 六环嵌套黄道浑仪构造           & I.1 H350–354 & I, 254–258 & I, 283–286 & 108–109 & fol.\,46r–46v  & （仪器构造） \\
+V.8    & 《月球总体（双异常）表》（7 栏） & I.1 H390–391 & I, 285     & I, 316–317 & 118     & fol.\,51v      & \csvfn{book05\_ch08\_moon\_full\_anomaly.csv} \\
+V.12–16& 三尺视差仪与日地月距离体积     & I.1 H403–427 & I, 295–314 & I, 327–347 & 122–128 & fol.\,53r–56r  & （仪器与距离） \\
+V.18   & 《日月视差总表》（9 栏 45 行） & I.1 H442–443 & I, 323     & I, 358–359 & 131     & fol.\,58r      & \csvfn{book05\_ch18\_parallax.csv} \\
+VI.3   & 《25 年周期平朔望总表》（4 表） & I.1 H468–473 & I, 342–344 & I, 378–383 & 138–140 & fol.\,61r–62v  & \csvfn{book06\_ch03\_syzygy\_*.csv}（4 表） \\
+VI.8   & 《日月食、改正与面积总表》（6 表） & I.1 H519–522 & I, 389–391 & I, 422–425 & 153–155 & fol.\,68r–69r  & \csvfn{book06\_ch08\_*.csv}（6 表） \\
+VI.12  & 《食相倾斜角表》与同心八圆图   & I.1 H544     & I, 410     & I, 450–451 & 162–163 & fol.\,72r–72v  & \csvfn{book06\_ch12\_prosneusis.csv} \\
+VII.5  & 全天星表（上）：27 星座 528 条 & I.2 H38–105  & II, 32–48  & II, 32–57  & 173–186 & fol.\,77r–84v  & \csvfn{book07\_ch05\_catalog.csv} \\
+VIII.1 & 全天星表（下）：21 星座 500 条 & I.2 H106–169 & II, 49–63  & II, 58–83  & 187–199 & fol.\,85r–89r  & \csvfn{book08\_ch01\_catalog.csv} \\
+VIII.2–3& 银河实测志与实体天球仪制作     & I.2 H170–185 & II, 64–76  & II, 84–96  & 200–204 & fol.\,89r–91r  & （银河与球仪） \\
+IX.4   & 《五大行星平运动总表》（5 星） & I.2 H220–249 & II, 103–118& II, 127–158& 213–223 & fol.\,95r–102v & \csvfn{book09\_ch04\_*\_mean.csv}（5 表） \\
+XI.11  & 《五大行星经度总改正表》（5 星）& I.2 H436–445 & II, 260–265& II, 300–309& 274–278 & fol.\,128r–130v& \csvfn{book11\_ch11\_*\_anomaly.csv}（5 表） \\
+XII.1  & 阿波罗尼奥斯留逆行临界定理     & I.2 H450–465 & II, 267–277& II, 312–321& 280–284 & fol.\,131r–133r& （几何证明） \\
+XII.8  & 《五大行星留逆表》（31 行 12 栏）& I.2 H506–507 & II, 312–313& II, 354–355& 294–295 & fol.\,139r     & \csvfn{book12\_ch08\_stations.csv} \\
+XII.10 & 《金星与水星最大距角表》       & I.2 H522     & II, 324    & II, 366    & 299     & fol.\,140v     & \csvfn{book12\_ch10\_max\_elongations.csv} \\
+XIII.5 & 《五大行星黄纬总表》（5 星）   & I.2 H582–586 & II, 375–379& II, 414–418& 315–319 & fol.\,149r–149v& \csvfn{book13\_ch05\_latitude\_*.csv}（5 表） \\
+XIII.10& 《五大行星伏见距日总表》（2 表）& I.2 H606–607 & II, 394    & II, 431    & 326     & fol.\,152r     & \csvfn{book13\_ch10\_phases\_*.csv}（2 表） \\
+\end{longtable}
+\end{center}

@@ -1,0 +1,51 @@
+% 卷二第 12 章图 8（罗得岛巨蟹座初度中天前 1 小时之高弧交角求法，海伯格 H170）
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\R{1.52}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (Z) at (114:\R);
+  \coordinate (A) at (78:\R);
+  \coordinate (B) at (172:\R);
+  \coordinate (D) at (-2:\R);
+  \coordinate (G) at (-90:\R);
+  \coordinate (N) at (-64:\R);
+
+  % 地平圈 Β-Ε-Θ-Μ-Δ
+  \path[name path=hor] (B) .. controls (-0.50, -0.10) and (0.50, -0.14) .. (D);
+  % 高弧圈 Α-Η-Ε-Κ-Γ
+  \path[name path=alt] (A) .. controls (0.04, 0.46) and (-0.12, -0.46) .. (G);
+  % 黄道 Ζ-Η-Θ-Λ-Ν
+  \path[name path=ec] (Z) .. controls (0.08, 0.92) and (0.44, -0.18) .. (N);
+
+  \path[name intersections={of=alt and ec, by=H}];
+  \path[name intersections={of=alt and hor, by=E}];
+  \path[name intersections={of=ec and hor, by=Th}];
+
+  % 以 Η 为极之大圆弧 Κ-Λ-Μ（从 alt 下方 Κ 经 ec 下方 Λ 至 hor 右侧 Μ）
+  \path[name path=kcut] (-0.8, -0.82) -- (0.8, -0.82);
+  \path[name intersections={of=alt and kcut, by=K}];
+  \path[name path=mcut] (1.06, -0.5) -- (1.06, 0.5);
+  \path[name intersections={of=hor and mcut, by=M}];
+
+  \path[name path=pol] (K) .. controls (0.44, -0.76) and (0.88, -0.48) .. (M);
+  \path[name intersections={of=ec and pol, by=L}];
+
+  \draw[mainline] (B) .. controls (-0.50, -0.10) and (0.50, -0.14) .. (D);
+  \draw[mainline] (A) .. controls (0.04, 0.46) and (-0.12, -0.46) .. (G);
+  \draw[mainline] (Z) .. controls (0.08, 0.92) and (0.44, -0.18) .. (N);
+  \draw[mainline] (K) .. controls (0.44, -0.76) and (0.88, -0.48) .. (M);
+
+  \foreach \p in {Z,A,B,D,G,N,H,E,Th,K,L,M}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above left=0.5pt] at (Z) {$\gZ$};
+  \node[lbl, above right=0.5pt] at (A) {$\gA$};
+  \node[lbl, left=1pt] at (B) {$\gB$};
+  \node[lbl, right=1pt] at (D) {$\gD$};
+  \node[lbl, below=1pt] at (G) {$\gG$};
+  \node[lbl, below right=0.5pt] at (N) {$\gN$};
+  \node[lbl, left=2.5pt] at (H) {$\gH$};
+  \node[lbl, below left=1.5pt] at (E) {$\gE$};
+  \node[lbl, above right=0.5pt] at (Th) {$\gTh$};
+  \node[lbl, left=2pt] at (K) {$\gK$};
+  \node[lbl, above left=0.5pt] at (L) {$\gL$};
+  \node[lbl, above=1.5pt] at (M) {$\gM$};
+\end{tikzpicture}

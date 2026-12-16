@@ -1,0 +1,65 @@
+% book/figures/book11/fig_b11_ch06_01.tex
+% Book XI Ch. 6 (H416): Determination of the size of Saturn's epicycle (AD 138 Dec 22)
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{2.05}
+  \def\e{0.48}
+  \def\repi{0.78}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % Epicycle center B after apogee A (left side, angle 164 deg = 74 deg ccw from A, schematic for 86°33')
+  \def\angZB{164}
+  \path[name path=deferent] (D) circle (\R);
+  \path[name path=rayZB]    (Z) -- ($(Z)+(\angZB:3.5)$);
+  \path[name intersections={of=deferent and rayZB, by={B}}];
+
+  % Epicycle around B: mean apogee H on ZB extended, true apogee Theta on EB extended
+  \path[name path=epi] (B) circle (\repi);
+  \path[name path=rayZBH]  (B) -- ($(Z)!1.65!(B)$);
+  \path[name intersections={of=epi and rayZBH,  by={H}}];
+  \path[name path=rayEBTh] (B) -- ($(E)!1.65!(B)$);
+  \path[name intersections={of=epi and rayEBTh, by={Th}}];
+
+  % Planet K before epicycle mean apogee H (clockwise 52 deg from H, matching 50°52' before H)
+  \coordinate (K) at ($(B)+(\angZB-52:\repi)$);
+
+  % Perpendiculars: DM perp BZ extended, EL (Lambda) perp BZ extended, BN perp EK
+  \coordinate (M) at ($(B)!(D)!(Z)$);
+  \coordinate (L) at ($(B)!(E)!(Z)$);
+  \coordinate (N) at ($(E)!(B)!(K)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle]  (B) circle (\repi);
+
+  % Main lines
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (H) -- (L);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (E) -- (Th);
+  \draw[mainline] (E) -- (K);
+  \draw[mainline] (B) -- (K);
+
+  % Perpendiculars
+  \draw[thinaux] (D) -- (M);
+  \draw[thinaux] (E) -- (L);
+  \draw[thinaux] (B) -- (N);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {A,Z,D,E,G,B,H,Th,K,M,L,N} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (A)  {$\gA$};
+  \node[lbl, below=1pt]        at (G)  {$\gG$};
+  \node[lbl, above left=1pt]   at (Z)  {$\gZ$};
+  \node[lbl, below left=1pt]   at (D)  {$\gD$};
+  \node[lbl, below left=1pt]   at (E)  {$\gE$};
+  \node[lbl, below=2pt]        at (B)  {$\gB$};
+  \node[lbl, left=2pt]         at (H)  {$\gH$};
+  \node[lbl, above left=0pt]   at (Th) {$\gTh$};
+  \node[lbl, above=1pt]        at (K)  {$\gK$};
+  \node[lbl, above=2pt]        at (M)  {$\gM$};
+  \node[lbl, above right=0pt]  at (L)  {$\gL$};
+  \node[lbl, above right=0pt]  at (N)  {$\gN$};
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+% book/figures/book05/fig_b05_ch02_02.tex
+% Book V Ch. 2 (H360): Equal epicycles at apogee A (syzygies) and perigee H (quadratures)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric circle centered at K, radius R = 2.05; Earth E below K by e = 0.48
+  \def\R{2.05}
+  \def\e{0.48}
+  \def\r{0.58}
+
+  \coordinate (K) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (H) at (0,-\R);
+  \coordinate (M) at (0,\R+\r);
+  \coordinate (N) at (0,\R-\r);
+  \coordinate (O) at (0,-\R+\r);
+  \coordinate (X) at (0,-\R-\r);
+
+  % Eccentric and two equal epicycles
+  \draw[eccentric] (K) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[epicycle] (H) circle (\r);
+
+  % Vertical diameter through all centers
+  \draw[mainline] (M) -- (X);
+
+  % Points & Labels matching Heiberg H360
+  \foreach \p in {A,K,E,H,M,N,O,X} \node[pt] at (\p) {};
+  \node[lbl, above] at (M) {$\gM$};
+  \node[lbl, above right=0pt] at (A) {$\gA$};
+  \node[lbl, below right=0pt] at (N) {$\gN$};
+  \node[lbl, right=2pt] at (K) {$\gK$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, above left=0pt] at (O) {$\gO$};
+  \node[lbl, below left=0pt] at (H) {$\gH$};
+  \node[lbl, below] at (X) {$\gX$};
+\end{tikzpicture}

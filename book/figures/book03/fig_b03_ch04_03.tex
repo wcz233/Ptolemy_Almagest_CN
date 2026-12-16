@@ -1,0 +1,29 @@
+% Book III.4 Fig 3 — Heiberg I.1 H239: 本轮模型验证太阳最大异常差 2°23'
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.5}
+  \def\r{0.56}
+  \pgfmathsetmacro{\ang}{asin(\r/\R)}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (E) at (0,{\R+\r});
+  \coordinate (H) at (0,{\R-\r});
+  \coordinate (Z) at ($(A)+({-\ang}:\r)$);
+  \coordinate (B) at ({90-\ang}:\R);
+  \coordinate (Bext) at ({90-\ang}:{\R*1.25});
+
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (D) -- (Bext);
+  \draw[mainline] (A) -- (Z);
+
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, above left=1pt] at (A) {$\gA$};
+  \node[lbl, right] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, left] at (D) {$\gD$};
+  \node[lbl, above] at (E) {$\gE$};
+  \node[lbl, below right=1pt] at (Z) {$\gZ$};
+  \node[lbl, below right=1pt] at (H) {$\gH$};
+\end{tikzpicture}

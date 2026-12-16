@@ -1,0 +1,38 @@
+% 卷二第 12 章图 7（罗得岛巨蟹座初度中天前 1 小时之天顶距求法，海伯格 H169）
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\R{1.48}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (Z) at (114:\R);
+  \coordinate (A) at (78:\R);
+  \coordinate (B) at (172:\R);
+  \coordinate (D) at (-2:\R);
+  \coordinate (G) at (-86:\R);
+  \coordinate (K) at (-46:\R);
+
+  % 地平圈 Β-Ε-Θ-Δ
+  \path[name path=hor] (B) .. controls (-0.50, -0.10) and (0.50, -0.14) .. (D);
+  % 高弧圈 Α-Η-Ε-Γ
+  \path[name path=alt] (A) .. controls (0.04, 0.44) and (-0.08, -0.48) .. (G);
+  % 黄道 Ζ-Η-Θ-Κ
+  \path[name path=ec] (Z) .. controls (0.06, 0.92) and (0.56, -0.12) .. (K);
+
+  \path[name intersections={of=alt and ec, by=H}];
+  \path[name intersections={of=alt and hor, by=E}];
+  \path[name intersections={of=ec and hor, by=Th}];
+
+  \draw[mainline] (B) .. controls (-0.50, -0.10) and (0.50, -0.14) .. (D);
+  \draw[mainline] (A) .. controls (0.04, 0.44) and (-0.08, -0.48) .. (G);
+  \draw[mainline] (Z) .. controls (0.06, 0.92) and (0.56, -0.12) .. (K);
+
+  \foreach \p in {Z,A,B,D,G,K,H,E,Th}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above left=0.5pt] at (Z) {$\gZ$};
+  \node[lbl, above right=0.5pt] at (A) {$\gA$};
+  \node[lbl, left=1pt] at (B) {$\gB$};
+  \node[lbl, right=1pt] at (D) {$\gD$};
+  \node[lbl, below=1pt] at (G) {$\gG$};
+  \node[lbl, below right=0.5pt] at (K) {$\gK$};
+  \node[lbl, left=2.5pt] at (H) {$\gH$};
+  \node[lbl, below left=1.5pt] at (E) {$\gE$};
+  \node[lbl, below right=0.5pt] at (Th) {$\gTh$};
+\end{tikzpicture}

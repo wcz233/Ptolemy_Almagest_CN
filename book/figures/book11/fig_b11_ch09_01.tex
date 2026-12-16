@@ -1,0 +1,60 @@
+% book/figures/book11/fig_b11_ch09_01.tex
+% Book XI Ch. 9 (H426–H427): Geometric determination of true longitude from periodic motions
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\R{2.05}
+  \def\e{0.50}
+  \def\repi{0.92}
+
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (P) at (0,-\R);
+
+  % Epicycle center B on left arc of deferent so ZB is horizontal (matching Heiberg H426)
+  \pgfmathsetmacro{\Bx}{-sqrt(\R*\R - \e*\e)}
+  \coordinate (B) at (\Bx, \e);
+
+  % Epicycle around B
+  \path[name path=epi] (B) circle (\repi);
+  % Mean apogee Theta on ZB extended (180 deg from B)
+  \coordinate (Th) at ($(B)+(-\repi, 0)$);
+  % True apogee H on EB extended
+  \path[overlay, name path=rayEBH] (B) -- ($(E)!1.8!(B)$);
+  \path[name intersections={of=epi and rayEBH, by={H}}];
+
+  % Planet K on epicycle (ccw past Theta by 38 deg so angle HBK is acute and L lies between B and H)
+  \coordinate (K) at ($(B)+(218:\repi)$);
+
+  % Perpendicular KL from planet K onto line EB (extended to H)
+  \coordinate (L) at ($(E)!(K)!(H)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle]  (B) circle (\repi);
+
+  % Main lines
+  \draw[mainline] (A) -- (P);
+  \draw[mainline] (Z) -- (Th);
+  \draw[mainline] (E) -- (H);
+  \draw[mainline] (E) -- (K);
+  \draw[mainline] (B) -- (K);
+
+  % Perpendicular KL and right-angle mark at L
+  \draw[thinaux] (K) -- (L);
+  \coordinate (uLB) at ($(L)!0.13cm!(B)$);
+  \coordinate (uLK) at ($(L)!0.13cm!(K)$);
+  \draw[thinaux] (uLB) -- ($(uLB)+(uLK)-(L)$) -- (uLK);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {A,Z,D,E,B,H,Th,K,L} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (A)  {$\gA$};
+  \node[lbl, right=2pt]        at (Z)  {$\gZ$};
+  \node[lbl, right=2pt]        at (D)  {$\gD$};
+  \node[lbl, right=2pt]        at (E)  {$\gE$};
+  \node[lbl, below=2pt]        at (B)  {$\gB$};
+  \node[lbl, above left=0.5pt] at (H)  {$\gH$};
+  \node[lbl, left=2pt]         at (Th) {$\gTh$};
+  \node[lbl, below left=0.5pt] at (K)  {$\gK$};
+  \node[lbl, above right=0.5pt] at (L) {$\gL$};
+\end{tikzpicture}

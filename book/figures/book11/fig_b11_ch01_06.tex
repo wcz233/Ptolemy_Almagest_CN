@@ -1,0 +1,41 @@
+% book/figures/book11/fig_b11_ch01_06.tex
+% Book XI Ch. 1 (H376): Verification of 1st opposition on deferent alone
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.05}
+  \def\e{0.52}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+
+  % Point A on deferent (ray from Z at 140 deg, matching Heiberg H376)
+  \def\angRay{140}
+  \path[name path=deferent] (D) circle (\R);
+  \path[overlay, name path=rayZA] (Z) -- ($(Z)+(\angRay:3.0)$);
+  \path[name intersections={of=deferent and rayZA, by={A}}];
+
+  % Perpendiculars from D and E onto AZ extended
+  \coordinate (H)  at ($(A)!(D)!(Z)$);
+  \coordinate (Th) at ($(A)!(E)!(Z)$);
+
+  % Circle & lines
+  \draw[eccentric] (D) circle (\R);
+  \draw[mainline]  (L) -- (M);
+  \draw[mainline]  (A) -- (Th);
+  \draw[mainline]  (D) -- (A);
+  \draw[mainline]  (E) -- (A);
+  \draw[thinaux]   (D) -- (H);
+  \draw[thinaux]   (E) -- (Th);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,Z,D,E,M,A,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (L)  {$\gL$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, above=2pt, right=0pt] at (Z)  {$\gZ$};
+  \node[lbl, left=2pt]         at (D)  {$\gD$};
+  \node[lbl, below right=0pt]  at (E)  {$\gE$};
+  \node[lbl, above left=1pt]   at (A)  {$\gA$};
+  \node[lbl, above right=1pt]  at (H)  {$\gH$};
+  \node[lbl, right=2pt]        at (Th) {$\gTh$};
+\end{tikzpicture}

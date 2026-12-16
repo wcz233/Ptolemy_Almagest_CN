@@ -1,0 +1,75 @@
+% book/figures/book05/fig_b05_ch05_02.tex
+% Book V Ch. 5 (H376): Prosneusis proof — Case 2 (Hipparchus, 127 BC Jul 7)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric circle ABG centered at D(0,0), radius R = 2.35
+  % Earth E at (0, -e) with e = 0.62; Prosneusis point N at (0, -2e) = (0, -1.24)
+  % Point B on LEFT side, angle from E slightly below horizontal (198°), so angle AEB = 108° (obtuse, matching Heiberg H376)
+  \def\R{2.35}
+  \def\e{0.62}
+  \def\r{0.78}
+  \def\phiB{198}
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (N) at (0,-2*\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % Compute B on eccentric circle along ray from E at angle phiB
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(E) + (\phiB:\tB)$);
+
+  % True apogee Z along E->B extended, true perigee Th opposite
+  \coordinate (Z) at ($(B) + (\phiB:\r)$);
+  \coordinate (Th) at ($(B) + (\phiB-180:\r)$);
+
+  % K = foot of perpendicular from D onto line BE extended past E
+  \coordinate (K) at ($(B)!(D)!(E)$);
+
+  % Line N-B extended to mean apogee M on epicycle
+  \pgfmathsetmacro{\angNB}{atan2((-\e + \tB*sin(\phiB)) - (-2*\e), \tB*cos(\phiB) - 0)}
+  \coordinate (M) at ($(B) + (\angNB:\r)$);
+
+  % Xi = foot of perpendicular from E onto line MN
+  \coordinate (Xi) at ($(M)!(E)!(N)$);
+
+  % Moon H below Z on epicycle (angle phiB + 32° = 230°)
+  \pgfmathsetmacro{\angH}{\phiB + 34}
+  \coordinate (H) at ($(B) + (\angH:\r)$);
+
+  % L = foot of perpendicular from B onto EH
+  \coordinate (L) at ($(E)!(B)!(H)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\r);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (Z) -- (K);
+  \draw[mainline] (M) -- (N);
+  \draw[mainline] (E) -- (H);
+  \draw[mainline] (B) -- (H);
+
+  % Perpendiculars
+  \draw[thinaux] (D) -- (K);
+  \draw[thinaux] (E) -- (Xi);
+  \draw[thinaux] (B) -- (L);
+
+  % Points & Labels matching Heiberg H376
+  \foreach \p in {A,D,E,N,G,B,Z,Th,K,M,Xi,H,L} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above right=0pt] at (D) {$\gD$};
+  \node[lbl, above left=0pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (N) {$\gN$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above=2pt] at (B) {$\gB$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, above=2pt] at (Th) {$\gTh$};
+  \node[lbl, right=2pt] at (K) {$\gK$};
+  \node[lbl, above left=1pt] at (M) {$\gM$};
+  \node[lbl, below left=-1pt] at (Xi) {$\gX$};
+  \node[lbl, below left=0pt] at (H) {$\gH$};
+  \node[lbl, below=2pt] at (L) {$\gL$};
+\end{tikzpicture}

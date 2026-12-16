@@ -1,0 +1,37 @@
+% book/figures/book13/fig_b13_ch04_10.tex
+% Book XIII Ch. 4 (H566, MS A1 fig. ιαʹ): Mars uninclined epicycle comparison at 45° from perigee
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.60}
+  \def\yA{-2.90}
+
+  \coordinate (G)  at (0,0);
+  \coordinate (D)  at (0,\R);
+  \coordinate (E)  at (0,-\R);
+  \coordinate (Z)  at (-\R,0);
+  \coordinate (H)  at (\R,0);
+  \coordinate (A)  at (0,\yA);
+  \coordinate (Th) at (-45:\R);
+  \coordinate (K)  at (0, {-\R*sin(45)});
+
+  % Circle & lines
+  \draw[epicycle] (G) circle (\R);
+  \draw[mainline] (D) -- (A);
+  \draw[thinaux]  (Z) -- (H);
+  \draw[mainline] (G) -- (Th);
+  \draw[mainline] (K) -- (Th);
+  \draw[mainline] (A) -- (Th);
+
+  % Right-angle mark at K
+  \draw[thinaux] ($(K)+(0.14,0)$) -- ($(K)+(0.14,0.14)$) -- ($(K)+(0,0.14)$);
+
+  % Points & labels matching Heiberg H566
+  \foreach \p in {A,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above] at (D) {$\gD$};
+  \node[lbl, above right=0pt] at (G) {$\gG$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, left=2pt] at (K) {$\gK$};
+  \node[lbl, below right=1pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+  \node[lbl, below] at (A) {$\gA$};
+\end{tikzpicture}

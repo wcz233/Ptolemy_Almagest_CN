@@ -1,0 +1,64 @@
+% book/figures/book10/fig_b10_ch06_01.tex
+% Book X Ch. 6 (H318): Outer planet mean conjunction (H) and mean opposition (K vs M)
+\begin{tikzpicture}[geom, scale=0.98]
+  % Eccentric circle ABG centered at D(0,0), vertical diameter AG, equant Z above D, zodiac center E below D
+  \def\R{2.05}
+  \def\e{0.72}
+  \def\rEp{0.85}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, -\R);
+  \coordinate (Z) at (0, \e);
+  \coordinate (E) at (0, -\e);
+
+  % Epicycle center B on upper-left arc of eccentric circle at y = e (so ZB is horizontal)
+  \pgfmathsetmacro{\xB}{-sqrt(\R*\R - \e*\e)}
+  \coordinate (B) at (\xB, \e);
+
+  % Epicycle intersections L (right, mean perigee) and Theta (left, mean apogee) on horizontal ZLBTheta
+  \coordinate (L) at ({\xB + \rEp}, \e);
+  \coordinate (Th) at ({\xB - \rEp}, \e);
+
+  % Line HBKEM through B and E
+  \pgfmathsetmacro{\vx}{\xB - 0}
+  \pgfmathsetmacro{\vy}{\e - (-\e)}
+  \pgfmathsetmacro{\vLen}{sqrt(\vx*\vx + \vy*\vy)}
+  \pgfmathsetmacro{\ux}{\vx / \vLen}
+  \pgfmathsetmacro{\uy}{\vy / \vLen}
+
+  % H (true apogee / conjunction) and K (true perigee / opposition) on epicycle
+  \coordinate (H) at ({\xB + \rEp * \ux}, {\e + \rEp * \uy});
+  \coordinate (K) at ({\xB - \rEp * \ux}, {\e - \rEp * \uy});
+
+  % M = second intersection of line EB extended past E with eccentric circle (D, R)
+  % Point E - s*u on circle: |E - s*u|^2 = R^2 -> s^2 - 2 s (E.u) + (e^2 - R^2) = 0
+  \pgfmathsetmacro{\eu}{0*\ux + (-\e)*\uy}
+  \pgfmathsetmacro{\sM}{\eu + sqrt(\eu*\eu + \R*\R - \e*\e)}
+  \coordinate (M) at ({-\sM * \ux}, {-\e - \sM * \uy});
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\rEp);
+
+  % Lines matching Heiberg H318
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (Z) -- (Th);
+  \draw[mainline] (H) -- (M);
+
+  % Points
+  \foreach \p in {A,G,D,Z,E,B,L,Th,H,K,M} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H318
+  \node[lbl, above=2pt] at (A) {$\gA$};
+  \node[lbl, below=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, left=3pt, yshift=-2pt] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (B) {$\gB$};
+  \node[lbl, above right=1pt] at (L) {$\gL$};
+  \node[lbl, left=2pt] at (Th) {$\gTh$};
+  \node[lbl, above left=1pt] at (H) {$\gH$};
+  \node[lbl, below=2.5pt, xshift=-1pt] at (K) {$\gK$};
+  \node[lbl, below right=1pt] at (M) {$\gM$};
+\end{tikzpicture}

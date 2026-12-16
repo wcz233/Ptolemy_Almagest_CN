@@ -1,0 +1,22 @@
+% book/figures/book06/fig_b06_ch07_01.tex
+% Book VI Ch. 7 (Heiberg H504): Difference GD between syzygy and mid-eclipse due to orbital inclination
+\begin{tikzpicture}[geom, scale=1.05]
+  % AB = AG (isosceles at A, angle visually enlarged from 5° to ~28° matching Heiberg H504)
+  \def\L{3.5}
+  \def\ang{28}
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (-\L, 0);
+  \coordinate (B) at ({180-\ang}:\L);
+  \coordinate (D) at ($(A)!(B)!(G)$);
+
+  \draw[mainline] (A) -- (B) -- (G) -- cycle;
+  \draw[mainline] (B) -- (D);
+  % Right angle marker at D
+  \draw[thinaux] ($(D)+(0,0.16)$) -- ($(D)+(0.16,0.16)$) -- ($(D)+(0.16,0)$);
+
+  \foreach \p in {A,B,G,D} \node[pt] at (\p) {};
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, above=2pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (G) {$\gG$};
+  \node[lbl, below=2pt] at (D) {$\gD$};
+\end{tikzpicture}

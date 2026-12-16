@@ -1,0 +1,41 @@
+% book/figures/book10/fig_b10_ch07_10.tex
+% Book X Ch. 7 (H346): Mars epicycle KLM at Opposition 3
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{2.10}
+  \def\e{0.46}
+  \def\r{0.92}
+
+  \coordinate (D)  at (0, 0);
+  \coordinate (Th) at (0, \e);
+  \coordinate (N)  at (0, -\e);
+  \coordinate (E)  at (0, \R);
+  \coordinate (Z)  at (0, -\R);
+
+  \draw[circleline, name path=cDef] (D) circle (\R);
+  \draw[mainline] (E) -- (Z);
+
+  \path[name path=rayG] (Th) -- ($(Th)+(225.5:1.5*\R)$);
+  \path[name intersections={of=rayG and cDef, by=G}];
+
+  \draw[epicycle] (G) circle (\r);
+
+  % Exact points on epicycle of radius \r cm!
+  \coordinate (Lam) at ($(G)!\r cm!(Th)$);
+  \coordinate (M)   at ($(G)!-\r cm!(Th)$);
+  \coordinate (K)   at ($(G)!\r cm!(N)$);
+
+  \draw[mainline] (Th) -- (M);
+  \draw[mainline] (N)  -- (G);
+
+  \foreach \p in {E,Z,Th,N,G,Lam,M,K}
+    \node[pt] at (\p) {};
+
+  \node[lbl, above]             at (E)   {$\gE$};
+  \node[lbl, below]             at (Z)   {$\gZ$};
+  \node[lbl, right=2pt]         at (Th)  {$\gTh$};
+  \node[lbl, right=2pt]         at (N)   {$\gN$};
+  \node[lbl, below right=1pt]   at (G)   {$\gG$};
+  \node[lbl, above left=1pt]    at (Lam) {$\gL$};
+  \node[lbl, below left]        at (M)   {$\gM$};
+  \node[lbl, above right=0.5pt] at (K)   {$\gK$};
+\end{tikzpicture}

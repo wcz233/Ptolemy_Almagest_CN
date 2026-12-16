@@ -1,0 +1,67 @@
+% book/figures/book09/fig_b09_ch09_03.tex
+% Book IX Ch. 9 (H280): Verification of greatest elongation sum (47°46') at 120° from apogee
+\begin{tikzpicture}[geom, scale=0.95]
+  % Vertical apsidal line A-B-Gamma-Delta-E on the right (x=0)
+  % BG = GD = 0.90; triangle BGH is exact equilateral (angle ABH = 120°, GBH = 60°)
+  \def\eUnit{0.90}
+  \coordinate (A) at (0, 2.35);
+  \coordinate (B) at (0, 1.45);
+  \coordinate (G) at (0, 0.55);
+  \coordinate (D) at (0, -0.35);
+  \coordinate (E) at (0, -2.25);
+
+  % H to the right of BG forming exact equilateral triangle BGH
+  \pgfmathsetmacro{\Hx}{\eUnit * sin(60)}
+  \pgfmathsetmacro{\Hy}{0.55 + \eUnit * cos(60)}
+  \coordinate (H) at (\Hx, \Hy);
+
+  % Unit vector from H through G toward Z: direction (-cos 30, -sin 30) = 210 deg
+  % Projection of D=(0,-0.35) onto ray GZ: GD=(0,-0.90), tL = GD . u = 0.45
+  \coordinate (L) at ($(G) + (210:0.45)$);
+  \coordinate (Z) at ($(G) + (210:4.50)$);
+  \def\rEp{1.15}
+
+  % Exact tangents from D to epicycle(Z, rEp)
+  \pgfmathsetmacro{\Zx}{-4.50 * cos(30)}
+  \pgfmathsetmacro{\Zy}{0.55 - 4.50 * sin(30)}
+  \pgfmathsetmacro{\dx}{\Zx - 0}
+  \pgfmathsetmacro{\dy}{\Zy - (-0.35)}
+  \pgfmathsetmacro{\dDZ}{sqrt(\dx*\dx + \dy*\dy)}
+  \pgfmathsetmacro{\phiDZ}{atan2(\dy, \dx)}
+  \pgfmathsetmacro{\halfAng}{asin(\rEp / \dDZ)}
+  % Upper tangent Theta (smaller angle magnitude -> ccw from -v = phiDZ - 90 - halfAng)
+  \pgfmathsetmacro{\angTh}{\phiDZ - 90 - \halfAng}
+  \pgfmathsetmacro{\angK}{\phiDZ + 90 + \halfAng}
+
+  \coordinate (Th) at ($(Z) + (\angTh:\rEp)$);
+  \coordinate (K) at ($(Z) + (\angK:\rEp)$);
+
+  % Epicycle
+  \draw[epicycle] (Z) circle (\rEp);
+
+  % Main lines
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (H) -- (Z);
+  \draw[mainline] (D) -- (L);
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (D) -- (Th);
+  \draw[mainline] (D) -- (K);
+  \draw[thinaux] (Z) -- (Th);
+  \draw[thinaux] (Z) -- (K);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,H,L,Z,Th,K} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H280
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, right=2pt, yshift=-2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, above left=0pt] at (L) {$\gL$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, above=2pt] at (Th) {$\gTh$};
+  \node[lbl, below right=1pt] at (K) {$\gK$};
+\end{tikzpicture}

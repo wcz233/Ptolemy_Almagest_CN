@@ -1,0 +1,43 @@
+% book/figures/book05/fig_b05_ch02_01.tex
+% Book V Ch. 2 (H358): Double-anomaly rotating eccentric deferent mechanism
+\begin{tikzpicture}[geom, scale=1.0]
+  % Outer concentric circle ABGD centered at E (R_out = 2.25)
+  \def\Rout{2.25}
+  \def\Recc{1.80}
+  \def\eDist{0.45} % R_out - R_ecc = 0.45 so eccentric is internally tangent at D
+  \def\angD{56}    % angle of ray ED from +x axis (clockwise 34° from A at 90°)
+  \def\angB{128}   % angle of ray EB from +x axis (ccw 38° from A at 90°)
+
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (90:\Rout);
+  \coordinate (G) at (270:\Rout);
+  \coordinate (D) at (\angD:\Rout);
+  \coordinate (B) at (\angB:\Rout);
+  \coordinate (Z) at (\angD:\eDist);
+
+  % Compute H = intersection of ray EB (angle angB) with eccentric circle centered at Z radius Recc
+  % |r * uB - Z|^2 = Recc^2 -> r^2 - 2 r (uB . Z) + (eDist^2 - Recc^2) = 0
+  \pgfmathsetmacro{\cosdiff}{cos(\angB - \angD)}
+  \pgfmathsetmacro{\bterm}{\eDist * \cosdiff}
+  \pgfmathsetmacro{\rH}{\bterm + sqrt(\bterm*\bterm + \Recc*\Recc - \eDist*\eDist)}
+  \coordinate (H) at (\angB:\rH);
+
+  % Circles
+  \draw[circleline] (E) circle (\Rout);
+  \draw[eccentric] (Z) circle (\Recc);
+
+  % Lines
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (E) -- (D);
+  \draw[mainline] (E) -- (B);
+
+  % Points & Labels matching Heiberg H358
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above right] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, below right=-1pt] at (Z) {$\gZ$};
+  \node[lbl, left=3pt, below=1pt] at (H) {$\gH$};
+\end{tikzpicture}

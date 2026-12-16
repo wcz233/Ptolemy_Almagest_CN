@@ -1,0 +1,45 @@
+% book/figures/book11/fig_b11_ch05_09.tex
+% Book XI Ch. 5 (H413): Epicycle H-Theta-K around Gamma at Saturn's 3rd opposition
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.05}
+  \def\e{0.52}
+  \def\repi{0.85}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+
+  % Epicycle center Gamma after apogee L (left side, drawn near 172 deg matching H413 layout)
+  \coordinate (G) at (172:\R);
+
+  % Epicycle around Gamma
+  \path[name path=epi] (G) circle (\repi);
+  \path[name path=rayZGin]  (Z) -- (G);
+  \path[name path=rayZGout] (G) -- ($(Z)!1.65!(G)$);
+  \path[name intersections={of=epi and rayZGin,  by={K}}];
+  \path[name intersections={of=epi and rayZGout, by={H}}];
+
+  % Sightline from Earth E to Gamma intersects epicycle at Theta (true Saturn at opposition)
+  \path[name path=rayEG] (E) -- (G);
+  \path[name intersections={of=epi and rayEG, by={Th}}];
+
+  % Circles & lines
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle]  (G) circle (\repi);
+  \draw[mainline]  (L) -- (M);
+  \draw[mainline]  (Z) -- (H);
+  \draw[mainline]  (E) -- (G);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,Z,D,E,M,G,H,K,Th} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (L)  {$\gL$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, right=2pt]        at (Z)  {$\gZ$};
+  \node[lbl, right=2pt]        at (D)  {$\gD$};
+  \node[lbl, right=2pt]        at (E)  {$\gE$};
+  \node[lbl, above=2pt]        at (G)  {$\gG$};
+  \node[lbl, left=2pt]         at (H)  {$\gH$};
+  \node[lbl, above right=0pt]  at (K)  {$\gK$};
+  \node[lbl, below=2pt]        at (Th) {$\gTh$};
+\end{tikzpicture}

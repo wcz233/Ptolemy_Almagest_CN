@@ -1,0 +1,47 @@
+% book/figures/book13/fig_b13_ch08_01.tex
+% Book XIII Ch. 8 (Heiberg H598): Venus evening setting at Pisces 0°
+% Angle BED = 77° (154° in 2R=360° units); BD : BE : ED = 117 : 27 : 120.
+% BD = 5°, ED = 5°08', KH = 6°20' N, KE = 1°30', remaining KD = 3°38' (east of Sun).
+% Crucially, because KH = 6°20' is huge relative to BE, H lies FAR to the right of B on AB extended!
+\begin{tikzpicture}[geom, scale=1.02]
+  % Drawn at 72° (very close to exact 77°) so triangle EBD is legible while preserving H598's exact topology
+  \def\ang{72}
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (-1.15, 0);
+  \coordinate (B) at (1.02, 0);
+  \coordinate (Z) at (1.02, 1.55);
+  \coordinate (D) at (1.02, {-1.02*tan(\ang)}); % (1.02, -3.14), |ED|=3.30
+  \coordinate (G) at (-0.42, {0.42*tan(\ang)});
+
+  % K on ED at fraction 1.5/5.13 = 0.292 from E -> |EK| = 0.964
+  \pgfmathsetmacro{\lenEK}{0.964}
+  \coordinate (K) at ({\lenEK*cos(\ang)}, {-\lenEK*sin(\ang)});
+  % H on horizon extended right of B so HK perp ED: x_H = |EK|/cos(ang)
+  \pgfmathsetmacro{\xH}{\lenEK/cos(\ang)}
+  \coordinate (H) at (\xH, 0); % (3.12, 0) -- cleanly well past B (1.02, 0)!
+
+  % Right-angle markers at B and K
+  \draw[thinaux] ($(B)+(-0.15,0)$) -- ($(B)+(-0.15,-0.15)$) -- ($(B)+(0,-0.15)$);
+  \coordinate (K1) at ($(K)!0.15cm!(E)$);
+  \coordinate (K2) at ($(K)!0.15cm!(H)$);
+  \draw[thinaux] (K1) -- ($(K1)+(K2)-(K)$) -- (K2);
+
+  % Main lines matching Heiberg H598 (A-E-B-H, G-E-K-D, Z-B-D, K-H)
+  \draw[mainline]  (A) -- (H);
+  \draw[eccentric] (G) -- (D);
+  \draw[epicycle]  (Z) -- (D);
+  \draw[mainline, ptolamber] (K) -- (H);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,K} \node[pt] at (\p) {};
+
+  % Vertex labels matching Heiberg H598
+  \node[lbl, left]                at (A) {$\gA$};
+  \node[lbl, above right=1.5pt]   at (B) {$\gB$};
+  \node[lbl, above left]          at (G) {$\gG$};
+  \node[lbl, below right]         at (D) {$\gD$};
+  \node[lbl, above right=1.5pt]   at (E) {$\gE$};
+  \node[lbl, above]               at (Z) {$\gZ$};
+  \node[lbl, right]               at (H) {$\gH$};
+  \node[lbl, below left=1.5pt]    at (K) {$\gK$};
+\end{tikzpicture}

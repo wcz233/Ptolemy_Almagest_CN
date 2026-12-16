@@ -1,0 +1,43 @@
+% fig_b02_ch07_05.tex — 卷二第 7 章：跨所有地理纬度通用的升度差比例图（据海伯格 H126）
+\begin{tikzpicture}[geom, scale=0.98]
+  \def\R{1.75}
+  \coordinate (O) at (0,0);
+  % Exact orientation matching Heiberg H126:
+  % A ~ 125 deg, G ~ 318 deg (equator AEG)
+  % B ~ 172 deg, D ~ 3 deg (horizon BED)
+  % Z ~ 228 deg (south pole, lower-left)
+  \coordinate (A) at (125:\R);
+  \coordinate (G) at (318:\R);
+  \coordinate (B) at (172:\R);
+  \coordinate (D) at (3:\R);
+  \coordinate (Z) at (228:\R);
+
+  % Interior intersections matching Heiberg H126:
+  \coordinate (E)  at (0.04, -0.02);
+  \coordinate (H)  at (-0.82, 0.04);
+  \coordinate (K)  at (-0.42, -0.01);
+  \coordinate (Th) at (-0.54, 0.68);
+  \coordinate (L)  at (-0.24, 0.34);
+
+  \draw[circleline] (O) circle (\R);
+  % Horizon B - H - K - E - D
+  \draw[mainline]  (B) to[bend right=4] (H) to[bend right=2] (K) to[bend right=2] (E) to[bend right=4] (D);
+  % Equator A - Th - L - E - G
+  \draw[eccentric] (A) -- (Th) -- (L) -- (E) -- (G);
+  % Quadrants Z-H-Th and Z-K-L
+  \draw[epicycle]  (Z) to[bend left=5] (H) to[bend left=4] (Th);
+  \draw[epicycle]  (Z) to[bend left=4] (K) to[bend left=3] (L);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+  \node[lbl, above left]        at (A)  {$\gA$};
+  \node[lbl, left]              at (B)  {$\gB$};
+  \node[lbl, below left]        at (Z)  {$\gZ$};
+  \node[lbl, right]             at (D)  {$\gD$};
+  \node[lbl, below right]       at (G)  {$\gG$};
+  \node[lbl, above right=0pt]   at (Th) {$\gTh$};
+  \node[lbl, above right=0pt]   at (L)  {$\gL$};
+  \node[lbl, above right=1pt]   at (E)  {$\gE$};
+  \node[lbl, above left=0pt]    at (H)  {$\gH$};
+  \node[lbl, below=2pt]         at (K)  {$\gK$};
+\end{tikzpicture}

@@ -1,0 +1,52 @@
+% fig_b02_ch07_01.tex — 卷二第 7 章引理 1：距同一二分点等距黄道弧升度相等（据海伯格 H118）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.75}
+  \coordinate (O) at (0,0);
+  % Exact orientation matching Heiberg H118:
+  % L = top pole (~82 deg), M = bottom pole (~262 deg)
+  % G = left equator (~185 deg), A = right equator (~348 deg)
+  % D = lower-left horizon (~215 deg), B = upper-right horizon (~20 deg)
+  \coordinate (L) at (82:\R);
+  \coordinate (M) at (266:\R);
+  \coordinate (G) at (185:\R);
+  \coordinate (A) at (348:\R);
+  \coordinate (D) at (215:\R);
+  \coordinate (B) at (20:\R);
+
+  % Shared interior intersections matching Heiberg H118:
+  \coordinate (E)  at (-0.02, -0.02);
+  \coordinate (Th) at (-0.98, 0.02);
+  \coordinate (Z)  at (0.85, -0.18);
+  \coordinate (K)  at (0.82, 0.34);
+  \coordinate (H)  at (-0.84, -0.44);
+
+  \draw[circleline] (O) circle (\R);
+  % Horizon D - H - E - K - B
+  \draw[mainline]  (D) to[bend left=4] (H) to[bend left=3] (E) to[bend left=3] (K) to[bend left=4] (B);
+  % Equator G - Th - E - Z - A
+  \draw[eccentric] (G) to[bend left=3] (Th) to[bend left=2] (E) to[bend left=2] (Z) to[bend left=3] (A);
+  % Polar meridian L - E - M
+  \draw[epicycle]  (L) to[bend right=5] (E) to[bend right=5] (M);
+  % Polar arcs L-Th, L-K, M-H, M-Z
+  \draw[thinaux]   (L) to[bend right=10] (Th);
+  \draw[thinaux]   (L) to[bend right=12] (K);
+  \draw[thinaux]   (M) to[bend right=8]  (H);
+  \draw[thinaux]   (M) to[bend left=10]  (Z);
+  % Ecliptic arcs Th-K and Z-H
+  \draw[mainline]  (Th) to[bend left=12] (K);
+  \draw[mainline]  (H)  to[bend right=12] (Z);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+
+  \node[lbl, above]         at (L)  {$\gL$};
+  \node[lbl, below]         at (M)  {$\gM$};
+  \node[lbl, left]          at (G)  {$\gG$};
+  \node[lbl, below left]    at (D)  {$\gD$};
+  \node[lbl, right]         at (B)  {$\gB$};
+  \node[lbl, right]         at (A)  {$\gA$};
+  \node[lbl, above left=0pt] at (E) {$\gE$};
+  \node[lbl, above=2pt]     at (Th) {$\gTh$};
+  \node[lbl, above=2pt]     at (K)  {$\gK$};
+  \node[lbl, above left=0pt] at (H) {$\gH$};
+  \node[lbl, below=2pt]     at (Z)  {$\gZ$};
+\end{tikzpicture}

@@ -1,0 +1,193 @@
+% =============================================================================
+% public_chapters/book02/b02_ch10_11.tex
+% 卷二第十章：论黄道与子午圈所成的交角（H145–H153，5 幅几何原图）
+% 卷二第十一章：论黄道与地平圈所成的交角（H154–H159，4 幅几何原图）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 145–159 (H145–H159)
+% 文风标准：现代雅洁书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\section{论黄道与子午圈所成的交角}
+\almagestmark{II.10.MeridAngles}{H145}
+
+就本卷当前的理论体系而言，剩下需要论述的是\textbf{交角问题}——也就是说，天球上各主要大圆与黄道（\grk{ὁ διὰ μέσων τῶν ζῳδίων κύκλος}）相交所成的球面角。在展开推导之前，必须先明确球面角的定义：所谓由两个大圆所围成的角为\textbf{直角}，是指以两圆的公共交点为极点、以任意半径画圆时，围成该角的两段圆弧在所画的圆上截取的弧长恰好等于该圆周的四分之一；\hpage{H146}一般而言，以此方式截取的圆弧与整个所画圆周之比，就等于两平面倾角所围成的球面角与四个直角之比。因此，既然我们设定圆周共有 $360$ 份（度），那么所截圆弧测得多少度，对着它的球面角也就等于多少度（按 1 个直角为 $90^\circ$ 计）。
+
+在与斜圈（黄道）相交所成的各类球面角中，对当前天文学理论最为实用的是以下三类：
+\begin{enumerate}
+  \item 黄道与\textbf{子午圈}相交所成的角；
+  \item 黄道在各个位置上与\textbf{地平圈}相交所成的角；
+  \item 黄道与\textbf{过地平圈两极的大圆}（即地平经圈 / 高弧圈）相交所成的角；而在推求第三类角的同时，还将一并求出该高弧圈上夹在公共交点与地平圈极点（即天顶，\grk{τὸ κατὰ κορυφὴν σημεῖον}）之间的弧段（天顶距）。
+\end{enumerate}
+将上述各项逐一证明，不仅对于球面天文学本身的理论完备性占有极重要的地位，而且对于后续探讨\textbf{月球视差}（\grk{παραλλάξεις τῆς σελήνης}）问题更是作用极大——如果不预先掌握这些交角与弧段，关于视差的一切精密推算都根本无从推进。
+
+\hpage{H147}由于两个大圆——即黄道与同它相交的任一大圆——在交点处会围成四个球面角，而下文我们每次只打算讨论其中\textbf{位置相同的一个角}，因此必须事先作出统一约定：在位于两圆公共交点\textbf{顺行方向}（即沿黄道宫次序递增方向）一侧的黄道弧所邻接的两个角中，\textbf{一律取偏北的那个角}（\grk{τὴν ἀπʼ ἄρκτων}）；下文所揭示的一切性质与所证得的一切角度数值，都指按此约定所确定的交角。\transnote{即顺黄道增经方向从交点出发，位于该顺行黄道弧北侧（与指向北方的子午圈、地平圈或高弧圈所夹）的球面角。例如在秋分点，黄道顺行方向偏向东南，与正北向子午圈所成夹角为钝角 $113^\circ 51'$；在春分点，黄道顺行方向偏向东北，与正北向子午圈所成夹角为锐角 $66^\circ 09'$。}
+
+由于黄道与子午圈所成的交角证明最为简明，我们先从此项入手。
+
+\begin{ptolprop}{引理 1：距同一分点等距的黄道点与子午圈交角相等}
+\almagestid{II.10.Lemma1}
+首先证明：黄道上距同一个二分点距离相等的两个点，与子午圈所成的交角（按上述约定）彼此相等。
+
+\ptolfig{figures/book02/fig_b02_ch10_01.tex}{卷 II.10 引理 1 构图（海伯格本 \textsf{H147}）}{fig:b02_ch10_01}
+
+如图~\ref{fig:b02_ch10_01} 所示，设 $\gA\gB\gG$ 为赤道弧，$\gD\gB\gE$ 为黄道弧，$\gZ$ 为赤道极点（北天极）。在二分点 $\gB$ 的两侧截取两段相等的黄道弧 $\gB\gH$ 与 $\gB\gTh$，并过赤道极点 $\gZ$ 及点 $\gH$、$\gTh$ 分别作子午圈弧\hpage{H148} $\gZ\gK\gH$ 与 $\gZ\gTh\gL$。我要证明：$\angle \gK\gH\gB = \angle \gZ\gTh\gE$。
+
+这一点立即可见：球面三角形 $\gB\gH\gK$ 与球面三角形 $\gB\gTh\gL$ 的三个角彼此对应相等，因为它们的三条边两两对应相等——$\gH\gB = \gB\gTh$，赤纬弧 $\gH\gK = \gTh\gL$（卷 I.15），正球升度弧 $\gB\gK = \gB\gL$（卷 I.16、卷 II.7），这些在前文均已证明。因此，$\angle \gK\gH\gB = \angle \gB\gTh\gL$，而 $\angle \gB\gTh\gL$ 与 $\angle \gZ\gTh\gE$ 是对顶角，因此 $\angle \gK\gH\gB = \angle \gZ\gTh\gE$。证毕。
+\end{ptolprop}
+
+\begin{ptolprop}{引理 2：距同一至点等距的黄道点与子午圈交角互补}
+\almagestid{II.10.Lemma2}
+其次证明：黄道上距同一个二至点距离相等的两个点，与子午圈所成的两个交角之和等于两个直角（$180^\circ$）。
+
+\ptolfig{figures/book02/fig_b02_ch10_02.tex}{卷 II.10 引理 2 构图（海伯格本 \textsf{H148}）}{fig:b02_ch10_02}
+
+如图~\ref{fig:b02_ch10_02} 所示，设 $\gA\gB\gG$ 为黄道弧，$\gB$ 为所论二至点；在 $\gB$ 的两侧截取相等的黄道弧 $\gB\gD$ 与 $\gB\gE$，并过点 $\gD$、$\gE$ 及赤道极点 $\gZ$ 作子午圈弧 $\gZ\gD$ 与 $\gZ\gE$。\hpage{H149}我要证明：$\angle \gZ\gD\gB + \angle \gZ\gE\gG = 2$ 直角（$180^\circ$）。
+
+这一点同样一目了然。因为点 $\gD$ 与点 $\gE$ 距同一至点 $\gB$ 等距，所以两段极距弧 $\gD\gZ = \gZ\gE$，从而在等腰球面三角形 $\gZ\gD\gE$ 中，$\angle \gZ\gD\gB = \angle \gZ\gE\gB$。但 $\angle \gZ\gE\gB$ 与 $\angle \gZ\gE\gG$ 互为邻补角，其和等于两个直角；因此 $\angle \gZ\gD\gB + \angle \gZ\gE\gG = 2$ 直角。证毕。
+\end{ptolprop}
+
+\subsection*{一、二至点与二分点处的子午圈交角}
+
+确立以上两条引理之后，我们先求\textbf{二至点}处的交角。如图~\ref{fig:b02_ch10_03} 所示，设 $\gA\gB\gG\gD$ 为子午圈，$\gA\gE\gG$ 为黄道半圆，并假定 $\gA$ 为冬至点；以 $\gA$ 为极点、以圆内接正方形的边长（即 $90^\circ$ 球面弧）为半径，作大圆半圆 $\gB\gE\gD$。既然子午圈 $\gA\gB\gG\gD$ 同时经过黄道 $\gA\gE\gG$ 的两极以及大圆 $\gB\gE\gD$ 的两极\transnote{冬至点 $\gA$ 所在的子午圈即二至经圈，它同时经过赤道两极与黄道两极；又因 $\gA$ 是大圆 $\gB\gE\gD$ 的极点，过 $\gA$ 的子午圈也必过 $\gB\gE\gD$ 的两极（提奥多西奥斯《球面几何》卷 I 命题 9）。}，弧 $\gE\gD$ 必为一个象限（$90^\circ$）。因此 $\angle \gD\gA\gE$ 为\textbf{直角}（$90^\circ$）。根据引理 1，\textbf{夏至点}处所成的交角同样为\textbf{直角}（$90^\circ$）。证毕。
+
+\ptolfigpair
+  {figures/book02/fig_b02_ch10_03.tex}{二至点与子午圈交角（\textsf{H149}）}{fig:b02_ch10_03}
+  {figures/book02/fig_b02_ch10_04.tex}{二分点与子午圈交角（\textsf{H150}）}{fig:b02_ch10_04}
+
+\hpage{H150}再求\textbf{二分点}处的交角。如图~\ref{fig:b02_ch10_04} 所示，设 $\gA\gB\gG\gD$ 为子午圈，$\gA\gE\gG$ 为赤道半圆，作黄道半圆 $\gA\gZ\gG$ 使交点 $\gA$ 为\textbf{秋分点}；再以 $\gA$ 为极点、以圆内接正方形的边长为半径，作大圆半圆 $\gB\gZ\gE\gD$。出于同样的理由，由于子午圈 $\gA\gB\gG\gD$ 同时经过赤道 $\gA\gE\gG$ 与大圆 $\gB\gE\gD$ 的两极，弧 $\gA\gZ$ 与弧 $\gE\gD$ 都是象限（$90^\circ$）。由此可知，点 $\gZ$ 即为冬至点，而弧 $\gZ\gE$ 等于前文已证的最大赤纬，约 $23^\circ 51'$（卷 I.15）。因此整段弧 $\gZ\gE\gD = 90^\circ + 23^\circ 51' = 113^\circ 51'$，从而秋分点处的交角 $\angle \gD\gA\gZ = 113^\circ 51'$（按 1 个直角为 $90^\circ$ 计）。再由引理 2 可知，\textbf{春分点}处所成的交角等于其补角，即 $180^\circ - 113^\circ 51' = 66^\circ 09'$。
+
+\subsection*{二、其余各黄道宫初度处的子午圈交角}
+
+接着求距分点一宫（$30^\circ$）的黄道点——即\textbf{室女座初度}（$\lambda = 150^\circ$）处的交角。如图~\ref{fig:b02_ch10_05} 所示，设 $\gA\gB\gG\gD$ 为子午圈，$\gA\gE\gG$ 为赤道半圆，$\gB\gZ\gD$ 为黄道半圆，使交点 $\gZ$ 为秋分点，\hpage{H151}弧 $\gB\gZ$ 为一个黄道宫（即室女座，$30^\circ$），从而点 $\gB$ 显然就是\textbf{室女座初度}。再以 $\gB$ 为极点、以圆内接正方形的边长为半径，作大圆半圆 $\gH\gTh\gE\gK$；现要求出交角 $\angle \gK\gB\gTh$。
+
+\ptolfig{figures/book02/fig_b02_ch10_05.tex}{室女座初度与狮子座初度处黄道与子午圈的交角（海伯格本 \textsf{H151}）}{fig:b02_ch10_05}
+
+因为子午圈 $\gA\gB\gG\gD$ 同时经过赤道 $\gA\gE\gG$ 与大圆 $\gH\gE\gK$ 的两极，所以弧 $\gB\gH$、$\gB\gTh$ 与 $\gE\gH$ 各自都是象限（$90^\circ$）。根据球面梅涅劳斯定理的构图（卷 I.13，\textsf{H74}），有复比关系：
+\[
+  \frac{\crd(2\widehat{\gB\gA})}{\crd(2\widehat{\gA\gH})}
+  = \frac{\crd(2\widehat{\gB\gZ})}{\crd(2\widehat{\gTh\gZ})}
+  \cdot \frac{\crd(2\widehat{\gTh\gE})}{\crd(2\widehat{\gE\gH})}.
+\]
+由前文已证的《黄赤偏角表》（卷 I.15，$\lambda = 30^\circ$ 对应赤纬 $\widehat{\gB\gA} \approx 11^\circ 40'$），知：
+\begin{itemize}
+  \item $2\widehat{\gB\gA} = 23^\circ 20'$，所对的弦为 $\sexp{24;16}$；
+  \item $2\widehat{\gA\gH} = 2(90^\circ - 11^\circ 40') = 156^\circ 40'$，所对的弦为 $\sexp{117;31}$；
+  \item $2\widehat{\gZ\gB} = 60^\circ$，\hpage{H152}所对的弦为 $\sexp{60}$；
+  \item $2\widehat{\gZ\gTh} = 2(90^\circ - 30^\circ) = 120^\circ$，所对的弦为 $\sexp{103;55,23}$。
+\end{itemize}
+于是从 $\sex{24;16}$ 对 $\sex{117;31}$ 之比中除去 $\sex{60}$ 对 $\sex{103;55,23}$ 之比，余下的 $\crd(2\widehat{\gTh\gE})$ 对 $\crd(2\widehat{\gE\gH})$ 之比约等于 $\sex{42;58}$ 对 $\sex{120}$\transnote{精确核算 $\frac{24;16}{117;31} \div \frac{60}{103;55,23} \times 120 = 42;55,09$，托勒密此处微偏约 $3'$ 记作 $42;58$，反查弦表所对应的弧仍同为约 $42^\circ$（精确 $2\widehat{\gTh\gE} = 41^\circ 55'$，半角 $20^\circ 57' \approx 21^\circ$），不影响最终取整结果 $111^\circ$。}。而 $\crd(2\widehat{\gE\gH}) = \crd(180^\circ) = \sexp{120}$，因此 $\crd(2\widehat{\gTh\gE}) = \sexp{42;58}$。查弦表知 $2\widehat{\gTh\gE} \approx 42^\circ$，从而弧 $\widehat{\gTh\gE} = 21^\circ$。于是整段弧 $\widehat{\gTh\gE\gK} = 90^\circ + 21^\circ = 111^\circ$，也就是\textbf{室女座初度}处的交角 $\angle \gK\gB\gTh = 111^\circ$。依据引理 1，\textbf{天蝎座初度}处的交角同样等于 $111^\circ$；再依据引理 2，\textbf{金牛座初度}与\textbf{双鱼座初度}处的交角各自等于其补角，即 $180^\circ - 111^\circ = 69^\circ$。证毕。
+
+同样地，仍沿用图~\ref{fig:b02_ch10_05} 的构图，改设弧 $\widehat{\gZ\gB}$ 为两个黄道宫（$60^\circ$），使点 $\gB$ 成为\textbf{狮子座初度}（$\lambda = 120^\circ$）。在相同前提下（查卷 I.15 偏角表，$\lambda = 60^\circ$ 对应赤纬 $\widehat{\gB\gA} \approx 20^\circ 30'$）：
+\begin{itemize}
+  \item $2\widehat{\gB\gA} = 41^\circ$，所对的弦为 $\sexp{42;02}$；
+  \item $2\widehat{\gA\gH} = 139^\circ$，所对的弦为 $\sexp{112;24}$；
+  \item $2\widehat{\gZ\gB} = 120^\circ$，\hpage{H153}所对的弦为 $\sexp{103;55,23}$；
+  \item $2\widehat{\gZ\gTh} = 60^\circ$，所对的弦为 $\sexp{60}$。
+\end{itemize}
+再从 $\sex{42;02}$ 对 $\sex{112;24}$ 之比中除去 $\sex{103;55,23}$ 对 $\sex{60}$ 之比，余下的 $\crd(2\widehat{\gTh\gE})$ 对 $\crd(2\widehat{\gE\gH})$ 之比等于 $\sex{25;53}$ 对 $\sex{120}$；因此 $\crd(2\widehat{\gTh\gE}) = \sexp{25;53}$。查弦表知 $2\widehat{\gTh\gE} \approx 25^\circ$，从而弧 $\widehat{\gTh\gE} = 12\frac{1}{2}^\circ$（$12^\circ 30'$）。于是整段弧 $\widehat{\gTh\gE\gK}$ 及其所对的交角 $\angle \gK\gB\gTh = 90^\circ + 12\frac{1}{2}^\circ = 102\frac{1}{2}^\circ$（$102^\circ 30'$）。出于同样理由，\textbf{人马座初度}处的交角同样等于 $102\frac{1}{2}^\circ$；而\textbf{双子座初度}与\textbf{宝瓶座初度}处的交角各自等于其补角，即 $180^\circ - 102\frac{1}{2}^\circ = 77\frac{1}{2}^\circ$（$77^\circ 30'$）。
+
+至此，我们便证明了全部预定目标。即使对于黄道上更为细密的分点，推导程序也完全相同；不过就本书的实际应用而言，按十二黄道宫初度逐宫列出便已足够。
+
+\begin{modernnote}[卷 II.10 黄道与子午圈交角现代公式与十二宫初度汇总]
+设黄道上一点黄经为 $\lambda$，赤纬为 $\delta = \arcsin(\sin\varepsilon\sin\lambda)$，则托勒密定义的顺行黄道北侧子午圈交角 $\theta_M(\lambda)$ 满足
+\[
+  \cos\theta_M(\lambda) = -\frac{\sin\varepsilon\cos\lambda}{\cos\delta}
+  \quad\Longleftrightarrow\quad
+  \sin\bigl(\theta_M(\lambda) - 90^\circ\bigr) = -\frac{\sin\varepsilon\cos\lambda}{\cos\delta}.
+\]
+本章证得的全部十二宫初度交角如下（与现代精确值偏差均在 $\le 3'$ 以内）：
+\begin{center}\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+白羊座 $0^\circ$ & 金牛座 $0^\circ$ & 双子座 $0^\circ$ & 巨蟹座 $0^\circ$ & 狮子座 $0^\circ$ & 室女座 $0^\circ$ \\
+$66^\circ 09'$ & $69^\circ 00'$ & $77^\circ 30'$ & $90^\circ 00'$ & $102^\circ 30'$ & $111^\circ 00'$ \\
+\midrule
+天秤座 $0^\circ$ & 天蝎座 $0^\circ$ & 人马座 $0^\circ$ & 摩羯座 $0^\circ$ & 宝瓶座 $0^\circ$ & 双鱼座 $0^\circ$ \\
+$113^\circ 51'$ & $111^\circ 00'$ & $102^\circ 30'$ & $90^\circ 00'$ & $77^\circ 30'$ & $69^\circ 00'$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{modernnote}
+
+% -----------------------------------------------------------------------------
+\section{论黄道与地平圈所成的交角}
+\almagestmark{II.11.HorizAngles}{H154}
+
+接下来我们将展示：在任意给定的平行纬度带上，如何求出黄道与\textbf{地平圈}所成的交角——这一类角的算法比起其余情形（高弧圈交角）也更为简便。首先显而易见，前章已求得的\textbf{黄道与子午圈的交角}，其实就是\textbf{正球（赤道）上黄道与地平圈的交角}\transnote{在赤道正球处，地平圈经过天球两极，本身即与某一子午圈重合，因此黄道与地平圈的交角完全等同于卷 II.10 所求的黄道与子午圈的交角。}。为了能同样求出斜球纬度带上的地平圈交角，我们先证明两条对称性引理。
+
+\begin{ptolprop}{引理 1：距同一分点等距的黄道点与同一地平圈交角相等}
+\almagestid{II.11.Lemma1}
+首先证明：黄道上距同一个二分点距离相等的两个点，与同一地平圈所成的交角彼此相等。
+
+\ptolfig{figures/book02/fig_b02_ch11_01.tex}{卷 II.11 引理 1 构图（海伯格本 \textsf{H154}）}{fig:b02_ch11_01}
+
+如图~\ref{fig:b02_ch11_01} 所示，设 $\gA\gB\gG\gD$ 为子午圈，$\gA\gE\gG$ 为赤道半圆，$\gB\gE\gD$ 为地平圈半圆；作两段黄道弧 $\gZ\gH\gTh$ 与 $\gK\gL\gM$，使点 $\gZ$ 与点 $\gK$ 都代表同一个\textbf{秋分点}（对应周日旋转中的两个时刻），且弧 $\widehat{\gZ\gH} = \widehat{\gK\gL}$。\hpage{H155}我要证明：$\angle \gE\gH\gTh = \angle \gD\gL\gK$。
+
+这一点立即可见：球面三角形 $\gE\gZ\gH$ 与球面三角形 $\gE\gK\gL$ 的三个角彼此对应相等，因为由前文已知，它们的三条边两两对应相等——黄道弧 $\widehat{\gZ\gH} = \widehat{\gK\gL}$，地平圈所截升落幅度弧 $\widehat{\gH\gE} = \widehat{\gE\gL}$，以及赤道上的升度弧 $\widehat{\gE\gZ} = \widehat{\gE\gK}$（卷 II.7，\textsf{H118}）。由此可得 $\angle \gE\gH\gZ = \angle \gE\gL\gK$；进而它们各自的补角也必然相等，即 $\angle \gE\gH\gTh = \angle \gD\gL\gK$。证毕。
+\end{ptolprop}
+
+\begin{ptolprop}{引理 2：黄道对冲两点一东升一西落时地平交角互补}
+\almagestid{II.11.Lemma2}
+其次我断言：对于黄道上任意一对\textbf{直径相对（对冲）}的点，其中一点的\textbf{东升交角}（\grk{ἀνατολική}）与另一点的\textbf{西落交角}（\grk{δυτική}）之和等于两个直角（$180^\circ$）。
+
+\ptolfig{figures/book02/fig_b02_ch11_02.tex}{卷 II.11 引理 2 构图（海伯格本 \textsf{H155}）}{fig:b02_ch11_02}
+
+如图~\ref{fig:b02_ch11_02} 所示，若作地平圈 $\gA\gB\gG\gD$ 与黄道圈 $\gA\gE\gG\gZ$ 彼此相交于对冲两点 $\gA$ 与 $\gG$，则邻补角之和 $\angle \gZ\gA\gD + \angle \gD\gA\gE = 2$ 直角。\hpage{H156}又由球面二角形对称性，$\angle \gZ\gA\gD = \angle \gZ\gG\gD$；因此 $\angle \gZ\gG\gD + \angle \gD\gA\gE = 2$ 直角。证毕。\transnote{点 $\gA$ 与点 $\gG$ 恰是一点东升、其对冲点同时西落的两个交点。若 $\gA$ 为东升点（$\gA\gD$ 指向北方，$\gA\gE$ 为顺行黄道弧），则东升交角为 $\angle \gD\gA\gE$；而在西落点 $\gG$ 处，$\gG\gD$ 指向北方，$\gG\gZ$ 为顺行黄道弧，因此西落交角为 $\angle \gZ\gG\gD$，两者恰好互补。}
+\end{ptolprop}
+
+由上述两条引理可立即推出一条推论：既然我们已经证明距同一分点等距的两点与同一地平圈所成的交角相等，那么对于\textbf{距同一至点等距的两个点}，其中一点的东升交角与另一点的西落交角之和同样等于两个直角（$180^\circ$）\transnote{设 $\lambda_1, \lambda_2$ 距同一至点等距，则 $\lambda_2$ 的对冲点 $\lambda_2 + 180^\circ$ 与 $\lambda_1$ 距同一分点等距。由引理 1，$\lambda_2 + 180^\circ$ 与 $\lambda_1$ 东升角相等；再由引理 2，$\lambda_2 + 180^\circ$ 的东升角与 $\lambda_2$ 的西落角互补，因此 $\lambda_1$ 的东升角与 $\lambda_2$ 的西落角互补。}。正因为如此，只要我们求出了从\textbf{白羊座初度至天秤座初度}\transnote{底本原文作 \grk{Χηλαί}（“螯宫”，古希腊天文学家常以天蝎的双螯称呼天秤座，而在数表中则多用 \grk{Ζυγός}“天秤座”），下文统一译作天秤座。}这一半黄道上各点的东升交角，那么另一半黄道的东升交角以及两个半圆全部各点的西落交角也就随之全部确定。
+
+下面我们仍以\textbf{罗得岛平行纬度带}（北天极高出地平圈 $36^\circ$）为例，简明示范其推算方法。
+
+\subsection*{一、罗得岛纬度带二分点处的东升交角}
+
+黄道两个二分点与地平圈所成的交角可以十分便捷地直接求出。如图~\ref{fig:b02_ch11_03} 所示，作子午圈 $\gA\gB\gG\gD$、给定地平圈的东半圆 $\gA\gE\gD$\hpage{H157}（其中 $\gE$ 为正东点，$\gD$ 为正北点）、赤道象限弧 $\gE\gZ$，以及两段黄道象限弧 $\gE\gB$ 与 $\gE\gG$，使点 $\gE$ 对黄道弧 $\gE\gB$ 而言视为\textbf{秋分点}（从而 $\gB$ 为冬至点），对黄道弧 $\gE\gG$ 而言视为\textbf{春分点}（从而 $\gG$ 为夏至点）。
+
+\ptolfigpair
+  {figures/book02/fig_b02_ch11_03.tex}{二分点东升交角（罗得岛，\textsf{H156}）}{fig:b02_ch11_03}
+  {figures/book02/fig_b02_ch11_04.tex}{金牛座初度东升交角（罗得岛，\textsf{H157}）}{fig:b02_ch11_04}
+
+在罗得岛纬度带（$\varphi = 36^\circ$），子午圈上弧 $\widehat{\gD\gZ} = 90^\circ - 36^\circ = 54^\circ$，而 $\widehat{\gB\gZ} = \widehat{\gZ\gG} \approx 23^\circ 51'$；由此可得：
+\[
+  \widehat{\gG\gD} = 54^\circ - 23^\circ 51' = 30^\circ 09', \qquad
+  \widehat{\gB\gD} = 54^\circ + 23^\circ 51' = 77^\circ 51'.
+\]
+又因为正东点 $\gE$ 是子午圈 $\gA\gB\gG$ 的极点，所以\textbf{白羊座初度}（春分点）东升时的交角 $\angle \gD\gE\gG = 30^\circ 09'$，而\textbf{天秤座初度}（秋分点）东升时的交角 $\angle \gD\gE\gB = 77^\circ 51'$（按 1 个直角为 $90^\circ$ 计）。
+
+\subsection*{二、一般黄道点的东升交角：罗得岛金牛座初度示例}
+
+为了阐明其余各点的一般求法，现举例求罗得岛纬度带上\textbf{金牛座初度}（$\lambda = 30^\circ$）东升时与地平圈所成的交角。如图~\ref{fig:b02_ch11_04} 所示，设 $\gA\gB\gG\gD$ 为子午圈，$\gB\gE\gD$ 为给定地平圈的东半圆，$\gA\gE\gG$ 为黄道半圆，\hpage{H158}并使东升点 $\gE$ 恰好位于\textbf{金牛座初度}。
+
+在罗得岛这一纬度带上，当金牛座初度在东地平线升起时，在地下中天（下中天，\grk{μεσουρανοῦσιν ὑπὸ γῆν}）的是\textbf{巨蟹座 $17^\circ 41'$}——前文（卷 II.9，\textsf{H144}）已经展示过如何借助《每十度升度表》轻易求得此类中天度数\transnote{依卷 II.8 罗得岛栏，金牛座初度（白羊座 $30^\circ$）累计升度为 $19^\circ 12'$；加上 $90^\circ$ 即得下中天点的赤经（正球累计升度）为 $109^\circ 12'$（因下中天较上中天差 $180^\circ$，因此由 $\alpha_{\text{上}} = \rho_A - 90^\circ$ 推得 $\alpha_{\text{下}} = \rho_A + 90^\circ$）。查正球累计栏，巨蟹座 $10^\circ$ 为 $100^\circ 55'$，巨蟹座 $20^\circ$ 为 $111^\circ 42'$，线性插值即得巨蟹座 $10^\circ + 10^\circ \times \frac{8^\circ 17'}{10^\circ 47'} = 17^\circ 41'$。}——因此弧 $\widehat{\gE\gG}$（从金牛座 $0^\circ$ 至巨蟹座 $17^\circ 41'$，长 $77^\circ 41'$）小于一个象限（$90^\circ$）。
+
+现以点 $\gE$ 为极点、以圆内接正方形的边长（$90^\circ$）为半径，作大圆弧 $\gTh\gH\gZ$，并将弧 $\gE\gG$ 延长补足为象限 $\gE\gG\gH$，将弧 $\gE\gD$ 延长补足为象限 $\gE\gD\gTh$。又因为地平圈 $\gB\gE\gTh$ 同时经过子午圈 $\gZ\gG\gD$ 与大圆 $\gZ\gH\gTh$ 的两极（$\gZ$ 为天底，即地平圈下极），所以弧 $\widehat{\gD\gG\gZ}$ 与弧 $\widehat{\gZ\gH\gTh}$ 也各自等于一个象限（$90^\circ$）。
+
+再者，查前文《黄赤偏角表》（卷 I.15，巨蟹座 $17^\circ 41'$ 距秋分点 $72^\circ 19'$），知巨蟹座 $17^\circ 41'$ 沿过赤道两极的大圆在赤道以北 $22^\circ 40'$；而赤道沿同一子午圈弧 $\gZ\gG\gD$ 距地平圈下极 $\gZ$（天底）的距离等于当地纬度 $36^\circ$。因此两段相加得：
+\[
+  \widehat{\gZ\gG} = 36^\circ + 22^\circ 40' = 58^\circ 40', \qquad
+  \widehat{\gG\gD} = 90^\circ - 58^\circ 40' = 31^\circ 20'.
+\]
+既然已经求出上述各弧，根据球面梅涅劳斯定理的构图（卷 I.13，\textsf{H76}），有复比关系：\hpage{H159}
+\[
+  \frac{\crd(2\widehat{\gG\gD})}{\crd(2\widehat{\gD\gZ})}
+  = \frac{\crd(2\widehat{\gG\gE})}{\crd(2\widehat{\gE\gH})}
+  \cdot \frac{\crd(2\widehat{\gH\gTh})}{\crd(2\widehat{\gZ\gTh})}.
+\]
+代入已知各项数值：
+\begin{itemize}
+  \item $2\widehat{\gG\gD} = 62^\circ 40'$，所对的弦为 $\sexp{62;24}$；
+  \item $2\widehat{\gD\gZ} = 180^\circ$，所对的弦为 $\sexp{120}$；
+  \item $2\widehat{\gG\gE} = 2 \times 77^\circ 41' = 155^\circ 22'$，所对的弦为 $\sexp{117;14}$；
+  \item $2\widehat{\gE\gH} = 180^\circ$，所对的弦为 $\sexp{120}$。
+\end{itemize}
+于是从 $\sex{62;24}$ 对 $\sex{120}$ 之比中除去 $\sex{117;14}$ 对 $\sex{120}$ 之比，余下的 $\crd(2\widehat{\gTh\gH})$ 对 $\crd(2\widehat{\gTh\gZ})$ 之比等于 $\sex{63;52}$ 对 $\sex{120}$。而 $\crd(2\widehat{\gTh\gZ}) = \crd(180^\circ) = \sexp{120}$，因此 $\crd(2\widehat{\gH\gTh}) = \sexp{63;52}$。反查弦表可得 $2\widehat{\gH\gTh} = 64^\circ 20'$，从而弧 $\widehat{\gH\gTh}$ 以及交角 $\angle \gH\gE\gTh = 32^\circ 10'$。证毕。
+
+为了避免逐项重复而使这部论著的阐述过于冗长，其余各个黄道宫以及其余各条平行纬度带的地平交角，都可以依完全相同的方法类推。
+
+\begin{modernnote}[卷 II.11 黄道与地平圈交角的现代等价公式]
+设东升点黄经为 $\lambda_A$，下中天点黄经为 $\lambda_{IC}$（其赤纬为 $\delta_{IC}$），纬度为 $\varphi$。托勒密在直角球面三角形 $\gE\gG\gD$ 中使用的球面梅涅劳斯关系，等价于球面正弦定理：
+\[
+  \sin\theta_H(\lambda_A) = \frac{\sin\widehat{\gG\gD}}{\sin\widehat{\gG\gE}}
+  = \frac{\cos(\varphi + \delta_{IC})}{\sin(\lambda_{IC} - \lambda_A)}.
+\]
+以罗得岛金牛座初度（$\varphi = 36^\circ$, $\lambda_A = 30^\circ$, $\lambda_{IC} = 107^\circ 41'$, $\delta_{IC} = 22^\circ 40'$）代入，得 $\sin\theta_H = \cos 58^\circ 40' / \sin 77^\circ 41' = 0.52002 / 0.97698 = 0.53227 \implies \theta_H = 32^\circ 09' 33'' \approx 32^\circ 10'$，与托勒密结果丝毫不差。从立体几何观点看，黄道与地平圈的交角也就是北黄极与天顶的球面角距，因此以当地恒星时（即上中天赤经）$\theta_{\mathrm{LST}} = \alpha(\lambda_{MC})$ 表示，恒有精确封闭式 $\cos\theta_H = \sin\varphi\cos\varepsilon - \cos\varphi\sin\varepsilon\sin\theta_{\mathrm{LST}}$：春分点东升时 $\theta_{\mathrm{LST}} = 270^\circ$，得 $\cos\theta_H = \sin(\varphi+\varepsilon) \implies \theta_H = 90^\circ - \varphi - \varepsilon = 30^\circ 09'$；秋分点东升时 $\theta_{\mathrm{LST}} = 90^\circ$，得 $\cos\theta_H = \sin(\varphi-\varepsilon) \implies \theta_H = 90^\circ - \varphi + \varepsilon = 77^\circ 51'$。
+\end{modernnote}

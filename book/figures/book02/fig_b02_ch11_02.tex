@@ -1,0 +1,25 @@
+% 卷二第 11 章图 2（引理 2：黄道对冲两点一东升一西落与地平圈交角互补，海伯格 H155）
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\R{1.45}
+  \def\dx{0.34}
+  % 地平圈 ΑΒΓΔ（圆心左移）与黄道圈 ΑΕΓΖ（圆心右移）相交于 Α、Γ
+  \draw[circleline] (-\dx, 0) circle (\R);
+  \draw[circleline] ( \dx, 0) circle (\R);
+
+  \pgfmathsetmacro{\yint}{sqrt(\R*\R - \dx*\dx)}
+  \coordinate (A) at (0, \yint);
+  \coordinate (G) at (0, -\yint);
+  \coordinate (B) at ({-\dx - \R}, 0);
+  \coordinate (D) at ({-\dx + \R}, 0);
+  \coordinate (E) at ({\dx - \R}, 0);
+  \coordinate (Z) at ({\dx + \R}, 0);
+
+  \foreach \p in {A,G,B,D,E,Z}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above=1.5pt] at (A) {$\gA$};
+  \node[lbl, below=1.5pt] at (G) {$\gG$};
+  \node[lbl, left=1.5pt] at (B) {$\gB$};
+  \node[lbl, right=1.5pt] at (E) {$\gE$};
+  \node[lbl, left=1.5pt] at (D) {$\gD$};
+  \node[lbl, right=1.5pt] at (Z) {$\gZ$};
+\end{tikzpicture}

@@ -1,0 +1,49 @@
+% book/figures/book13/fig_b13_ch08_02.tex
+% Book XIII Ch. 8 (Heiberg H599): Venus morning rising at Pisces 0°
+% Angle BED = 34°30' (69° in 2R=360° units); BD : BE : ED = 68 : 99 : 120.
+% BD = 5°, ED = 8°49', KH = 6°20' N -> KE = 9°13' > ED!
+% Crucially, K falls BEYOND D on GD extended, so Venus at H rises while its ecliptic projection K is STILL 0°24' east of Sun D!
+\begin{tikzpicture}[geom, scale=1.02]
+  \def\ang{34.5} % exact angle BED = 34°30' (69°/2)
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (-1.15, 0);
+  \coordinate (B) at (2.15, 0);
+  \coordinate (Z) at (2.15, 1.25);
+  \coordinate (D) at (2.15, {-2.15*tan(\ang)}); % |ED| = 2.609
+  \coordinate (G) at (-1.15, {1.15*tan(\ang)});
+
+  % K falls BEYOND D along E-D extended! (True ratio 9.22/8.82 = 1.045; slightly enlarged to 1.22 for crystal-clear legibility of DK)
+  \pgfmathsetmacro{\lenEK}{2.15/cos(\ang)*1.22}
+  \coordinate (K) at ({\lenEK*cos(\ang)}, {-\lenEK*sin(\ang)});
+  % H on horizon extended past B so KH perp EK: x_H = |EK|/cos(ang)
+  \pgfmathsetmacro{\xH}{\lenEK/cos(\ang)}
+  \coordinate (H) at (\xH, 0);
+
+  % Right-angle markers at B and K
+  \draw[thinaux] ($(B)+(-0.15,0)$) -- ($(B)+(-0.15,-0.15)$) -- ($(B)+(0,-0.15)$);
+  \coordinate (K1) at ($(K)!0.15cm!(D)$);
+  \coordinate (K2) at ($(K)!0.15cm!(H)$);
+  \draw[thinaux] (K1) -- ($(K1)+(K2)-(K)$) -- (K2);
+
+  % Main lines matching Heiberg H599 (A-E-B-H, G-E-D-K, Z-B-D, K-H)
+  \draw[mainline]  (A) -- (H);
+  \draw[eccentric] (G) -- (K);
+  \draw[epicycle]  (Z) -- (D);
+  \draw[mainline, ptolamber] (K) -- (H);
+
+  % Highlight tiny arc DK (0°24' east of Sun)
+  \draw[ptolamber, line width=1.4pt] (D) -- (K);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,K} \node[pt] at (\p) {};
+
+  % Vertex labels matching Heiberg H599
+  \node[lbl, left]                at (A) {$\gA$};
+  \node[lbl, above right=1.5pt]   at (B) {$\gB$};
+  \node[lbl, above left]          at (G) {$\gG$};
+  \node[lbl, below left=2pt]      at (D) {$\gD$};
+  \node[lbl, below left=2pt]      at (E) {$\gE$};
+  \node[lbl, above]               at (Z) {$\gZ$};
+  \node[lbl, right]               at (H) {$\gH$};
+  \node[lbl, below=2pt]           at (K) {$\gK$};
+\end{tikzpicture}

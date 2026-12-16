@@ -1,0 +1,125 @@
+% !TEX program = xelatex
+% =============================================================================
+% main_public_domain.tex — 《天文学大成》人类公有版十三卷全本独立主文件
+% 严禁引入 copyrighted_chapters/ 下任何受现代版权保护之文件
+% 当前构建内容：全十三卷（146 章）全本完译定稿 + 全天 1,028 星表 + 全套天文数表 + 全套 TikZ 原图 + 四篇公共附录
+% =============================================================================
+\documentclass[zihao=5, oneside, openany, a4paper, fontset=none]{ctexbook}
+
+\input{macros/ptolemy_style.tex}
+
+% 第一、二阶段隐藏 Lean 形式化回填接口；第三阶段切换为 \showleantrue
+\showleanfalse
+
+\begin{document}
+
+% ---- 书名扉页 ----
+\begin{titlepage}
+  \centering
+  \vspace*{2.4cm}
+  {\heiti\Huge\bfseries\color{ptolnavy} 天文学大成\par}
+  \vspace{0.55cm}
+  {\Large\grk{Κλαυδίου Πτολεμαίου Μαθηματικὴ Σύνταξις}\par}
+  \vspace{0.35cm}
+  {\large\itshape Almagestum\quad /\quad Syntaxis Mathematica\par}
+  \vspace{0.65cm}
+  {\kaishu\Large （十三卷全本古希腊语原典直译校注本 · 人类公有版）\par}
+  \vspace{0.35cm}
+  {\small\color{ptolteal}\sffamily 【全十三卷 146 章全本完译 · 含全天 48 星座 1,028 条星表、\\全套程序核验天文数表、198 幅 TikZ 矢量原图与四篇公有附录】\par}
+  \vspace{1.9cm}
+  {\Large [古希腊]\,克劳狄乌斯·托勒密（Claudius Ptolemaeus）\quad 著\par}
+  \vspace{0.6cm}
+  {\kaishu\normalsize 附：海伯格标准页码边注、TikZ 矢量几何原图重绘、CSV 校验数表与全天星表、赛翁古注选译及历法观测总表\par}
+  \vfill
+  {\kaishu\normalsize
+    主据 J.\,L.\,Heiberg 编《托勒密传世全集》（\textit{Claudii Ptolemaei Opera quae exstant omnia}，\\
+    Vol.\,I Pars I–II, Teubner, 1898–1903；Vol.\,II, 1907）古希腊语标准批判本直译\\
+    参校 Karl Manitius 德译本（1912–1913）、Abbé Halma 希法对照本（1813–1816）、\\
+    1538 年巴塞尔希腊文首印本（含赛翁古注）、1515 年威尼斯热拉尔拉丁首印本与 Peters–Knobel 星表校勘本（1915）\par}
+  \vspace{1.2cm}
+  {\normalsize \today\par}
+\end{titlepage}
+
+% ---- 卷首与目录 ----
+\frontmatter
+\tableofcontents
+\input{public_chapters/frontmatter/preface_editorial.tex}
+\input{public_chapters/frontmatter/glossary.tex}
+
+% ---- 正文（全十三卷 146 章完整直译本） ----
+\mainmatter
+% 第一卷：宇宙论纲要、圆内弦表与球面三角预备（16 章，Heiberg Vol. I.1 H3–H85）
+\input{public_chapters/book01/b01_ch01_02.tex}
+\input{public_chapters/book01/b01_ch03_09.tex}
+\input{public_chapters/book01/b01_ch10_11.tex}
+\input{public_chapters/book01/b01_ch12_16.tex}
+
+% 第二卷：球面天文学与气候带数表（13 章，Heiberg Vol. I.1 H86–H189）
+\input{public_chapters/book02/b02_ch01_05.tex}
+\input{public_chapters/book02/b02_ch06.tex}
+\input{public_chapters/book02/b02_ch07.tex}
+\input{public_chapters/book02/b02_ch08_09.tex}
+\input{public_chapters/book02/b02_ch10_11.tex}
+\input{public_chapters/book02/b02_ch12.tex}
+\input{public_chapters/book02/b02_ch13.tex}
+
+% 第三卷：太阳运动理论与回归年（9 章，Heiberg Vol. I.1 H190–H263）
+\input{public_chapters/book03/b03_ch01_02.tex}
+\input{public_chapters/book03/b03_ch03_04.tex}
+\input{public_chapters/book03/b03_ch05_09.tex}
+
+% 第四卷：月球周期与第一异常理论（11 章，Heiberg Vol. I.1 H264–H348）
+\input{public_chapters/book04/b04_ch01_04.tex}
+\input{public_chapters/book04/b04_ch05_06.tex}
+\input{public_chapters/book04/b04_ch07_11.tex}
+
+% 第五卷：月球双异常、天文仪器与视差（19 章，Heiberg Vol. I.1 H349–H459）
+\input{public_chapters/book05/b05_ch01_06.tex}
+\input{public_chapters/book05/b05_ch07_10.tex}
+\input{public_chapters/book05/b05_ch11_16.tex}
+\input{public_chapters/book05/b05_ch17_19.tex}
+
+% 第六卷：朔望与日月食理论（13 章，Heiberg Vol. I.1 H460–H546）
+\input{public_chapters/book06/b06_ch01_04.tex}
+\input{public_chapters/book06/b06_ch05_06.tex}
+\input{public_chapters/book06/b06_ch07_08.tex}
+\input{public_chapters/book06/b06_ch09_13.tex}
+
+% 第七卷：恒星岁差与北天及黄道前半恒星表（5 章，Heiberg Vol. I.2 H1–H105）
+\input{public_chapters/book07/b07_ch01_04.tex}
+\input{public_chapters/book07/b07_ch05.tex}
+
+% 第八卷：黄道后半与南天恒星表、银河、天球仪与恒星出没（6 章，Heiberg Vol. I.2 H106–H204）
+\input{public_chapters/book08/b08_ch01.tex}
+\input{public_chapters/book08/b08_ch02_06.tex}
+
+% 第九卷：五大行星导论、平运动表与水星理论（11 章，Heiberg Vol. I.2 H205–H294）
+\input{public_chapters/book09/b09_ch01_06.tex}
+\input{public_chapters/book09/b09_ch07_11.tex}
+
+% 第十卷：金星理论与火星理论（10 章，Heiberg Vol. I.2 H295–H358）
+\input{public_chapters/book10/b10_ch01_06.tex}
+\input{public_chapters/book10/b10_ch07_10.tex}
+
+% 第十一卷：木星、土星理论与五大行星经度总表（12 章，Heiberg Vol. I.2 H359–H448）
+\input{public_chapters/book11/b11_ch01_04.tex}
+\input{public_chapters/book11/b11_ch05_08.tex}
+\input{public_chapters/book11/b11_ch09_12.tex}
+
+% 第十二卷：行星留逆行理论与内行星最大距角（10 章，Heiberg Vol. I.2 H449–H522）
+\input{public_chapters/book12/b12_ch01_06.tex}
+\input{public_chapters/book12/b12_ch07_10.tex}
+
+% 第十三卷：行星黄纬理论、伏见现象与全书结语（11 章，Heiberg Vol. I.2 H523–H608）
+\input{public_chapters/book13/b13_ch01_04a.tex}
+\input{public_chapters/book13/b13_ch04b_06.tex}
+\input{public_chapters/book13/b13_ch07_11.tex}
+
+% ---- 公共附录编（全公有领域历史互证与数理总检附录） ----
+\enterappendixstyle
+\input{public_chapters/appendices/app_a_observations_calendars.tex}
+\input{public_chapters/appendices/app_b_constellations.tex}
+\input{public_chapters/appendices/app_c_theon_commentary.tex}
+\input{public_chapters/appendices/app_d_cross_edition_index.tex}
+
+\end{document}

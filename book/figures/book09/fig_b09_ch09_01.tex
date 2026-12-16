@@ -1,0 +1,51 @@
+% book/figures/book09/fig_b09_ch09_01.tex
+% Book IX Ch. 9 (H276): Quadrature greatest elongations -> locating equant H
+\begin{tikzpicture}[geom, scale=1.0]
+  \coordinate (A) at (0, 2.35);
+  \coordinate (Z) at (0, 1.45);
+  \coordinate (H) at (0, 0.725);
+  \coordinate (B) at (0, 0.00);
+  \coordinate (G) at (0, -1.35);
+  \coordinate (Th) at (3.65, 0.725);
+  \def\rEp{1.15}
+
+  % Exact tangents from B to circle(Th, rEp)
+  \pgfmathsetmacro{\dx}{3.65}
+  \pgfmathsetmacro{\dy}{0.725}
+  \pgfmathsetmacro{\dBTh}{sqrt(\dx*\dx + \dy*\dy)}
+  \pgfmathsetmacro{\phiBTh}{atan2(\dy, \dx)}
+  \pgfmathsetmacro{\halfAng}{asin(\rEp / \dBTh)}
+  \pgfmathsetmacro{\angK}{\phiBTh + 90 + \halfAng}
+  \pgfmathsetmacro{\angL}{\phiBTh - 90 - \halfAng}
+
+  \coordinate (K) at ($(Th) + (\angK:\rEp)$);
+  \coordinate (L) at ($(Th) + (\angL:\rEp)$);
+
+  % Epicycle
+  \draw[epicycle] (Th) circle (\rEp);
+
+  % Lines
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (H) -- (Th);
+  \draw[mainline] (B) -- (Th);
+  \draw[mainline] (B) -- (K);
+  \draw[mainline] (B) -- (L);
+  \draw[thinaux] (Th) -- (K);
+  \draw[thinaux] (Th) -- (L);
+
+  % Right angle mark at H
+  \draw[thinaux] (0, 0.90) -- (0.175, 0.90) -- (0.175, 0.725);
+
+  % Points
+  \foreach \p in {A,Z,H,B,G,Th,K,L} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H276
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, left=2pt] at (H) {$\gH$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, above=2pt] at (K) {$\gK$};
+  \node[lbl, below=2pt] at (L) {$\gL$};
+\end{tikzpicture}

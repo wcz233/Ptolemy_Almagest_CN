@@ -1,0 +1,67 @@
+% book/figures/book05/fig_b05_ch13_02.tex
+% Book V Ch. 13 (H413): Eccentric-epicycle distance model for Hadrian 20 Athyr 13 observation
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric ABG centered at D(0,0), R = 2.30; Earth E at (0,-e), Prosneusis Z at (0,-2e), e = 0.60
+  % Epicycle HThKL centered at B on left side (angle AEB obtuse ~102° visually matching Heiberg H413)
+  \def\R{2.30}
+  \def\e{0.60}
+  \def\r{0.82}
+  \def\phiB{192}
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (Z) at (0,-2*\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(E) + (\phiB:\tB)$);
+
+  % True apogee H and true perigee Th along E-Th-B-H
+  \coordinate (H) at ($(B) + (\phiB:\r)$);
+  \coordinate (Th) at ($(B) + (\phiB-180:\r)$);
+
+  % Mean perigee K on line B->Z
+  \pgfmathsetmacro{\angBZ}{atan2(-2*\e - (-\e + \tB*sin(\phiB)), 0 - \tB*cos(\phiB))}
+  \coordinate (K) at ($(B) + (\angBZ:\r)$);
+
+  % Moon L on epicycle such that angle Th-B-L = 90° (so angle from B is phiB-180+90 = phiB-90? No: lower-left -> phiB+90 = 282°? Wait: Th is at phiB-180 = 12°, so -90° from Th is 282° -> Wait: in H413 L is lower-left near 240°!)
+  \pgfmathsetmacro{\angL}{\phiB + 55} % visually matching H413 (~247°)
+  \coordinate (L) at ($(B) + (\angL:\r)$);
+
+  % M = foot of perpendicular from D onto line BE extended past E
+  % N = foot of perpendicular from Z onto line BE
+  \coordinate (M) at ($(B)!(D)!(E)$);
+  \coordinate (N) at ($(B)!(Z)!(E)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\r);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (H) -- (M);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (B) -- (L);
+  \draw[mainline] (E) -- (L);
+
+  % Perpendiculars DM and ZN
+  \draw[thinaux] (D) -- (M);
+  \draw[thinaux] (Z) -- (N);
+
+  % Points & Labels matching Heiberg H413
+  \foreach \p in {A,D,E,Z,G,B,H,Th,K,L,M,N} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, below right=0pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above=2pt] at (B) {$\gB$};
+  \node[lbl, below left=0pt] at (H) {$\gH$};
+  \node[lbl, above=2pt] at (Th) {$\gTh$};
+  \node[lbl, below=2pt] at (K) {$\gK$};
+  \node[lbl, below left=1pt] at (L) {$\gL$};
+  \node[lbl, right=2pt] at (M) {$\gM$};
+  \node[lbl, above left=-1pt] at (N) {$\gN$};
+\end{tikzpicture}

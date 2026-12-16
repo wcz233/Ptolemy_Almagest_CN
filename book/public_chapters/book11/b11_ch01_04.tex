@@ -1,0 +1,455 @@
+% =============================================================================
+% public_chapters/book11/b11_ch01_04.tex
+% 卷十一分目 + 第 1–4 章（H359–H392）：木星运动学完整理论
+%   分目：卷十一十二章总目（H359）
+%   第 1 章：木星偏心率与远地点的证明（H360–H382，含三冲迭代推导与九幅几何图）
+%   第 2 章：木星本轮大小的证明（H382–H386，含 139 年浑仪观测与一幅几何图）
+%   第 3 章：论木星周期运动的订正（H386–H391，含前 241 年掩南驴星古记录与一幅几何图）
+%   第 4 章：论木星周期运动的历元（H391–H392）
+% 底本依据：Heiberg Vol. I, Pars II (1903), pp. 359–392 (H359–H392)
+% 文风标准：典雅、明晰、严密的现代书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\chapter{木星、土星理论与五大行星经度总表}
+\booksubtitle{\grk{Κλαυδίου Πτολεμαίου Μαθηματικῆς Συντάξεως ΙΑʹ}}
+
+\subsection*{托勒密《数学汇编》第十一卷目录\hpage{H359}}
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=1pt]
+  \item 木星偏心率与远地点的证明。
+  \item 木星本轮大小的证明。
+  \item 论木星周期运动的订正。
+  \item 论木星周期运动的历元。
+  \item 土星偏心率与远地点的证明。
+  \item 土星本轮大小的证明。
+  \item 论土星周期运动的订正。
+  \item 论土星周期运动的历元。
+  \item 如何由周期运动经由几何作图求得精确位置。
+  \item 论异常表的编算方法。
+  \item 五大行星黄经精算总表。
+  \item 论五大行星黄经的推算步骤。
+\end{enumerate}
+
+% =============================================================================
+\section{木星偏心率与远地点的证明}
+\almagestmark{XI.1.JupiterEcc}{H360–H382}
+
+既然已经证明了火星的周期运动、各项异常和历元，接下来我们按同样的方法探讨木星的对应各量。\variantnote{卷十一正文首章标题（\textsf{H360}）各抄本仅作“木星偏心率的证明”（\grk{Ἀπόδειξις τῆς τοῦ τοῦ Διὸς ἐκκεντρότητος}），略去“与远地点”一语；此处依卷首总目（\textsf{H359}）补全，以明确本章主旨。}首先，为了证明木星的远地点与偏心率，我们再次选取木星相对于太阳平位置处于直径对冲的\textbf{三次冲日}（\grk{ἀκρώνυκτοι διάμετροι}）\transnote{古希腊语 \grk{ἀκρώνυκτος} 本义为“入夜之初”，指外行星日落时自东方升起、恰与太阳处于黄经对冲（相差 \dego{180}）的天象。在托勒密模型中，外行星唯有在相对于\textbf{平太阳}对冲（所谓“平冲”）时，本轮半径才与地心—等距点视线对齐，从而使地心视向直指本轮中心，可借三冲反演偏心均轮与等距点参数。}。这三次冲日都是我们亲自使用浑仪观测到的：
+
+\begin{ptolobs}{木星三次平冲浑仪亲测（托勒密，亚历山大里亚，\texttt{XI.1.ThreeOpps}）}
+\begin{enumerate}
+  \item \textbf{第一次冲日（公元 133 年 5 月 17 日 23 时）}：\\
+  哈德良皇帝统治第 17 年，埃及历埃皮菲月（Epiphi）第 1 日入第 2 日午夜之前 1 小时，测得木星位于\textbf{天蝎座 \degm{23}{11}}\erratanote{程序复核：哈德良 17 年即纳波纳萨尔 880 年，埃皮菲月 1/2 日午夜前 1 小时距纳波纳萨尔元年托特月 1 日正午为 $879^{\mathrm{y}}\,300^{\mathrm{d}}\,11^{\mathrm{h}}$（儒略历公元 133 年 5 月 17 日 23:00，$\mathrm{JD} = 1769773.458$）。按卷 III.2 太阳平运动表算得平太阳位于金牛座 \degms{23}{11}{13}，其对冲点为天蝎座 \degms{23}{11}{13}，与观测值天蝎座 \degm{23}{11} 吻合至 $0.2'$。现代历表算得当日木星真回归黄经为天蝎座 \degm{24}{05}，托勒密实测偏西 $0.90^\circ$，恰与其春分点系统约 $-1.0^\circ$ 的零点偏差相符。}；
+
+  \item \textbf{第二次冲日（公元 136 年 8 月 31 日 22 时）}：\\
+  哈德良第 21 年，埃及历法奥菲月（Phaophi）第 13 日入第 14 日午夜之前 2 小时，测得木星位于\textbf{双鱼座 \degm{7}{54}}\erratanote{程序复核：纳波纳萨尔 884 年法奥菲月 13/14 日午夜前 2 小时距历元 $883^{\mathrm{y}}\,42^{\mathrm{d}}\,10^{\mathrm{h}}$（公元 136 年 8 月 31 日 22:00，$\mathrm{JD} = 1770975.417$）。卷 III.2 平太阳位于室女座 \degms{7}{52}{46}，对冲点为双鱼座 \degms{7}{52}{46}（较实测值低 $1.2'$）。现代历表当日木星真黄经为双鱼座 \degm{8}{55}（差 $-1.02^\circ$）。}；
+
+  \item \textbf{第三次冲日（公元 137 年 10 月 8 日 5 时）}：\\
+  安东尼努斯皇帝统治第 1 年，埃及历阿提尔月（Athyr）第 20 日入第 21 日午夜之后 5 小时，测得木星位于\textbf{白羊座 \degm{14}{23}}\erratanote{程序复核：纳波纳萨尔 885 年阿提尔月 20/21 日午夜后 5 小时距历元 $884^{\mathrm{y}}\,79^{\mathrm{d}}\,17^{\mathrm{h}}$（公元 137 年 10 月 8 日 05:00，$\mathrm{JD} = 1771377.708$）。卷 III.2 平太阳位于天秤座 \degms{14}{23}{32}，对冲点为白羊座 \degms{14}{23}{32}（仅差 $+0.5'$）。现代历表当日木星真黄经为白羊座 \degm{15}{22}（差 $-0.98^\circ$）。}。
+\end{enumerate}
+
+在这两段间隔之中：
+\begin{itemize}
+  \item 自第一次冲日至第二次冲日，历时 3 埃及年 106 日 23 小时，木星的表观行进弧度为 \textbf{\degm{104}{43}}；
+  \item 自第二次冲日至第三次冲日，历时 1 埃及年 37 日 7 小时，木星的表观行进弧度为 \textbf{\degm{36}{29}}。
+\end{itemize}
+查前文（卷 IX.4）所列平运动数表，\hpage{H361}算得这两段时间间隔内的黄经平运动分别为：
+\begin{itemize}
+  \item 第一段间隔内：\textbf{\degm{99}{55}}\erratanote{程序复核：按卷 IX.4 木星平运动表（日平黄经 $\sex{0;04,59,14,26,46,31}^\circ$），$3^{\mathrm{y}}\,106^{\mathrm{d}}\,23^{\mathrm{h}}$（合 $1201.95833^{\mathrm{d}}$）得平黄经增量 \degms{99}{54}{35}，四舍五入恰为 \degm{99}{55}；第二段 $1^{\mathrm{y}}\,37^{\mathrm{d}}\,7^{\mathrm{h}}$（合 $402.29167^{\mathrm{d}}$）得 \degms{33}{26}{22}，四舍五入恰为 \degm{33}{26}。}；
+  \item 第二段间隔内：\textbf{\degm{33}{26}}。
+\end{itemize}
+\end{ptolobs}
+
+凭借这两段观测间隔，我们按照前文对火星所确立的推演步骤（卷 X.7），首先再次把偏心圆暂且视为单一圆周，按下述方式推求所要确定的各量。
+
+\subsection*{一、第一轮求解：按单一偏心圆初定偏心距与远地点}
+
+\begin{ptolprop}{由三次冲日反演单一偏心圆的偏心距与拱线方位（\texttt{XI.1.Pass1}）}
+设此偏心圆为 $\gA\gB\gG$（图~\ref{fig:b11_ch01_01}），令点 $\gA$ 为第一次冲日时本轮中心所在的位置，点 $\gB$ 为第二次冲日时的位置，点 $\gG$ 为第三次冲日时的位置。在偏心圆 $\gA\gB\gG$ 内部取黄道中心（地心）$\gD$，连接 $\gA\gD$、$\gB\gD$ 与 $\gG\gD$；将 $\gG\gD$ 延长交圆周于 $\gE$，连接 $\gA\gE$、$\gE\gB$ 与 $\gA\gB$；自点 $\gE$ 分别向 $\gA\gD$ 及 $\gB\gD$（的延长线）作垂线 $\gE\gZ$ 与 $\gE\gH$，又自点 $\gA$ 向\hpage{H362} $\gE\gB$ 作垂线 $\gA\gTh$。
+
+\ptolfig{figures/book11/fig_b11_ch01_01.tex}{木星三次冲日单一偏心圆初算几何构型（据海伯格本 \textsf{H361} 原图复原）}{fig:b11_ch01_01}
+
+\textbf{步骤 1（求 $\gB\gE$ 与 $\gD\gE$ 之比）}：既然按假定，偏心圆弧 $\gB\gG$ 所对应的黄道视弧为 \degm{36}{29}，则位于黄道中心处的角 $\angle\gB\gD\gG$——也就是其对顶角 $\angle\gE\gD\gH$（《几何原本》I.15）——等于：
+\begin{align*}
+  \angle\gE\gD\gH &= \degm{36}{29} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                  &= \degm{72}{58} \quad\text{（以 2 直角为 \dego{360} 计）。}
+\end{align*}
+因此，在直角三角形 $\triangle\gE\gD\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gH$ 所对的弧为 \degm{72}{58}；于是，当斜边 $\gD\gE = 120^{\mathrm{p}}$ 时，弦 $\gE\gH = \sexp{71;21}$。
+
+同理，因偏心圆弧 $\gB\gG = \degm{33}{26}$，故圆周角 $\angle\gB\gE\gG = \degm{33}{26}$（以 2 直角为 \dego{360} 计，《几何原本》III.20），从而余角 $\angle\gE\gB\gH = \degm{72}{58} - \degm{33}{26} = \degm{39}{32}$（《几何原本》I.32）。于是在直角三角形 $\triangle\gB\gE\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gH$ 所对的弧为 \degm{39}{32}，当斜边 $\gB\gE = 120^{\mathrm{p}}$ 时，弦 $\gE\gH = \sexp{40;35}$。按比例换算：既然已经证明当 $\gE\gD = 120^{\mathrm{p}}$ 时 $\gE\gH = \sexp{71;21}$，则在同一度量下有：
+\[
+  \gB\gE = \frac{\sexp{71;21} \times 120^{\mathrm{p}}}{\sexp{40;35}} = \sexp{210;58}\text{。}
+\]
+
+\textbf{步骤 2（求 $\gE\gA$ 与 $\gD\gE$ 之比）}：其次，既然整个偏心圆弧 $\gA\gB\gG$ 所对应的黄道视弧等于两段表观间隔之和，即 $\degm{104}{43} + \degm{36}{29} = \degm{141}{12}$，故位于黄道中心处的角 $\angle\gA\gD\gG$ 等于：
+\begin{align*}
+  \angle\gA\gD\gG &= \degm{141}{12} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                  &= \degm{282}{24} \quad\text{（以 2 直角为 \dego{360} 计），}
+\end{align*}
+\hpage{H363}从而其邻补角 $\angle\gA\gD\gE = \dego{360} - \degm{282}{24} = \degm{77}{36}$。于是在直角三角形 $\triangle\gD\gE\gZ$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gZ$ 所对的弧为 \degm{77}{36}，当斜边 $\gD\gE = 120^{\mathrm{p}}$ 时，弦 $\gE\gZ = \sexp{75;12}$。
+
+同理，因整个偏心圆弧 $\gA\gB\gG$ 等于两段平运动之和，即 $\degm{99}{55} + \degm{33}{26} = \degm{133}{21}$，故圆周角 $\angle\gA\gE\gG = \degm{133}{21}$（以 2 直角为 \dego{360} 计）。而先前已得 $\angle\gA\gD\gE = \degm{77}{36}$，故三角形余角 $\angle\gE\gA\gZ = \dego{360} - \degm{133}{21} - \degm{77}{36} = \degm{149}{03}$。于是在直角三角形 $\triangle\gA\gE\gZ$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gZ$ 所对的弧为 \degm{149}{03}，当斜边 $\gE\gA = 120^{\mathrm{p}}$ 时，弦 $\gE\gZ = \sexp{115;39}$。按比例换算：既然已经证明当 $\gE\gD = 120^{\mathrm{p}}$ 时 $\gE\gZ = \sexp{75;12}$，则在同一度量下有：
+\[
+  \gE\gA = \frac{\sexp{75;12} \times 120^{\mathrm{p}}}{\sexp{115;39}} = \sexp{78;02}\text{。}
+\]
+
+\textbf{步骤 3（由 $\triangle\gA\gE\gB$ 求弦 $\gA\gB$ 并换算至偏心圆直径 $120^{\mathrm{p}}$）}：再者，因偏心圆弧 $\gA\gB = \degm{99}{55}$，故圆周角 $\angle\gA\gE\gB = \degm{99}{55}$（以 2 直角为 \dego{360} 计）。于是在直角三角形 $\triangle\gA\gE\gTh$ 的外接圆（全周 \dego{360}）上，弦 $\gA\gTh$ 所对的弧为 \degm{99}{55}，而弦 $\gE\gTh$ 所对的弧为半周余弧 \degm{80}{05}（《几何原本》III.31）。\hpage{H364}查表得它们所对的弦：当斜边 $\gE\gA = 120^{\mathrm{p}}$ 时，
+\[
+  \gA\gTh = \sexp{91;52}\text{，}\qquad \gE\gTh = \sexp{77;12}\text{。}
+\]
+换算至 $\gA\gE = \sexp{78;02}$（此时 $\gD\gE = 120^{\mathrm{p}}$）的尺度下，得：
+\[
+  \gA\gTh = \sexp{59;44}\text{，}\qquad \gE\gTh = \sexp{50;12}\text{。}
+\]
+而在同一度量下先前已经证得全段 $\gE\gB = \sexp{210;58}$，故余段 $\gTh\gB = \sexp{210;58} - \sexp{50;12} = \sexp{160;46}$。其中两直角边的平方分别为：
+\begin{align*}
+  \gTh\gB^2 &= \sex{25845;55}\text{，}\\
+  \gTh\gA^2 &= \sex{3568;04}\text{，}
+\end{align*}
+两平方相加（《几何原本》I.47）得 $\gA\gB^2 = \sex{29413;59}$，开方得弦长 $\gA\gB = \sexp{171;30}$（以 $\gE\gD = 120^{\mathrm{p}}$、$\gE\gA = \sexp{78;02}$ 计）。
+
+此外，以偏心圆直径为 $120^{\mathrm{p}}$ 计，由于弦 $\gA\gB$ 所对的弧为 \degm{99}{55}，其弦长为 $\gA\gB = \sexp{91;52}$。于是，当以偏心圆直径为 $120^{\mathrm{p}}$（此时 $\gA\gB = \sexp{91;52}$）时，按比例缩算得：
+\[
+  \gE\gD = \sexp{64;17}\text{，}\qquad \gE\gA = \sexp{41;47}\text{。}
+\]
+查弦表反求其弧：偏心圆上弦 $\gE\gA$ 所对的弧为 \degm{40}{45}，\hpage{H365}故整段圆弧 $\gE\gA\gB\gG = \degm{40}{45} + \degm{133}{21} = \degm{174}{06}$。由此查得弦长 $\gE\gD\gG \approx \sexp{119;50}$（以偏心圆直径为 $120^{\mathrm{p}}$ 计）。
+
+\textbf{步骤 4（由圆幂定理求偏心距 $\gD\gK$）}：既然弓形 $\gE\gA\gB\gG$ 小于半圆，故偏心圆圆心必落于弓形之外。设此圆心为 $\gK$（图~\ref{fig:b11_ch01_02}），过 $\gK$、$\gD$ 两心作直径 $\gL\gK\gD\gM$，并自 $\gK$ 向弦 $\gG\gE$ 作垂线并延长交圆周于 $\gXi$，得 $\gK\gN\gXi$。
+
+\ptolfig{figures/book11/fig_b11_ch01_02.tex}{求偏心圆圆心 $\gK$ 及过两心的拱线直径 $\gL\gK\gD\gM$（据海伯格本 \textsf{H365} 原图复原）}{fig:b11_ch01_02}
+
+既然当直径 $\gL\gM = 120^{\mathrm{p}}$ 时，全弦 $\gE\gG = \sexp{119;50}$，且 $\gE\gD = \sexp{64;17}$，故余段 $\gG\gD = \sexp{119;50} - \sexp{64;17} = \sexp{55;33}$。由圆内相交弦定理（《几何原本》III.35），矩形 $\gE\gD \cdot \gD\gG$ 等于矩形 $\gL\gD \cdot \gD\gM$，故当直径 $\gL\gM = 120^{\mathrm{p}}$ 时：
+\[
+  \gL\gD \cdot \gD\gM = \gE\gD \cdot \gD\gG = \sexp{64;17} \times \sexp{55;33} = \sex{3570;56}\text{。}
+\]
+\hpage{H366}又由《几何原本》II.5，矩形 $\gL\gD \cdot \gD\gM$ 与两心距平方 $\gD\gK^2$ 之和等于半径 $\gL\gK$ 的平方（即 $60^2 = 3600$）。因此，从半径平方 3600 中减去矩形 $\gL\gD \cdot \gD\gM = \sex{3570;56}$，得：
+\[
+  \gD\gK^2 = 3600 - \sex{3570;56} = \sex{29;04}\text{，}
+\]
+开方即得两心距 $\gD\gK \approx \sexp{5;23}$（以偏心圆半径 $\gK\gL = 60^{\mathrm{p}}$ 计）\erratanote{程序复核：按托勒密本段逐次舍入后的中间值（$\gB\gE = \sexp{210;58}$、$\gE\gA = \sexp{78;02}$、$\gTh\gB = \sexp{160;46}$ 等）逐一核算，上述每一步均精确无误（$\sqrt{\sex{29;04}} = \sexp{5;23,29}$）。但若全程保留高精度而不中途舍入，则 $\gB\gE = \sexp{210;58,40}$、$\gE\gA = \sexp{78;01,15}$、$\gA\gB = \sexp{171;31,12}$、$\gE\gD = \sexp{64;16,27}$、$\gG\gD = \sexp{55;34,02}$、$\gE\gD\cdot\gG\gD = \sex{3571;33}$，导致精确单偏心圆解为 $\gD\gK = \sexp{5;20,03}$（偏小 $3'$），进而使初算远地点弧 $\gL\gA$ 由 \degm{79}{30} 移至 \degm{79}{00}。此初算仅作下步迭代初值，对最终收敛结果无碍。}。
+
+\textbf{步骤 5（定远地点 $\gL$、近地点 $\gM$ 与三次冲日的弧距）}：再者，半弦 $\gG\gN = \frac{1}{2}\gG\gE = \sexp{59;55}$（以直径 $\gL\gM = 120^{\mathrm{p}}$ 计），而同一度量下先前已经证得 $\gG\gD = \sexp{55;33}$，故余段 $\gD\gN = \sexp{59;55} - \sexp{55;33} = \sexp{4;22}$（此时 $\gD\gK = \sexp{5;23}$）。按比例缩算至斜边 $\gD\gK = 120^{\mathrm{p}}$，得：
+\[
+  \gD\gN = \frac{\sexp{4;22} \times 120^{\mathrm{p}}}{\sexp{5;23}} = \sexp{97;20}\text{。}\variantnote{此处抄本 \textsf{A}、\textsf{B}、\textsf{C} 及 \textsf{D}\textsuperscript{2} 都误作 $\sexp{97;28}$（\grk{ϟζ κη}），只有 \textsf{D} 本作 $\sexp{97;20}$（\grk{ϟζ κ}）。程序复核 $\sexp{4;22}\times 120/\sexp{5;23} = \sexp{97;20,15}$，且卷 I.11 弦表查 $\sexp{97;20}$ 所对的弧恰为 \degms{108}{24}{34}（而 $\sexp{97;28}$ 所对的弧为 \degm{108}{38}），充分证实海伯格依 \textsf{D} 本作 $\sexp{97;20}$ 是正确的。}
+\]
+由此查得直角三角形 $\triangle\gD\gK\gN$ 外接圆（全周 \dego{360}）上弦 $\gD\gN$ 所对的弧为 \degm{108}{24}，故圆心角 $\angle\gD\gK\gN$ 等于：
+\begin{align*}
+  \angle\gD\gK\gN &= \degm{108}{24} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                  &= \degm{54}{12} \quad\text{（以 4 直角为 \dego{360} 计）。}
+\end{align*}
+因为 $\angle\gD\gK\gN$ 位于偏心圆圆心，便直接得圆弧 $\gM\gXi = \degm{54}{12}$。\hpage{H367}又因半弧 $\gG\gM\gXi = \frac{1}{2}\gG\gXi\gE = \frac{1}{2}(\degm{174}{06}) = \degm{87}{03}$，两弧相减即得自近地点至第三次冲日的弧：
+\[
+  \gM\gG = \degm{87}{03} - \degm{54}{12} = \degm{32}{51}\text{。}
+\]
+显然，因为第二段间隔 $\gB\gG$ 给定为 \degm{33}{26}，便得自第二次冲日至近地点的余弧：
+\[
+  \gB\gM = \degm{33}{26} - \degm{32}{51} = \degm{0}{35}\text{；}
+\]
+又因第一段间隔 $\gA\gB$ 给定为 \degm{99}{55}，便得自远地点至第一次冲日的余弧：
+\[
+  \gL\gA = \dego{180} - \degm{99}{55} - \degm{0}{35} = \degm{79}{30}\text{。}
+\]
+\end{ptolprop}
+
+\subsection*{二、第二轮迭代：计算承载均轮与等距圆的视向偏差并重算精确参数}
+
+倘若本轮中心果真运行于上述这同一个偏心圆之上，那么直接将方才求得的这些量值当作毫厘不差的最终结果也就足够了。然而，依照我们所立运动假说的要求，本轮中心实则运行于\textbf{另一个偏心圆（均轮）}之上——即以平分两心距 $\gD\gK$ 的中点为圆心、以 $\gK\gL$ 为半径所作的圆。因此，如同前文对火星采用的方法一样，我们必须先利用上述近似偏心率比值，计算出三次冲日各自表观角距所产生的\textbf{视向差}——也就是推算出：假如本轮中心并非运行于承载均轮之上，而是运行于承载黄道异常（匀速运动）的第一偏心圆（即以 $\gK$ 为圆心所作的圆）\hpage{H368}之上，那么表观角距原本应当是多少。
+
+\begin{ptolprop}{三次冲日上承载均轮与等距圆的视向偏差计算（\texttt{XI.1.IterDiff}）}
+设承载本轮中心的偏心均轮为 $\gL\gM$，其圆心为 $\gD$；设表征其匀速运动的等距圆为 $\gN\gXi$，其圆心为 $\gZ$，且与圆 $\gL\gM$ 相等。作过各圆心的直径 $\gN\gL\gM$，并在其上取黄道中心（地心）$\gE$（使 $\gZ\gD = \gD\gE = \frac{1}{2}\gZ\gE \approx \sexp{2;42}$）。
+
+\textbf{1. 第一次冲日（\textsf{H368–H370}）}：首先设第一次冲日时本轮中心位于均轮上的点 $\gA$（图~\ref{fig:b11_ch01_03}），连接 $\gD\gA$、$\gE\gA$、$\gZ\gA\gXi$ 及 $\gE\gXi$，并自 $\gD$、$\gE$ 两点向 $\gA\gZ$ 的延长线作垂线 $\gD\gH$ 与 $\gE\gTh$。
+
+\ptolfig{figures/book11/fig_b11_ch01_03.tex}{第一次冲日时承载均轮 $\gL\gM$ 与等距圆 $\gN\gXi$ 的视向差 $\angle\gA\gE\gXi$（据海伯格本 \textsf{H368} 原图复原）}{fig:b11_ch01_03}
+
+既然黄经平运动角 $\angle\gN\gZ\gXi$ 已证得为 \degm{79}{30}（以 4 直角为 \dego{360} 计），故其对顶角 $\angle\gD\gZ\gH$ 也为 \degm{79}{30}（以 4 直角为 \dego{360} 计），合 \dego{159}（以 2 直角为 \dego{360} 计）。因此，在直角三角形 $\triangle\gD\gZ\gH$ 的外接圆（全周 \dego{360}）上，\hpage{H369}弦 $\gD\gH$ 所对的弧为 \dego{159}，弦 $\gZ\gH$ 所对的弧为半周余弧 \dego{21}（《几何原本》III.31）。于是，当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为：
+\[
+  \gD\gH = \sexp{117;59}\text{，}\qquad \gZ\gH = \sexp{21;52}\text{。}
+\]
+换算至 $\gD\gZ = \frac{1}{2}\gE\gZ \approx \sexp{2;42}$、均轮半径 $\gD\gA = 60^{\mathrm{p}}$ 的标准尺度下，得：
+\[
+  \gD\gH = \sexp{2;39}\text{，}\qquad \gZ\gH = \sexp{0;30}\text{。}
+\]
+由勾股定理 $\gD\gA^2 - \gD\gH^2 = \gA\gH^2$（《几何原本》I.47），算得 $\gA\gH = \sexp{59;56}$。同理，因 $\gZ\gH = \gH\gTh$ 且 $\gE\gTh = 2\gD\gH$（《几何原本》VI.4），故全段 $\gA\gTh = \gA\gH + \gH\gTh = \sexp{59;56} + \sexp{0;30} = \sexp{60;26}$，而 $\gE\gTh = \sexp{5;18}$，由勾股定理（《几何原本》I.47）得斜边 $\gA\gE = \sexp{60;40}$。再换算至 $\gA\gE = 120^{\mathrm{p}}$，得 $\gE\gTh = \sexp{10;29}$，在直角三角形 $\triangle\gA\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧约为 \degm{10}{01}；故以 2 直角为 \dego{360} 计，
+\[
+  \angle\gE\gA\gTh = \degm{10}{01}\text{。}
+\]
+
+\hpage{H370}其次，在同一度量（$\gE\gTh = \sexp{5;18}$）下，等距圆半径 $\gZ\gXi = 60^{\mathrm{p}}$，而 $\gZ\gTh = 2\gZ\gH = \sexp{1;00}$，故全段 $\gXi\gTh = 61^{\mathrm{p}}$；由勾股定理（《几何原本》I.47）得斜边 $\gE\gXi = \sexp{61;14}$。换算至 $\gE\gXi = 120^{\mathrm{p}}$，得 $\gE\gTh = \sexp{10;23}$，在直角三角形 $\triangle\gE\gTh\gXi$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{9}{55}；故以 2 直角为 \dego{360} 计，
+\[
+  \angle\gE\gXi\gTh = \degm{9}{55}\text{。}
+\]
+与前证 $\angle\gE\gA\gTh = \degm{10}{01}$ 相减（《几何原本》I.32），即得所求视向差角：
+\[
+  \angle\gA\gE\gXi = \degm{0}{06} \text{（以 2 直角为 \dego{360} 计）} = \degm{0}{03} \text{（以 4 直角为 \dego{360} 计）。}
+\]
+既然在第一次冲日时沿视线 $\gE\gA$ 实测木星位于天蝎座 \degm{23}{11}，可见若本轮中心并非运行于均轮 $\gL\gM$ 而是运行于等距圆 $\gN\gXi$ 之上，它本应位于点 $\gXi$，沿视线 $\gE\gXi$ 望去将相差 $3'$，表观位于\textbf{天蝎座 \degm{23}{14}}。
+
+\medskip
+\textbf{2. 第二次冲日（\textsf{H370–H373}）}：现在依同类图形绘出\hpage{H371}第二次冲日构型（图~\ref{fig:b11_ch01_04}），其位置略在近地点前导侧（西侧）。
+
+\ptolfig{figures/book11/fig_b11_ch01_04.tex}{第二次冲日（近地点前导侧）时承载均轮 $\gL\gM$ 与等距圆 $\gN\gXi$ 的视向差 $\angle\gB\gE\gXi$（据海伯格本 \textsf{H371} 原图复原；原木刻顶端将 $\gL$ 误印作 $\gA$，此依文义校正）}{fig:b11_ch01_04}
+
+既然等距圆弧 $\gXi\gN$ 先前已经证得为 \degm{0}{35}，故角 $\angle\gXi\gZ\gN$ 等于 \degm{0}{35}（以 4 直角为 \dego{360} 计），合 \degm{1}{10}（以 2 直角为 \dego{360} 计）。因此在直角三角形 $\triangle\gD\gZ\gH$ 外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{1}{10}，弦 $\gZ\gH$ 所对的弧为半周余弧 \degm{178}{50}（《几何原本》III.31）。于是当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为 $\gD\gH = \sexp{1;13}$、$\gZ\gH \approx 120^{\mathrm{p}}$。换算至 $\gD\gZ = \sexp{2;42}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 的尺度下，得 $\gD\gH = \sexp{0;02}$、$\gZ\gH = \sexp{2;42}$；同样地，因 $\gH\gB$ 与斜边 $\gB\gD$ 毫无可察觉的差别，故 $\gH\gB = 60^{\mathrm{p}}$。
+
+又因 $\gTh\gH = \gH\gZ$ 且 $\gE\gTh = 2\gD\gH$（《几何原本》VI.4），\hpage{H372}得余段 $\gTh\gB = 60^{\mathrm{p}} - \sexp{2;42} = \sexp{57;18}$，而 $\gE\gTh = \sexp{0;04}$，故斜边 $\gE\gB = \sexp{57;18}$（《几何原本》I.47）。换算至 $\gE\gB = 120^{\mathrm{p}}$，得 $\gE\gTh \approx \sexp{0;08}$，在直角三角形 $\triangle\gB\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧也为 \degm{0}{08}；故以 2 直角为 \dego{360} 计，$\angle\gE\gB\gTh = \degm{0}{08}$。
+
+同理，当等距圆半径 $\gZ\gXi = 60^{\mathrm{p}}$ 时，全段 $\gZ\gTh = 2\gZ\gH = \sexp{5;24}$，故余段 $\gTh\gXi = 60^{\mathrm{p}} - \sexp{5;24} = \sexp{54;36}$，而 $\gE\gTh = \sexp{0;04}$，从而斜边 $\gE\gXi = \sexp{54;36}$（《几何原本》I.47）。换算至 $\gE\gXi = 120^{\mathrm{p}}$，得 $\gE\gTh \approx \sexp{0;10}$\erratanote{程序复核：此处存在一处舍入偏高——按托勒密代入的 $\gE\gTh = \sexp{0;04}$ 与 $\gE\gXi = \sexp{54;36}$ 计算，$\gE\gTh(120) = \sexp{0;04}\times 120/\sexp{54;36} = \sexp{0;08,47}$（四舍五入应作 $\sexp{0;09}$ 而非 $\sexp{0;10}$）；若全程采用未舍入精值（$\gD\gH = \sexp{0;01,39}$、$\gE\gTh = \sexp{0;03,18}$），则 $\angle\gE\gB\gTh = \degms{0}{06}{36}$、$\angle\gE\gXi\gTh = \degms{0}{06}{55}$，真实视向差角 $\angle\gB\gE\gXi$ 仅约 \degms{0}{00}{10}（以 4 直角计），不足 $1'$。托勒密向上取整作 $1'$ 后，恰使下轮迭代求得整洁的 $2e = \sexp{5;30}$。}，在直角三角形 $\triangle\gE\gTh\gXi$ 外接圆（全周 \dego{360}）上所对的弧也为 \degm{0}{10}；故以 2 直角为 \dego{360} 计，$\angle\gE\gXi\gTh = \degm{0}{10}$，余角 $\angle\gB\gE\gXi = \degm{0}{02}$（《几何原本》I.32），即以 4 直角为 \dego{360} 计为 \degm{0}{01}。由此可见：既然在第二次冲日时\hpage{H373}沿视线 $\gE\gB$ 实测木星位于双鱼座 \degm{7}{54}，若沿视线 $\gE\gXi$ 望去，则仅位于\textbf{双鱼座 \degm{7}{53}}。
+
+\medskip
+\textbf{3. 第三次冲日（\textsf{H373–H375}）}：现在再绘出第三次冲日构型（图~\ref{fig:b11_ch01_05}），其位置落在近地点后随侧（东侧）。
+
+\ptolfig{figures/book11/fig_b11_ch01_05.tex}{第三次冲日（近地点后随侧）时承载均轮 $\gL\gM$ 与等距圆 $\gN\gXi$ 的视向差 $\angle\gG\gE\gXi$（据海伯格本 \textsf{H373} 原图复原；原木刻顶端将 $\gL$ 误印作 $\gA$，此依文义校正）}{fig:b11_ch01_05}
+
+既然等距圆弧 $\gN\gXi$ 给定为 \degm{32}{51}，故角 $\angle\gN\gZ\gXi$ 等于 \degm{32}{51}（以 4 直角为 \dego{360} 计），合 \degm{65}{42}（以 2 直角为 \dego{360} 计）。因此在直角三角形 $\triangle\gD\gZ\gH$ 外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{65}{42}，弦 $\gZ\gH$ 所对的弧为半周余弧 \degm{114}{18}（《几何原本》III.31）。当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为 $\gD\gH = \sexp{65;06}$、$\gZ\gH = \sexp{100;49}$。换算至 $\gD\gZ = \sexp{2;42}$、均轮半径 $\gD\gG = 60^{\mathrm{p}}$ 的尺度下，\hpage{H374}得 $\gD\gH = \sexp{1;28}$、$\gZ\gH = \sexp{2;16}$。
+
+由 $\gG\gD^2 - \gD\gH^2 = \gG\gH^2$（《几何原本》I.47），得 $\gG\gH \approx \sexp{59;59}$。又因 $\gTh\gH = \gH\gZ$ 且 $\gE\gTh = 2\gD\gH$（《几何原本》VI.4），故余段 $\gG\gTh = \sexp{59;59} - \sexp{2;16} = \sexp{57;43}$，而 $\gE\gTh = \sexp{2;56}$，由勾股定理（《几何原本》I.47）得斜边 $\gE\gG = \sexp{57;47}$。换算至 $\gE\gG = 120^{\mathrm{p}}$，得 $\gE\gTh = \sexp{6;05}$，在直角三角形 $\triangle\gG\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧约为 \degm{5}{48}；故以 2 直角为 \dego{360} 计，$\angle\gE\gG\gTh = \degm{5}{48}$。
+
+同理，当等距圆半径 $\gZ\gXi = 60^{\mathrm{p}}$ 时，全段 $\gZ\gTh = 2\gZ\gH = \sexp{4;32}$，故余段 $\gXi\gTh = 60^{\mathrm{p}} - \sexp{4;32} = \sexp{55;28}$，而 $\gE\gTh = \sexp{2;56}$，由勾股定理（《几何原本》I.47）得斜边 $\gE\gXi = \sexp{55;33}$。换算至 $\gE\gXi = 120^{\mathrm{p}}$，得 $\gE\gTh = \sexp{6;20}$，在直角三角形 $\triangle\gE\gTh\gXi$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{6}{02}；故以 2 直角为 \dego{360} 计，$\angle\gE\gXi\gTh = \degm{6}{02}$，余角 $\angle\gG\gE\gXi = \degm{0}{14}$（《几何原本》I.32），即以 4 直角为 \dego{360} 计为\hpage{H375} \degm{0}{07}。因此，既然第三次冲日沿视线 $\gE\gG$ 实测木星位于白羊座 \degm{14}{23}，若改落于视线 $\gE\gXi$ 之上，便应位于\textbf{白羊座 \degm{14}{30}}。
+
+\medskip
+\textbf{4. 第二轮综合求解结论（\textsf{H375}）}：先前已经证得，在等距圆上观测时，第一次冲日位于天蝎座 \degm{23}{14}，第二次冲日位于双鱼座 \degm{7}{53}，第三次冲日位于白羊座 \degm{14}{30}。由此算得：若不参照承载本轮中心的均轮，而改参照表征其匀速运动的等距圆，则木星的表观角距分别为：
+\begin{itemize}
+  \item 自第一次冲日至第二次冲日：\textbf{\degm{104}{39}}；
+  \item 自第二次冲日至第三次冲日：\textbf{\degm{36}{37}}。
+\end{itemize}
+我们将这两组修正后的角距再次代入前述三冲定理重算，便求得\erratanote{程序复核（托勒密略去不写的第二轮三冲重算）：将修正视距 \degm{104}{39}、\degm{36}{37} 与平距 \degm{99}{55}、\degm{33}{26} 代入前述单一偏心圆定理并依卷 I.11 弦表精算，得总两心距 $\gD\gK = \mathbf{\sexp{5;30,00}}$（精确三角值为 $\sexp{5;29,55}$），与托勒密所报 $\sexp{5;30}$ 分毫不差！而各段平弧分别为 $\gL\gA = \degm{77}{22}$、$\gB\gM = \degm{2}{43}$、$\gM\gG = \degm{30}{43}$（精确非线性等距点模型直接反演三次原始观测，得 $2e = \sexp{5;29,45}$、$\gL\gA = \degms{77}{21}{18}$、$\gB\gM = \degms{2}{43}{42}$、$\gM\gG = \degms{30}{42}{18}$，对应远地点室女座 \degm{10}{53}）。托勒密此处将三段平弧微调了约 $6'$–$7'$（如 $\gM\gG$ 取 \degm{30}{36}），既在下文正演验算中与实测间隔 \degm{104}{43}、\degm{36}{29} 严密闭合，又恰好得出整度远地点室女座 \dego{11}。}：
+\begin{itemize}
+  \item 黄道中心与表征本轮匀速运动的等距圆圆心之间的\textbf{总两心距}（以偏心圆直径为 $120^{\mathrm{p}}$、即半径为 $60^{\mathrm{p}}$ 计）：约为 \textbf{\sexp{5;30}}（故均轮偏心距 $e = \sexp{2;45}$）；
+  \item 偏心圆上各段平运动弧长分别为：
+  \begin{align*}
+    \text{自远地点至第一次冲日 } (\gL\gA) &= \mathbf{\degm{77}{15}}\text{，}\\
+    \text{自第二次冲日至近地点 } (\gB\gM) &= \mathbf{\degm{2}{50}}\text{，}\\
+    \text{自近地点至第三次冲日 } (\gM\gG) &= \mathbf{\degm{30}{36}}\text{。}
+  \end{align*}
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{三、正演验算：以最终参数回推三次冲日并定远地点与第三冲平位置}
+
+由此所得的上述各量已经精确无误——因为用它们重新计算出的视向差几乎与前轮完全相同——\hpage{H376}这一点从下面即可清楚看出：凭借方才求得的各项比值，正算所得的木星表观间隔与实测间隔完全吻合。下面逐一验算如下。
+
+\begin{ptolprop}{以 $e = \sexp{2;45}$ 验算三次冲日并确立木星远地点与第三冲平位置（\texttt{XI.1.Verify}）}
+
+\textbf{1. 验算第一次冲日（\textsf{H376–H377}）}：首先绘出第一次冲日构型，图中仅保留承载本轮中心的偏心均轮 $\gL\gM$（图~\ref{fig:b11_ch01_06}）。
+
+\ptolfig{figures/book11/fig_b11_ch01_06.tex}{以最终偏心距 $\gZ\gD = \gD\gE = \sexp{2;45}$ 验算第一次冲日（据海伯格本 \textsf{H376} 原图复原）}{fig:b11_ch01_06}
+
+既然角 $\angle\gL\gZ\gA$ 证得为 \degm{77}{15}（以 4 直角为 \dego{360} 计），则它与其对顶角 $\angle\gD\gZ\gH$（《几何原本》I.15）均等于 \degm{154}{30}（以 2 直角为 \dego{360} 计）。因此在直角三角形 $\triangle\gD\gZ\gH$ 外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{154}{30}，弦 $\gZ\gH$ 所对的弧为半周余弧 \degm{25}{30}（《几何原本》III.31）。当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为：
+\[
+  \gD\gH = \sexp{117;02}\text{，}\qquad \gZ\gH = \sexp{26;29}\text{。}\variantnote{此处抄本 \textsf{A}、\textsf{B}、\textsf{C}、\textsf{D}\textsuperscript{2} 都讹作 $\sexp{26;09}$（\grk{κϛ θ}），\textsf{D} 本作 $\sexp{26;00}$；海伯格据卷 I.11 弦表（\degm{25}{30} 所对的弦精确为 $\sexp{26;29,01}$）校改为 $\sexp{26;29}$（\grk{κϛ κθ}），且与下文 $\gZ\gH = \sexp{0;36}$ 严密契合。}
+\]
+换算至 $\gZ\gD = \sexp{2;45}$、\hpage{H377}均轮半径 $\gD\gA = 60^{\mathrm{p}}$ 的标准尺度下，得 $\gD\gH = \sexp{2;41}$、$\gZ\gH = \sexp{0;36}$。按同样方法得 $\gA\gH = \sexp{59;56}$，全段 $\gA\gTh = \gA\gH + \gZ\gH = \sexp{60;32}$，而 $\gE\gTh = 2\gD\gH = \sexp{5;22}$，故由勾股定理（《几何原本》I.47）得斜边 $\gA\gE = \sexp{60;46}$。换算至 $\gA\gE = 120^{\mathrm{p}}$，得 $\gE\gTh = \sexp{10;36}$，在直角三角形 $\triangle\gA\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{10}{08}。于是以 2 直角为 \dego{360} 计，
+\[
+  \angle\gE\gA\gTh = \degm{10}{08}\text{，}
+\]
+从而余角 $\angle\gL\gE\gA = \degm{154}{30} - \degm{10}{08} = \degm{144}{22}$（《几何原本》I.32），折合以 4 直角为 \dego{360} 计为 \textbf{\degm{72}{11}}。可见在第一次冲日时，木星顺黄道次序距远地点 \degm{72}{11}。
+
+\medskip
+\textbf{2. 验算第二次冲日（\textsf{H377–H379}）}：其次绘出第二次冲日构型（图~\ref{fig:b11_ch01_07}）。既然角 $\angle\gB\gZ\gM$ 给定为 \degm{2}{50}（以 4 直角为 \dego{360} 计），合 \degm{5}{40}（以 2 直角为 \dego{360} 计），故在直角三角形 $\triangle\gD\gZ\gH$ 外接圆（全周 \dego{360}）上，\hpage{H378}弦 $\gD\gH$ 所对的弧为 \degm{5}{40}，弦 $\gZ\gH$ 所对的弧为半周余弧 \degm{174}{20}（《几何原本》III.31）。当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为 $\gD\gH = \sexp{5;55}$、$\gZ\gH = \sexp{119;51}$。换算至 $\gD\gZ = \sexp{2;45}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 的尺度下，得 $\gD\gH = \sexp{0;08}$、$\gZ\gH \approx \sexp{2;45}$。
+
+\ptolfig{figures/book11/fig_b11_ch01_07.tex}{以最终偏心距 $\gZ\gD = \gD\gE = \sexp{2;45}$ 验算第二次冲日（据海伯格本 \textsf{H378} 原图复原）}{fig:b11_ch01_07}
+
+同理得 $\gB\gH \approx 60^{\mathrm{p}}$，余段 $\gB\gTh = 60^{\mathrm{p}} - \sexp{2;45} = \sexp{57;15}$，而 $\gE\gTh = 2\gD\gH = \sexp{0;16}$，故斜边 $\gE\gB = \sexp{57;15}$（《几何原本》I.47）。换算至 $\gE\gB = 120^{\mathrm{p}}$，得 $\gE\gTh = \sexp{0;33}$\erratanote{程序复核：按代入值 $\sexp{0;16}\times 120/\sexp{57;15} = \sexp{0;33,32}$（略更近 $\sexp{0;34}$），而反查 $\sexp{0;33}$ 所对的弧为 \degms{0}{31}{31}，托勒密向上取整作 \degm{0}{32}；若全程未舍入精算，则得 $\gE\gTh(120) = \sexp{0;34,11}$、$\angle\gE\gB\gTh = \degms{0}{32}{39}$、$\angle\gB\gE\gM = \degms{3}{06}{19}$，正合 \degm{3}{06}。}，在直角三角形 $\triangle\gB\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{0}{32}。于是以 2 直角为 \dego{360} 计，$\angle\gE\gB\gTh = \degm{0}{32}$，整角 $\angle\gB\gE\gM = \degm{5}{40} + \degm{0}{32} = \degm{6}{12}$（《几何原本》I.32），折合以 4 直角为 \dego{360} 计为 \textbf{\degm{3}{06}}。可见在第二次冲日时，\hpage{H379}木星位于近地点前导侧（西侧）\degm{3}{06}。结合先前已经证得第一次冲日位于远地点后随侧 \degm{72}{11}，便算得自第一次冲日至第二次冲日的表观间隔为半周余弧：
+\[
+  \dego{180} - \degm{72}{11} - \degm{3}{06} = \mathbf{\degm{104}{43}}\text{，}
+\]
+与实测所得间隔分毫不差！
+
+\medskip
+\textbf{3. 验算第三次冲日（\textsf{H379–H380}）}：现在再绘出第三次冲日构型（图~\ref{fig:b11_ch01_08}）。既然角 $\angle\gM\gZ\gG$ 证得为 \degm{30}{36}（以 4 直角为 \dego{360} 计），合 \degm{61}{12}（以 2 直角为 \dego{360} 计），故在直角三角形 $\triangle\gD\gZ\gH$ 外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{61}{12}，弦 $\gZ\gH$ 所对的弧为半周余弧 \degm{118}{48}（《几何原本》III.31）。当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为 $\gD\gH = \sexp{61;06}$、$\gZ\gH = \sexp{103;17}$。换算至 $\gD\gZ = \sexp{2;45}$、均轮半径 $\gG\gD = 60^{\mathrm{p}}$ 的尺度下，得 $\gD\gH = \sexp{1;24}$、$\gZ\gH = \sexp{2;22}$。按同样方法得 $\gG\gH = \sexp{59;59}$，余段 $\gG\gTh = \sexp{59;59} - \sexp{2;22} = \sexp{57;37}$，\hpage{H380}而 $\gE\gTh = 2\gD\gH = \sexp{2;48}$，故由勾股定理（《几何原本》I.47）得斜边 $\gE\gG = \sexp{57;41}$。
+
+\ptolfig{figures/book11/fig_b11_ch01_08.tex}{以最终偏心距 $\gZ\gD = \gD\gE = \sexp{2;45}$ 验算第三次冲日（据海伯格本 \textsf{H380} 原图复原）}{fig:b11_ch01_08}
+
+换算至 $\gE\gG = 120^{\mathrm{p}}$，得 $\gE\gTh = \sexp{5;50}$\variantnote{抄本 \textsf{A}、\textsf{B}、\textsf{C} 作 $\sexp{5;50}$（\grk{ε ν}），而 \textsf{C}\textsuperscript{2}、\textsf{D} 误作 $\sexp{5;58}$（\grk{ε νη}）。程序复核 $\sexp{2;48}\times 120/\sexp{57;41} = \sexp{5;49,30} \approx \sexp{5;50}$，且反查弦表得 \degms{5}{34}{21}，与下文 \degm{5}{34} 完全一致。}，在直角三角形 $\triangle\gG\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{5}{34}。于是以 2 直角为 \dego{360} 计，$\angle\gE\gG\gTh = \degm{5}{34}$，整角 $\angle\gM\gE\gG = \degm{61}{12} + \degm{5}{34} = \degm{66}{46}$（《几何原本》I.32），折合以 4 直角为 \dego{360} 计为 \textbf{\degm{33}{23}}。可见在第三次冲日时，木星位于近地点后随侧（东侧）\degm{33}{23}。结合先前已经证得第二次冲日位于同一近地点前导侧 \degm{3}{06}，便算得自第二次冲日至第三次冲日的表观间隔为两角之和：
+\[
+  \degm{3}{06} + \degm{33}{23} = \mathbf{\degm{36}{29}}\text{，}
+\]
+再次与实测所得间隔完全吻合！
+
+\medskip
+\textbf{4. 确立远地点与第三次冲日的平黄经、平异常（\textsf{H380–H382}）}：由此即刻显然可见：既然在第三次冲日时实测木星位于白羊座 \degm{14}{23}，且如上所证它正位于近地点后随侧\hpage{H381} \degm{33}{23}，那么当时木星偏心圆的\textbf{近地点}即位于\textbf{双鱼座 \dego{11}}，而与之直径相对的\textbf{远地点}即位于\textbf{室女座 \dego{11}}。
+
+\ptolfig{figures/book11/fig_b11_ch01_09.tex}{第三次冲日时以 $\gG$ 为圆心作本轮 $\gH\gTh\gK$ 以定平黄经与本轮异常（据海伯格本 \textsf{H381} 原图复原并校正几何视向：原木刻误将过行星 $\gK$ 的视线自 $\gD$ 引向 $\gG$，此处依正文 $\angle\gE\gG\gZ = \degm{2}{47}$ 精确绘作自地心 $\gE$ 经 $\gK$ 至 $\gG$）}{fig:b11_ch01_09}
+
+现在再以点 $\gG$ 为圆心作木星本轮 $\gH\gTh\gK$（图~\ref{fig:b11_ch01_09}），便立得：
+\begin{itemize}
+  \item 自偏心圆远地点 $\gL$ 起算的黄经平运动为 $\dego{180} + \degm{30}{36} = \mathbf{\degm{210}{36}}$（因先前已经证得 $\angle\gM\gZ\gG = \degm{30}{36}$，以 4 直角为 \dego{360} 计）；
+  \item 本轮上自平近地点 $\gTh$ 至行星所在点 $\gK$ 的弧 $\gTh\gK$ 为 \textbf{\degm{2}{47}}（因先前已经证得 $\angle\gE\gG\gZ = \degm{5}{34}$，以 2 直角为 \dego{360} 计，即以 4 直角为 \dego{360} 计为 \degm{2}{47}）。
+\end{itemize}
+因此，在第三次冲日时刻——即安东尼努斯第 1 年埃及历阿提尔月第 20 日入第 21 日午夜后 5 小时（公元 137 年 10 月 8 日 5 时）——就平运动而言，木星在黄经上\hpage{H382}距偏心圆远地点（室女座 \dego{11}）为 \textbf{\degm{210}{36}}，即平黄经位于\textbf{白羊座 \degm{11}{36}}；而自本轮平远地点 $\gH$ 起算的异常为 \textbf{\degm{182}{47}}。
+\end{ptolprop}
+
+\begin{modernnote}[木星等距点模型与开普勒椭圆轨道的惊人契合]
+在现代天体力学视角下，外行星偏心均轮—等距点模型（偏心距平分 $e = \gZ\gD = \gD\gE$）在偏心率一阶与二阶项上高度逼近开普勒第一与第二定律（以太阳为焦点、以空焦点近似等角速中心）：当均轮半径取 $R = 60^{\mathrm{p}}$ 时，托勒密求得木星均轮偏心距 $e = \sexp{2;45}$（总两心距 $2e = \sexp{5;30}$），对应无量纲偏心率
+\[
+  e_{\mathrm{Ptol}} = \frac{\sex{2;45}}{60} = 0.04583\text{。}
+\]
+由现代精密行星历表回推，公元 137 年木星的真实轨道偏心率为 $e_{\mathrm{Jup}} = 0.04546$（折合 $2e \cdot 60^{\mathrm{p}} = \sexp{5;27}$），两者相差仅 $0.00037$！至于远日点方位，公元 137 年木星真实远日点回归黄经为室女座 \degm{14}{40}；扣除托勒密时代星表与浑仪约 $-1.0^\circ$ 的春分点系统零点偏移后，托勒密所定的远地点室女座 \dego{11}（相当于现代回归系室女座 \dego{12}）与真实远日点仅差 $2.7^\circ$。在无望远镜时代，单凭三次目视浑仪冲日观测与全手工弦表迭代即达到如此精度，堪称古代数理天文学的巅峰杰作。
+\end{modernnote}
+
+% =============================================================================
+\section{木星本轮大小的证明}
+\almagestmark{XI.2.JupEpicycle}{H382–H386}
+
+接下来，为了证明木星本轮的大小，我们再选取一条我们在安东尼努斯皇帝统治第 2 年埃及历梅索雷月（Mesore）第 26 日入第 27 日日出之前——也就是午夜之后大约 5 分点小时——亲自以浑仪照准测得的观测记录。
+
+\begin{ptolobs}{木星非冲位置与毕宿五、月球联测（托勒密，亚历山大里亚，\texttt{XI.2.EpicycleObs}）}
+\begin{itemize}
+  \item \textbf{观测时刻}：安东尼努斯第 2 年（纳波纳萨尔 886 年）梅索雷月第 26 日入第 27 日日出前，约午夜后 5 分点小时（公元 139 年 7 月 11 日 5 时）；此时太阳平黄经位于\textbf{巨蟹座 \degm{16}{11}}，浑仪上\textbf{白羊座第 2 度}正值上中天。
+  \item \textbf{木星照准位置}：以毕星团亮星（毕宿五，$\alpha$\,Tau）为基准照准木星，测得其表观位于\textbf{双子座 $15\frac{1}{2}\frac{1}{4}^\circ$}（\degm{15}{45}）；同时，木星看来与位置偏南的\textbf{月球中心}处于同一黄经之上。
+  \item \textbf{月球理论核验}：按前文（卷 IV.4 及卷 V）所阐述的推算方法，我们求得该时刻月球的各项位置为：
+  \begin{itemize}
+    \item 月球平黄经：\textbf{双子座 \degm{9}{00}}；
+    \item 自本轮远地点起算的月球异常：\hpage{H383}\textbf{\degm{272}{05}}\erratanote{程序复核：安东尼努斯 2 年梅索雷月 26/27 日午夜后 $5^{\mathrm{h}}$ 距历元 $885^{\mathrm{y}}\,355^{\mathrm{d}}\,17^{\mathrm{h}}$（$\mathrm{JD} = 1772018.708$）。按卷 III.2 得平太阳巨蟹座 \degms{16}{11}{04}（精确吻合）；白羊座 \dego{2} 中天对应真太阳时午夜后 $5.06^{\mathrm{h}}$。若径取 $17^{\mathrm{h}}$ 平太阳时查卷 IV.4 月表，得平月双子座 \degm{9}{11}、月异常 \degm{272}{14}；但计及卷 III.9 时差（太阳位于巨蟹座 \degm{14}{41}，相对历元的赤经—平经差约 $-18.4$ 分钟），实得平太阳时约 $16^{\mathrm{h}}45^{\mathrm{m}}$，正将平月推回至双子座 \degm{9}{03}、月异常 \degm{272}{06}，与托勒密所录 \degm{9}{00}、\degm{272}{05} 极近！再按卷 V 双异常模型算得真月双子座 \degm{14}{51}（托勒密作 \degm{14}{50}），加亚历山大里亚（$\varphi = \degm{30}{58}$）月球黄经视差 $+0^\circ 53'$，得表观月心双子座 \degm{15}{43}（托勒密作 \degm{15}{45}），三端严丝合缝！现代历表当日木星真回归黄经为双子座 \degm{16}{31}（差 $-0.77^\circ$）。}；
+    \item 由此算得月球真黄经约为\textbf{双子座 \degm{14}{50}}，而在亚历山大里亚的表观黄经约为\textbf{双子座 \degm{15}{45}}。
+  \end{itemize}
+  因此，借此途径同样确证木星当时位于\textbf{双子座 $15\frac{1}{2}\frac{1}{4}^\circ$}（\degm{15}{45}）。
+\end{itemize}
+
+其次，自第三次冲日至本次观测，历时 1 埃及年 276 日。在这段时间内——即便略作概算也不会产生任何可察觉的差别——木星的平运动增量为：黄经 \textbf{\degm{53}{17}}、异常 \textbf{\degm{218}{31}}（卷 IX.4）\erratanote{程序复核：按卷 IX.4 数表，$1^{\mathrm{y}}\,276^{\mathrm{d}}$（$641^{\mathrm{d}}$）的木星平黄经增量为 \degms{53}{16}{53}（约 \degm{53}{17}），平异常增量为 $1\text{ 周} + \degms{218}{30}{39}$（约 \degm{218}{31}），均精确吻合。}。将这两项增量分别加至先前已经证得的第三次冲日历元位置（黄经距远地点 \degm{210}{36}，异常 \degm{182}{47}），即得本次观测时刻木星的平位置为：
+\begin{itemize}
+  \item 自同一近似远地点（室女座 \dego{11}）起算的黄经平运动：\textbf{\degm{263}{53}}；
+  \item 自本轮平远地点起算的异常：\textbf{\degm{41}{18}}。
+\end{itemize}
+\end{ptolobs}
+
+\begin{ptolprop}{由公元 139 年观测反演木星本轮半径（$r = \sexp{11;30}$，\texttt{XI.2.EpicycleRadius}）}
+既然已经给定上述各量，现在再次绘出与前文火星同类证明（卷 X.8，\textsf{H349}）相同的几何图形（图~\ref{fig:b11_ch02_01}），只是依此处所给定的黄经与异常平位置，将本轮中心 $\gB$ 绘于偏心均轮近地点 $\gG$ 的后随侧（东侧），并将木星 $\gK$ 绘于本轮平远地点 $\gH$ 之后。
+
+\ptolfig{figures/book11/fig_b11_ch02_01.tex}{由公元 139 年 7 月 11 日观测反演木星本轮半径 $\gB\gK$（据海伯格本 \textsf{H384} 原图复原）}{fig:b11_ch02_01}
+
+\textbf{步骤 1（解 $\triangle\gD\gZ\gM$ 与 $\triangle\gB\gE\gL$，求 $\gE\gB$ 与 $\angle\gB\gE\gG$）}：既然自偏心圆远地点起算的黄经平运动为\hpage{H384} \degm{263}{53}，故自近地点起算的角 $\angle\gB\gZ\gG$ 等于：
+\begin{align*}
+  \angle\gB\gZ\gG &= \degm{83}{53} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                  &= \degm{167}{46} \quad\text{（以 2 直角为 \dego{360} 计）。}
+\end{align*}
+因此，在直角三角形 $\triangle\gD\gZ\gM$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gM$ 所对的弧为 \degm{167}{46}，弦 $\gZ\gM$ 所对的弧为半周余弧 \degm{12}{14}（《几何原本》III.31）。当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为：
+\[
+  \gD\gM = \sexp{119;19}\text{，}\qquad \gZ\gM = \sexp{12;47}\text{。}
+\]
+换算至 $\gD\gZ = \sexp{2;45}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 的尺度下，得：
+\[
+  \gD\gM \approx \sexp{2;44}\text{，}\qquad \gZ\gM = \sexp{0;18}\text{。}
+\]
+由 $\gD\gB^2 - \gD\gM^2 = \gM\gB^2$（《几何原本》I.47），得 $\gM\gB = \sexp{59;56}$。同理，因 $\gZ\gM = \gM\gL$ 且 $\gE\gL = 2\gD\gM$（《几何原本》VI.4），故余段 $\gL\gB = \sexp{59;56} - \sexp{0;18} = \sexp{59;38}$，\hpage{H385}而 $\gE\gL = \sexp{5;28}$，由此按勾股定理（《几何原本》I.47）得斜边 $\gE\gB = \sexp{59;52}$\erratanote{程序复核：按代入值计算 $\sqrt{(\sex{59;38})^2 + (\sex{5;28})^2} = \sexp{59;53,01}$（全程未舍入精值为 $\sexp{59;53,41}$），托勒密略低取作 $\sexp{59;52}$。}。
+
+换算至 $\gE\gB = 120^{\mathrm{p}}$，得 $\gE\gL \approx \sexp{10;58}$，在直角三角形 $\triangle\gB\gE\gL$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{10}{30}；故以 2 直角为 \dego{360} 计，$\angle\gE\gB\gZ = \degm{10}{30}$。而在同一度量下先前已得 $\angle\gB\gZ\gG = \degm{167}{46}$，故由三角形外角定理（《几何原本》I.32），整角：
+\[
+  \angle\gB\gE\gG = \degm{167}{46} + \degm{10}{30} = \degm{178}{16}\text{。}
+\]
+
+\textbf{步骤 2（解 $\triangle\gB\gE\gN$，求垂线 $\gB\gN$）}：其次，既然近地点 $\gG$ 约位于双鱼座 \dego{11}，而木星沿视线 $\gE\gK$ 表观位于双子座 \degm{15}{45}，故角 $\angle\gK\gE\gG$ 等于：
+\begin{align*}
+  \angle\gK\gE\gG &= \degm{94}{45} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                  &= \degm{189}{30} \quad\text{（以 2 直角为 \dego{360} 计），}
+\end{align*}
+从而余角 $\angle\gB\gE\gK = \degm{189}{30} - \degm{178}{16} = \degm{11}{14}$。于是在直角三角形 $\triangle\gB\gE\gN$ 外接圆（全周 \dego{360}）上，弦 $\gB\gN$ 所对的弧为 \degm{11}{14}；当斜边 $\gE\gB = 120^{\mathrm{p}}$ 时，弦 $\gB\gN = \sexp{11;44}$。换算至 $\gE\gB = \sexp{59;52}$（均轮半径 $60^{\mathrm{p}}$）的尺度下，得：
+\[
+  \gB\gN = \sexp{5;50}\text{。}\erratanote{程序复核：此处连续出现三处同向偏低舍入：（1）弧 \degm{11}{14} 所对的弦按卷 I.11 弦表实为 $\sexp{11;44,40}$（精确值 $\sexp{11;44,41}$），宜入作 $\sexp{11;45}$，托勒密截断作 $\sexp{11;44}$；（2）按托勒密代入值 $\sexp{59;52}\times \sexp{11;44}/120 = \sexp{5;51,13}$（应作 $\sexp{5;51}$），托勒密取作 $\sexp{5;50}$；（3）下一步 $\gB\gK = \sexp{5;50}\times 120/\sexp{60;47} = \sexp{11;30,59}$（更近 $\sexp{11;31}$），托勒密取作 $\sexp{11;30}$。若全程不舍入精算，则由本次观测导出的本轮半径为 $\gB\gK = \sexp{11;35,46}$。值得注意的是，托勒密偏低凑整所得的 $\sexp{11;30}$ 反而与现代日心比值 $60^{\mathrm{p}} \times (a_\oplus / a_{\mathrm{Jup}}) = 60 / 5.2026 = \sexp{11;32}$ 吻合至 $0.3\%$ 以内！}
+\]
+
+\textbf{步骤 3（解 $\triangle\gB\gK\gN$，求本轮半径 $\gB\gK$）}：同样地，因本轮弧 $\gH\gK = \degm{41}{18}$，故角 $\angle\gH\gB\gK$ 等于 \degm{41}{18}（以 4 直角为 \dego{360} 计），合\hpage{H386} \degm{82}{36}（以 2 直角为 \dego{360} 计）。而在同一度量下，先前已得 $\angle\gE\gB\gZ$——也就是其对顶角 $\angle\gH\gB\gTh$（《几何原本》I.15）——为 \degm{10}{30}，故余角：
+\[
+  \angle\gTh\gB\gK = \degm{82}{36} - \degm{10}{30} = \degm{72}{06}\text{。}
+\]
+又因已证 $\angle\gK\gE\gTh = \degm{11}{14}$，由三角形外角定理（《几何原本》I.32），得余角：
+\[
+  \angle\gB\gK\gN = \degm{72}{06} - \degm{11}{14} = \degm{60}{52}\text{。}
+\]
+于是在直角三角形 $\triangle\gB\gK\gN$ 外接圆（全周 \dego{360}）上，弦 $\gB\gN$ 所对的弧为 \degm{60}{52}；当斜边 $\gB\gK = 120^{\mathrm{p}}$ 时，弦 $\gB\gN = \sexp{60;47}$。按比例换算：既然已经证明当均轮半径为 $60^{\mathrm{p}}$ 时 $\gB\gN = \sexp{5;50}$，则在同一度量下，本轮半径为：
+\[
+  \gB\gK = \frac{\sexp{5;50} \times 120^{\mathrm{p}}}{\sexp{60;47}} \approx \mathbf{\sexp{11;30}}\text{。}\variantnote{抄本 \textsf{D} 于“偏心圆半径为 $60^{\mathrm{p}}$”后增补“而两心距 $\gZ\gD$、$\gD\gE$ 各为 $\sexp{2;45}$”一语。}
+\]
+这正是所要推求的结果。
+\end{ptolprop}
+
+% =============================================================================
+\section{论木星周期运动的订正}
+\almagestmark{XI.3.JupiterPeriod}{H386–H391}
+
+接下来，为了订正木星的周期运动，我们再次从确凿无误的古代观测记录中选取一条。该记录明确记述：在按\textbf{狄奥尼修斯纪元}计第 45 年室女月（\grk{Παρθενών}）第 10 日，木星作为晨星于清晨\textbf{掩蔽}（\grk{ἐπεκάλυψεν}）了\textbf{南驴星}（\grk{τὸν νότιον Ὄνον}，即巨蟹座鬼宿四，$\delta$\,Cnc）。
+
+\begin{ptolobs}{古代木星晨掩南驴星记录（狄奥尼修斯，公元前 241 年 9 月 4 日，\texttt{XI.3.AncientObs}）}
+\begin{itemize}
+  \item \textbf{观测时刻}：狄奥尼修斯纪元第 45 年室女月第 10 日清晨，即亚历山大逝世后第 83 年（纳波纳萨尔第 507 年）埃及历埃皮菲月第 17 日入第 18 日拂晓（公元前 241 年 9 月 4 日 6 时）\transnote{狄奥尼修斯纪元始于公元前 285 年夏至（6 月 26 日），第 45 年始于公元前 241 年 6 月 26 日，其第 3 月室女月（\grk{Παρθενών}）第 10 日恰合纳波纳萨尔 507 年埃皮菲月 17/18 日拂晓（公元前 241 年 9 月 4 日 06:00，$\mathrm{JD} = 1633644.750$）。亚历山大逝世纪元（腓力纪元）元年为纳波纳萨尔 425 年，故第 83 年即纳波纳萨尔 507 年。}。在该时刻，按数表算得太阳平黄经位于\hpage{H387}\textbf{室女座 \degm{9}{56}}\erratanote{程序复核：距纳波纳萨尔历元 $506^{\mathrm{y}}\,316^{\mathrm{d}}\,18^{\mathrm{h}}$，按卷 III.2 太阳平运动表算得平太阳位于室女座 \degms{9}{55}{46}，与托勒密所录室女座 \degm{9}{56} 吻合至 $0.2'$。}。
+  \item \textbf{恒星与木星黄经}：位于巨蟹座星云（马槽星团）周旁的所谓“南驴星”（鬼宿四，$\delta$\,Cnc）在我们的当代观测时期（安东尼努斯元年星表，卷 VII.5）位于\textbf{巨蟹座 $11\frac{1}{3}^\circ$}（\degm{11}{20}）；既然两次观测相隔 378 年，对应的恒星岁差增量为 \degm{3}{47}（按每百年 \dego{1} 计），故在本次古观测时刻，该恒星显然位于\textbf{巨蟹座 \degm{7}{33}}。由于木星当时正掩蔽该恒星，木星也位于\textbf{巨蟹座 \degm{7}{33}}。
+  \item \textbf{当时远地点与相对角距}：同理，因为木星远地点在当代位于室女座 \dego{11}，则在本次古观测时刻必应位于\textbf{室女座 \degm{7}{13}}。由此显而易见：
+  \begin{itemize}
+    \item 木星表观位置顺黄道次序距当时偏心圆远地点为 \textbf{\degm{300}{20}}（即位于远地点前导侧 \degm{59}{40}）；
+    \item 平太阳顺黄道次序距同一远地点为 \textbf{\degm{2}{43}}。
+  \end{itemize}
+\end{itemize}
+\end{ptolobs}
+
+\begin{ptolprop}{由公元前 241 年掩星观测反演木星平位置并订正周期运动（\texttt{XI.3.PeriodCorr}）}
+既然已经给定上述各量，现在再次绘出与前文火星同类证明（卷 X.9，\textsf{H353}）相同的几何图形（图~\ref{fig:b11_ch03_01}），只是依此处观测所给定的位置，将本轮中心 $\gB$ 绘于远地点 $\gA$ 的前导侧，将平太阳位置 $\gL$ 绘于同一远地点 $\gA$ 之后少许，并由此将木星所在点 $\gTh$ 绘于本轮平远地点 $\gH$ 之后。一如既往，连接 $\gZ\gB\gH$、$\gD\gB$、\hpage{H388} $\gB\gTh$ 及 $\gE\gTh$（且使 $\gB\gTh \parallel \gE\gL$）；作垂线 $\gZ\gK \perp \gD\gB$，向 $\gE\gTh$ 作垂线 $\gD\gM$ 与 $\gB\gN$，再向此处延长后的 $\gN\gB$ 作垂线 $\gD\gXi$，从而构成矩形 $\gD\gM\gN\gXi$。
+
+\ptolfig{figures/book11/fig_b11_ch03_01.tex}{由公元前 241 年 9 月 4 日木星掩南驴星观测反演平黄经与本轮异常（据海伯格本 \textsf{H388} 原图复原）}{fig:b11_ch03_01}
+
+\textbf{步骤 1（解 $\triangle\gB\gTh\gN$ 与 $\triangle\gD\gE\gM$，求 $\gB\gN$、$\gD\gM$ 及 $\gB\gXi$）}：既然角 $\angle\gA\gE\gTh$ 为 \degm{300}{20} 补足黄道一整周的余角，即以 4 直角为 \dego{360} 计为 \degm{59}{40}，而角 $\angle\gA\gE\gL$ 在同一度量下为 \degm{2}{43}，故整角 $\angle\gL\gE\gTh$——也就是其内错角 $\angle\gB\gTh\gE$（《几何原本》I.29）——等于：
+\begin{align*}
+  \angle\gB\gTh\gE &= \degm{59}{40} + \degm{2}{43} = \degm{62}{23} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                   &= \degm{124}{46} \quad\text{（以 2 直角为 \dego{360} 计）。}
+\end{align*}
+因此在直角三角形 $\triangle\gB\gTh\gN$ 的外接圆（全周 \dego{360}）上，\hpage{H389}弦 $\gB\gN$ 所对的弧为 \degm{124}{46}；当斜边 $\gB\gTh = 120^{\mathrm{p}}$ 时，弦 $\gB\gN = \sexp{106;20}$。换算至本轮半径 $\gB\gTh = \sexp{11;30}$ 的尺度下，得：
+\[
+  \gB\gN = \sexp{10;12}\text{。}
+\]
+
+其次，既然角 $\angle\gD\gE\gM$（即 $\angle\gA\gE\gTh$）给定为 \degm{59}{40}（以 4 直角为 \dego{360} 计），合 \degm{119}{20}（以 2 直角为 \dego{360} 计），故余角 $\angle\gM\gD\gE = \degm{60}{40}$。于是在直角三角形 $\triangle\gD\gE\gM$ 外接圆（全周 \dego{360}）上，弦 $\gD\gM$ 所对的弧为 \degm{119}{20}；当斜边 $\gE\gD = 120^{\mathrm{p}}$ 时，弦 $\gD\gM = \sexp{103;34}$。换算至 $\gE\gD = \sexp{2;45}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 的尺度下，得 $\gD\gM = \sexp{2;23}$（即 $\gN\gXi = \sexp{2;23}$），从而整段 $\gB\gN\gXi = \sexp{10;12} + \sexp{2;23} = \sexp{12;35}$\erratanote{程序复核：此处存在两处微幅向上舍入：（1）$\gB\gN = \sexp{11;30}\times \sexp{106;20}/120 = \sexp{10;11,25}$（应舍作 $\sexp{10;11}$，托勒密入作 $\sexp{10;12}$）；（2）$\gD\gM = \sexp{2;45}\times \sexp{103;34}/120 = \sexp{2;22,24}$（应舍作 $\sexp{2;22}$，托勒密入作 $\sexp{2;23}$）。两项合计使 $\gB\gXi$ 较精确值 $\sexp{12;33,48}$ 偏高 $1'12''$，进而令下步 $\angle\gB\gD\gXi$（2 直角制）由 \degm{24}{10} 增至 \degm{24}{14}，最终使算得的平黄经略低 $2'$（双子座 \degm{22}{54}，精值 \degm{22}{56}）、平异常略高 $2'$（\degm{77}{02}，精值 \degm{77}{00}）。}。
+
+\textbf{步骤 2（解 $\triangle\gB\gD\gXi$ 与 $\triangle\gZ\gD\gK$，求 $\angle\gB\gD\gZ$ 及 $\gZ\gB$）}：换算至斜边 $\gB\gD = 120^{\mathrm{p}}$，得 $\gB\gXi = \sexp{25;10}$，在直角三角形 $\triangle\gB\gD\gXi$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{24}{14}。于是以 2 直角为 \dego{360} 计：
+\begin{align*}
+  \angle\gB\gD\gXi &= \degm{24}{14}\text{，}\\
+  \angle\gB\gD\gM &= \dego{180} - \degm{24}{14} = \degm{155}{46}\text{，}\\
+  \angle\gB\gD\gE &= \angle\gB\gD\gM + \angle\gM\gD\gE = \degm{155}{46} + \degm{60}{40} = \degm{216}{26}\text{，}\\
+  \angle\gB\gD\gZ &= \dego{360} - \degm{216}{26} = \degm{143}{34}\text{。}
+\end{align*}
+于是在直角三角形 $\triangle\gZ\gD\gK$ 外接圆（全周 \dego{360}）上，弦 $\gZ\gK$ 所对的弧为 \degm{143}{34}，弦 $\gD\gK$ 所对的弧为半周余弧 \degm{36}{26}（《几何原本》III.31）。\hpage{H390}当斜边 $\gD\gZ = 120^{\mathrm{p}}$ 时，两弦分别为 $\gZ\gK = \sexp{113;59}$、$\gD\gK = \sexp{37;31}$。换算至 $\gD\gZ = \sexp{2;45}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 的尺度下，得：
+\[
+  \gK\gZ = \sexp{2;37}\text{，}\qquad \gD\gK = \sexp{0;52}\text{，}
+\]
+余段 $\gK\gB = 60^{\mathrm{p}} - \sexp{0;52} = \sexp{59;08}$，故由勾股定理（《几何原本》I.47）得斜边 $\gZ\gB = \sexp{59;12}$。
+
+\textbf{步骤 3（解 $\triangle\gB\gZ\gK$，定平黄经与本轮异常）}：换算至 $\gZ\gB = 120^{\mathrm{p}}$，得 $\gZ\gK = \sexp{5;18}$，在直角三角形 $\triangle\gB\gZ\gK$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{5}{04}。于是以 2 直角为 \dego{360} 计，$\angle\gZ\gB\gD = \degm{5}{04}$，从而由三角形外角定理（《几何原本》I.32），代表黄经平运动余角的整角 $\angle\gA\gZ\gB$ 等于：
+\begin{align*}
+  \angle\gA\gZ\gB &= \degm{143}{34} + \degm{5}{04} = \degm{148}{38} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                  &= \degm{74}{19} \quad\text{（以 4 直角为 \dego{360} 计）。}
+\end{align*}
+再者，因本轮异常角 $\angle\gH\gB\gTh$ 与 $\angle\gB\gZ\gG$ 及半周之和相合成——也就是在此处减去角 $\angle\gA\gZ\gB$——便等于平太阳距远地点角 $\angle\gA\gE\gL = \degm{2}{43}$\transnote{由外行星基本几何关系：自远地点起算的平黄经（即 $\dego{180} + \angle\gB\gZ\gG = \dego{360} - \angle\gA\gZ\gB$）与本轮平异常 $\angle\gH\gB\gTh$ 之和，恒等于平太阳自同一远地点起算的角距 $\angle\gA\gE\gL$（模 \dego{360}），故有 $\angle\gH\gB\gTh - \angle\gA\gZ\gB = \angle\gA\gE\gL$，移项即得 $\angle\gH\gB\gTh = \degm{74}{19} + \degm{2}{43} = \degm{77}{02}$。}，故自本轮平远地点起算的行星运行角为：
+\[
+  \angle\gH\gB\gTh = \degm{74}{19} + \degm{2}{43} = \mathbf{\degm{77}{02}}\text{。}
+\]
+由此便已证明：在本次古代观测时刻，就平运动而言，木星在黄经上距偏心圆远地点（室女座 \degm{7}{13}）为 $\dego{360} - \degm{74}{19} = \mathbf{\degm{285}{41}}$，即平黄经位于\textbf{双子座 \degm{22}{54}}；而自本轮平远地点起算的异常为 \textbf{\degm{77}{02}}。
+
+\medskip
+\textbf{步骤 4（结合古今两次观测订正日平运动，\textsf{H391}）}：\hpage{H391}前文（卷 XI.1，\textsf{H382}）已经证明，在第三次冲日时刻，木星自本轮平远地点起算的异常为 \degm{182}{47}。而在上述古今两次观测之间的时间间隔内——共计 377 埃及年 128 日差约 1 小时（即 $377^{\mathrm{y}}\,127^{\mathrm{d}}\,23^{\mathrm{h}}$）——木星在完成了 345 个整周的异常回归之外，还多行进了 \textbf{\degm{105}{45}}（$\degm{182}{47} - \degm{77}{02}$）。这一余数几乎与我们前文所编平运动数表（卷 IX.4）算得的异常余数完全相同\erratanote{程序复核：将 $345 \times \dego{360} + \degm{105}{45} = 124305.75^\circ$ 除以间隔日数 $377\times 365 + 127 + \frac{23}{24} = 137732.95833^{\mathrm{d}}$，得日平异常速率为 $\sex{0;54,09,02,45,09}^\circ/\mathrm{d}$；而卷 IX.4 数表所录速率为 $\sex{0;54,09,02,46,26}^\circ/\mathrm{d}$（相差仅 $1.3$ 四微度/日，在 $377^{\mathrm{y}}\,127^{\mathrm{d}}\,23^{\mathrm{h}}$ 内多累积 $49''$，即算得余数 \degms{105}{45}{49}，故托勒密审慎地说“几乎相同”）。}——因为我们原本正是依据这两次观测的数据来推算每日平运动量的：将整周数与余数合得的总度数，除以该时间间隔所含的总日数。
+\end{ptolprop}
+
+\begin{modernnote}[公元前 241 年木星掩南驴星（$\delta$\,Cnc）的现代天文学验证]
+公元前 241 年 9 月 4 日拂晓狄奥尼修斯所录的“木星晨掩南驴星”，是古代西方天文学史中精度最高、最富传奇色彩的行星掩恒星记录之一。南驴星（鬼宿四，$\delta$\,Cnc）紧贴黄道平面（黄纬仅 $+0^\circ 05'$，按 J2000 坐标回推岁差至公元前 241 年，其回归黄经为\textbf{巨蟹座 \degm{7}{36}}——与托勒密依卷 VII.5 星表回推 378 年所得的巨蟹座 \degm{7}{33} 竟然仅差 $3'$！）。现代精密数值星历证实：公元前 241 年 9 月 4 日晨，木星确于巨蟹座 \degm{7}{36} 处极近掩过（视距不足角分级）鬼宿四；这条跨越近四个世纪的精确固定标尺，使托勒密所定的木星会合周期（$398.884$ 日）与恒星周期（$11.862$ 年）达到了令后世惊叹的长期精度。
+\end{modernnote}
+
+% =============================================================================
+\section{论木星周期运动的历元}
+\almagestmark{XI.4.JupiterEpoch}{H391–H392}
+
+于是，在此处同样可以确定木星的历元起算位置：自纳波纳萨尔元年埃及历托特月第 1 日正午起，至前述古代掩星观测时刻（纳波纳萨尔 507 年埃皮菲月 17/18 日拂晓）止，历时共计约 506 埃及年 $316\frac{1}{2}\frac{1}{4}$ 日（即 $506^{\mathrm{y}}\,316^{\mathrm{d}}\,18^{\mathrm{h}}$）。查卷 IX.4 平运动数表，这段时间所含的周期余数为：
+\begin{itemize}
+  \item 黄经余数：\textbf{\degm{258}{13}}；
+  \item 异常余数：\textbf{\degm{290}{58}}\erratanote{程序复核：按卷 IX.4 木星平运动表，$506^{\mathrm{y}}\,316^{\mathrm{d}}\,18^{\mathrm{h}}$（合 $185006.75^{\mathrm{d}}$）得平黄经余数 \degms{258}{12}{42}（约 \degm{258}{13}），平异常余数 \degms{290}{58}{04}（约 \degm{290}{58}），双项精确吻合。}。
+\end{itemize}
+将这两项余数分别从上述古代观测时刻所证得的对应位置（平黄经双子座 \degm{22}{54}、异常 \degm{77}{02}）中减去，\hpage{H392}便求得在与其余各天体完全相同的基准历元（纳波纳萨尔元年埃及历托特月第 1 日正午）时刻，木星的平位置为：
+\begin{itemize}
+  \item \textbf{黄经平位置}：\textbf{天秤座（螯宫）\degm{4}{41}}；
+  \item \textbf{自本轮远地点起算的异常}：\textbf{\degm{146}{04}}。
+\end{itemize}
+基于同样的岁差规律，木星偏心圆的\textbf{远地点}在基准历元时刻位于\textbf{室女座 \degm{2}{09}}\transnote{按每百年 \dego{1} 岁差回推 $506^{\mathrm{y}}\,316\frac{3}{4}^{\mathrm{d}}$（合 $506.87$ 年），岁差增量为 \degms{5}{04}{07} $\approx \degm{5}{04}$；自公元前 241 年远地点室女座 \degm{7}{13} 减去 \degm{5}{04}，恰得纳波纳萨尔元年历元远地点室女座 \degm{2}{09}。}。
+
+\begin{ptolmodel}{木星全套运动学参数与历元总览（卷 IX.4 与卷 XI.1–4，\texttt{XI.4.Summary}）}
+\begin{itemize}
+  \item \textbf{几何尺寸参数}（以承载均轮半径 $R = 60^{\mathrm{p}}$ 计）：均轮偏心距 $e = \gZ\gD = \gD\gE = \mathbf{\sexp{2;45}}$，等距点至地心总两心距 $2e = \mathbf{\sexp{5;30}}$，本轮半径 $r = \mathbf{\sexp{11;30}}$；
+  \item \textbf{基准历元位置}（纳波纳萨尔元年托特月第 1 日正午，公元前 747 年 2 月 26 日正午）：平黄经\textbf{天秤座 \degm{4}{41}}，本轮平异常 \textbf{\degm{146}{04}}，偏心圆远地点\textbf{室女座 \degm{2}{09}}（每百年顺行 \dego{1}）；
+  \item \textbf{每日平运动速率}（卷 IX.4）：黄经 $\sex{0;04,59,14,26,46,31}^\circ/\mathrm{d}$，异常 $\sex{0;54,09,02,46,26,00}^\circ/\mathrm{d}$。
+\end{itemize}
+\end{ptolmodel}

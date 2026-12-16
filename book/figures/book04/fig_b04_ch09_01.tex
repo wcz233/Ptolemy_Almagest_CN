@@ -1,0 +1,26 @@
+% Book IV.9 Fig 1 — Heiberg I.1 H333: 由异交点同食分两月食确立月球黄纬历元
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.38}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0:\R);
+  \coordinate (G) at (180:\R);
+  \coordinate (B) at (90:\R);
+  % Symmetrical true positions D, E near ascending node A and descending node G
+  \coordinate (D) at (22:\R);
+  \coordinate (Z) at (33:\R);
+  \coordinate (E) at (158:\R);
+  \coordinate (H) at (167:\R);
+
+  \draw[circleline] (O) circle (\R);
+  \draw[mainline] (G) -- (A);
+
+  % Short tick marks & points
+  \foreach \p in {A,B,G,D,Z,E,H} \node[pt] at (\p) {};
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (G) {$\gG$};
+  \node[lbl, above=2pt] at (B) {$\gB$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, above right=1.5pt] at (Z) {$\gZ$};
+  \node[lbl, above left=1.5pt] at (E) {$\gE$};
+  \node[lbl, left=2pt] at (H) {$\gH$};
+\end{tikzpicture}

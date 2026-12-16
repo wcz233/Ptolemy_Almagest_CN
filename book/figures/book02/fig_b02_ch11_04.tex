@@ -1,0 +1,39 @@
+% 卷二第 11 章图 4（罗得岛纬度带金牛座初度东升时与地平圈之交角，海伯格 H157）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.45}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (A) at (136:\R);
+  \coordinate (B) at (176:\R);
+  \coordinate (D) at (6:\R);
+  \coordinate (G) at (-44:\R);
+  \coordinate (Z) at (-90:\R);
+  \coordinate (Th) at (2.42, 0.36);
+
+  % 东地平半圆 Β-Ε-Δ 及其延长弧 Δ-Θ
+  \path[name path=hor] (B) .. controls (-0.45, -0.18) and (0.55, -0.10) .. (D)
+                           .. controls (1.82, 0.22) and (2.15, 0.30) .. (Th);
+  % 黄道半圆 Α-Ε-Γ 及其延长线 Γ-Η
+  \path[name path=ec] (A) .. controls (-0.30, 0.45) and (0.48, -0.35) .. (G)
+                          .. controls (1.30, -1.28) and (1.50, -1.52) .. (1.78, -1.85);
+  % 以 Ε 为极的大圆弧 Ζ-Η-Θ
+  \path[name path=pol] (Z) .. controls (1.15, -1.48) and (2.05, -0.78) .. (Th);
+
+  \path[name intersections={of=hor and ec, by=E}];
+  \path[name intersections={of=ec and pol, by=H}];
+
+  \draw[mainline] (B) .. controls (-0.45, -0.18) and (0.55, -0.10) .. (D)
+                      .. controls (1.82, 0.22) and (2.15, 0.30) .. (Th);
+  \draw[mainline] (A) .. controls (-0.30, 0.45) and (0.48, -0.35) .. (G) -- (H);
+  \draw[mainline] (Z) .. controls (1.15, -1.48) and (2.05, -0.78) .. (Th);
+
+  \foreach \p in {A,B,D,G,Z,E,H,Th}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above left=0.5pt] at (A) {$\gA$};
+  \node[lbl, left] at (B) {$\gB$};
+  \node[lbl, above right=0.5pt] at (D) {$\gD$};
+  \node[lbl, above right=1.5pt] at (G) {$\gG$};
+  \node[lbl, below] at (Z) {$\gZ$};
+  \node[lbl, below=2pt] at (E) {$\gE$};
+  \node[lbl, below right=1.5pt] at (H) {$\gH$};
+  \node[lbl, right=1pt] at (Th) {$\gTh$};
+\end{tikzpicture}

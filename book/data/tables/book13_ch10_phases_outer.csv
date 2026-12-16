@@ -1,0 +1,13 @@
+sign_idx,sign_en,sign_grk,sign_zh,lam_deg,sat_mr_d,sat_mr_m,sat_es_d,sat_es_m,jup_mr_d,jup_mr_m,jup_es_d,jup_es_m,mar_mr_d,mar_mr_m,mar_es_d,mar_es_m,heiberg_page,ms_note
+1,Aries,Κριοῦ,白羊座,0,23,1,11,28,20,10,10,19,21,12,11,40,H606,"Sat MR: Heiberg prints κγ α (23;01, BHa); D has κς λ, K has κ λ (calc ~23;17-23;24, so original likely κγ λ or κγ κα)"
+2,Taurus,Ταύρου,金牛座,30,21,57,11,41,19,6,10,29,20,8,11,48,H606,"Sat ES: μα HK vs μδ BDa; Mar MR: η Ba vs ις DHK"
+3,Gemini,Διδύμων,双子座,60,17,52,12,26,15,51,11,10,17,21,12,30,H606,"Mar ES: λ BDaH vs α K"
+4,Cancer,Καρκίνου,巨蟹座,90,14,2,14,2,12,46,12,46,14,33,14,33,H606,"Jup MR: μς DHK vs μη Ba; Mar ES: ιδ HK vs ια BDa"
+5,Leo,Λέοντος,狮子座,120,11,34,15,34,10,40,14,31,12,28,17,19,H606,"Jup MR: μ HK vs λα Ba, λδ D; Mar ES: Heiberg conjectured ιθ (17;19) from ιε BKa, λε D, ε H (calc 17;17)"
+6,Virgo,Παρθένου,室女座,150,10,53,16,53,10,1,16,12,11,46,20,5,H606,""
+7,Libra,Χηλῶν,天秤座,180,10,48,17,6,9,57,16,34,11,38,21,1,H606,"Heiberg heading Χηλῶν (Ba), Ζυγοῦ HK; Mar ES: κα vs κδ D"
+8,Scorpius,Σκορπίου,天蝎座,210,10,53,16,53,10,1,16,12,11,48,20,19,H606,"Jup MR: α HK vs μα BDa"
+9,Sagittarius,Τοξότου,人马座,240,11,34,15,34,10,40,14,31,12,34,17,32,H606,"Mar MR: λδ K vs νδ H, λα BDa"
+10,Capricornus,Αἰγόκερω,摩羯座,270,14,2,14,2,12,46,12,46,14,45,14,45,H606,"Jup ES: μς DHK vs μη Ba; Mar MR: ιδ HK vs ια D, ιβ Ba"
+11,Aquarius,Ὑδροχόου,宝瓶座,300,17,52,12,26,15,51,11,10,17,35,12,36,H606,"Mar ES: λς DHK vs λθ Ba"
+12,Pisces,Ἰχθύων,双鱼座,330,21,57,11,41,19,6,10,29,20,26,11,49,H606,"Mar MR: κ κς DHK vs ις κε Ba"

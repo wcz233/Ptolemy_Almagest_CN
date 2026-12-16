@@ -1,0 +1,30 @@
+% Book III.3 Fig 8 — Heiberg I.1 H231: 本轮远/近地点等视距对称性
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.5}
+  \def\r{0.58}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (E) at (0,{\R+\r});
+  % Secant from D at angle 77 deg cutting epicycle at H (near) and Z (far), deferent at B
+  \coordinate (B) at (77:\R);
+  \path[name path=epi] (A) circle (\r);
+  \path[name path=ray] (D) -- (77:{\R+\r+0.3});
+  \path[name intersections={of=epi and ray, by={Z,H}}];
+
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (A) -- (H);
+
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, below right=1pt] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, above] at (E) {$\gE$};
+  \node[lbl, above right] at (Z) {$\gZ$};
+  \node[lbl, right=1pt] at (H) {$\gH$};
+\end{tikzpicture}

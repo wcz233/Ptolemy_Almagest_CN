@@ -1,0 +1,159 @@
+% =============================================================================
+% public_chapters/book02/b02_ch12.tex
+% 卷二第十二章：论过地平圈两极的大圆与黄道所成的交角及弧段（H160–H173，8 幅几何原图）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 160–173 (H160–H173)
+% 文风标准：现代雅洁书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\section[论过地平圈两极的大圆与黄道所成的交角及弧段]{论过地平圈两极的大圆与黄道所成的交角及弧段\sectionmark{论黄道与高弧圈的交角及弧段}}\sectionmark{论黄道与高弧圈的交角及弧段}
+\almagestmark{II.12.AltAngles}{H160}
+
+现在只剩下一项推算方法尚未阐明，即如何在任意纬度倾斜与任意时角位置上，求出黄道与\textbf{过地平圈两极的大圆}（即地平经圈，又称高弧圈）所成的交角，同时一并求出如前所述高弧圈上夹在\textbf{天顶}（\grk{τὸ κατὰ κορυφὴν σημεῖον}）与黄道交点之间的弧段（天顶距）。为此，我们先阐述本节所需的预备引理。
+
+\begin{ptolprop}{引理 1：距同一至点等距且距子午圈等时的东西两点，天顶距相等、高弧交角互补}
+\almagestid{II.12.Lemma1}
+首先证明：对于黄道上距同一个二至点距离相等的两个点，当它们分别位于子午圈两侧（一点在东、一点在西）且距子午圈的赤道时度相等时，自天顶引至两点的两条大圆弧（天顶距）彼此相等，而且按前文约定所取的两个高弧交角之和等于两个直角（$180^\circ$）。
+
+\ptolfig{figures/book02/fig_b02_ch12_01.tex}{卷 II.12 引理 1 构图（海伯格本 \textsf{H161}）}{fig:b02_ch12_01}
+
+如图~\ref{fig:b02_ch12_01} 所示，设 $\gA\gB\gG$ 为子午圈的一段，其上点 $\gB$ 为天顶，点 $\gG$ 为赤道北极。作黄道的两段弧\hpage{H161} $\gA\gD\gE$ 与 $\gA\gZ\gH$，使点 $\gD$ 与点 $\gZ$ 距同一个二至点等距，并且沿通过它们的同一赤纬平行圈位于子午圈 $\gA\gB\gG$ 两侧相等的弧距（即时角相等）。再过点 $\gD$、$\gZ$ 分别作大圆弧：自赤道北极 $\gG$ 引赤经圈弧 $\gG\gD$ 与 $\gG\gZ$，自天顶 $\gB$ 引高弧圈弧 $\gB\gD$ 与 $\gB\gZ$。我要证明：天顶距 $\widehat{\gB\gD} = \widehat{\gB\gZ}$，且高弧交角 $\angle \gB\gD\gE + \angle \gB\gZ\gA = 2$ 直角（$180^\circ$）。
+
+因为点 $\gD$ 与点 $\gZ$ 沿过它们的平行圈距子午圈 $\gA\gB\gG$ 的弧距相等，所以极点处的夹角（时角）$\angle \gB\gG\gD = \angle \gB\gG\gZ$。于是两个球面三角形 $\gB\gG\gD$ 与 $\gB\gG\gZ$ 有两条边对应相等——极距弧 $\widehat{\gG\gD} = \widehat{\gG\gZ}$（因两点距同一至点等距、赤纬相同），$\widehat{\gB\gG}$ 为公共边——且所夹的角 $\angle \gB\gG\gD = \angle \gB\gG\gZ$。因此两三角形全等，底边 $\widehat{\gB\gD} = \widehat{\gB\gZ}$，且对应角 $\angle \gB\gZ\gG = \angle \gB\gD\gG$。\hpage{H162}
+
+又因为不久前已经证明（卷 II.10 引理 2，\textsf{H148}），黄道上距同一至点等距的两点与过赤道两极的大圆（子午圈）所成的两个交角之和等于两个直角，所以 $\angle \gG\gD\gE + \angle \gG\gZ\gA = 2$ 直角。而刚才已证 $\angle \gB\gD\gG = \angle \gB\gZ\gG$，于是将 $\angle \gB\gD\gG$ 加于 $\angle \gG\gD\gE$ 而同时从 $\angle \gG\gZ\gA$ 中减去等角 $\angle \gB\gZ\gG$，即得 $\angle \gB\gD\gE + \angle \gB\gZ\gA = 2$ 直角。证毕。
+\end{ptolprop}
+
+\begin{ptolprop}{引理 2：同一黄道点在子午圈东西两侧等时位置的天顶距与交角关系（四种情形）}
+\almagestid{II.12.Lemma2}
+其次需要证明：对于黄道上的\textbf{同一个点}，当它位于子午圈东西两侧相等的赤道时度（等时角）时，自天顶引至该点两位置的大圆弧（天顶距）彼此相等；至于该点在东侧与西侧的高弧交角之和，当两个位置对应的上中天点\textbf{同在天顶以北}或\textbf{同在天顶以南}时，两角之和恰好等于该点在子午圈处所成子午交角的\textbf{两倍}；若两中天点分居天顶南北两侧，则两角之和较该子午交角两倍相差两个直角（$180^\circ$）。
+
+\textbf{情形一（两中天点同在天顶以南）}：先设两位置的上中天点均位于天顶以南。如图~\ref{fig:b02_ch12_02} 所示，设 $\gA\gB\gG\gD$ 为子午圈的一段，其上点 $\gG$ 为天顶，点 $\gD$ 为赤道北极。\hpage{H163}作黄道的两段弧 $\gA\gE\gZ$（东侧位置，中天点为 $\gA$）与 $\gB\gH\gTh$（西侧位置，中天点为 $\gB$），使点 $\gE$ 与点 $\gH$ 代表黄道上的\textbf{同一个点}，沿其赤纬平行圈距子午圈 $\gA\gB\gG\gD$ 两侧的弧距相等。再自天顶 $\gG$ 作高弧 $\gG\gE$、$\gG\gH$，自赤道北极 $\gD$ 作极距弧 $\gD\gE$、$\gD\gH$。
+
+\ptolfigpair
+  {figures/book02/fig_b02_ch12_02.tex}{情形 1：中天 $\gA,\gB$ 均在天顶 $\gG$ 以南（\textsf{H163}）}{fig:b02_ch12_02}
+  {figures/book02/fig_b02_ch12_03.tex}{情形 2：中天 $\gA,\gB$ 均在天顶 $\gG$ 以北（\textsf{H164}）}{fig:b02_ch12_03}
+
+与引理 1 同理，由于点 $\gE$、$\gH$ 位于同一平行圈上且距子午圈两侧弧距相等，球面三角形 $\gG\gD\gE$ 与球面三角形 $\gG\gD\gH$ 三边与三角都对应相等，因此天顶距 $\widehat{\gG\gE} = \widehat{\gG\gH}$。下面证明：东西两侧高弧交角之和 $\angle \gG\gE\gZ + \angle \gG\gH\gB = \angle \gD\gE\gZ + \angle \gD\gH\gB = 2\angle \gD\gE\gZ$。
+
+因为 $\gE$ 与 $\gH$ 是同一黄道点，其子午圈交角相同，即 $\angle \gD\gE\gZ = \angle \gD\gH\gB$；又由三角形全等知 $\angle \gG\gE\gD = \angle \gD\gH\gG$。\hpage{H164}从而 $\angle \gG\gE\gD + \angle \gG\gH\gB = \angle \gD\gH\gG + \angle \gG\gH\gB = \angle \gD\gH\gB = \angle \gD\gE\gZ$；两边同加 $\angle \gD\gE\gZ$，即得整个 $\angle \gG\gE\gZ + \angle \gG\gH\gB = \angle \gD\gE\gZ + \angle \gD\gH\gB = 2\angle \gD\gE\gZ$。证毕。
+
+\textbf{情形二（两中天点同在天顶以北）}：重作上述各圆弧，但使上中天点 $\gA$ 与 $\gB$ 都位于天顶 $\gG$ 以北（见图~\ref{fig:b02_ch12_03}，延长高弧 $\gG\gE$ 至 $\gK$、延长 $\gG\gH$ 至 $\gL$）。我要证明此时结论完全相同，即 $\angle \gK\gE\gZ + \angle \gL\gH\gB = 2\angle \gD\gE\gZ$。
+
+因为 $\angle \gD\gE\gZ = \angle \gD\gH\gB$，且由全等三角形的外角关系有 $\angle \gD\gE\gK = \angle \gD\gH\gL$，所以整个 $\angle \gL\gH\gB = \angle \gD\gH\gB + \angle \gD\gH\gL = \angle \gD\gE\gZ + \angle \gD\gE\gK$；而 $\angle \gK\gE\gZ = \angle \gD\gE\gZ - \angle \gD\gE\gK$，两式相加即得 $\angle \gL\gH\gB + \angle \gK\gE\gZ = 2\angle \gD\gE\gZ$。证毕。
+
+\textbf{情形三（东侧中天在天顶以南，西侧中天在天顶以北）}：再作类似构图，但使东侧黄道段的上中天点 $\gA$ 位于天顶 $\gG$ 以南，\hpage{H165}西侧黄道段的上中天点 $\gB$ 位于天顶 $\gG$ 以北（见图~\ref{fig:b02_ch12_04}）。我要证明：两交角之和 $\angle \gG\gE\gZ + \angle \gL\gH\gB$ 比 $2\angle \gD\gE\gZ$ \textbf{大两个直角}（即 $\theta_{\text{东}} + \theta_{\text{西}} = 2\theta_M + 180^\circ$）。
+
+\ptolfigpair
+  {figures/book02/fig_b02_ch12_04.tex}{情形 3：$\gA$ 在 $\gG$ 南、$\gB$ 在 $\gG$ 北（\textsf{H165}）}{fig:b02_ch12_04}
+  {figures/book02/fig_b02_ch12_05.tex}{情形 4：$\gA$ 在 $\gG$ 北、$\gB$ 在 $\gG$ 南（\textsf{H166}）}{fig:b02_ch12_05}
+
+因为 $\angle \gD\gH\gG = \angle \gD\gE\gG$，而邻补角 $\angle \gD\gH\gG + \angle \gD\gH\gL = 2$ 直角，所以 $\angle \gD\gE\gG + \angle \gD\gH\gL = 2$ 直角。又因 $\angle \gD\gE\gZ = \angle \gD\gH\gB$，因此 $\angle \gG\gE\gZ + \angle \gL\gH\gB$ 较 $\angle \gD\gE\gZ + \angle \gD\gH\gB$（即 $2\angle \gD\gE\gZ$）所超出的部分恰好等于 $\angle \gD\gE\gG + \angle \gD\gH\gL$，也就是等于两个直角（$180^\circ$）。证毕。
+
+\textbf{情形四（东侧中天在天顶以北，西侧中天在天顶以南）}：最后考察余下的一种情形——在类似构图中，东侧黄道段的上中天点 $\gA$ 位于天顶 $\gG$ 以北，\hpage{H166}西侧黄道段的上中天点 $\gB$ 位于天顶 $\gG$ 以南（见图~\ref{fig:b02_ch12_05}）。我要证明：两交角之和 $\angle \gK\gE\gZ + \angle \gG\gH\gB$ 比 $2\angle \gD\gE\gZ$ \textbf{小两个直角}（即 $\theta_{\text{东}} + \theta_{\text{西}} = 2\theta_M - 180^\circ$）。
+
+出于完全相同的理由，$\angle \gK\gE\gZ + \angle \gG\gH\gB$ 较 $\angle \gD\gE\gZ + \angle \gD\gH\gB$（即 $2\angle \gD\gE\gZ$）所不足的部分恰好等于 $\angle \gD\gE\gK + \angle \gD\gH\gG$；而这两个角之和等于两个直角，因为邻补角 $\angle \gD\gE\gK + \angle \gD\gE\gG = 2$ 直角且 $\angle \gD\gE\gG = \angle \gD\gH\gG$。证毕。
+\end{ptolprop}
+
+\subsection*{一、位于子午圈与地平圈上的特例}
+
+至于当黄道上的点恰好位于\textbf{子午圈}或\textbf{地平圈}上时，如何便捷地求得如前所述的高弧交角与天顶距，这一点从下述构图立刻一目了然。设 $\gA\gB\gG\gD$ 为子午圈，$\gB\gE\gD$ 为地平圈半圆，\hpage{H167} $\gZ\gE\gH$ 为处于任意位置的黄道半圆（见图~\ref{fig:b02_ch12_06}，其中 $\gA$ 为天顶）：
+
+\ptolfig{figures/book02/fig_b02_ch12_06.tex}{黄道点位于子午圈或地平圈时的高弧交角与天顶距（海伯格本 \textsf{H167}）}{fig:b02_ch12_06}
+
+\begin{itemize}
+  \item 当所求过天顶 $\gA$ 的大圆经过黄道上中天点 $\gZ$ 时，该大圆就与子午圈 $\gA\gB\gG\gD$ 完全重合。于是交角 $\angle \gD\gZ\gE$ 立即已知，因为点 $\gZ$ 及其与子午圈所成的交角已由前文确定（卷 II.10）；而天顶距弧 $\widehat{\gA\gZ}$ 同样立即已知，因为我们既知道点 $\gZ$ 在子午圈上距赤道的度数（赤纬），又知道赤道距天顶 $\gA$ 的度数（当地纬度）。
+  \item 当所求过天顶 $\gA$ 的大圆经过黄道的东升点 $\gE$ 时（即图中大圆 $\gA\gE\gG$），同样立即可知：由于天顶 $\gA$ 是地平圈 $\gB\gE\gD$ 的极点，天顶距弧 $\widehat{\gA\gE}$ 恒为一个象限（$90^\circ$）；出于同一理由，$\angle \gA\gE\gD$ 恒为直角（$90^\circ$），而黄道与地平圈的交角 $\angle \gD\gE\gH$ 已由前章确定（卷 II.11），因此整个高弧交角 $\angle \gA\gE\gH = 90^\circ + \angle \gD\gE\gH$ 也随之确定。证毕。
+\end{itemize}
+
+\subsection*{二、一般时角位置的推算通法：罗得岛巨蟹座初度中天前 1 小时示例}
+
+\hpage{H168}由此可见，根据上述两条引理（引理 1 与引理 2），在每一条平行纬度带上，只要我们计算出从\textbf{巨蟹座初度至摩羯座初度}这半周黄道上各宫初度在\textbf{子午圈以东}（中天之前）的各小时高弧交角与天顶距，便同时求得了这些宫在\textbf{子午圈以西}（中天之后）的交角与天顶距，以及其余各宫在子午圈东西两侧的全部交角与天顶距。
+
+为了阐明一般时角位置上的推算通法，下面我们仍以\textbf{罗得岛平行纬度带}（北天极高出地平圈 $36^\circ$）为例，通过一个典型命题示范其普遍证法：假定\textbf{巨蟹座初度}（夏至点，$\lambda = 90^\circ$）位于\textbf{子午圈以东 1 分点小时}（即时角 $15^\circ$）。在这一纬度带的这一位置上，依前文《每十度升度表》与卷 II.9 算法可知，此时在地上中天的是\textbf{双子座 $16^\circ 12'$}，在东地平线升起的是\textbf{室女座 $17^\circ 37'$}\transnote{巨蟹座初度正球升度（赤经）为 $90^\circ$，中天前 1 分点小时即减去 $15^\circ$，得上中天赤经为 $75^\circ 00'$；在卷 II.8 正球栏中，双子座 $10^\circ$ 为 $68^\circ 18'$、$20^\circ$ 为 $79^\circ 05'$，线性插值即得双子座 $16^\circ 12'$。上中天赤经加 $90^\circ$ 得东升点斜球升度 $165^\circ 00'$；在罗得岛栏中，室女座 $10^\circ$ 为 $155^\circ 45'$、$20^\circ$ 为 $167^\circ 54'$，插值即得室女座 $17^\circ 37'$。}。
+
+\ptolfigpair
+  {figures/book02/fig_b02_ch12_07.tex}{天顶距 $\widehat{\gA\gH}$ 的求法（\textsf{H169}）}{fig:b02_ch12_07}
+  {figures/book02/fig_b02_ch12_08.tex}{高弧交角 $\angle \gA\gH\gTh$ 的求法（\textsf{H170}）}{fig:b02_ch12_08}
+
+\paragraph*{第一步：求天顶距 $\widehat{\gA\gH}$}
+如图~\ref{fig:b02_ch12_07} 所示，设 $\gA\gB\gG\gD$ 为子午圈，$\gB\gE\gD$ 为地平圈半圆，$\gZ\gH\gTh$ 为黄道半圆，使点 $\gH$ 位于\textbf{巨蟹座初度}，\hpage{H169}上中天点 $\gZ$ 位于\textbf{双子座 $16^\circ 12'$}，东升点 $\gTh$ 位于\textbf{室女座 $17^\circ 37'$}。过天顶 $\gA$ 与巨蟹座初度 $\gH$ 作大圆弧 $\gA\gH\gE\gG$（交地平圈于 $\gE$）；先求天顶距弧 $\widehat{\gA\gH}$。
+
+显而易见，黄道弧 $\widehat{\gZ\gTh} = 167^\circ 37' - 76^\circ 12' = 91^\circ 25'$，而弧 $\widehat{\gH\gTh} = 167^\circ 37' - 90^\circ 00' = 77^\circ 37'$。同样地，查《黄赤偏角表》（卷 I.15）知双子座 $16^\circ 12'$ 在子午圈上距赤道以北 $23^\circ 07'$，而赤道距天顶 $\gA$ 为当地纬度 $36^\circ$，因此：
+\[
+  \widehat{\gA\gZ} = 36^\circ - 23^\circ 07' = 12^\circ 53', \qquad
+  \widehat{\gZ\gB} = 90^\circ - 12^\circ 53' = 77^\circ 07'.
+\]
+既然已经求出上述各弧，根据球面梅涅劳斯定理的构图（卷 I.13，\textsf{H76}），有复比关系：
+\[
+  \frac{\crd(2\widehat{\gZ\gB})}{\crd(2\widehat{\gB\gA})}
+  = \frac{\crd(2\widehat{\gZ\gTh})}{\crd(2\widehat{\gTh\gH})}
+  \cdot \frac{\crd(2\widehat{\gH\gE})}{\crd(2\widehat{\gE\gA})}.
+\]
+代入已知各项数值：
+\begin{itemize}
+  \item $2\widehat{\gZ\gB} = 154^\circ 14'$，所对的弦为 $\sexp{116;59}$；
+  \item $2\widehat{\gB\gA} = 180^\circ$，\hpage{H170}所对的弦为 $\sexp{120}$；
+  \item $2\widehat{\gZ\gTh} = 182^\circ 50'$（补弧 $177^\circ 10'$），所对的弦为 $\sexp{119;58}$；
+  \item $2\widehat{\gTh\gH} = 155^\circ 14'$，所对的弦为 $\sexp{117;12}$。
+\end{itemize}
+于是从 $\sex{116;59}$ 对 $\sex{120}$ 之比中除去 $\sex{119;58}$ 对 $\sex{117;12}$ 之比，余下的 $\crd(2\widehat{\gE\gH})$ 对 $\crd(2\widehat{\gE\gA})$ 之比约等于 $\sex{114;16}$ 对 $\sex{120}$。而 $\crd(2\widehat{\gE\gA}) = \crd(180^\circ) = \sexp{120}$，因此 $\crd(2\widehat{\gE\gH}) = \sexp{114;16}$。反查弦表知 $2\widehat{\gE\gH} \approx 144^\circ 26'$，从而地平高度弧 $\widehat{\gH\gE} = 72^\circ 13'$；余下补足一象限的弧就是天顶距：
+\[
+  \widehat{\gA\gH} = 90^\circ - 72^\circ 13' = 17^\circ 47'.
+\]
+证毕。
+
+\paragraph*{第二步：求高弧交角 $\angle \gA\gH\gTh$}
+紧接着，我们如下求出高弧交角 $\angle \gA\gH\gTh$：沿用同一构图（见图~\ref{fig:b02_ch12_08}），以点 $\gH$ 为极点、以圆内接正方形的边长（$90^\circ$）为半径，作大圆弧 $\gK\gL\gM$（分别交高弧圈延长线于 $\gK$、交黄道延长线于 $\gL$、交地平圈于 $\gM$）。由于高弧圈 $\gA\gH\gE$ 同时经过地平圈 $\gE\gTh\gM$ 与大圆 $\gK\gL\gM$ 的两极，所以弧 $\widehat{\gE\gM}$ 与弧 $\widehat{\gK\gM}$ 各自都是一个象限（$90^\circ$）。
+
+再由球面梅涅劳斯定理的构图（卷 I.13，\textsf{H74}），有复比关系：\hpage{H171}
+\[
+  \frac{\crd(2\widehat{\gH\gE})}{\crd(2\widehat{\gE\gK})}
+  = \frac{\crd(2\widehat{\gH\gTh})}{\crd(2\widehat{\gTh\gL})}
+  \cdot \frac{\crd(2\widehat{\gL\gM})}{\crd(2\widehat{\gK\gM})}.
+\]
+代入已知各项数值（$\widehat{\gH\gK} = \widehat{\gH\gL} = 90^\circ$，因此 $\widehat{\gE\gK} = 90^\circ - 72^\circ 13' = 17^\circ 47'$，$\widehat{\gTh\gL} = 90^\circ - 77^\circ 37' = 12^\circ 23'$）：
+\begin{itemize}
+  \item $2\widehat{\gH\gE} = 144^\circ 26'$，所对的弦为 $\sexp{114;16}$；
+  \item $2\widehat{\gE\gK} = 35^\circ 34'$，所对的弦为 $\sexp{36;38}$；
+  \item $2\widehat{\gTh\gH} = 155^\circ 14'$，所对的弦为 $\sexp{117;12}$；
+  \item $2\widehat{\gTh\gL} = 24^\circ 46'$，所对的弦为 $\sexp{25;44}$。
+\end{itemize}
+于是从 $\sex{114;16}$ 对 $\sex{36;38}$ 之比中除去 $\sex{117;12}$ 对 $\sex{25;44}$ 之比，余下的 $\crd(2\widehat{\gL\gM})$ 对 $\crd(2\widehat{\gM\gK})$ 之比约等于 $\sex{82;11}$ 对 $\sex{120}$。而 $\crd(2\widehat{\gM\gK}) = \crd(180^\circ) = \sexp{120}$，因此 $\crd(2\widehat{\gL\gM}) = \sexp{82;11}$。反查弦表知 $2\widehat{\gL\gM} = 86^\circ 28'$，从而弧 $\widehat{\gL\gM} = 43^\circ 14'$。余下的象限补弧 $\widehat{\gL\gK}$ 及其所对的球面角 $\angle \gL\gH\gK = 90^\circ - 43^\circ 14' = 46^\circ 46'$；由此即得其邻补角（按约定所取的高弧交角）：
+\[
+  \angle \gA\gH\gTh = 180^\circ - 46^\circ 46' = 133^\circ 14'.
+\]
+证毕。
+
+\subsection*{三、卷 II.13 七大气候带交角与天顶距总表的编排说明}
+
+\hpage{H172}其余一切情形的推算方法均与此完全相同。为了使我们在后续各项具体天象推算中能够随时查用全部必需的交角与天顶距弧，我们已用几何方法把它们全部预先算出：纬度带从最长白昼为 $13$ 分点小时的\textbf{麦罗埃平行圈}起算，一直推至黑海以北、最长白昼为 $16$ 分点小时的\textbf{博里斯忒涅斯河口平行圈}。各项变量的递增步长分别取为：
+\begin{itemize}
+  \item \textbf{气候带（纬度带）}：与《每十度升度表》相同，按\textbf{半个分点小时}递增（共 7 大经典气候带）；
+  \item \textbf{黄道分点}：按\textbf{一个黄道宫}（$30^\circ$，即十二宫初度）递增；
+  \item \textbf{子午圈以东或以西的时角位置}：按\textbf{1 分点小时}递增。
+\end{itemize}
+
+我们将按照每一个气候带与每一个黄道宫分表列出这些结果，各栏排列如下：
+\begin{enumerate}
+  \item 第一栏：在首行“中天”（位于子午圈上）的位置之后，依次列出该点距子午圈东侧或西侧的\textbf{分点小时数}；
+  \item 第二栏：列出自天顶至该黄道宫初度之间的高弧圈弧长，即\textbf{天顶距}；
+  \item 第三栏与第四栏：分别列出按上述统一约定所确定的高弧交角——\hpage{H173}第三栏为该点位于\textbf{子午圈以东}时的交角，第四栏为该点位于\textbf{子午圈以西}时的交角。
+\end{enumerate}
+
+正如本章开头（及卷 II.10）所明确规定的，读者务必牢记：在黄道交点顺行方向一侧所邻接的两个交角中，我们始终选取位于该顺行黄道段\textbf{北侧}的那个角，并按 1 个直角为 $90^\circ$ 标示其度数。各数表的具体编排如下（见下章）。
+
+\begin{modernnote}[卷 II.12 天顶距与高弧交角的现代球面三角等价式]
+设黄道点黄经为 $\lambda$、赤纬为 $\delta$，当地纬度为 $\varphi$，该点相对于子午圈的时角为 $H$（东侧取 $H < 0$，西侧取 $H > 0$）。托勒密两次应用球面梅涅劳斯定理，等价于现代天文学的标准坐标变换：
+\begin{enumerate}
+  \item \textbf{天顶距 $z$}（地平高度 $h = 90^\circ - z$）：
+  \[
+    \cos z = \sin\varphi\sin\delta + \cos\varphi\cos\delta\cos H.
+  \]
+  \item \textbf{视差角 $q$}（天球北极—天体—天顶所成的角，满足 $\sin q = \frac{\cos\varphi\sin H}{\sin z}$，$\cos q = \frac{\sin\varphi - \cos z\sin\delta}{\sin z\cos\delta}$）与\textbf{高弧交角 $\theta$}：将卷 II.10 的子午交角 $\theta_M(\lambda)$ 与视差角 $q$ 叠加，即得托勒密表列的顺行北侧高弧交角（按模 $180^\circ$ 归入 $[0^\circ, 180^\circ]$，当上中天点在天顶以北时按引理 2 发生 $\pm 180^\circ$ 翻转，即表中 $\beta^\circ/\nu^\circ$ 标记）：
+  \[
+    \theta_{\text{东}} = \theta_M + |q| \pmod{180^\circ}, \qquad
+    \theta_{\text{西}} = \theta_M - |q| \pmod{180^\circ} \quad (\text{中天在天顶以南}).
+  \]
+\end{enumerate}
+以罗得岛巨蟹座初度中天前 $1^{\mathrm{h}}$（$\varphi=36^\circ$, $\delta=23^\circ 51' 20''$, $H=-15^\circ$, $\theta_M=90^\circ$）代入，精确算得 $z = 17^\circ 47' 25''$（托勒密得 $17^\circ 47'$），$q = 43^\circ 14' 18''$，因此 $\theta_{\text{东}} = 90^\circ + 43^\circ 14' = 133^\circ 14'$，与托勒密结果完全一致。
+\end{modernnote}

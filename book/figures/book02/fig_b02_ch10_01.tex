@@ -1,0 +1,37 @@
+% 卷二第 10 章图 1（引理 1：距同一分点等距之黄道点与子午圈交角相等，海伯格 H147）
+\begin{tikzpicture}[geom, scale=0.95]
+  \coordinate (Z) at (0, 2.95);
+  % 赤道弧 Α-Κ-Β-Λ-Γ（微向上凹）
+  \path[name path=eq] (-2.05, 0.72) .. controls (-0.75, 0.42) and (0.75, 0.38) .. (2.05, 0.56);
+  % 黄道弧 Δ-Η-Β-Θ-Ε（左下至右上微弯）
+  \path[name path=ec] (-1.90, 0.12) .. controls (-0.55, 0.28) and (0.70, 0.62) .. (1.88, 1.32);
+  % 左侧子午圈弧 Ζ-Κ-Η
+  \path[name path=m1] (Z) .. controls (-0.82, 1.85) and (-1.18, 1.00) .. (-1.35, 0.02);
+  % 右侧子午圈弧 Ζ-Θ-Λ
+  \path[name path=m2] (Z) .. controls (0.68, 1.85) and (0.98, 1.05) .. (1.08, 0.26);
+
+  \path[name intersections={of=eq and ec, by=B}];
+  \path[name intersections={of=m1 and eq, by=K}];
+  \path[name intersections={of=m1 and ec, by=H}];
+  \path[name intersections={of=m2 and ec, by=Th}];
+  \path[name intersections={of=m2 and eq, by=L}];
+
+  % 实际绘制各弧
+  \draw[mainline] (-2.05, 0.72) .. controls (-0.75, 0.42) and (0.75, 0.38) .. (2.05, 0.56);
+  \draw[mainline] (-1.90, 0.12) .. controls (-0.55, 0.28) and (0.70, 0.62) .. (1.88, 1.32);
+  \draw[mainline] (Z) .. controls (-0.82, 1.85) and (-1.18, 1.00) .. (H);
+  \draw[mainline] (Z) .. controls (0.68, 1.85) and (0.98, 1.05) .. (L);
+
+  \foreach \p in {Z,B,K,H,Th,L}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above] at (Z) {$\gZ$};
+  \node[lbl, left] at (-2.05, 0.72) {$\gA$};
+  \node[lbl, left] at (-1.90, 0.12) {$\gD$};
+  \node[lbl, right] at (2.05, 0.56) {$\gG$};
+  \node[lbl, right] at (1.88, 1.32) {$\gE$};
+  \node[lbl, above left=0.5pt] at (K) {$\gK$};
+  \node[lbl, below=1.5pt] at (H) {$\gH$};
+  \node[lbl, above=2pt] at (B) {$\gB$};
+  \node[lbl, above left=0.5pt] at (Th) {$\gTh$};
+  \node[lbl, below=1.5pt] at (L) {$\gL$};
+\end{tikzpicture}

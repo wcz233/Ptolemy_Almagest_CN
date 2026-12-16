@@ -1,0 +1,27 @@
+% Book III.3 Fig 7 — Heiberg I.1 H230: 偏心圆远/近地点等视距对称性
+\begin{tikzpicture}[geom, scale=1.2]
+  \def\R{1.55}
+  \def\e{0.42}
+  \coordinate (E) at (0,0);
+  \coordinate (Z) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  % Secant through Z at slight downward tilt to right (angle -12 deg)
+  \path[name path=circ] (E) circle (\R);
+  \path[name path=sec] ($(Z)+(-12:2.2)$) -- ($(Z)+(168:2.2)$);
+  \path[name intersections={of=circ and sec, by={D,B}}];
+
+  \draw[eccentric] (E) circle (\R);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (E) -- (D);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, left] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, above right=1pt] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+\end{tikzpicture}

@@ -1,0 +1,64 @@
+% book/figures/book12/fig_b12_ch01_01.tex
+% Book XII Ch. 1 (H452): Apollonius's theorem — harmonic division & epicycle/eccentric equivalence
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.65}
+  \def\yZ{-4.25}
+  \def\angTh{-55} % Theta on lower-right arc; H symmetrically at -125°
+
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (Z) at (0,\yZ);
+  \coordinate (Th) at (\angTh:\R);
+  \coordinate (H) at ({-180-\angTh}:\R);
+
+  % Exact second intersection D of ray Z -> Th with circle(E, R)
+  % Let d = Th - Z; |Z + t*d|^2 = R^2. One root is t = 1; product of roots = (|Z|^2 - R^2)/|d|^2
+  \pgfmathsetmacro{\xTh}{\R*cos(\angTh)}
+  \pgfmathsetmacro{\yTh}{\R*sin(\angTh)}
+  \pgfmathsetmacro{\dx}{\xTh}
+  \pgfmathsetmacro{\dy}{\yTh - \yZ}
+  \pgfmathsetmacro{\tD}{(\yZ*\yZ - \R*\R)/(\dx*\dx + \dy*\dy)}
+  \coordinate (D) at ({\tD*\dx}, {\yZ + \tD*\dy});
+  \coordinate (B) at ({-\tD*\dx}, {\yZ + \tD*\dy});
+
+  % Intersection K of B--Th (and D--H) with vertical axis AG (x = 0)
+  \pgfmathsetmacro{\xD}{\tD*\dx}
+  \pgfmathsetmacro{\yD}{\yZ + \tD*\dy}
+  \pgfmathsetmacro{\yK}{(\yD*\xTh + \yTh*\xD)/(\xD + \xTh)}
+  \coordinate (K) at (0,\yK);
+
+  % Line through G parallel to AD (hence perpendicular to DG)
+  % Direction vector of AD: (xD, yD - R)
+  \coordinate (ADvec) at (\xD, {\yD - \R});
+  % Intersect line (G + s*ADvec) with D--H to get L, and with Z--Th to get M
+  \path[name path=parG] ($(G) - 1.2*(ADvec)$) -- ($(G) + 1.2*(ADvec)$);
+  \path[name path=lineDH] (D) -- (H);
+  \path[name path=lineZD] (Z) -- (D);
+  \path[name intersections={of=parG and lineDH, by=L}];
+  \path[name intersections={of=parG and lineZD, by=M}];
+
+  % Draw circle and lines
+  \draw[epicycle] (E) circle (\R);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (Z) -- (B);
+  \draw[mainline] (Z) -- (D);
+  \draw[mainline] (D) -- (H);
+  \draw[mainline] (B) -- (Th);
+  \draw[thinaux] (A) -- (D) -- (G);
+  \draw[mainline] (L) -- (M);
+
+  % Points & Labels matching Heiberg H452
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, above right] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (K) {$\gK$};
+  \node[lbl, above left=-1pt] at (L) {$\gL$};
+  \node[lbl, below left=1pt] at (H) {$\gH$};
+  \node[lbl, below left=1pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, below right=1pt] at (M) {$\gM$};
+  \node[lbl, below] at (Z) {$\gZ$};
+\end{tikzpicture}

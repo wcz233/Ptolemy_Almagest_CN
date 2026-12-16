@@ -1,0 +1,40 @@
+% Book IV.6 Fig 1 — Heiberg I.1 H305: 巴比伦三次月食本轮反演图（Δ 位于圆外）
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\r{1.05}
+  \coordinate (C) at (0,2.25);
+  \coordinate (D) at (0,-0.25);
+  \coordinate (B) at (0,{2.25+\r});
+  \coordinate (E) at (0,{2.25-\r});
+  \coordinate (A) at ($(C)+(24:\r)$);
+  \coordinate (G) at ($(C)+(-44:\r)$);
+
+  \coordinate (Z) at ($(D)!(E)!(A)$);
+  \coordinate (H) at ($(D)!(E)!(G)$);
+  \coordinate (Th) at ($(A)!(G)!(E)$);
+
+  \draw[epicycle] (C) circle (\r);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (D) -- (A);
+  \draw[mainline] (D) -- (G);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (E) -- (A);
+  \draw[mainline] (E) -- (G);
+  \draw[thinaux] (E) -- (Z);
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (G) -- (Th);
+
+  % Right-angle mark at Th
+  \coordinate (t1) at ($(Th)!0.11cm!(E)$);
+  \coordinate (t2) at ($(Th)!0.11cm!(G)$);
+  \draw[thinaux] (t1) -- ($(t1)+(t2)-(Th)$) -- (t2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above] at (B) {$\gB$};
+  \node[lbl, above right=1pt] at (A) {$\gA$};
+  \node[lbl, right=1.5pt] at (G) {$\gG$};
+  \node[lbl, below] at (D) {$\gD$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+  \node[lbl, above left=1.5pt] at (Th) {$\gTh$};
+  \node[lbl, below right=1.5pt, yshift=-1pt] at (Z) {$\gZ$};
+  \node[lbl, above right=1.5pt, yshift=1pt] at (H) {$\gH$};
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+% Book IV.5 Fig 1 — Heiberg I.1 H297: 月球简单假说下等径本轮与旋转偏心圆等价性
+\begin{tikzpicture}[geom, scale=1.12]
+  \def\R{1.45}
+  \def\r{0.56}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (190:\R);
+  \coordinate (Etop) at (0,{\R+\r});
+  \coordinate (Eepi) at ($(G)+(190:\r)$);
+  \coordinate (B) at (150:\R);
+  \coordinate (H) at (150:\r);
+  \coordinate (Z) at ($(G)+(150:\r)$);
+  \coordinate (Th) at ($(H)+(150:\R)$);
+
+  % Concentric circle & two epicycles
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[epicycle] (G) circle (\r);
+  % Eccentric arc centered at H passing through Th and Z
+  \draw[eccentric] ($(H)+(128:\R)$) arc (128:208:\R);
+
+  % Key lines
+  \draw[mainline] (0,-\R) -- (Etop);
+  \draw[mainline] (D) -- (Eepi);
+  \draw[mainline] (D) -- (Th);
+  \draw[mainline] (G) -- (Z);
+  \draw[mainline] (H) -- (Z);
+  \draw[thinaux] (D) -- (Z);
+
+  \foreach \p in {A,B,G,D,Etop,Eepi,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above left=1pt] at (Etop) {$\gE$};
+  \node[lbl, above right=1pt] at (A) {$\gA$};
+  \node[lbl, right=1.5pt] at (D) {$\gD$};
+  \node[lbl, above=1.5pt] at (B) {$\gB$};
+  \node[lbl, above=1.5pt] at (H) {$\gH$};
+  \node[lbl, above left=1pt] at (Th) {$\gTh$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, below left=1pt] at (Eepi) {$\gE$};
+  \node[lbl, below left=1pt] at (G) {$\gG$};
+\end{tikzpicture}

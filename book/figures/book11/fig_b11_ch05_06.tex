@@ -1,0 +1,41 @@
+% book/figures/book11/fig_b11_ch05_06.tex
+% Book XI Ch. 5 (H407): Final verification of 1st opposition of Saturn on deferent (e = 3;25p)
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.05}
+  \def\e{0.54}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+
+  % Ray from Z before apogee L (upper-right, angle 34 deg, matching 57°05' before apogee)
+  \def\angA{34}
+  \path[name path=deferent] (D) circle (\R);
+  \path[name path=rayZA]    (Z) -- ($(Z)+(\angA:3.2)$);
+  \path[name intersections={of=deferent and rayZA, by={A}}];
+
+  % Perpendiculars DH and ETh onto AZ extended down-left
+  \coordinate (H)  at ($(Z)!(D)!(A)$);
+  \coordinate (Th) at ($(Z)!(E)!(A)$);
+
+  % Circle & lines
+  \draw[eccentric] (D) circle (\R);
+  \draw[mainline]  (L) -- (M);
+  \draw[mainline]  (A) -- (Th);
+  \draw[mainline]  (D) -- (A);
+  \draw[mainline]  (E) -- (A);
+  \draw[thinaux]   (D) -- (H);
+  \draw[thinaux]   (E) -- (Th);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,M,Z,D,E,A,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (L)  {$\gL$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, above left=0pt]   at (Z)  {$\gZ$};
+  \node[lbl, right=3pt, below=0pt] at (D) {$\gD$};
+  \node[lbl, below right=0pt]  at (E)  {$\gE$};
+  \node[lbl, above right=1pt]  at (A)  {$\gA$};
+  \node[lbl, above left=0pt]   at (H)  {$\gH$};
+  \node[lbl, left=2pt]         at (Th) {$\gTh$};
+\end{tikzpicture}

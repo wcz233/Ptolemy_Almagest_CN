@@ -1,0 +1,33 @@
+% 卷二第 12 章图 6（黄道点位于子午圈或地平圈时的高弧交角与天顶距特例，海伯格 H167）
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\R{1.45}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (Z) at (108:\R);
+  \coordinate (A) at (78:\R);
+  \coordinate (B) at (174:\R);
+  \coordinate (D) at (-2:\R);
+  \coordinate (G) at (-88:\R);
+  \coordinate (H) at (-54:\R);
+
+  % 地平圈 Β-Ε-Δ
+  \path[name path=hor] (B) .. controls (-0.48, -0.04) and (0.48, -0.06) .. (D);
+  % 高弧圈 Α-Ε-Γ
+  \path[name path=alt] (A) .. controls (0.04, 0.45) and (-0.06, -0.48) .. (G);
+  \path[name intersections={of=hor and alt, by=E}];
+
+  \draw[mainline] (B) .. controls (-0.48, -0.04) and (0.48, -0.06) .. (D);
+  \draw[mainline] (A) .. controls (0.04, 0.45) and (-0.06, -0.48) .. (G);
+  % 黄道 Ζ-Ε-Η（经交点 Ε）
+  \draw[mainline] (Z) .. controls (-0.24, 0.72) and (-0.10, 0.32) .. (E)
+                      .. controls (0.20, -0.45) and (0.52, -0.86) .. (H);
+
+  \foreach \p in {Z,A,B,D,G,H,E}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above left=0.5pt] at (Z) {$\gZ$};
+  \node[lbl, above right=0.5pt] at (A) {$\gA$};
+  \node[lbl, left=1pt] at (B) {$\gB$};
+  \node[lbl, right=1pt] at (D) {$\gD$};
+  \node[lbl, below=1pt] at (G) {$\gG$};
+  \node[lbl, below right=0.5pt] at (H) {$\gH$};
+  \node[lbl, below left=1.5pt] at (E) {$\gE$};
+\end{tikzpicture}

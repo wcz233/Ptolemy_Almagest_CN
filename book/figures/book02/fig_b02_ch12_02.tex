@@ -1,0 +1,36 @@
+% 卷二第 12 章图 2（引理 2 情形 1：同一黄道点在子午圈两侧等时，两中天点 Α、Β 皆在天顶 Γ 之南，海伯格 H163）
+\begin{tikzpicture}[geom, scale=0.88]
+  \coordinate (A) at (-1.58, 0.16);
+  \coordinate (B) at (-1.02, 0.34);
+  \coordinate (G) at (-0.32, 0.44);
+  \coordinate (D) at (2.42, -0.22);
+  \coordinate (H) at (-0.86, 1.48);
+  \coordinate (Th) at (-0.76, 1.76);
+  \coordinate (E) at (-0.82, -0.68);
+  \coordinate (Z) at (-0.48, -0.96);
+
+  % 子午圈 Α-Β-Γ-Δ
+  \draw[mainline] (A) .. controls (-1.30, 0.26) and (-1.16, 0.30) .. (B)
+                      .. controls (-0.72, 0.40) and (-0.52, 0.43) .. (G)
+                      .. controls (0.65, 0.46) and (1.65, 0.18) .. (D);
+  % 西侧黄道 Β-Η-Θ 与东侧黄道 Α-Ε-Ζ
+  \draw[mainline] (B) .. controls (-1.02, 0.85) and (-0.94, 1.22) .. (H) -- (Th);
+  \draw[mainline] (A) .. controls (-1.28, -0.22) and (-1.04, -0.50) .. (E) -- (Z);
+  % 极距弧 Δ-Η 与 Δ-Ε
+  \draw[mainline] (D) .. controls (1.42, 0.92) and (0.20, 1.50) .. (H);
+  \draw[mainline] (D) .. controls (1.18, 0.04) and (0.05, -0.22) .. (E);
+  % 高弧圈 Γ-Η 与 Γ-Ε
+  \draw[mainline] (G) .. controls (-0.64, 0.86) and (-0.78, 1.18) .. (H);
+  \draw[mainline] (G) .. controls (-0.62, -0.05) and (-0.74, -0.40) .. (E);
+
+  \foreach \p in {A,B,G,D,H,E}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, left=1pt] at (A) {$\gA$};
+  \node[lbl, below=2pt] at (B) {$\gB$};
+  \node[lbl, below right=0.5pt] at (G) {$\gG$};
+  \node[lbl, right=1pt] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (H) {$\gH$};
+  \node[lbl, above=0.5pt] at (Th) {$\gTh$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, right=1pt] at (Z) {$\gZ$};
+\end{tikzpicture}

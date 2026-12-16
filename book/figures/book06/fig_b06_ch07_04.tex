@@ -1,0 +1,47 @@
+% book/figures/book06/fig_b06_ch07_04.tex
+% Book VI Ch. 7 (Heiberg H513): Intersecting disks for linear-to-area eclipse digits
+\begin{tikzpicture}[geom, scale=0.98]
+  \def\rOne{1.55}
+  \def\rTwo{1.85}
+  \def\dETh{2.40}
+
+  % Exact intersection geometry
+  \pgfmathsetmacro{\xK}{(\rOne*\rOne - \rTwo*\rTwo + \dETh*\dETh)/(2*\dETh)}
+  \pgfmathsetmacro{\yA}{sqrt(\rOne*\rOne - \xK*\xK)}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (Th) at (\dETh, 0);
+  \coordinate (B) at (-\rOne, 0);
+  \coordinate (D) at (\rOne, 0);
+  \coordinate (Z) at ({\dETh-\rTwo}, 0);
+  \coordinate (H) at ({\dETh+\rTwo}, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (A) at (\xK, \yA);
+  \coordinate (G) at (\xK, -\yA);
+
+  % Shade lens AZGD lightly for visual clarity
+  \begin{scope}
+    \clip (E) circle (\rOne);
+    \fill[ptolteal!12] (Th) circle (\rTwo);
+  \end{scope}
+
+  % Two circles: Sun/Moon ABGD (center E) and Moon/Shadow AZGH (center Th)
+  \draw[eccentric] (E) circle (\rOne);
+  \draw[epicycle] (Th) circle (\rTwo);
+
+  % Line of centers B-E-Z-K-D-Th-H, chord AKG, radii AE, GE, ATh, GTh
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (E) -- (A) -- (Th) -- (G) -- cycle;
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above=2pt] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, below=2pt] at (G) {$\gG$};
+  \node[lbl, above right=0pt] at (D) {$\gD$};
+  \node[lbl, above left=0pt] at (E) {$\gE$};
+  \node[lbl, above left=0pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, above right=0pt] at (Th) {$\gTh$};
+  \node[lbl, above right=0pt] at (K) {$\gK$};
+\end{tikzpicture}

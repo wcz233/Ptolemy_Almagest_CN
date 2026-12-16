@@ -1,0 +1,21 @@
+% Book I.10 Fig 3 — Heiberg I.1 H38: 两弧之差的弦（直径 AD）
+\begin{tikzpicture}[geom, scale=1.25]
+  \def\R{1.65}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (180:\R);
+  \coordinate (D) at (0:\R);
+  \coordinate (B) at (142:\R);
+  \coordinate (G) at (105:\R);
+
+  \draw[circleline] (O) circle (\R);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (A) -- (B) -- (G) -- (D);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+
+  \foreach \p in {A,B,G,D} \node[pt] at (\p) {};
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, above] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+\end{tikzpicture}

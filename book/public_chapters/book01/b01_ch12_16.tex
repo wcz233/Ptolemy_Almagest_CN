@@ -1,0 +1,298 @@
+% =============================================================================
+% public_chapters/book01/b01_ch12_16.tex
+% 卷一第十二章至第十六章（黄赤交角实测仪具、梅涅劳斯球面预备定理、黄赤偏角推导、偏角表、正球升度）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 64–85 (H64–H85)
+% 文风标准：现代雅洁书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+\section{论两至点之间的弧}
+\almagestmark{I.12.Obliquity}{H64}
+
+在列出了圆内各弦的大小之后，正如前面所说的，第一项任务是确定斜圈（穿过黄道十二宫中央的圆）相对于赤道的倾角——也就是说，求出穿过上述两对极点的大圆对两极之间所截弧的比例；显然，赤道到两个至点中任一点的距离，都与这一两极间弧相等。我们可以直接借助如下简单仪具的实测来测定这一量值。
+
+\begin{ptolobs}{仪器一：铜制子午双环仪（\grk{κύκλος χάλκεος μεσημβρινός}）}
+\almagestid{I.12.MeridianRing}
+
+我们制作一个大小适中的铜环，精密车削成横截面为矩形的圆环，用它来充当子午圈：将环周分为大圆惯常的 360 度，再把每一度尽可能细分。随后，在这个外环内部紧密套入另一个较薄的小铜环，使两环的侧面处于同一平面内，而小环可以在外环内部、同一平面中顺畅地向北或向南转动。我们在小环一侧的某两个对径位置上，安装两个大小相等的小棱柱瞄准块（\grk{πρισμάτια}），\hpage{H65}使它们精确地彼此相对并指向圆环中心；同时在它们宽度的正中位置装上细小的指针（\grk{γνωμόνια}），使指针末端紧贴带有刻度的外环侧面。
+
+每次观测时，我们将外环牢固地安放在一根尺寸相称的小柱上，把柱座立在露天一块相对于地平平面完全水平的地面上，并仔细校准，使双环平面既垂直于地平平面，又平行于子午圈平面：
+\begin{enumerate}
+  \item \textbf{铅垂校准}：从圆环预定的天顶刻度点垂下一根铅垂线（\grk{καθέτιον}），不断调整底座下的垫片，直到铅垂线恰好指向正对径的底部刻度点；
+  \item \textbf{子午对准}：先在小柱下方的水平面上清晰地画出一条子午线（\grk{μεσημβρινὴ γραμμή}），再将双环平面向左右微微转动，直到目视校准其平面与该子午线完全平行。
+\end{enumerate}
+
+仪具按此架设就绪之后，我们便在正午时刻观测太阳向北与向南的偏移：转动内部小环，直到下方的小棱柱完全落入上方小棱柱的阴影之中。\hpage{H66}达到这一状态时，指针末端所指的刻度就立刻向我们指示出：此刻太阳中心在子午圈上距天顶相隔多少度。
+\end{ptolobs}
+
+\begin{ptolobs}{仪器二：子午象限砖仪（\grk{πλινθίς}）}
+\almagestid{I.12.Plinth}
+
+为了使这一观测更加便利，我们还制作了一种更为实用的仪器来代替双环：取一块方形且不会翘曲变形的石板或木板（\grk{πλινθίς}），将其一侧表面修整得极其平整光滑。在这个平面上，以靠近一角的某一点为圆心画出一个四分之一圆周（象限弧），从圆心连出夹成直角的两条半径直至所画圆弧，同样把这段象限弧分为 $90^\circ$（\grk{ϙ}）\variantnote{First1KGreek XML OCR 漏印古希腊数符 \grk{ϙ}（90），经核海伯格印本 \textsf{H66} 第 15 行清晰印作 \grk{εἰς τὰς $\overline{\text{\grk{ϙ}}}$ μοίρας}（分为 90 度）。}以及更细的刻度。接着，在其中一条预定垂直于地平平面、且朝向正南的直边上，垂直镶入两个车削得处处匀称相等的小圆柱销（\grk{κυλίνδρια}）：一个精确安放在圆心点本身的正中，另一个安放在这条竖直线的下端。\hpage{H67}
+
+随后，我们将砖板刻有象限弧的这一侧面紧贴预先画在水平面上的子午线立起，使其平面平行于子午圈平面；再借铅垂线贴靠两个小圆柱销，用薄垫片垫平欠缺之处，使连接两销的直线严格竖直、垂直于地平平面。同样在每日正午时，我们观测圆心处小圆柱销投下的日影——在刻有度数的圆弧旁放置一件小衬物，以便更清晰地辨认阴影的位置——记下日影的正中位置，读出它落在象限弧上的刻度，这就直接指示出太阳在子午圈上沿南北方向（纬度方向）的位置。
+\end{ptolobs}
+
+通过这类观测——尤其是我们在多个回归年周期中反复核查的二至点实测——我们发现：在夏至和冬至时，刻度标记在子午圈上距天顶所截的度数大体始终一致；由此测得从最北端到最南端的弧——也就是\textbf{两至点之间的弧}（\grk{ἡ μεταξὺ τῶν τροπικῶν περιφέρεια}）——\hpage{H68}始终大于 $47\frac{2}{3}^\circ$（$47^\circ 40'$），而小于 $47\frac{3}{4}^\circ$（$47^\circ 45'$）\transnote{古希腊原文为 \grk{μείζονος μὲν ἢ διμοίρου τμήματος, ἐλάσσονος δὲ ἡμίσους τετάρτου}；其中 \grk{δίμοιρον} $= \frac{2}{3}$，\grk{ἥμισυ τέταρτον} 为并列分数表示 $\frac{1}{2}+\frac{1}{4}=\frac{3}{4}$。}。由此得出的比例与埃拉托色尼（Eratosthenes）求得、并为希帕恰斯沿用的数值几乎完全一致：即\textbf{两至点之间的弧约占整个子午圈 83 份中的 11 份}（$\frac{11}{83}$）\transnote{按周天 $360^\circ$ 计算，$\frac{11}{83} \times 360^\circ = 47^\circ 42' 39.04'' \approx 47^\circ 42' 40''$，取其半即得托勒密全书所用的黄赤交角 $\varepsilon = 23^\circ 51' 20''$。}。
+
+另外，借助上述观测还可以直接而方便地求得我们所在观测地的\textbf{纬度}（天球倾角，\grk{ἔγκλιμα}）：取夏至与冬至两个极端位置的中点，该点即位于赤道上；赤道点与天顶之间的子午圈弧，显然就等于天极高出地平圈的高度（即当地地理纬度）。
+
+\begin{modernnote}[卷 I.12 黄赤交角实测值评析]
+现代天体力学回算表明，公元 140 年的真实黄赤交角约为 $\varepsilon \approx 23^\circ 40' 45''$（两至点间距 $2\varepsilon \approx 47^\circ 21' 30''$），托勒密实测并沿用埃拉托色尼的 $2\varepsilon = 47^\circ 42' 40''$（$\varepsilon = 23^\circ 51' 20''$）偏大将近 $11'$。主要原因包括：托勒密未计入太阳视半径与大气折射的细微影响，仪具刻度精度有限（亚历山大里亚的象限仪标尺误差约数角分），以及他对前贤埃拉托色尼与希帕恰斯经典比值 $11/83$ 的审慎采信。
+\end{modernnote}
+
+% -----------------------------------------------------------------------------
+\section{球面证明的预备定理}
+\almagestmark{I.13.Menelaus}{H68}
+
+接下来，我们理应证明过赤道两极所作的大圆（赤经圈）在赤道与斜圈（黄道）之间所截各段弧（赤纬）的具体大小。为此，我们先列出几条简短实用的预备引理；借助它们，我们将能够以尽可能简洁且系统的方式完成几乎所有球面天文学命题的证明。
+
+% ---- 引理 1：平面梅涅劳斯定理（合比形式） ----
+\begin{ptolprop}{引理 1：平面梅涅劳斯定理（合比形式，\grk{κατὰ σύνθεσιν}）}
+\almagestid{I.13.PlaneMenelaus1}
+\leanref{Almagest.Book1.Ch13.plane_menelaus_componendo}
+
+设有两条直线 $\gA\gB$ 与 $\gA\gG$，另有两条直线 $\gB\gE$ 与 $\gG\gD$ 分别引向这两条直线并在点 $\gZ$ 相交（见图~\ref{fig:b01_ch13_01}）。\hpage{H69}\textbf{我断言}：$\gG\gA : \gA\gE$ 由 $\gG\gD : \gD\gZ$ 与 $\gZ\gB : \gB\gE$ 两个比复合而成，即
+\[
+  \frac{\gG\gA}{\gA\gE} = \frac{\gG\gD}{\gD\gZ} \cdot \frac{\gZ\gB}{\gB\gE}\text{。}
+\]
+
+\ptolfigpair{figures/book01/fig_b01_ch13_01.tex}{平面梅涅劳斯定理（合比形式，据海伯格 \textsf{H69}）}{fig:b01_ch13_01}{figures/book01/fig_b01_ch13_02.tex}{平面梅涅劳斯定理（分比形式，据海伯格 \textsf{H70}）}{fig:b01_ch13_02}
+
+\textbf{证明}：过点 $\gE$ 作 $\gE\gH \parallel \gG\gD$（交 $\gA\gB$ 于 $\gH$）。因为 $\gG\gD \parallel \gE\gH$，所以 $\gG\gA : \gE\gA = \gG\gD : \gE\gH$（《几何原本》VI.4）。引入中间量 $\gZ\gD$，则 $\gG\gD : \gE\gH$ 由 $\gG\gD : \gD\gZ$ 与 $\gD\gZ : \gH\gE$ 复合而成；因此，$\gG\gA : \gA\gE$ 也由 $\gG\gD : \gD\gZ$ 与 $\gD\gZ : \gH\gE$ 复合而成。又因为 $\gE\gH \parallel \gZ\gD$，所以 $\gD\gZ : \gH\gE = \gZ\gB : \gB\gE$（《几何原本》VI.4）。由此得出：$\gG\gA : \gA\gE$ 由 $\gG\gD : \gD\gZ$ 与 $\gZ\gB : \gB\gE$ 复合而成。证毕。
+\end{ptolprop}
+
+% ---- 引理 2：平面梅涅劳斯定理（分比形式） ----
+\begin{ptolprop}{引理 2：平面梅涅劳斯定理（分比形式，\grk{κατὰ διαίρεσιν}）}
+\almagestid{I.13.PlaneMenelaus2}
+\leanref{Almagest.Book1.Ch13.plane_menelaus_dividendo}
+
+按完全相同的方法也能证明，按分比形式有：$\gG\gE : \gE\gA$ 由 $\gG\gZ : \gD\gZ$ 与 $\gD\gB : \gB\gA$ 复合而成，即
+\[
+  \frac{\gG\gE}{\gE\gA} = \frac{\gG\gZ}{\gD\gZ} \cdot \frac{\gD\gB}{\gB\gA}\text{。}
+\]
+
+\textbf{证明}：过点 $\gA$ 作平行于 $\gE\gB$ 的直线，延长 $\gG\gD$ 与之相交于点 $\gH$（见图~\ref{fig:b01_ch13_02}）。\hpage{H70}因为 $\gA\gH \parallel \gE\gZ$，所以 $\gG\gE : \gE\gA = \gG\gZ : \gZ\gH$（《几何原本》VI.2）。引入中间量 $\gZ\gD$，则 $\gG\gZ : \gZ\gH$ 由 $\gG\gZ : \gZ\gD$ 与 $\gD\gZ : \gZ\gH$ 复合而成。又因为直线 $\gB\gA$ 与 $\gZ\gH$ 交于两平行线 $\gA\gH$ 与 $\gZ\gB$，所以 $\gD\gZ : \gZ\gH = \gD\gB : \gB\gA$（《几何原本》VI.4）。因此，$\gG\gZ : \gZ\gH$ 由 $\gG\gZ : \gD\gZ$ 与 $\gD\gB : \gB\gA$ 复合而成；而 $\gG\gE : \gE\gA = \gG\gZ : \gZ\gH$，所以 $\gG\gE : \gE\gA$ 也由 $\gG\gZ : \gD\gZ$ 与 $\gD\gB : \gB\gA$ 复合而成。证毕。
+\end{ptolprop}
+
+% ---- 引理 3 与推论：圆弦内分比定理 ----
+\begin{ptolprop}{引理 3 及其推论：圆内弦被半径截分之比等于两分弧倍弧弦之比}
+\almagestid{I.13.CircleLemma1}
+\leanref{Almagest.Book1.Ch13.circle_internal_chord_ratio}
+
+再设圆 $\gA\gB\gG$ 的圆心为 $\gD$，在其圆周上任取三点 $\gA$、$\gB$、$\gG$，使弧 $\gA\gB$ 与弧 $\gB\gG$ 各自小于半圆（下文所有取弧处都作同样理解）；连接 $\gA\gG$ 与 $\gD\gE\gB$（见图~\ref{fig:b01_ch13_03}）。\hpage{H71}\textbf{我断言}：
+\[
+  \operatorname{crd}(2\widehat{\gA\gB}) : \operatorname{crd}(2\widehat{\gB\gG}) = \gA\gE : \gE\gG\text{。}
+\]
+
+\ptolfigpair{figures/book01/fig_b01_ch13_03.tex}{圆弦内分比引理（据海伯格 \textsf{H70}）}{fig:b01_ch13_03}{figures/book01/fig_b01_ch13_04.tex}{内分比推论：由合弧与弦比求分弧（据海伯格 \textsf{H71}）}{fig:b01_ch13_04}
+
+\textbf{证明}：从点 $\gA$ 与点 $\gG$ 分别向 $\gD\gB$ 作垂线 $\gA\gZ$ 与 $\gG\gH$。因为 $\gA\gZ \parallel \gG\gH$，且直线 $\gA\gE\gG$ 与它们相交，所以 $\gA\gZ : \gG\gH = \gA\gE : \gE\gG$（《几何原本》VI.4）。但 $\gA\gZ : \gG\gH$ 等于 $\operatorname{crd}(2\widehat{\gA\gB}) : \operatorname{crd}(2\widehat{\gB\gG})$，因为前两者分别是后两者的一半。因此，$\gA\gE : \gE\gG = \operatorname{crd}(2\widehat{\gA\gB}) : \operatorname{crd}(2\widehat{\gB\gG})$。证毕。
+
+\medskip
+\textbf{推论}：由此直接推知，如果已知总弧 $\widehat{\gA\gG}$ 以及比值 $\operatorname{crd}(2\widehat{\gA\gB}) : \operatorname{crd}(2\widehat{\gB\gG})$，那么两段分弧 $\widehat{\gA\gB}$ 与 $\widehat{\gB\gG}$ 就都随之确定。在同一个图形中连接 $\gA\gD$，并从 $\gD$ 作 $\gD\gZ \perp \gA\gE\gG$（见图~\ref{fig:b01_ch13_04}）。既然弧 $\widehat{\gA\gG}$ 已知，显然对着其一半的角 $\angle \gA\gD\gZ$ \hpage{H72}以及整个直角三角形 $\gA\gD\gZ$ 就都是已知的。又因为整条弦 $\gA\gG$ 已知，而比值 $\gA\gE : \gE\gG$（即 $\operatorname{crd}(2\widehat{\gA\gB}) : \operatorname{crd}(2\widehat{\gB\gG})$）也已给定，所以线段 $\gA\gE$ 已知（欧几里得《已知数》命题 7），余下的线段 $\gZ\gE$ 也随之已知。由此，既然已知 $\gD\gZ$ 与 $\gZ\gE$，直角三角形 $\gE\gD\gZ$ 中的 $\angle \gE\gD\gZ$ 以及整个 $\angle \gA\gD\gB$ 就都已知；从而弧 $\widehat{\gA\gB}$ 以及余弧 $\widehat{\gB\gG}$ 也都随之确定。证毕。
+\end{ptolprop}
+
+% ---- 引理 4 与推论：圆弦外分比定理 ----
+\begin{ptolprop}{引理 4 及其推论：割线与半径延长线相交的外分比等于倍弧弦之比}
+\almagestid{I.13.CircleLemma2}
+\leanref{Almagest.Book1.Ch13.circle_external_chord_ratio}
+
+再设圆 $\gA\gB\gG$ 的圆心为 $\gD$，在圆周上取三点 $\gA$、$\gB$、$\gG$，使弧 $\widehat{\gA\gB}$ 与弧 $\widehat{\gA\gG}$ 各自小于半圆；连接 $\gD\gA$ 与 $\gG\gB$ 并延长，使它们相交于点 $\gE$（见图~\ref{fig:b01_ch13_05}）。\hpage{H73}\textbf{我断言}：
+\[
+  \operatorname{crd}(2\widehat{\gG\gA}) : \operatorname{crd}(2\widehat{\gA\gB}) = \gG\gE : \gB\gE\text{。}
+\]
+
+\ptolfigpair{figures/book01/fig_b01_ch13_05.tex}{圆弦外分比引理（据海伯格 \textsf{H72}）}{fig:b01_ch13_05}{figures/book01/fig_b01_ch13_06.tex}{外分比推论：由差弧与弦比求分弧（据海伯格 \textsf{H73}）}{fig:b01_ch13_06}
+
+\textbf{证明}：仿照前一条引理，从点 $\gB$ 与点 $\gG$ 分别向 $\gD\gA$ 作垂线 $\gB\gZ$ 与 $\gG\gH$。因为 $\gB\gZ \parallel \gG\gH$，所以 $\gG\gH : \gB\gZ = \gG\gE : \gE\gB$（《几何原本》VI.4）。因此，$\operatorname{crd}(2\widehat{\gG\gA}) : \operatorname{crd}(2\widehat{\gA\gB}) = \gG\gE : \gE\gB$。证毕。
+
+\medskip
+\textbf{推论}：这里同样直接推知，即便仅知差弧 $\widehat{\gG\gB}$ 以及比值 $\operatorname{crd}(2\widehat{\gG\gA}) : \operatorname{crd}(2\widehat{\gA\gB})$，弧 $\widehat{\gA\gB}$ 也随之确定。在同类图形中连接 $\gD\gB$，并作 $\gD\gZ \perp \gB\gG$（见图~\ref{fig:b01_ch13_06}）。\hpage{H74}则对着弧 $\widehat{\gB\gG}$ 一半的 $\angle \gB\gD\gZ$ 已知，从而整个直角三角形 $\gB\gD\gZ$ 已知。又因为比值 $\gG\gE : \gE\gB$ 与弦 $\gG\gB$ 都已知，所以 $\gE\gB$ 已知，整条 $\gE\gB\gZ$ 也就已知。既然已知 $\gD\gZ$ 与 $\gE\gZ$，直角三角形 $\gE\gD\gZ$ 的 $\angle \gE\gD\gZ$ 与余下的角 $\angle \gE\gD\gB$ 就都已知；因此弧 $\widehat{\gA\gB}$ 也就随之确定。
+\end{ptolprop}
+
+% ---- 核心定理：球面梅涅劳斯定理（两种形式） ----
+\begin{ptolprop}{核心定理：球面梅涅劳斯定理（分比与合比两种形式）}
+\almagestid{I.13.SphericalMenelaus}
+\leanref{Almagest.Book1.Ch13.spherical_menelaus}
+
+预先确立上述引理之后，在球面上作若干大圆弧，使引向两条大圆弧 $\widehat{\gA\gB}$、$\widehat{\gA\gG}$ 的另外两条大圆弧 $\widehat{\gB\gE}$、$\widehat{\gG\gD}$ 彼此相交于点 $\gZ$（各段弧都小于半圆；以下一切球面图形都作同样约定）。\textbf{我断言}（分比形式）：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gG\gE})}{\operatorname{crd}(2\widehat{\gE\gA})}
+  = \frac{\operatorname{crd}(2\widehat{\gG\gZ})}{\operatorname{crd}(2\widehat{\gZ\gD})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gD\gB})}{\operatorname{crd}(2\widehat{\gB\gA})}\text{。}
+\]
+
+\ptolfig{figures/book01/fig_b01_ch13_07.tex}{球面梅涅劳斯定理证明图（据海伯格 \textsf{H75}）}{fig:b01_ch13_07}
+
+\textbf{证明}：取球心 $\gH$，从 $\gH$ 分别向圆弧交点 $\gB$、$\gZ$、$\gE$ 连出半径 $\gH\gB$、$\gH\gZ$ 与 $\gH\gE$；连接直线 $\gA\gD$ 并延长，使它与 $\gH\gB$ 的延长线相交于点 $\gTh$；\hpage{H75}同样连接直线 $\gD\gG$ 与 $\gA\gG$，使它们分别与 $\gH\gZ$、$\gH\gE$ 相交于点 $\gK$ 与点 $\gL$（见图~\ref{fig:b01_ch13_07}）。于是三点 $\gTh$、$\gK$、$\gL$ 必然共线，因为它们同时位于两个平面之内——即三角形 $\gA\gG\gD$ 所在的平面与大圆 $\gB\gZ\gE$ 所在的平面。连接直线 $\gTh\gK\gL$ 后，就构成了一个平面图形：向两条直线 $\gTh\gA$ 与 $\gG\gA$ 引出两条直线 $\gTh\gL$ 与 $\gG\gD$，并在点 $\gK$ 相交。于是按引理 2（\textsf{H69–H70}），有
+\[
+  \frac{\gG\gL}{\gL\gA} = \frac{\gG\gK}{\gK\gD} \cdot \frac{\gD\gTh}{\gTh\gA}\text{。}
+\]
+但根据圆内弦引理 3（\textsf{H70–H71}）与引理 4（\textsf{H72–H73}），分别有
+\[
+  \frac{\gG\gL}{\gL\gA} = \frac{\operatorname{crd}(2\widehat{\gG\gE})}{\operatorname{crd}(2\widehat{\gE\gA})}\text{，}\qquad
+  \frac{\gG\gK}{\gK\gD} = \frac{\operatorname{crd}(2\widehat{\gG\gZ})}{\operatorname{crd}(2\widehat{\gZ\gD})}\text{，}\qquad
+  \frac{\gTh\gD}{\gTh\gA} = \frac{\operatorname{crd}(2\widehat{\gD\gB})}{\operatorname{crd}(2\widehat{\gB\gA})}\text{。}
+\]
+代入即得：$\operatorname{crd}(2\widehat{\gG\gE}) : \operatorname{crd}(2\widehat{\gE\gA})$ 由 $\operatorname{crd}(2\widehat{\gG\gZ}) : \operatorname{crd}(2\widehat{\gZ\gD})$ \hpage{H76}与 $\operatorname{crd}(2\widehat{\gD\gB}) : \operatorname{crd}(2\widehat{\gB\gA})$ 复合而成。
+
+\medskip
+\textbf{合比形式}：按照完全相同的方法，仿照平面直线引理 1（\textsf{H68–H69}），也可以证得：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gG\gA})}{\operatorname{crd}(2\widehat{\gE\gA})}
+  = \frac{\operatorname{crd}(2\widehat{\gG\gD})}{\operatorname{crd}(2\widehat{\gD\gZ})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gZ\gB})}{\operatorname{crd}(2\widehat{\gB\gE})}\text{。}
+\]
+证毕。
+\end{ptolprop}
+
+\begin{modernnote}[梅涅劳斯定理与现代球面三角学]
+托勒密全书（卷 I、II、VIII 等）从未引入现代意义上的球面正弦、余弦公式，而是仅凭这唯一一件“瑞士军刀”——公元 1 世纪亚历山大里亚的梅涅劳斯（Menelaus）发现的\textbf{球面截线定理}（西方史称“完全四边形法则”或 \textit{Regula Sex Quantitatum}）——便解决了全部球面天文学计算。由于 $\operatorname{crd}(2\alpha) = 2R\sin\alpha$，托勒密的两式在现代记法下就是球面梅涅劳斯定理：
+\[
+  \frac{\sin\widehat{\gG\gE}}{\sin\widehat{\gE\gA}}
+  = \frac{\sin\widehat{\gG\gZ}}{\sin\widehat{\gZ\gD}} \cdot \frac{\sin\widehat{\gD\gB}}{\sin\widehat{\gB\gA}}\text{，}
+  \qquad
+  \frac{\sin\widehat{\gG\gA}}{\sin\widehat{\gE\gA}}
+  = \frac{\sin\widehat{\gG\gD}}{\sin\widehat{\gD\gZ}} \cdot \frac{\sin\widehat{\gZ\gB}}{\sin\widehat{\gB\gE}}\text{。}
+\]
+\end{modernnote}
+
+% -----------------------------------------------------------------------------
+\section{论赤道与斜圈（黄道）之间的弧}
+\almagestmark{I.14.Declination}{H76}
+
+既然预先确立了上述定理，现在我们就首次用它来证明赤道与黄道之间各段子午圈弧（赤纬）的大小，步骤如下。
+
+\begin{ptolprop}{黄道上任意黄经点赤纬的球面推导（以 $\lambda = 30^\circ$ 与 $60^\circ$ 为范例）}
+\almagestid{I.14.DeclinationCalc}
+\leanref{Almagest.Book1.Ch14.ecliptic_declination}
+
+设穿过赤道两极与黄道两极的大圆（二至经圈）为 $\gA\gB\gG\gD$，赤道半圆为 $\gA\gE\gG$，黄道半圆为 $\gB\gE\gD$，它们的交点 $\gE$ 为春分点，使 $\gB$ 为冬至点、$\gD$ 为夏至点（见图~\ref{fig:b01_ch14_01}）。在弧 $\widehat{\gA\gB\gG}$ 上取\hpage{H77}赤道 $\gA\gE\gG$ 的极点 $\gZ$；先设截取的黄道弧 $\widehat{\gE\gH}$ 为 $30^\circ$（按大圆周为 $360^\circ$ 计），过 $\gZ$、$\gH$ 作大圆弧 $\widehat{\gZ\gH\gTh}$（交赤道于 $\gTh$），目标显然是求出赤纬弧 $\widehat{\gH\gTh}$。
+
+\ptolfig{figures/book01/fig_b01_ch14_01.tex}{赤道、黄道与赤经圈求赤纬及正球升度图（据海伯格 \textsf{H76}、\textsf{H82}）}{fig:b01_ch14_01}
+
+此处以及下文所有同类证明中，为避免每次重复啰嗦，我们统一约定：凡提到圆弧或直线的大小是多少“度”或“份”时，对于圆弧一律指按大圆周分为 $360^\circ$ 计的度数，对于直线（弦）一律指按圆直径分为 $120^{\mathrm{p}}$ 计的份数。
+
+在这个大圆弧构成的球面图形中，向两条大圆弧 $\widehat{\gA\gZ}$ 与 $\widehat{\gA\gE}$ 引出了两条大圆弧 $\widehat{\gZ\gTh}$ 与 $\widehat{\gE\gB}$，并相交于点 $\gH$；由球面梅涅劳斯定理合比形式（\textsf{H76}），有
+\[
+  \frac{\operatorname{crd}(2\widehat{\gZ\gA})}{\operatorname{crd}(2\widehat{\gA\gB})}
+  = \frac{\operatorname{crd}(2\widehat{\gTh\gZ})}{\operatorname{crd}(2\widehat{\gTh\gH})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gH\gE})}{\operatorname{crd}(2\widehat{\gE\gB})}\text{。}
+\]
+其中各项已知数值如下：
+\begin{itemize}
+  \item $2\widehat{\gZ\gA} = 180^\circ$，其弦 $\operatorname{crd}(2\widehat{\gZ\gA}) = 120^{\mathrm{p}}$；
+  \item 按前面确立的 $11:83$ 之比（\textsf{H68}），$2\widehat{\gA\gB} = 47^\circ 42' 40''$，查弦表得 $\operatorname{crd}(2\widehat{\gA\gB}) = \sexp{48;31,55}$；
+  \item \hpage{H78}$2\widehat{\gH\gE} = 60^\circ$，其弦 $\operatorname{crd}(2\widehat{\gH\gE}) = 60^{\mathrm{p}}$；
+  \item $2\widehat{\gE\gB} = 180^\circ$，其弦 $\operatorname{crd}(2\widehat{\gE\gB}) = 120^{\mathrm{p}}$。
+\end{itemize}
+因此，若从比值 $120 : \sex{48;31,55}$ 中消去比值 $60 : 120$，便余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gZ\gTh})}{\operatorname{crd}(2\widehat{\gTh\gH})}
+  = \frac{120}{\sex{24;15,57}}\text{。}
+\]
+又因为 $2\widehat{\gZ\gTh} = 180^\circ$、其弦为 $120^{\mathrm{p}}$，所以 $\operatorname{crd}(2\widehat{\gTh\gH}) = \sexp{24;15,57}$\erratanote{精确除以 $2$ 得 $\frac{1}{2}(48;31,55) = 24;15,57,30$，托勒密此处舍去 $30'''$ 取作 $24;15,57$。}。反查弦表，得 $2\widehat{\gTh\gH} = 23^\circ 19' 59''$，因此弧 $\widehat{\gTh\gH} \approx 11^\circ 40'$。
+
+\medskip
+\textbf{算例二（$\widehat{\gE\gH} = 60^\circ$）}：再设黄道弧 $\widehat{\gE\gH} = 60^\circ$。其余各量保持不变，而 $2\widehat{\gE\gH} = 120^\circ$，其弦为 $\sexp{103;55,23}$。再次从比值 $120 : \sex{48;31,55}$ 中消去比值 $\sex{103;55,23} : 120$，余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gZ\gTh})}{\operatorname{crd}(2\widehat{\gTh\gH})}
+  = \frac{120}{\sex{42;01,48}}\text{。}
+\]
+因为 $\operatorname{crd}(2\widehat{\gZ\gTh}) = 120^{\mathrm{p}}$，所以 $\operatorname{crd}(2\widehat{\gTh\gH}) = \sexp{42;01,48}$。反查弦表，得 $2\widehat{\gTh\gH} = 41^\circ 00' 18''$，因此弧 $\widehat{\gTh\gH} = 20^\circ 30' 09''$。证毕。
+\end{ptolprop}
+
+\hpage{H79}按照完全相同的方法逐度算出整个象限各段细弧的数值后，下面我们列出一张对应一象限（$1^\circ\text{--}90^\circ$）每一度的数表，在各黄道度数旁列出按上述方法求出的子午圈弧（赤纬）的大小。数表如下。
+
+% -----------------------------------------------------------------------------
+\clearpage
+\section{黄赤偏角表}
+\almagestmark{I.15.InclinationTable}{H80–H81}
+
+\input{public_chapters/book01/generated_b01_ch15_inclination.tex}
+
+% -----------------------------------------------------------------------------
+\section{论正球上的升度}
+\almagestmark{I.16.RightAscension}{H82}
+
+接下来，我们应当一并证明：过赤道两极与黄道上各给定分点所作的大圆，在赤道上所截出的各段弧（赤经）的大小。这样我们就能知道，黄道的每一段弧需要经过多少\textbf{赤道时间度}（\grk{χρόνοι ἰσημερινοί}，即正球升度或赤经差），才能完整通过世界各地的子午圈以及\textbf{正球}（赤道地区）的地平圈——因为唯有在正球上，地平圈本身也经过赤道的两极。
+
+\begin{ptolprop}{黄道上任意黄经点正球升度（赤经）的球面推导（以 $\lambda = 30^\circ$ 与 $60^\circ$ 为范例）}
+\almagestid{I.16.RightAscensionCalc}
+\leanref{Almagest.Book1.Ch16.right_ascension}
+
+沿用前面已经画出的球面图形（见图~\ref{fig:b01_ch14_01}），首先仍设已知黄道弧 $\widehat{\gE\gH} = 30^\circ$，要求出对应的赤道弧 $\widehat{\gE\gTh}$。
+
+仿照前文，应用球面梅涅劳斯定理的分比形式（\textsf{H74–H75}），有
+\[
+  \frac{\operatorname{crd}(2\widehat{\gZ\gB})}{\operatorname{crd}(2\widehat{\gB\gA})}
+  = \frac{\operatorname{crd}(2\widehat{\gZ\gH})}{\operatorname{crd}(2\widehat{\gH\gTh})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gTh\gE})}{\operatorname{crd}(2\widehat{\gE\gA})}\text{。}
+\]
+其中各项已知量为：
+\begin{itemize}
+  \item $2\widehat{\gZ\gB} = 180^\circ - 47^\circ 42' 40'' = 132^\circ 17' 20''$，查弦表得 $\operatorname{crd}(2\widehat{\gZ\gB}) = \sexp{109;44,53}$；
+  \item $2\widehat{\gB\gA} = 47^\circ 42' 40''$，\hpage{H83}其弦 $\operatorname{crd}(2\widehat{\gB\gA}) = \sexp{48;31,55}$；
+  \item $2\widehat{\gZ\gH} = 180^\circ - 23^\circ 19' 59'' = 156^\circ 40' 01''$\variantnote{抄本 B 作 \grk{ρνς μ α}（$156^\circ 40' 01''$，海伯格采纳），抄本 A、C 作 $156^\circ 41'$，First1KGreek XML OCR 误漏 \grk{νς} 仅作 \grk{ρ μ α}。}，其弦 $\operatorname{crd}(2\widehat{\gZ\gH}) = \sexp{117;31,15}$；
+  \item $2\widehat{\gH\gTh} = 23^\circ 19' 59''$，其弦 $\operatorname{crd}(2\widehat{\gH\gTh}) = \sexp{24;15,57}$。
+\end{itemize}
+因此，若从比值 $\sex{109;44,53} : \sex{48;31,55}$ 中消去比值 $\sex{117;31,15} : \sex{24;15,57}$，便余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gTh\gE})}{\operatorname{crd}(2\widehat{\gE\gA})}
+  = \frac{\sex{54;52,26}}{\sex{117;31,15}}
+  = \frac{\sex{56;01,25}}{120}\text{。}
+\]
+因为 $2\widehat{\gE\gA} = 180^\circ$、其弦为 $120^{\mathrm{p}}$，所以 $\operatorname{crd}(2\widehat{\gTh\gE}) = \sexp{56;01,25}$。反查弦表，得 $2\widehat{\gTh\gE} \approx 55^\circ 40'$，因此赤道弧 $\widehat{\gTh\gE} = 27^\circ 50'$。
+
+\medskip
+\textbf{算例二（$\widehat{\gE\gH} = 60^\circ$）}：再设黄道弧 $\widehat{\gE\gH} = 60^\circ$。其余各量不变，而 $2\widehat{\gZ\gH} = 180^\circ - 41^\circ 00' 18'' = 138^\circ 59' 42''$，其弦为 $\sexp{112;23,56}$；$2\widehat{\gH\gTh} = 41^\circ 00' 18''$，其弦为 $\sexp{42;01,48}$。再次从比值 $\sex{109;44,53} : \sex{48;31,55}$ 中消去比值 $\sex{112;23,56} : \sex{42;01,48}$，便余下：\hpage{H84}
+\[
+  \frac{\operatorname{crd}(2\widehat{\gTh\gE})}{\operatorname{crd}(2\widehat{\gE\gA})}
+  = \frac{\sex{95;02,40}}{\sex{112;23,56}}
+  = \frac{\sex{101;28,20}}{120}\text{。}
+\]
+既然 $\operatorname{crd}(2\widehat{\gE\gA}) = 120^{\mathrm{p}}$，则 $\operatorname{crd}(2\widehat{\gTh\gE}) = \sexp{101;28,20}$。反查弦表，得 $2\widehat{\gTh\gE} \approx 115^\circ 28'$，因此赤道弧 $\widehat{\gTh\gE} = 57^\circ 44'$。
+\end{ptolprop}
+
+由此便证得：从二分点起算，黄道上的\textbf{第一个黄道宫}（$0^\circ\text{--}30^\circ$）按上述方式对应于 $27^\circ 50'$ 的赤道弧；\textbf{第二个黄道宫}（$30^\circ\text{--}60^\circ$）对应于 $29^\circ 54'$（因为前两宫合计已证为 $57^\circ 44'$）；显然，\textbf{第三个黄道宫}（$60^\circ\text{--}90^\circ$）就对应于补足一象限余下的 $32^\circ 16'$，因为就过赤道两极的大圆而言，整个黄道象限恰好与整个赤道象限同时通过。
+
+循着上述同样的证明方法，我们也逐段算出了黄道上每\textbf{十度段}（\grk{δεκαμοιρία}）所对应的赤道弧——因为更细小的分段与按均匀线性插值所得差值之间，不再存在任何值得计较的偏差。下面我们将这九段十度弧的结果也一并列出，以便随时查知\hpage{H85}每一段弧需要多少赤道时间度才能通过世界各地的子午圈以及正球的地平圈（从紧邻二分点的第一个十度段起算）：
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{黄道宫（象限内）} & \textbf{十度段（\grk{δεκαμοιρία}）} & \textbf{正球升度（赤道时间度）} & \textbf{整宫小计} \\
+\midrule
+\multirow{3}{*}{第一宫（$0^\circ\text{--}30^\circ$）}
+  & 第 1 段（$0^\circ\text{--}10^\circ$）  & $9^\circ 10'$ & \multirow{3}{*}{$27^\circ 50'$} \\
+  & 第 2 段（$10^\circ\text{--}20^\circ$） & $9^\circ 15'$ & \\
+  & 第 3 段（$20^\circ\text{--}30^\circ$） & $9^\circ 25'$ & \\
+\midrule
+\multirow{3}{*}{第二宫（$30^\circ\text{--}60^\circ$）}
+  & 第 4 段（$30^\circ\text{--}40^\circ$） & $9^\circ 40'$ & \multirow{3}{*}{$29^\circ 54'$} \\
+  & 第 5 段（$40^\circ\text{--}50^\circ$） & $9^\circ 58'$ & \\
+  & 第 6 段（$50^\circ\text{--}60^\circ$） & $10^\circ 16'$ & \\
+\midrule
+\multirow{3}{*}{第三宫（$60^\circ\text{--}90^\circ$）}
+  & 第 7 段（$60^\circ\text{--}70^\circ$） & $10^\circ 34'$ & \multirow{3}{*}{$32^\circ 16'$} \\
+  & 第 8 段（$70^\circ\text{--}80^\circ$） & $10^\circ 47'$ & \\
+  & 第 9 段（$80^\circ\text{--}90^\circ$） & $10^\circ 55'$ & \\
+\midrule
+\multicolumn{2}{c}{\textbf{整个象限总计}（$0^\circ\text{--}90^\circ$）} & \multicolumn{2}{c}{$90^\circ 00'$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+显而易见，其余三个象限的排列次序与之完全对称一致，因为在正球假定下——即赤道垂直于地平圈而无任何倾斜——各象限所呈现的一切情形都完全相同。\transnote{海伯格底本卷一至此结束；抄本 A、B、C 末尾题署为 \grk{Κλαυδίου Πτολεμαίου μαθηματικῶν αʹ}（“克劳狄乌斯·托勒密《数学汇编》卷一终”）。}
+
+\begin{modernnote}[卷 I.14–16 的现代球面三角公式对照]
+以 $\varepsilon = 23^\circ 51' 20''$ 记黄赤交角、$\lambda$ 记黄经（自春分点起算），则托勒密在第 14 章与第 16 章通过球面梅涅劳斯定理求得的赤纬 $\delta$ 与赤经 $\alpha$（即正球升度），在现代球面直角三角形中恰好等价于：
+\[
+  \sin\delta = \sin\varepsilon \sin\lambda\text{，}
+  \qquad
+  \tan\alpha = \cos\varepsilon \tan\lambda \quad\text{（或 }\sin\alpha = \cot\varepsilon \tan\delta\text{）。}
+\]
+托勒密第 16 章给出的九段十度正球升度与现代精确值（取 $\varepsilon = 23^\circ 51' 20''$）核对，各段误差均不超过 $1'$，而整宫累计值 $27^\circ 50'$、$57^\circ 44'$（精确值 $27^\circ 50' 05''$、$57^\circ 44' 18''$）与 $90^\circ 00'$ 的闭合精度尤为惊人。
+\end{modernnote}

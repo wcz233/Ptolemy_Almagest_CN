@@ -1,0 +1,176 @@
+% =============================================================================
+% public_chapters/book01/b01_ch10_11.tex
+% 卷一第十章（论圆内弦长的大小，全章现代文风完整直译）+ 第十一章（圆内弦表全 360 行）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 31–63 (H31–H63)
+% =============================================================================
+
+\section{论圆内弦长的大小}
+\almagestmark{I.10.Chords}{H31}
+
+为了便于随时查用，我们随后将以数表的形式列出圆内各弦的大小：把圆周分为 360 份（度），列出从半度开始、按每次递增半度（\grk{καθʼ ἡμιμοίριον}）的各段弧所对的弦长，即给出当圆直径分为 120 份（$120^{\mathrm{p}}$）时各弦所占的份数——之所以取直径为 120 份，是因为从计算本身将会看出这种划分在数值上最为便利。不过在这之前，我们要先说明如何尽可能只借助少数几条通用定理，以简明快捷的方法求得这些弦长，\hpage{H32}使我们不仅能够直接查用表列的弦长数值，还能通过几何线条的系统构造随时方便地核验其正误。总体而言，由于普通分数运算繁琐不便，我们将通篇采用\textbf{六十进制算术法}（\grk{κατὰ τὸν τῆς ἑξηκοντάδος τρόπον}）；在乘除运算中始终取最接近的近似值，只要舍去的尾数与感官所能分辨的精确值之间没有任何值得计较的差异即可。
+
+% ---- 定理 1：正十边形与正五边形边长 ----
+\begin{ptolprop}{定理 1：正十边形（$36^\circ$）、正五边形（$72^\circ$）及正六、四、三边形的弦长}
+\almagestid{I.10.Polygons}
+\leanref{Almagest.Book1.Ch10.decagon_pentagon_chords}
+
+首先，设半圆 $\gA\gB\gG$ 立于直径 $\gA\gD\gG$ 上，圆心为 $\gD$。从 $\gD$ 作 $\gD\gB$ 垂直于 $\gA\gG$，在 $\gE$ 点平分 $\gD\gG$，连接 $\gE\gB$，截取 $\gE\gZ = \gE\gB$，并连接 $\gZ\gB$（见图~\ref{fig:b01_ch10_01}）。\textbf{我断言}：$\gZ\gD$ 是圆内接正十边形的边，而 $\gB\gZ$ 是正五边形的边。
+
+\ptolfig{figures/book01/fig_b01_ch10_01.tex}{正十边形边长 $\gZ\gD$ 与正五边形边长 $\gB\gZ$ 构造图（据海伯格 \textsf{H32}）}{fig:b01_ch10_01}
+
+\textbf{证明}：因为线段 $\gD\gG$ 在 $\gE$ 点被平分，且沿同一直线加接了线段 $\gD\gZ$，所以由 $\gG\gZ$ 和 $\gZ\gD$ 围成的矩形\hpage{H33}加上以 $\gE\gD$ 为边的正方形，等于以 $\gE\gZ$ 为边的正方形（《几何原本》II.6），也就是等于以 $\gB\gE$ 为边的正方形，因为 $\gE\gB = \gZ\gE$。但以 $\gE\gB$ 为边的正方形等于以 $\gE\gD$ 和 $\gD\gB$ 为边的两个正方形之和（《几何原本》I.47）。因此，由 $\gG\gZ$ 和 $\gZ\gD$ 围成的矩形加上以 $\gD\gE$ 为边的正方形，等于以 $\gE\gD$、$\gD\gB$ 为边的两个正方形之和。两边同时减去公共的以 $\gE\gD$ 为边的正方形，余下由 $\gG\gZ$ 和 $\gZ\gD$ 围成的矩形等于以 $\gD\gB$ 为边的正方形，也就是等于以 $\gD\gG$ 为边的正方形。因此，线段 $\gZ\gG$ 在点 $\gD$ 处按\textbf{中外比分割}（《几何原本》VI 定义 3）。又因为同一圆的内接正六边形边长与正十边形边长在同一直线上相接时构成中外比分割（《几何原本》XIII.9），而 $\gG\gD$ 是半径，即正六边形的边（《几何原本》IV.15 推论），所以 $\gD\gZ$ 必然等于正十边形的边。
+
+同理，同一圆的内接正五边形边上的正方形等于正六边形边与正十边形边上的两个正方形之和（《几何原本》XIII.10）；而在直角三角形 $\gB\gD\gZ$ 中，\hpage{H34}以 $\gB\gZ$ 为边的正方形等于以 $\gB\gD$（正六边形的边）和 $\gD\gZ$（正十边形的边）为边的两个正方形之和（《几何原本》I.47），因此 $\gB\gZ$ 等于正五边形的边。
+
+\textbf{数值计算}：按照前面的约定，我们设圆直径为 $120^{\mathrm{p}}$。由此可知：$\gD\gE$ 是半径的一半，长为 $30^{\mathrm{p}}$，其平方为 $900$；$\gB\gD$ 是半径，长为 $60^{\mathrm{p}}$，其平方为 $3600$；于是以 $\gE\gB$（即 $\gE\gZ$）为边的正方形合为 $4500$。因此，线段 $\gE\gZ$ 的长度约为 $\sexp{67;4,55}$\theonnote{亚历山大里亚的赛翁在《大成注》卷一（1538 年巴塞尔本 pp.\,49–50）中详细演示了古希腊六十进制几何开方法求 $\sqrt{4500}$：先取最大整数平方 $67^2 = 4489$，余 $11 = 660'$；用 $2 \times 67 = 134$ 除 $660'$ 得商 $4'$，减去 $2 \times 67 \times 4' + (4')^2 = 536' + 16''$，余 $123' 44'' = 7424''$；再用 $2 \times 67;4 = 134;8$ 除 $7424''$ 得商 $55''$（余 $45'' 49''' 35''''$），由此得到 $\sqrt{4500} \approx 67;4,55$（精确值为 $67;4,55,20,\dots$）。}，减去 $\gD\gE = 30^{\mathrm{p}}$，余下的 $\gD\gZ$ 长为 $\sexp{37;4,55}$。所以，正十边形的边——也就是圆周为 $360^\circ$ 时所对 $36^\circ$ 弧的弦——在直径为 $120^{\mathrm{p}}$ 时长约为 $\sexp{37;4,55}$。
+
+其次，因为 $\gD\gZ = \sexp{37;4,55}$，其平方约为 $\sex{1375;4,15}$\erratanote{精确平方为 $(37;4,55)^2 = 1375;4,14,10,25$，托勒密向上取整为 $1375;4,15$（抄本 $\mathrm{B}^2$ 旁注作 $14$）；若用精确无理数 $[30(\sqrt{5}-1)]^2 = 1800(3-\sqrt{5}) \approx 1375;4,25,20$。这一微差对 $\gB\gZ$ 的秒位尚无影响。}，而 $\gD\gB$ 的平方为 $3600$，两者相加得 $\gB\gZ$ 的平方为 $\sex{4975;4,15}$；所以线段 $\gB\gZ$ 的长度\hpage{H35}约为 $\sexp{70;32,3}$。因此，正五边形的边——即所对 $72^\circ$ 弧的弦——在直径为 $120^{\mathrm{p}}$ 时长约为 $\sexp{70;32,3}$。
+
+由此也能直接看出：正六边形的边（所对 $60^\circ$ 弧的弦）等于半径，所以是 $\sexp{60}$。同理，正方形的边（所对 $90^\circ$ 弧的弦）的平方是半径平方的 2 倍，等边三角形的边（所对 $120^\circ$ 弧的弦）的平方是半径平方的 3 倍；既然半径平方为 $3600$，正方形边的平方就是 $7200$，等边三角形边的平方就是 $10800$。因此，所对 $90^\circ$ 弧的弦长约为 $\sexp{84;51,10}$，所对 $120^\circ$ 弧的弦长约为 $\sexp{103;55,23}$。
+\end{ptolprop}
+
+以上这些弦长都可以直接求得。由此也很容易看出：只要已知某段弧的弦，就能立刻求出它\textbf{补成半圆的余弧}所对的弦，\hpage{H36}因为这两条弦的平方和等于直径的平方（《几何原本》III.31, I.47）。例如，已经证明 $36^\circ$ 弧的弦为 $\sexp{37;4,55}$、其平方为 $\sex{1375;4,15}$，而直径平方为 $14400$，那么补成半圆的 $144^\circ$ 余弧所对的弦，其平方就是差值 $\sex{13024;55,45}$\variantnote{First1KGreek XML OCR 误漏 \grk{͵γκδ νε}（仅存 \grk{Μ\textsuperscript{α} με}），经核海伯格 Teubner 印本 \textsf{H36} 第 7 行清晰作 \grk{$\overset{\alpha}{\mathrm{M}}$͵γκδ νε με}（$13024;55,45$）。}，其弦长约为 $\sexp{114;7,37}$。其他各弧也都照此推算。
+
+至于如何由这些已知弦长进一步推求其余各个细小弧长的弦，下面我们先证明一条对当前工作极为实用的引理，然后再逐一展开。
+
+% ---- 引理：托勒密定理 ----
+\begin{ptolprop}{引理（托勒密定理）：圆内接四边形对角线所围矩形等于两组对边所围矩形之和}
+\almagestid{I.10.PtolemyThm}
+\leanref{Almagest.Book1.Ch10.ptolemy_theorem}
+
+设圆内任意内接一个四边形 $\gA\gB\gG\gD$，连接对角线 $\gA\gG$ 和 $\gB\gD$（见图~\ref{fig:b01_ch10_02}）。\textbf{需要证明}：由 $\gA\gG$ 与 $\gB\gD$ 围成的矩形，等于由 $\gA\gB$、$\gD\gG$ 围成的矩形与由 $\gA\gD$、$\gB\gG$ 围成的矩形之和。
+
+\ptolfig{figures/book01/fig_b01_ch10_02.tex}{托勒密定理证明图（据海伯格 \textsf{H37}）}{fig:b01_ch10_02}
+
+\textbf{证明}：作 $\angle \gA\gB\gE = \angle \gD\gB\gG$（点 $\gE$ 在 $\gA\gG$ 上）。如果两边都加上公共角 $\angle \gE\gB\gD$，那么 $\angle \gA\gB\gD = \angle \gE\gB\gG$。同时，$\angle \gB\gD\gA = \angle \gB\gG\gE$\hpage{H37}（《几何原本》III.21），因为两角对着同一段弧。于是三角形 $\gA\gB\gD$ 与三角形 $\gB\gG\gE$ 对应角相等，对应边成比例：
+\[
+  \gB\gG : \gG\gE = \gB\gD : \gD\gA \qquad (\text{《几何原本》VI.4})\text{，}
+\]
+因此由 $\gB\gG$、$\gA\gD$ 围成的矩形等于由 $\gB\gD$、$\gG\gE$ 围成的矩形（《几何原本》VI.16）。
+
+再者，因为 $\angle \gA\gB\gE = \angle \gD\gB\gG$，而且 $\angle \gB\gA\gE = \angle \gB\gD\gG$（同弧圆周角），所以三角形 $\gA\gB\gE$ 与三角形 $\gB\gG\gD$ 对应角相等。从而
+\[
+  \gB\gA : \gA\gE = \gB\gD : \gD\gG\text{，}
+\]
+因此由 $\gB\gA$、$\gD\gG$ 围成的矩形等于由 $\gB\gD$、$\gA\gE$ 围成的矩形。前面已经证明 $\gB\gG \cdot \gA\gD = \gB\gD \cdot \gG\gE$，将两式相加（《几何原本》II.1），就得到整个由 $\gA\gG$、$\gB\gD$ 围成的矩形等于由 $\gA\gB$、$\gD\gG$ 与由 $\gA\gD$、$\gB\gG$ 围成的两矩形之和。证毕。
+\end{ptolprop}
+
+% ---- 定理 2：两弧之差的弦 ----
+\begin{ptolprop}{定理 2：两已知弧之差所对的弦}
+\almagestid{I.10.ChordDiff}
+\leanref{Almagest.Book1.Ch10.chord_diff}
+
+确立上述引理之后，设半圆 $\gA\gB\gG\gD$ 立于直径 $\gA\gD$ 上，从 $\gA$ 引出两弦\hpage{H38} $\gA\gB$、$\gA\gG$，在直径为 $120^{\mathrm{p}}$ 的单位下二弦长度都已知；连接 $\gB\gG$（见图~\ref{fig:b01_ch10_03}）。\textbf{我断言}：$\gB\gG$ 也随之已知。
+
+\ptolfig{figures/book01/fig_b01_ch10_03.tex}{两弧之差的弦 $\gB\gG$ 构造图（据海伯格 \textsf{H38}）}{fig:b01_ch10_03}
+
+\textbf{证明}：连接 $\gB\gD$ 和 $\gG\gD$。它们分别是 $\gA\gB$、$\gA\gG$ 补成半圆的余弧弦，因此显然也都是已知的。由于 $\gA\gB\gG\gD$ 是圆内接四边形，根据上面的引理有
+\[
+  \text{矩形}(\gA\gB, \gG\gD) + \text{矩形}(\gA\gD, \gB\gG) = \text{矩形}(\gA\gG, \gB\gD)\text{。}
+\]
+其中 $\text{矩形}(\gA\gG, \gB\gD)$ 和 $\text{矩形}(\gA\gB, \gG\gD)$ 都是已知的，所以余下的 $\text{矩形}(\gA\gD, \gB\gG)$ 也是已知的。既然 $\gA\gD$ 是已知直径，弦 $\gB\gG$ 的长度也就随之确定了。
+
+由此可见：只要两段弧及它们各自所对的弦已知，两弧之差所对的弦也必定已知。显然，借助这条定理，我们可以从前面已知各弦的差值中求得许多新弦；\hpage{H39}特别是既然已经求得 $60^\circ$ 与 $72^\circ$ 的弦，就能立刻求出 $12^\circ$ 弧所对的弦。
+\end{ptolprop}
+
+% ---- 定理 3：半弧之弦 ----
+\begin{ptolprop}{定理 3：已知弧的半弧所对的弦}
+\almagestid{I.10.ChordHalf}
+\leanref{Almagest.Book1.Ch10.chord_half}
+
+接下来，给定圆内一条弦，要求其所对弧的\textbf{半弧}所对的弦。设半圆 $\gA\gB\gG$ 立于直径 $\gA\gG$ 上，已知弦为 $\gG\gB$；在 $\gD$ 点平分弧 $\gG\gB$，连接 $\gA\gB$、$\gA\gD$、$\gB\gD$、$\gD\gG$，并从 $\gD$ 作 $\gD\gZ$ 垂直于 $\gA\gG$（见图~\ref{fig:b01_ch10_04}）。\textbf{我断言}：$\gZ\gG$ 等于 $\gA\gG$ 与 $\gA\gB$ 之差的一半。
+
+\ptolfig{figures/book01/fig_b01_ch10_04.tex}{半弧所对的弦 $\gG\gD$ 构造图（据海伯格 \textsf{H39}）}{fig:b01_ch10_04}
+
+\textbf{证明}：在 $\gA\gG$ 上截取 $\gA\gE = \gA\gB$，连接 $\gD\gE$。因为 $\gA\gB = \gA\gE$，且 $\gA\gD$ 为公共边，所以两边 $\gA\gB, \gA\gD$ 与两边 $\gA\gE, \gA\gD$ 对应相等；又因为弧 $\gB\gD = \text{弧}\,\gD\gG$，所以 $\angle \gB\gA\gD = \angle \gE\gA\gD$（《几何原本》III.27），从而底边 $\gB\gD = \gD\gE$（《几何原本》I.4）。而 $\gB\gD = \gD\gG$，因此 $\gD\gG = \gD\gE$。在等腰三角形 $\gD\gE\gG$ 中，从顶点向底边作高 $\gD\gZ$，\hpage{H40}因此 $\gE\gZ = \gZ\gG$（《几何原本》I.26）。既然整段 $\gE\gG$ 是 $\gA\gG$ 与 $\gA\gB$ 之差，那么 $\gZ\gG$ 就是这一差值的一半。
+
+于是，给定弧 $\gB\gG$ 的弦，其补成半圆的余弧弦 $\gA\gB$ 立即已知，进而 $\gZ\gG = \frac{1}{2}(\gA\gG - \gA\gB)$ 也随之已知。又在直角三角形 $\gA\gG\gD$ 中作斜边高 $\gD\gZ$，直角三角形 $\gA\gD\gG$ 与 $\gD\gG\gZ$ 相似（《几何原本》VI.8），满足
+\[
+  \gA\gG : \gG\gD = \gG\gD : \gG\gZ\text{，}
+\]
+所以由 $\gA\gG$ 和 $\gG\gZ$ 围成的矩形等于以 $\gG\gD$ 为边的正方形。因为 $\text{矩形}(\gA\gG, \gG\gZ)$ 已知，所以 $\gG\gD^2$ 已知，从而所对弧 $\gB\gG$ 一半的弦 $\gG\gD$ 也就求出来了。
+
+借助这条定理，把前面求得的各弦逐次折半，又能得到大批新弦；特别是从 $12^\circ$ 的弦出发，可以依次求得 $6^\circ$、$3^\circ$、$1\frac{1}{2}^\circ$ 以及 $\frac{3}{4}^\circ$（即半度加四分之一度）所对的弦。经实际演算，我们求得：\hpage{H41}当直径为 $120^{\mathrm{p}}$ 时，
+\[
+  \text{弧}\, 1^\circ 30' \text{ 所对的弦} \approx \sexp{1;34,15}\text{，}\qquad
+  \text{弧}\, 0^\circ 45' \text{ 所对的弦} \approx \sexp{0;47,8}\text{。}
+\]
+\end{ptolprop}
+
+% ---- 定理 4：两弧之和的弦 ----
+\begin{ptolprop}{定理 4：两已知弧之和所对的弦}
+\almagestid{I.10.ChordSum}
+\leanref{Almagest.Book1.Ch10.chord_sum}
+
+其次，设圆 $\gA\gB\gG\gD$ 的直径为 $\gA\gD$、圆心为 $\gZ$；从 $\gA$ 顺次截取两段已知弧 $\gA\gB$ 与 $\gB\gG$，它们所对的弦 $\gA\gB$ 和 $\gB\gG$ 也都已知（见图~\ref{fig:b01_ch10_05}）。\textbf{我断言}：连接 $\gA\gG$ 后，弦 $\gA\gG$ 也随之已知。
+
+\ptolfig{figures/book01/fig_b01_ch10_05.tex}{两弧之和的弦 $\gA\gG$ 构造图（据海伯格 \textsf{H41}）}{fig:b01_ch10_05}
+
+\textbf{证明}：过 $\gB$ 作圆的直径 $\gB\gZ\gE$，连接 $\gB\gD$、$\gD\gG$、$\gG\gE$ 和 $\gD\gE$。显然，由 $\gB\gG$ 可得其补弧弦 $\gG\gE$；由 $\gA\gB$ 可得其补弧弦 $\gB\gD$，而弧 $\gD\gE = \text{弧}\,\gA\gB$，所以弦 $\gD\gE = \gA\gB$ 也已知。与前面一样，由于 $\gB\gG\gD\gE$ 是圆内接四边形，对角线为 $\gB\gD$ 和 $\gG\gE$，因此对角线围成的矩形等于两组对边围成的两矩形之和。现在 $\text{矩形}(\gB\gD, \gG\gE)$ 和 $\text{矩形}(\gB\gG, \gD\gE)$ 都已知，所以余下的 $\text{矩形}(\gB\gE, \gG\gD)$ 也已知。又因为 $\gB\gE$ 是已知直径，\hpage{H42}所以剩下的弦 $\gG\gD$ 已知，进而它补成半圆的余弧弦 $\gG\gA$ 也随之已知。因此，只要两段弧及其所对的弦已知，利用这条定理就能求得两弧之和所对的弦。
+\end{ptolprop}
+
+很明显，将 $1^\circ 30'$ 的弦不断与前面求得的各弦相加并逐次递推，我们就能把所有加倍后能被 $3$ 整除的弧（即 $1^\circ 30'$ 的全部整数倍）所对的弦全部列出。既然我们打算每隔半度（$0^\circ 30'$）列出一条弦，这样在每相邻两个 $1^\circ 30'$ 间隔之间就只剩下两项空缺。因此，只要我们能求出半度（$0^\circ 30'$）所对的弦，再用它与各个已知区间端点的弦相加或相减，就能把中间的所有空缺全部填满。
+
+不过，给定一条已知弦（比如 $1^\circ 30'$ 的弦），并没有几何作图方法能直接求得其三分之一弧所对的弦\transnote{托勒密在此十分审慎地指出，一般三等分角（从而由 $\crd(1^\circ 30')$ 用尺规精确作出 $\crd(0^\circ 30')$）在几何作图中“不知如何可得”（\grk{διὰ τῶν γραμμῶν οὐ δίδοταί πως}），这是古代数学史上对三次方程不可尺规作图最清醒的直觉表述之一。}——要是能做到，我们早就可以直接得到半度的弦了。因此，我们\hpage{H43}先利用 $1^\circ 30'$ 和 $0^\circ 45'$ 的弦来推算 $1^\circ$ 的弦。为此，我们先证明一条小引理：它虽然不能在一般情形下精确决定弦长，但在如此微小的弧长上，却足以将数值锁定到与精确值毫无差别的程度。
+
+% ---- 弦弧之比单调性引理与 crd(1°) 夹逼 ----
+\begin{ptolprop}{引理（弦弧比单调性）与 $\crd(1^\circ)$ 夹逼定理}
+\almagestid{I.10.Chord1Deg}
+\leanref{Almagest.Book1.Ch10.chord_one_deg_bounds}
+
+\textbf{引理断言}：如果在圆内引两条不等的弦，那么大弦对小弦之比，小于大弦所对的弧对小弦所对的弧之比。
+
+\textbf{证明}：设圆 $\gA\gB\gG\gD$ 内引有两条不等的弦，较短的是 $\gA\gB$，较长的是 $\gB\gG$（见图~\ref{fig:b01_ch10_06}）。\textbf{我断言}：$\gG\gB : \gB\gA < \text{弧}\,\gB\gG : \text{弧}\,\gB\gA$。
+
+\ptolfig{figures/book01/fig_b01_ch10_06.tex}{弦弧之比单调性引理证明图（据海伯格 \textsf{H43}）}{fig:b01_ch10_06}
+
+作 $\gB\gD$ 平分 $\angle \gA\gB\gG$，并连接 $\gA\gE\gG$、$\gA\gD$ 与 $\gG\gD$。因为 $\angle \gA\gB\gG$ 被 $\gB\gE\gD$ 平分，所以弦 $\gG\gD = \gA\gD$\hpage{H44}（《几何原本》III.26, 29），并且 $\gG\gE > \gE\gA$（《几何原本》VI.3，因为 $\gB\gG > \gB\gA$）。从 $\gD$ 作 $\gD\gZ$ 垂直于 $\gA\gE\gG$。由于 $\gA\gD > \gE\gD > \gD\gZ$，以 $\gD$ 为圆心、$\gD\gE$ 为半径作圆，圆弧必在 $\gA\gD$ 之内截断 $\gA\gD$，而超出 $\gD\gZ$ 之外。作出这段圆弧 $\gH\gE\gTh$，并延长 $\gD\gZ$ 交圆弧于 $\gTh$。
+
+因为扇形 $\gD\gE\gTh > \triangle \gD\gE\gZ$，而 $\triangle \gD\gE\gA > \text{扇形}\,\gD\gE\gH$，所以
+\[
+  \triangle \gD\gE\gZ : \triangle \gD\gE\gA < \text{扇形}\,\gD\gE\gTh : \text{扇形}\,\gD\gE\gH\text{。}
+\]
+但 $\triangle \gD\gE\gZ : \triangle \gD\gE\gA = \gE\gZ : \gE\gA$（《几何原本》VI.1），而且 $\text{扇形}\,\gD\gE\gTh : \text{扇形}\,\gD\gE\gH = \angle \gZ\gD\gE : \angle \gE\gD\gA$；因此
+\[
+  \gZ\gE : \gE\gA < \angle \gZ\gD\gE : \angle \gE\gD\gA\text{。}
+\]
+由合比（\grk{συνθέντι}），得 $\gZ\gA : \gE\gA < \angle \gZ\gD\gA : \angle \gA\gD\gE$；把前项加倍（因为 $\gZ$ 是等腰三角形 $\gD\gA\gG$ 底边的中点），得 $\gG\gA : \gA\gE < \angle \gG\gD\gA : \angle \gE\gD\gA$；\hpage{H45}再由分比（\grk{διελόντι}），得
+\[
+  \gG\gE : \gE\gA < \angle \gG\gD\gE : \angle \gE\gD\gA\text{。}
+\]
+然而 $\gG\gE : \gE\gA = \gG\gB : \gB\gA$（《几何原本》VI.3），而 $\angle \gG\gD\gB : \angle \gB\gD\gA = \text{弧}\,\gG\gB : \text{弧}\,\gB\gA$（《几何原本》VI.33）；因此 $\gG\gB : \gB\gA < \text{弧}\,\gG\gB : \text{弧}\,\gB\gA$。
+
+\medskip
+\textbf{$\crd(1^\circ)$ 的上下界夹逼}：确立这条引理之后，设圆 $\gA\gB\gG$ 内引有两条弦 $\gA\gB$ 和 $\gA\gG$（见图~\ref{fig:b01_ch10_07}）。
+
+\ptolfig{figures/book01/fig_b01_ch10_07.tex}{夹逼求 $\crd(1^\circ)$ 示意图（据海伯格 \textsf{H45}）}{fig:b01_ch10_07}
+
+\begin{enumerate}
+  \item \textbf{求上界}：先设 $\gA\gB$ 所对的弧为 $0^\circ 45'$（即 $\frac{3}{4}^\circ$），$\gA\gG$ 所对的弧为 $1^\circ$。由于 $\gA\gG : \gB\gA < \text{弧}\,\gA\gG : \text{弧}\,\gA\gB = 4 : 3$（\grk{ἐπίτριτος}，一又三分之一倍），所以 $\gG\gA < \frac{4}{3}\,\gB\gA$。前面已经求得 $\gA\gB = \sexp{0;47,8}$，而 $\frac{4}{3} \times \sexp{0;47,8} \approx \sexp{1;2,50}$\erratanote{精确运算 $\frac{4}{3} \times (0;47,8) = 1;2,50,40$，但如果取更高精度的 $\crd(0^\circ 45') = 0;47,7,25$ 乘 $\frac{4}{3}$ 则得 $1;2,49,53 \approx 1;2,50$。托勒密未将表列舍入误差放大带入，保留至秒位恰好给出上界 $1;2,50$。}；因此 $1^\circ$ 的弦小于 $\sexp{1;2,50}$。
+  \item \textbf{求下界}：\hpage{H46}再在同一张图上设 $\gA\gB$ 所对的弧为 $1^\circ$，$\gA\gG$ 所对的弧为 $1^\circ 30'$（即 $\frac{3}{2}^\circ$）。同理，由于 $\text{弧}\,\gA\gG : \text{弧}\,\gA\gB = 3 : 2$（\grk{ἡμιόλιος}，一又二分之一倍），所以 $\gG\gA < \frac{3}{2}\,\gB\gA$。前面已经证明 $\gA\gG = \sexp{1;34,15}$，恰为 $\sexp{1;2,50}$ 的一又二分之一倍；因此 $1^\circ$ 的弦大于 $\sexp{1;2,50}$。
+\end{enumerate}
+
+既然证明了 $1^\circ$ 所对的弦相对于同一数值同时既大又小，那么在直径为 $120^{\mathrm{p}}$ 时，其长度显然约为 $\sexp{1;2,50}$；进而由前面的半弧定理，立刻可得半度（$0^\circ 30'$）所对的弦约为 $\sexp{0;31,25}$。于是，正如前文所述，其余所有间隔都可以补齐——例如就第一个间隔而言，将 $0^\circ 30'$ 与 $1^\circ 30'$ 相加可得 $2^\circ$ 的弦，用 $3^\circ$ 减去 $0^\circ 30'$ 可得 $2^\circ 30'$ 的弦，其余各项也都照此推演。
+\end{ptolprop}
+
+在我看来，圆内各弦的计算采用这套方法最为简便。正如前文所说，为了在每次实际应用时都能随手查取各弦的大小，\hpage{H47}我们在下面附列数表：为求排布匀称，每栏定为 45 行；第一列列出各段弧长，以半度（$0^\circ 30'$）递增；第二列列出直径为 $120^{\mathrm{p}}$ 时相应的弦长；第三列列出每半度弦长增量的三十分之一（即每 $1'$ 的平均增差），以便我们在拥有与感官精确度毫无差别的每分平均增差后，也能直接算出介于半度之间的任意分数弧所对的弦长。而且不难明白，倘若对表中某一条弦怀疑存在抄写错误，也可以直接用上述各定理——或由倍弧所对的弦、或由与其他已知弦之差、或由补成半圆的余弧弦——轻松核查订正。数表的排布如下。
+
+\begin{modernnote}[现代三角等价式与 Lean 4 Level A 形式化映射]
+用现代三角函数表达，$\crd(\alpha) = 120 \sin(\alpha/2)$。卷 I.10 的整套推导等价于：
+\begin{itemize}
+  \item 正十边形与正五边形弦长：$\crd(36^\circ) = 30(\sqrt{5}-1) \approx \sexp{37;4,55,20}$，$\crd(72^\circ) = 30\sqrt{10-2\sqrt{5}} \approx \sexp{70;32,3,14}$；
+  \item 托勒密定理导出和差角公式：$\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$；
+  \item 半弧公式：$\crd(\alpha/2) = \sqrt{60\bigl(120 - \crd(180^\circ - \alpha)\bigr)}$，即 $\sin(\theta/2) = \sqrt{\frac{1-\cos\theta}{2}}$；
+  \item 弦弧比单调性引理：对 $0 < \alpha < \beta < \pi$，$\frac{\sin\beta}{\sin\alpha} < \frac{\beta}{\alpha}$，由此推出 $\frac{2}{3}\crd(1.5^\circ) < \crd(1^\circ) < \frac{4}{3}\crd(0.75^\circ)$，将 $\crd(1^\circ) = \sexp{1;2,49,51,\dots}$ 精准锁定为 $\sexp{1;2,50}$（相对误差仅 $2.4 \times 10^{-6}$）。
+\end{itemize}
+\end{modernnote}
+
+% -----------------------------------------------------------------------------
+\section{圆内弦表}
+\almagestmark{I.11.TabChords}{H48–H63}
+
+\begin{quote}\small\kaishu
+【数表说明】本表完整收录“圆内弦表”全部 8 栏、每栏 45 行，共计 360 行（覆盖 $0^\circ 30'$ 至 $180^\circ 00'$，载海伯格 Vol.\,I.1 \textsf{H48–H63}）。全部数据已录入单一事实源 \texttt{book/data/tables/\allowbreak book01\_ch11\_\allowbreak chords\_full360.csv}，由 \texttt{gen\_tables.py} 逐行比对海伯格印本与精确值 $120\sin(\alpha/2)$ 自动校验并排版，右栏 $\Delta''$ 标明海伯格本表列值相对现代精确值 $120\sin(\alpha/2)$ 四舍五入至秒位的末位偏差。
+\end{quote}
+
+\input{public_chapters/book01/generated_b01_ch11_chords.tex}

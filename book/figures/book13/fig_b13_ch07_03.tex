@@ -1,0 +1,52 @@
+% book/figures/book13/fig_b13_ch07_03.tex
+% Book XIII Ch. 7 (Heiberg H596): Evening rising (western setting of Cancer 0°) for Venus and Mercury
+% Same horizon inclination BED = 51°30' (103°/2); BD : BE : ED = 94 : 75 : 120.
+% Venus (KH = 1°00', EK = 0°45', DK = 5°40') and Mercury (KH = 1°40', EK = 1°20', DK = 11°30') north at H.
+\begin{tikzpicture}[geom, scale=1.02]
+  \def\ang{51.5}
+  \coordinate (E)  at (0,0);
+  \coordinate (A)  at (-2.05, 0);
+  \coordinate (B)  at (2.05, 0);
+  \coordinate (Z)  at (2.05, 1.35);
+  \coordinate (D)  at (2.05, {-2.05*tan(\ang)});
+  \coordinate (G)  at (-1.30, {1.30*tan(\ang)});
+
+  % Venus/Mercury north at H (larger relative KH than Mars), foot K on ED
+  \coordinate (H)  at (1.28, 0);
+  \coordinate (K)  at ({1.28*cos(\ang)*cos(\ang)}, {-1.28*cos(\ang)*sin(\ang)});
+
+  % South reference Th & L preserved per Heiberg H596
+  \coordinate (Th) at (-1.00, 0);
+  \coordinate (L)  at ({-1.00*cos(\ang)*cos(\ang)}, {1.00*cos(\ang)*sin(\ang)});
+
+  % Right-angle markers
+  \draw[thinaux] ($(B)+(-0.16,0)$) -- ($(B)+(-0.16,-0.16)$) -- ($(B)+(0,-0.16)$);
+  \coordinate (K1) at ($(K)!0.15cm!(E)$);
+  \coordinate (K2) at ($(K)!0.15cm!(H)$);
+  \draw[thinaux] (K1) -- ($(K1)+(K2)-(K)$) -- (K2);
+  \coordinate (L1) at ($(L)!0.15cm!(E)$);
+  \coordinate (L2) at ($(L)!0.15cm!(Th)$);
+  \draw[thinaux] (L1) -- ($(L1)+(L2)-(L)$) -- (L2);
+
+  % Lines
+  \draw[mainline]  (A) -- (B);
+  \draw[eccentric] (G) -- (D);
+  \draw[epicycle]  (Z) -- (D);
+  \draw[mainline, ptolamber] (H) -- (K);
+  \draw[thinaux]   (Th) -- (L);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H596
+  \node[lbl, left]                at (A)  {$\gA$};
+  \node[lbl, right]               at (B)  {$\gB$};
+  \node[lbl, above left]          at (G)  {$\gG$};
+  \node[lbl, below right]         at (D)  {$\gD$};
+  \node[lbl, below left=2pt]      at (E)  {$\gE$};
+  \node[lbl, above]               at (Z)  {$\gZ$};
+  \node[lbl, above=2pt]           at (H)  {$\gH$};
+  \node[lbl, below=2pt]           at (Th) {$\gTh$};
+  \node[lbl, below left=1.5pt]    at (K)  {$\gK$};
+  \node[lbl, above right=1.5pt]   at (L)  {$\gL$};
+\end{tikzpicture}

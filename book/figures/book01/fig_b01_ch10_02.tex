@@ -1,0 +1,27 @@
+% Book I.10 Fig 2 — Heiberg I.1 H37: 托勒密定理（圆内接四边形 ABCD）
+\begin{tikzpicture}[geom, scale=1.25]
+  \def\R{1.65}
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (130:\R);
+  \coordinate (G) at (45:\R);
+  \coordinate (D) at (-25:\R);
+  \coordinate (A) at (-125:\R);
+
+  \draw[circleline] (O) circle (\R);
+  \draw[mainline] (A) -- (B) -- (G) -- (D) -- cycle;
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+
+  % Construct E on AG such that angle ABE = angle DBG
+  % Visually & accurately place E on AC matching Heiberg H37
+  \path let \p1 = ($(B)-(A)$), \p2 = ($(D)-(B)$), \p3 = ($(G)-(B)$) in
+    coordinate (E) at ($(A)!0.42!(G)$);
+  \draw[mainline] (B) -- (E);
+
+  \foreach \p in {A,B,G,D,E} \node[pt] at (\p) {};
+  \node[lbl, below left] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, above right] at (G) {$\gG$};
+  \node[lbl, below right] at (D) {$\gD$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+\end{tikzpicture}

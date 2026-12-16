@@ -1,0 +1,37 @@
+% Book I.10 Fig 6 — Heiberg I.1 H43: 弦弧之比单调性引理（大弦对小弦之比 < 大弧对小弧之比）
+\begin{tikzpicture}[geom, scale=1.35]
+  \def\R{1.75}
+  \pgfmathsetmacro{\bx}{\R*cos(125)}
+  \pgfmathsetmacro{\by}{\R*sin(125)}
+  \pgfmathsetmacro{\ex}{\R*cos(125)/(1 + sin(125))}
+  \pgfmathsetmacro{\rde}{sqrt(\ex*\ex + \R*\R)}
+  \pgfmathsetmacro{\angA}{135}
+  \pgfmathsetmacro{\angZ}{90}
+
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-\R,0);
+  \coordinate (G) at (\R,0);
+  \coordinate (B) at (\bx,\by);
+  \coordinate (D) at (0,-\R);
+  \coordinate (E) at (\ex,0);
+  \coordinate (Z) at (0,0);
+  \coordinate (H) at ($(D)+(\angA:\rde)$);
+  \coordinate (Th) at ($(D)+(\angZ:\rde)$);
+
+  \draw[circleline] (O) circle (\R);
+  \draw[mainline] (A) -- (B) -- (G) -- (A);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (A) -- (D) -- (G);
+  \draw[mainline] (D) -- (Th);
+  \draw[eccentric] (H) arc (\angA:\angZ:\rde);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, right] at (G) {$\gG$};
+  \node[lbl, below] at (D) {$\gD$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+  \node[lbl, below right=1pt] at (Z) {$\gZ$};
+  \node[lbl, below left=1pt] at (H) {$\gH$};
+  \node[lbl, above right=1pt] at (Th) {$\gTh$};
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+% book/figures/book05/fig_b05_ch17_01.tex
+% Book V Ch. 17 (H428): Concentric spheres parallax calculation at z = 30°
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\Rone{1.00}
+  \def\Rtwo{1.65}
+  \def\Rthree{2.25}
+  \def\zdeg{55} % Visually clear zenith angle representing z = 30° (matching Heiberg H428)
+
+  \coordinate (K) at (0,0);
+  \coordinate (A) at (0,\Rone);
+  \coordinate (G) at (0,\Rtwo);
+  \coordinate (E) at (0,\Rthree);
+  \coordinate (B) at ({90-\zdeg}:\Rone);
+  \coordinate (D) at ({90-\zdeg}:\Rtwo);
+  \coordinate (H) at ({90-\zdeg}:\Rthree);
+  \coordinate (L) at ($(K)!(A)!(D)$);
+
+  \pgfmathsetmacro{\angKH}{90 - \zdeg}
+  \pgfmathsetmacro{\bZ}{\Rone * sin(\angKH)}
+  \pgfmathsetmacro{\tZ}{-\bZ + sqrt(\bZ*\bZ + \Rthree*\Rthree - \Rone*\Rone)}
+  \coordinate (Z) at ($(A) + (\angKH:\tZ)$);
+
+  \pgfmathsetmacro{\dx}{\Rtwo*cos(\angKH)}
+  \pgfmathsetmacro{\dy}{\Rtwo*sin(\angKH) - \Rone}
+  \pgfmathsetmacro{\lenAD}{sqrt(\dx*\dx + \dy*\dy)}
+  \pgfmathsetmacro{\ux}{\dx / \lenAD}
+  \pgfmathsetmacro{\uy}{\dy / \lenAD}
+  \pgfmathsetmacro{\bT}{\Rone * \uy}
+  \pgfmathsetmacro{\tT}{-\bT + sqrt(\bT*\bT + \Rthree*\Rthree - \Rone*\Rone)}
+  \coordinate (Th) at ($(A) + ({\tT*\ux}, {\tT*\uy})$);
+
+  \draw[eccentric] (K) circle (\Rone);
+  \draw[epicycle] (K) circle (\Rtwo);
+  \draw[circleline] (K) circle (\Rthree);
+
+  \draw[mainline] (K) -- (E);
+  \draw[mainline] (K) -- (H);
+  \draw[mainline] (A) -- (Th);
+  \draw[mainline] (A) -- (Z);
+  \draw[thinaux] (A) -- (L);
+
+  \foreach \p in {K,A,G,E,B,D,H,Z,Th,L} \node[pt] at (\p) {};
+  \node[lbl, below=2pt] at (K) {$\gK$};
+  \node[lbl, left=2pt] at (A) {$\gA$};
+  \node[lbl, above right=-1pt] at (G) {$\gG$};
+  \node[lbl, above left=-1pt] at (E) {$\gE$};
+  \node[lbl, below right=0pt] at (B) {$\gB$};
+  \node[lbl, below=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, above right=1pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, below=2pt] at (L) {$\gL$};
+\end{tikzpicture}

@@ -1,0 +1,237 @@
+% =============================================================================
+% public_chapters/book05/b05_ch17_19.tex
+% 卷五第 17–19 章（H427–H459）：
+%   第 17 章：论太阳与月球的逐度视差计算（H427–H441）
+%   第 18 章：视差总表（H442–H443，CSV 自动生成）
+%   第 19 章：论视差的分项分解与判定（H444–H459）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 427–459 (H427–H459)
+% 文风标准：现代雅洁书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\section{论太阳与月球的逐度视差计算}
+\almagestmark{V.17.ParCalc}{H427–H441}
+
+确立上述日、月地心距离之后，下一步便是简明扼要地示范：如何由日、月的距离量值推算它们在任意天顶距上的逐度视差——首先考察沿过天顶与天体中心的地平高弧方向所生的总视差。
+
+\subsection*{一、五个标准距离限上的总视差计算（以天顶距 $30^\circ$ 为例）}
+
+如图~\ref{fig:b05_ch17_01}，\hpage{H428}在过天顶与天体中心的地平高弧平面内，以地心 $\gK$ 为公共圆心作三个同心大圆：地球大圆 $\gA\gB$、太阳或月球大圆 $\gG\gD$，以及地球与之相比犹如几何点的恒星天球大圆 $\gE\gZ\gH\gTh$，天顶直径为 $\gK\gA\gG\gE$。作为算例，自天顶 $\gG$ 截取天顶距弧 $\gG\gD = 30^\circ$，连接 $\gK\gD\gH$ 与 $\gA\gD\gTh$，并自地表点 $\gA$ 作 $\gA\gZ \parallel \gK\gH$ 及垂线 $\gA\gL \perp \gK\gH$。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/book05/fig_b05_ch17_01.tex}
+  \caption{太阳与月球逐度地平高弧总视差的几何推算（以 $z = 30^\circ$ 为例；海伯格本 \textsf{H428} 原图）}
+  \label{fig:b05_ch17_01}
+\end{figure}
+
+尽管日、月各自的地心距并非恒定不变，但对于\textbf{太阳}而言，由于偏心圆偏心率极小且太阳距离极其遥远，距离变化所引起的视差差异微乎其微、完全不可察觉，\hpage{H429}故太阳视差仅按唯一比例 \textbf{$1{,}210 : 1$} 计算即可。反之，对于\textbf{月球}而言，无论是在本轮上的运行还是本轮中心在偏心圆上的运行，都会造成地心距的大幅变动，从而使视差发生极其显著的变化；因此，我们为月球选定以下\textbf{四个标准距离限}，以便后续用内插法涵盖任意距离：
+\begin{enumerate}
+  \item \textbf{第一限（朔望远点）}：本轮在偏心圆最远点、月球在本轮远地点，$D_1 = 59 + \sex{5;10} = \mathbf{\sex{64;10}\,R_\oplus}$；
+  \item \textbf{第二限（朔望近点）}：本轮在偏心圆最远点、月球在本轮近地点，$D_2 = 59 - \sex{5;10} = \mathbf{\sex{53;50}\,R_\oplus}$；
+  \item \textbf{第三限（弦月远点）}：本轮在偏心圆最近点、月球在本轮远地点，$D_3 = \sex{38;43} + \sex{5;10} = \mathbf{\sex{43;53}\,R_\oplus}$；
+  \item \textbf{第四限（弦月近点）}：本轮在偏心圆最近点、月球在本轮近地点，$D_4 = \sex{38;43} - \sex{5;10} = \mathbf{\sex{33;33}\,R_\oplus}$。
+\end{enumerate}
+
+\begin{ptolprop}{天顶距 $30^\circ$ 处太阳与月球四限视差的示范推导（\texttt{V.17.Z30Demo}）}
+已知 $\operatorname{arc}(\gG\gD) = 30^\circ$，故 $\angle\gG\gK\gD = 30^\circ$（以 $2$ 直角 $=360^\circ$ 计为 $60^\circ$）。在直角三角形 $\triangle\gA\gK\gL$ 外接圆上，$\operatorname{arc}(\gA\gL) = 60^\circ$，\hpage{H430} $\operatorname{arc}(\gK\gL) = 120^\circ$；查弦表得（以地球半径 $\gA\gK = 120^{\mathrm{p}}$ 计）：$\gA\gL = 60^{\mathrm{p}}$，$\gK\gL = \sexp{103;55}$。换算至 $\gA\gK = 1\,R_\oplus$，得：
+\[
+  \gA\gL = \sex{0;30}\,R_\oplus\text{，}\qquad \gK\gL = \sex{0;52}\,R_\oplus\text{。}
+\]
+由此，对于太阳及月球四限，依次自地心距 $\gK\gL\gD$ 减去 $\gK\gL = \sex{0;52}\,R_\oplus$ 即得余段 $\gL\gD$（它与斜边 $\gA\gD$ 没有可辨的差别），再以 $\gA\gD = 120^{\mathrm{p}}$ 计求得弦 $\gA\gL$，反查弦表并取半即得视差角 $\angle\gA\gD\gL = \angle\gZ\gA\gTh = \operatorname{arc}(\gH\gTh)$：\hpage{H431}
+\begin{itemize}
+  \item \textbf{太阳（$1{,}210\,R_\oplus$）}：$\gL\gD = \sex{1{,}209;08} \implies \gA\gL_{120} = \sexp{0;02,59} \implies 2p = 0^\circ 02'50'' \implies p_\odot = \mathbf{0^\circ 01'25''}$；
+  \item \textbf{月球第一限（$\sex{64;10}\,R_\oplus$）}：$\gL\gD = \sex{63;18} \implies \gA\gL_{120} = \sexp{0;56,52} \implies 2p = 0^\circ 54'18'' \implies p_1 = \mathbf{0^\circ 27'09''}$；
+  \item \textbf{月球第二限（$\sex{53;50}\,R_\oplus$）}：$\gL\gD = \sex{52;58} \implies \gA\gL_{120} = \sexp{1;07,58} \implies 2p = 1^\circ 04'54'' \implies p_2 = \mathbf{0^\circ 32'27''}$（较第一限多 $\mathbf{0^\circ 05'18''}$）；
+  \item \textbf{月球第三限（$\sex{43;53}\,R_\oplus$）}：$\gL\gD = \sex{43;01} \implies \gA\gL_{120} = \sexp{1;23,41} \implies 2p = 1^\circ 20'00'' \implies p_3 = \mathbf{0^\circ 40'00''}$；
+  \item \textbf{月球第四限（$\sex{33;33}\,R_\oplus$）}：$\gL\gD = \sex{32;41} \implies \gA\gL_{120} = \sexp{1;50,09} \implies 2p = 1^\circ 45'00'' \implies p_4 = \mathbf{0^\circ 52'30''}$（较第三限多 $\mathbf{0^\circ 12'30''}$）。
+\end{itemize}
+证毕。
+\end{ptolprop}
+
+循此同一方法算得 $0^\circ$ 至 $90^\circ$ 象限内每隔 $2^\circ$ 的全部视差，我们编成 45 行、9 栏的《日月视差总表》：第 1 栏列天顶距（每隔 $2^\circ$ 递增），\hpage{H432}第 2 栏列太阳视差，第 3 栏列月球第一限视差，第 4 栏列第二限超出第一限的差值，第 5 栏列月球第三限视差，第 6 栏列第四限超出第三限的差值。
+
+\subsection*{二、第 7、8、9 栏（距离内插六十分）的几何推导}
+
+为了在远、近地点之间的任意中间距离上，也能借内插六十分由上述四限简便求得精确视差，我们又在表末增设了第 7、8、9 三栏。其推算方法如下。\hpage{H433}
+
+\begin{ptolprop}{第 7、8 栏（本轮位置内插六十分）的几何推导（\texttt{V.17.Col78}）}
+如图~\ref{fig:b05_ch17_02}，设月球本轮为 $\gA\gB\gG\gD$（圆心 $\gE$），地心为 $\gZ$，连接 $\gA\gE\gD\gZ$ 并作割线 $\gZ\gG\gB$；连接半径 $\gB\gE$、$\gG\gE$，并自 $\gB$、$\gG$ 向直径 $\gA\gD$ 作垂线 $\gB\gH$、$\gG\gTh$。先设月球距本轮真远地点 $\gA$ 为 $\operatorname{arc}(\gA\gB) = 60^\circ$（即 $\angle\gB\gE\gH = 60^\circ$，以 $2$ 直角 $=360^\circ$ 计为 $120^\circ$），则在 $\triangle\gB\gE\gH$ 外接圆上，$\operatorname{arc}(\gB\gH) = 120^\circ$，\hpage{H434} $\operatorname{arc}(\gE\gH) = 60^\circ$，查弦表得（以 $\gE\gB = 120^{\mathrm{p}}$ 计）：$\gB\gH = \sexp{103;55}$，$\gE\gH = 60^{\mathrm{p}}$。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/book05/fig_b05_ch17_02.tex}
+  \caption{第 7、8 栏本轮距离内插六十分的几何推导（海伯格本 \textsf{H433} 原图）}
+  \label{fig:b05_ch17_02}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{第 7 栏（本轮在偏心圆远地点，$\gZ\gE : \gE\gB = 60 : \sex{5;15}$）}：\\
+  此时第一限 $\gZ\gA = \sexp{65;15}$、第二限 $\gZ\gD = \sexp{54;45}$，全差 $\gA\gD = \sexp{10;30}$。换算至 $\gE\gB = \sexp{5;15}$，得 $\gB\gH = \sexp{4;33}$，$\gE\gH = \sexp{2;38}$。
+  \begin{itemize}
+    \item 当月球在 $\gB$（真异常 $\alpha = 60^\circ$）时：$\gH\gE\gZ = \sexp{62;38}$，故 $\gZ\gB = \sqrt{\gH\gE\gZ^2 + \gH\gB^2} = \sexp{62;48}$，较第一限缩短 $\sexp{65;15} - \sexp{62;48} = \sexp{2;27}$，占全差 $\sexp{10;30}$ 的六十分数为 $\mathbf{\sex{14;00}}$。因表第 1 栏仅至 $90^\circ$（恰为半周 $180^\circ$ 的一半），故将 $\sex{14;00}$ 填入第 7 栏对应 $\frac{60^\circ}{2} = \mathbf{30^\circ}$ 一行！\hpage{H435}
+    \item 当月球在 $\gG$（距近地点 $60^\circ$，即真异常 $\alpha = 120^\circ$）时：$\gZ\gTh = 60^{\mathrm{p}} - \sexp{2;38} = \sexp{57;22}$，故 $\gZ\gG = \sqrt{\gZ\gTh^2 + \gG\gTh^2} = \sexp{57;33}$，较第一限缩短 $\sexp{7;42}$，占全差 $\sexp{10;30}$ 的六十分数为 $\mathbf{\sex{44;00}}$，填入第 7 栏对应 $\frac{120^\circ}{2} = \mathbf{60^\circ}$ 一行！
+  \end{itemize}
+
+  \item \textbf{第 8 栏（本轮在偏心圆近地点，$\gZ\gE : \gE\gB = 60 : 8$）}：\\
+  此时第三限 $\gZ\gA = 68^{\mathrm{p}}$、第四限 $\gZ\gD = 52^{\mathrm{p}}$，全差 $\gA\gD = 16^{\mathrm{p}}$。换算至 $\gE\gB = 8^{\mathrm{p}}$，\hpage{H436}得 $\gB\gH = \gG\gTh = \sexp{6;56}$，$\gE\gH = \gE\gTh = 4^{\mathrm{p}}$。
+  \begin{itemize}
+    \item 当 $\alpha = 60^\circ$ 时：$\gZ\gH = 64^{\mathrm{p}}$，$\gZ\gB = \sexp{64;23}$，较第三限缩短 $\sexp{3;37}$，占全差 $16^{\mathrm{p}}$ 的六十分数为 $\mathbf{\sex{13;33}}$，填入第 8 栏 $30^\circ$ 一行；
+    \item 当 $\alpha = 120^\circ$ 时：$\gZ\gTh = 56^{\mathrm{p}}$，$\gZ\gG = \sexp{56;26}$，较第三限缩短 $\sexp{11;34}$，占全差 $16^{\mathrm{p}}$ 的六十分数为 $\mathbf{\sex{43;24}}$，填入第 8 栏 $60^\circ$ 一行。
+  \end{itemize}
+\end{enumerate}
+\end{ptolprop}
+
+\begin{ptolprop}{第 9 栏（偏心圆位置内插六十分）的几何推导（\texttt{V.17.Col9}）}
+如图~\ref{fig:b05_ch17_03}，设月球偏心圆为 $\gA\gB\gG\gD$（圆心 $\gE$，直径 $\gA\gE\gG$），\hpage{H437}黄道中心（地心）为 $\gZ$；过 $\gZ$ 作弦 $\gB\gZ\gD$，使 $\angle\gA\gZ\gB = \angle\gG\gZ\gD = 60^\circ$（即当本轮中心位于 $\gB$ 时日月平距角 $\bar{\eta} = 30^\circ$，位于 $\gD$ 时 $\bar{\eta} = 120^\circ$ 或等价地 $60^\circ$）。连接 $\gB\gE$、$\gE\gD$，并自 $\gE$ 向 $\gB\gZ\gD$ 作垂线 $\gE\gH$。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/book05/fig_b05_ch17_03.tex}
+  \caption{第 9 栏偏心均轮距离内插六十分的几何推导（海伯格本 \textsf{H437} 原图）}
+  \label{fig:b05_ch17_03}
+\end{figure}
+
+在直角三角形 $\triangle\gE\gZ\gH$ 中，$\angle\gB\gZ\gA = 60^\circ$（以 $2$ 直角 $=360^\circ$ 计为 $120^\circ$），故以 $\gE\gZ = 120^{\mathrm{p}}$ 计，\hpage{H438} $\gE\gH = \sexp{103;55}$，$\gH\gZ = 60^{\mathrm{p}}$。换算至偏心距 $\gE\gZ = \sexp{10;19}$、偏心圆半径 $\gB\gE = \sexp{49;41}$ 的尺度，得：
+\[
+  \gE\gH = \sexp{8;56}\text{，}\qquad \gZ\gH = \sexp{5;10}\text{，}\qquad \gB\gH = \gD\gH = \sqrt{\gB\gE^2 - \gE\gH^2} = \sexp{48;53}\text{。}
+\]
+于是：$\gZ\gB = \gB\gH + \gZ\gH = \sexp{54;03}$，$\gZ\gD = \gD\gH - \gZ\gH = \sexp{43;43}$。已知远点距 $\gZ\gA = 60^{\mathrm{p}}$、近点距 $\gZ\gG = \sexp{39;22}$，全差 $\sexp{20;38}$：
+\begin{itemize}
+  \item 在 $\gB$ 点（$\bar{\eta} = 30^\circ$）：缩短量 $60^{\mathrm{p}} - \sexp{54;03} = \sexp{5;57}$，占全差 $\sexp{20;38}$ 的六十分数为 $\mathbf{\sex{17;18}}$，填入第 9 栏 $30^\circ$ 一行；
+  \item 在 $\gD$ 点（$\bar{\eta} = 120^\circ$，距离对称于 $\bar{\eta} = 60^\circ$）：缩短量 $60^{\mathrm{p}} - \sexp{43;43} = \sexp{16;17}$，占全差 $\sexp{20;38}$ 的六十分数为 $\mathbf{\sex{47;21}}$，填入第 9 栏 $60^\circ$ 一行。
+\end{itemize}
+\end{ptolprop}
+
+\hpage{H439}对其余各个每隔 $12^\circ$（折合表第 1 栏每 $6^\circ$）的分点，我们均循上述几何法算定三栏六十分数，各分点之间则按 $6^\circ$ 差额均匀线性内插（无论对于六十分数还是对于最终视差，此种间隔内的线性内插与严格几何解之间都没有任何值得计较的偏差）。全表详列如下。\transnote{海伯格批判本 \textsf{H440–H441} 并无托勒密正文，而是海伯格在批判校勘注中完整录出的梵蒂冈抄本 B（Vat. gr. 1594，fol. 117v）于此处增补的《视差总表》九栏逐栏说明；托勒密第十七章正文至 \textsf{H439} 止步于此，紧接着即进入第十八章《视差总表》（\textsf{H442–H443}）。}
+
+% =============================================================================
+\clearpage
+\section{视差总表}
+\almagestmark{V.18.ParTable}{H442–H443}
+
+\noindent\kaishu\small
+【编者按】海伯格底本卷五第十八章原题作《视差总表》（\grk{Κανὼν παραλλακτικός}，\textsf{H442–H443}），共 45 行、9 栏。下表由单一事实源 \texttt{book05\_ch18\_parallax.csv} 自动生成并完成全表 360 项三角模型审计。
+\normalfont
+
+\input{public_chapters/book05/generated_b05_ch18_parallax.tex}
+
+% =============================================================================
+\clearpage
+\section{论视差的分项分解与判定}
+\almagestmark{V.19.ParResolve}{H444–H459}
+
+\subsection*{一、沿地平高弧总视差的查表步骤}
+
+每当我们需要求算月球在任意位置沿过天顶与月球中心的地平高弧所生的总视差时，按以下步骤查算：
+\begin{enumerate}
+  \item \textbf{求天顶距 $z$}：先定出月球在该气候带距当地子午圈的分点小时数，入卷 II.13 对应气候带与黄道宫的《交角表》第 2 栏（对非整小时作比例内插），查出月球沿地平高弧距天顶的天顶距 $z$。
+  \item \textbf{录出四限视差}：以天顶距 $z$ 入《视差总表》（表~\ref{tab:b05_ch18_parallax}）第 1 栏，分别抄录第 3 栏（$p_1$）、第 4 栏（$\Delta p_{12}$）、第 5 栏（$p_3$）与第 6 栏（$\Delta p_{34}$）。（若求日食时的太阳视差，则直接取第 2 栏 $p_\odot$ 即可。）
+  \item \textbf{按本轮位置内插（第 7、8 栏）}：取该时刻月球自本轮真远地点起算的真异常 $\alpha$（若 $\alpha > 180^\circ$，则取其补角 $360^\circ - \alpha$），\textbf{恒取其一半} $\frac{\alpha}{2}$（或 $\frac{360^\circ - \alpha}{2}$）\hpage{H445}入表第 1 栏，分别查第 7 栏六十分数 $c_7$ 与第 8 栏六十分数 $c_8$，合成朔望与弦月两处的中值视差：
+  \[
+    p_{\text{朔望}} = p_1 + \frac{c_7}{60}\,\Delta p_{12}\text{，}\qquad p_{\text{弦月}} = p_3 + \frac{c_8}{60}\,\Delta p_{34}\text{，}
+  \]
+  并求两者之差 $\Delta p = p_{\text{弦月}} - p_{\text{朔望}}$。
+  \item \textbf{按偏心圆位置内插（第 9 栏）}：取月球自平太阳或与平太阳对冲点中较近一者起算的平距角 $\bar{\eta} \in [0^\circ, 90^\circ]$ 入表第 1 栏，查第 9 栏六十分数 $c_9$，将 $\frac{c_9}{60}\,\Delta p$ 恒加于较小的 $p_{\text{朔望}}$ 上，\hpage{H446}即得该时刻月球沿地平高弧的\textbf{总视差 $p$}：
+  \[
+    p = p_{\text{朔望}} + \frac{c_9}{60}\,(p_{\text{弦月}} - p_{\text{朔望}})\text{。}
+  \]
+\end{enumerate}
+
+\subsection*{二、总视差分解为黄经视差与黄纬视差（及符号判定法则）}
+
+接着，为了将上述总视差 $p$ 分解为相对于黄道圈的\textbf{黄经视差 $p_\lambda$} 与\textbf{黄纬视差 $p_\beta$}：
+\begin{enumerate}
+  \item 以同一距子午圈分点小时数入卷 II.13 同一气候带《交角表》——若月球在子午圈以东（中天前）查第 3 栏，在子午圈以西（中天后）查第 4 栏——录出黄道与地平高弧的交角 $\theta$；若 $\theta \le 90^\circ$ 取 $\theta' = \theta$，若 $\theta > 90^\circ$ 取其补角 $\theta' = 180^\circ - \theta$（这就是交点处较小的锐角）。
+  \item 将 $\theta'$ 加倍得 $2\theta'$ 及其半周余角 $180^\circ - 2\theta'$，入卷 I.11 弦表查出两弦 $\operatorname{crd}(2\theta')$ 与 $\operatorname{crd}(180^\circ - 2\theta')$。因视差弧极短、与直线没有差别，\hpage{H447}两分量分别与两弦成正比：
+  \[
+    p_\beta = p \cdot \frac{\operatorname{crd}(2\theta')}{120}\text{，}\qquad p_\lambda = p \cdot \frac{\operatorname{crd}(180^\circ - 2\theta')}{120}\text{。}
+  \]
+  \item \textbf{黄纬视差方向判定}：在当地子午圈上，若天顶位于此时黄道上中天点以\textbf{北}，则黄纬视差朝\textbf{南}；若天顶位于上中天点以\textbf{南}，则黄纬视差朝\textbf{北}。
+  \item \textbf{黄经视差方向判定}：由于《交角表》所列交角 $\theta$ 恒指黄道后随（东侧）弧段北侧的夹角：
+  \begin{itemize}
+    \item 当黄纬视差朝\textbf{北}时：若 $\theta > 90^\circ$，黄经视差向\textbf{西}（前导侧，减）；若 $\theta < 90^\circ$，黄经视差向\textbf{东}（后随侧，加）；
+    \item 当黄纬视差朝\textbf{南}时则恰好相反：若 $\theta > 90^\circ$，黄经视差向\textbf{东}（后随侧，加）；若 $\theta < 90^\circ$，黄经视差向\textbf{西}（前导侧，减）。\hpage{H448}
+  \end{itemize}
+\end{enumerate}
+
+\subsection*{三、月球黄纬对视差的影响及对希帕恰斯的评析}
+
+需要附带说明两点实用简化：第一，我们在前文推导中一直视太阳毫无可察觉的视差，并非不知道按此处推导太阳也存在微弱视差（至多 $2'51''$），而是因为这点极小差异绝不足以动摇此前任何结论；第二，我们在计算月球视差时，径直采用地平高弧相对于\textbf{黄道点}的天顶距与交角，而非严格相对于\textbf{白道（月球自身有黄纬处）}的天顶距与交角——因为在日食朔望附近由此引起的误差微乎其微，若为全盘情况另编数表则不仅证明繁复，且因月球在黄道各点距交点位置千变万化而极难制表。
+
+为使这一简化及其严格修正清晰可见，请看图~\ref{fig:b05_ch19_01}：\hpage{H449}设黄道弧段为 $\gA\gB\gG$，白道弧段为 $\gA\gD$，交点为 $\gA$，月球中心为 $\gD$；作 $\gD\gB \perp \gA\gB\gG$，设天顶（地平的极点）为 $\gE$，作高弧 $\gE\gD\gZ$ 过月球中心、高弧 $\gE\gB$ 过黄道垂足 $\gB$；设月球沿高弧向下产生视差 $\gD\gH$，过 $\gH$ 分别作 $\gH\gTh \perp \gB\gD$ 与 $\gH\gK \perp \gB\gZ$。于是：月球真黄经距交点为 $\gA\gB$、视黄经为 $\gA\gK$，真黄纬为 $\gB\gD$、视黄纬为 $\gK\gH$，而黄经视差与黄纬视差分别为 $\gTh\gH$ 与 $\gD\gTh$。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/book05/fig_b05_ch19_01.tex}
+  \caption{月球偏离黄道（具黄纬 $\gB\gD$）时的高弧天顶距与视差分解（海伯格本 \textsf{H449} 原图）}
+  \label{fig:b05_ch19_01}
+\end{figure}
+
+\hpage{H450}显然，严格求取总视差 $\gD\gH$ 需要以天顶距 $\gE\gD$ 入表，而分解 $\gD\gTh$ 与 $\gTh\gH$ 需要以交角 $\angle\gG\gZ\gE$ 计算；但我们的卷 II.13 交角表只给出了黄道上已知点 $\gB$ 处的天顶距 $\gE\gB$ 与交角 $\angle\gG\gB\gE$！简捷做法正是直接用 $\gE\gB$ 代替 $\gE\gD$、用 $\angle\gG\gB\gE$ 代替 $\angle\gG\gZ\gE$。
+
+希帕恰斯在《论视差》（\grk{Περὶ παραλλακτικῶν}）两卷中曾试图作此项精细修正，却显露出相当草率而失于审慎的疏漏：首先，他仅取了一个固定的距交点弧 $\gA\gD$ 而非考察所有或多种距角，这与他力求明察秋毫的初衷本不相称；其次，他还在不知不觉中陷入了更多更不合理的谬误——在第一卷证明由 $\gE\gD$ 可求 $\gD\gH$ 之后，\hpage{H451}他在第二卷中竟把未知的弧 $\gE\gZ$ 和角 $\angle\gE\gZ\gG$ 当作已知量来反推 $\gZ\gD$ 与 $\gE\gD$！他没有察觉：\textbf{真黄经所给定的黄道点是垂足 $\gB$ 而绝非高弧交点 $\gZ$}，因而真正已知的是 $\gE\gB$ 和 $\angle\gE\gB\gG$，而非 $\gE\gZ$ 和 $\angle\gE\gZ\gG$！这也正是促使他试图作出哪怕只是局部修正的缘由——因为在他误以为已知的 $\gE\gZ$ 与 $\gE\gD$ 之间，在许多位置上都会出现十分显著的偏差（原因恰恰在于 $\gE\gZ$ 远不如 $\gE\gB$ 那样是真正已知的量），而真正已知的 $\gE\gB$ 与 $\gE\gD$ 之差，在任何距交点位置上至多不超过月球自身黄纬 $\gB\gD$ 的大小而已！
+
+\subsection*{四、计入月球黄纬时的天顶距与交角严格修正法}
+
+下面给出真正严密无误的黄纬修正几何法。设黄道为 $\gA\gB\gG$，垂直于黄道的黄经圈为 $\gD\gB\gE$，月球位于 $\gD$ 或 $\gE$ 处（已知黄纬 $\gB\gD$ 或 $\gB\gE$），\hpage{H452}且黄道点 $\gB$ 的天顶距与交角均已知，现求月球所在点 $\gD$ 或 $\gE$ 处的真实天顶距与交角：
+
+\begin{enumerate}
+  \item \textbf{特例一：过天顶高弧 $\gZ\gB$ 垂直于黄道 $\gA\gB\gG$}：\\
+  此时 $\gZ\gB$ 与黄经圈 $\gD\gE$ 重合，故 $\gD$、$\gE$ 处的交角仍为直角（与 $\gB$ 处没有差别），而真实天顶距只需直接加减黄纬：$\gZ\gD = \gZ\gB - \gB\gD$，或 $\gZ\gE = \gZ\gB + \gB\gE$。
+
+  \item \textbf{特例二：黄道 $\gA\gB\gG$ 恰与过天顶高弧重合（天顶为 $\gA$）}：\\
+  \hpage{H453}如图~\ref{fig:b05_ch19_02}，连接 $\gA\gD$ 与 $\gA\gE$；在微小弧段近似作平面直角三角形处理，由勾股定理直接由 $\gA\gB$ 与黄纬 $\gB\gD$、$\gB\gE$ 求得 $\gA\gD = \sqrt{\gA\gB^2 + \gB\gD^2}$ 与 $\gA\gE = \sqrt{\gA\gB^2 + \gB\gE^2}$，同时随之求得偏移角 $\angle\gB\gA\gD$ 与 $\angle\gB\gA\gE$。
+
+  \begin{figure}[H]
+    \centering
+    \input{figures/book05/fig_b05_ch19_02.tex}
+    \caption{特例二：黄道与高弧重合时的黄纬修正（海伯格本 \textsf{H453} 原图）}
+    \label{fig:b05_ch19_02}
+  \end{figure}
+
+  \item \textbf{一般情形：黄道相对于高弧呈任意斜角}：\\
+  如图~\ref{fig:b05_ch19_03}，自天顶 $\gZ$ 连接 $\gZ\gB$、$\gZ\gH\gD$ 与 $\gZ\gE\gTh$，并向 $\gZ\gB$（及延长线）作垂线 $\gD\gK$ 与 $\gE\gL$。因 $\angle\gA\gB\gZ$ 已知且 $\angle\gA\gB\gE = 90^\circ$，\hpage{H454}故小直角三角形 $\triangle\gB\gK\gD$ 与 $\triangle\gB\gL\gE$ 全可求解，由此立即导出修正后的斜边天顶距 $\gZ\gD$、$\gZ\gE$ 及角偏折 $\angle\gD\gZ\gK$、$\angle\gE\gZ\gL$；由外角定理（《几何原本》I.32），修正后的交角分别为 $\angle\gA\gH\gZ = \angle\gA\gB\gZ + \angle\gD\gZ\gB$ 与 $\angle\gA\gTh\gZ = \angle\gA\gB\gZ - \angle\gE\gZ\gL$。
+
+  \begin{figure}[H]
+    \centering
+    \input{figures/book05/fig_b05_ch19_03.tex}
+    \caption{一般情形：黄道斜交高弧时的天顶距与交角严格修正图（海伯格本 \textsf{H454} 原图）}
+    \label{fig:b05_ch19_03}
+  \end{figure}
+\end{enumerate}
+
+由此显然可见，在给定的相同黄纬下：就\textbf{交角差}而言，当黄道点 $\gB$ 本身恰好位于天顶时差值最大——因为此时在点 $\gB$ 处本无交角可言，而自天顶引向 $\gD$、$\gE$ 的高弧则与黄道成直角；就\textbf{天顶距弧差}而言，不仅在同一位置处差值最大——此时点 $\gB$ 的天顶距为零，而 $\gD$、$\gE$ 的天顶距\hpage{H455}恰好等于月球的全部黄纬——而且当过天顶高弧垂直于黄道时同样达到最大，因为此时弧 $\gZ\gD$、$\gZ\gE$ 与 $\gZ\gB$ 之差也恰好等于月球的全部黄纬；至于其余所有斜交位置（即 $\gD\gE$ 与 $\gZ\gB$ 呈斜角时），弧差与角差都会随之缩小。因此，当月球达到最大黄纬 $5^\circ$ 且处于最近距离（视差差额最大处）时，由此 $5^\circ$ 最大弧差导致的总视差差异至多约 \textbf{$10'$}；而在\textbf{日食}期间，月球黄纬至多约 $1\frac{1}{2}^\circ$，相应的视差最大差异仅约 \textbf{$1\frac{1}{2}'$}，且极少真正达到这一上限。
+
+不过，对于愿意施行此项精细修正的读者，在这种微小量级下可以采用如下简便的通用方法：将已知交角度数加倍，入《圆内弦长表》分别查出\hpage{H456}该双倍角及其半周余角（距两直角 $180^\circ$ 之差）所对的弦，各自乘以月球黄纬度数后取其 $1/120$ 并分别记下。当月球与天顶位于黄道同侧时，自原天顶距中减去由第一角（双倍交角）算得的量；当两者位于黄道异侧时，则将其加于原天顶距之上；将所得结果自乘，再与由余角算得的量的平方相加，开平方根，便得各自所求的修正后天顶距。随后，将先前由余角算得并记下的量乘以 $120$，分别除以新求得的修正后天顶距，入《圆内弦长表》反查各自对应的圆弧并取其一半：若修正后的天顶距大于原天顶距，则将该半弧加于原交角之上；若小于原天顶距，则自原交角中减去，即得修正后的交角。
+
+\begin{ptolprop}{黄纬修正天顶距与交角的数值示范（\texttt{V.19.LatAdjDemo}）}
+沿用图~\ref{fig:b05_ch19_03}，设黄道点 $\gB$ 处已知天顶距 $\gZ\gB = 45^\circ$、\hpage{H457}交角 $\angle\gA\gB\gZ = 30^\circ$，月球黄纬 $\gD\gB = \gB\gE = 5^\circ$：
+\begin{enumerate}
+  \item 将已知交角 $30^\circ$ 加倍得 $60^\circ$，半周余角 $120^\circ$；查弦表得 $\operatorname{crd}(60^\circ) = 60^{\mathrm{p}}$、$\operatorname{crd}(120^\circ) \approx 104^{\mathrm{p}}$。将两弦分别乘以黄纬 $5^\circ$ 再除以 $120$，得直角边分量：
+  \[
+    \gK\gB = \gB\gL = 5^\circ \times \frac{60}{120} = \mathbf{2^\circ 30'}\text{，}\qquad \gD\gK = \gE\gL = 5^\circ \times \frac{104}{120} = \mathbf{4^\circ 20'}\text{。}
+  \]
+  \item \textbf{求修正后天顶距 $\gZ\gE$ 与 $\gZ\gD$}：\\
+  若月球位于 $\gE$（与天顶位于黄道同侧，即两者同在黄道以南或同在黄道以北），自 $\gZ\gB = 45^\circ$ 减去 $2^\circ 30'$ 得 $\gZ\gL = 42^\circ 30'$；若位于 $\gD$（与天顶位于黄道异侧），则加上 $2^\circ 30'$ 得 $\gZ\gK = 47^\circ 30'$。\hpage{H458}由勾股定理合成\erratanote{程序审计与古抄本注记合参：严格开方得 $\sqrt{42.5^2 + 4.3333^2} = 42;43,13^\circ$、$\sqrt{47.5^2 + 4.3333^2} = 47;41,50^\circ$，均较托勒密正文所录 $42^\circ 46'$ 与 $47^\circ 44'$ 略小约 $2.5'$。有趣的是，海伯格 \textsf{H458} 校勘注载明，中世纪拜占庭校勘者 $\mathrm{D}^2$ 早已在抄本边白写下精确值 \grk{μβ μγ ιγ}（$42;43,13$）与 \grk{μζ μα ν}（$47;41,50$）！}：
+  \[
+    \gZ\gE = \sqrt{(42^\circ 30')^2 + (4^\circ 20')^2} \approx \mathbf{42^\circ 46'}\text{，}\qquad \gZ\gD = \sqrt{(47^\circ 30')^2 + (4^\circ 20')^2} \approx \mathbf{47^\circ 44'}\text{。}
+  \]
+  \item \textbf{求修正后交角 $\angle\gA\gTh\gZ$ 与 $\angle\gA\gH\gZ$}：\\
+  将 $4^\circ 20'$ 乘以 $120$ 后分别除以 $\gZ\gE = 42^\circ 46'$ 与 $\gZ\gD = 47^\circ 44'$：
+  \begin{itemize}
+    \item $\gE\gL_{120} \approx \sexp{12;08} \implies \operatorname{arc} = 11\frac{3}{5}^\circ$，取半得 $\angle\gE\gZ\gL = 5\frac{4}{5}^\circ$；因 $\gZ\gE < \gZ\gB$，自 $30^\circ$ 减去得 $\angle\gA\gTh\gZ = \mathbf{24\frac{1}{5}^\circ}$（$24^\circ 12'$）；\hpage{H459}
+    \item $\gD\gK_{120} \approx \sexp{10;50} \implies \operatorname{arc} = 10\frac{1}{3}^\circ$，取半得 $\angle\gD\gZ\gK = 5\frac{1}{6}^\circ$；因 $\gZ\gD > \gZ\gB$，向 $30^\circ$ 加上得 $\angle\gA\gH\gZ = \mathbf{35\frac{1}{6}^\circ}$（$35^\circ 10'$）。
+  \end{itemize}
+\end{enumerate}
+这就是所求的完整修正法。证毕。
+\end{ptolprop}
+
+\begin{modernnote}[卷 V 全卷总结：古代地月物理与视差工程的巅峰]
+至此，长达 19 章的第五卷圆满收官！纵览全卷，托勒密完成了三座震撼科学史的丰碑：
+\begin{enumerate}
+  \item \textbf{仪器工程的实证突破}：借六环黄道浑仪（卷 V.1）与三尺视差仪（卷 V.12），将肉眼测角精度推进至角分级，独立发现并量化月球第二异常（\textbf{出差}）与本轮\textbf{定向（Prosneusis）}，并编制 45 行 × 7 栏《月球总体异常表》（卷 V.8）；
+  \item \textbf{宇宙尺度的首次完整建构}：凭单次中天视差观测锁定朔望地月距离 $59\,R_\oplus$（距现代值仅差 $2\%$），再结合远地点月偏食与日月地影锥总图推出太阳距离 $1{,}210\,R_\oplus$、地影锥长 $268\,R_\oplus$ 与三球体积比（$1 : 39\frac{1}{4} : 6{,}644\frac{1}{2}$）；
+  \item \textbf{精密视差分解体系}：编制 45 行 × 9 栏《日月视差总表》（卷 V.18，朔望三栏精确至 $2''$），并给出将地平高弧视差分解为黄经、黄纬视差乃至计入月球自身黄纬的完整工程规程。
+\end{enumerate}
+手握第一至第五卷所建立的完整太阳理论、双异常月球理论与精密视差引擎，托勒密在紧接着的\textbf{第六卷}中，便将正式攻克古代天文学的终极实战检验——\textbf{真朔望时刻推算与日食、月食的全面预报理论}！
+\end{modernnote}

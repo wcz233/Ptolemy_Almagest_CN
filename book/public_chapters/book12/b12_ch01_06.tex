@@ -1,0 +1,949 @@
+% =============================================================================
+% public_chapters/book12/b12_ch01_06.tex
+% 卷十二分目 + 第 1–6 章（Heiberg Vol. I Pars II, H449–H494）：
+%   分目：卷十二十章总目（H449）
+%   第 1 章：论推求逆行之前置定理——阿波罗尼奥斯留点定理与本轮/偏心圆等价证明（H450–H464，含 5 幅几何图）
+%   第 2 章：土星逆行的证明——中距、最远距与最近距（H464–H473，含 3 幅几何图）
+%   第 3 章：木星逆行的证明——中距、最远距与最近距（H473–H478，含 1 幅几何图）
+%   第 4 章：火星逆行的证明——中距、最远距与最近距（H478–H483，含 1 幅几何图）
+%   第 5 章：金星逆行的证明——中距、最远距与最近距（H483–H488，含 1 幅几何图）
+%   第 6 章：水星逆行的证明与远近距黄经换算法（H488–H494，含 1 幅几何图）
+% 底本依据：Heiberg Vol. I, Pars II (1903), pp. 449–494 (H449–H494)
+% 参校公有领域译本：Manitius (1913), Halma (1816)
+% 文风标准：典雅、明晰、严密的现代书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\chapter{行星留逆行理论与内行星最大距角}
+\booksubtitle{\grk{Κλαυδίου Πτολεμαίου Μαθηματικῆς Συντάξεως ΙΒʹ}}
+
+\subsection*{托勒密《数学汇编》第十二卷目录\hpage{H449}}
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=1pt]
+  \item 论推求逆行的前置定理。
+  \item 土星逆行的证明。\variantnote{海伯格底本 \textsf{H449} 第 5–9 行及各章正文标题中，五颗行星名之前都作双冠词（如 \grk{τοῦ τοῦ Κρόνου}，字面意为“克罗诺斯〔即土星〕这颗星的”，金星作 \grk{τοῦ τῆς Ἀφροδίτης}，其余三星仿此），是海伯格据全书习惯补入的；各古抄本 ABCD 此处多简省为单冠词 \grk{τοῦ}。此外，第 10 章目（“金星与水星对日最大距角表”）在抄本 AC 正文中漏抄，由 A\textsuperscript{1} 补录并见于 B 抄本页底边注。}
+  \item 木星逆行的证明。
+  \item 火星逆行的证明。
+  \item 金星逆行的证明。
+  \item 水星逆行的证明。
+  \item 留点表的编算方法。
+  \item 留点表。
+  \item 金星与水星对日最大距角的证明。
+  \item 金星与水星对日最大距角表。
+\end{enumerate}
+
+% =============================================================================
+\section{论推求逆行的前置定理}
+\almagestmark{XII.1.Apollonius}{H450–H464}
+
+前文既然已经证明了五大行星的各项黄经运动参数，接下来顺理成章的，便是考察五大行星各自发生的最小与最大\textbf{逆行}（\grk{προηγήσεις}）\transnote{古希腊天文学中，\grk{προήγησις}（原义“先行、前导”）专指行星随周日天球旋转方向自东向西行进、与黄道十二宫次序相反的\textbf{逆行}；与之相对，\grk{ὑπόλειψις}（原义“落后、留后”）指行星落于周日运动之后而沿黄道十二宫次序自西向东推进的\textbf{顺行}。两者转折时行星表观停驻不动，称为\textbf{留}（\grk{στηριγμός}）。}，并证明：由前文确立的运动假说所推算出的各星逆行量值，与从实测中把握到的数值尽可能紧密地吻合。
+
+为展开此类探讨，其他数理天文学家以及\textbf{佩尔加的阿波罗尼奥斯}（\grk{Ἀπολλώνιος ὁ Περγαῖος}）都先针对单一异常——即相对于太阳所生的异常（会合异常）——预先证明了一项基本定理：
+\begin{enumerate}
+  \item \textbf{依本轮假说}：设该异常经由本轮假说生成，即本轮圆心沿与黄道同心的圆周向黄道后随方向（向东、顺行）作黄经运动，而行星自身在本轮上绕本轮圆心作异常运动，且在经过本轮远地点弧段时同样向黄道后随方向行进；若自我们的视线（地心）引出一条直线截割本轮，使该直线截于本轮内部那一段弦长的一半，与自我们视线至本轮近地点侧交点的线段之比，\hpage{H451}等于\textbf{本轮运动速率与行星本轮运动速率之比}，则如此引出的直线在本轮近地点侧圆周上所截出的交点，恰好分界顺行（\grk{ὑπολείψεις}）与逆行（\grk{προηγήσεις}），致使行星运行至该点时产生\textbf{留}（\grk{στηριγμός}）的表观现象。
+  \item \textbf{依偏心圆假说}：设相对于太阳的异常经由偏心圆假说生成——须知此种假说仅适用于能够离开太阳达到任意距角的三颗行星（土星、木星、火星）\transnote{外行星（火、木、土）的偏心圆模型中，黄道中心（地心）位于偏心圆内部（偏心距小于偏心圆半径），故行星在视觉上可绕地心运行一整周而达到对冲等任意距角；内行星（金、水）则因对日距角有界而不能采用单一运动偏心圆模型。}——其中偏心圆的圆心绕黄道中心向黄道后随方向与太阳同速运行，而行星在偏心圆上绕偏心圆圆心向黄道前导方向（向西、逆行）以异常速率运行；若在偏心圆内作一条通过黄道中心（即我们的视线）的直线（弦），使整条弦长的一半与由视线截出的较短线段之比，等于\textbf{偏心圆运动速率与行星运动速率之比}，则当行星运行至该直线与偏心圆近地点弧段相交的那一点时，同样产生\textbf{留}的表观现象。
+\end{enumerate}
+
+至于我们，也不妨以简明而更便于应用的方式，运用一种同时适用于两种假说的\textbf{统一综合证明}（\grk{κοινὴ καὶ μεμιγμένη δεῖξις}）\hpage{H452}来呈现这一命题，以此展示：即便在留逆行的比例关系上，本轮假说与偏心圆假说依然高度一致且彼此相似。
+
+\subsection*{一、本轮与偏心圆留点比例关系的几何等价性}
+
+\begin{ptolprop}{本轮与偏心圆调和分割及速度比转换引理（\texttt{XII.1.Equiv}）}
+设圆 $\gA\gB\gG\gD$ 为一本轮（图~\ref{fig:b12_ch01_01}），圆心为 $\gE$，其直径 $\gA\gE\gG$ 延长至黄道中心（即我们的视线所在处）$\gZ$。在近地点 $\gG$ 两侧截取相等的圆弧 $\gG\gH$ 与 $\gG\gTh$；自 $\gZ$ 分别过点 $\gH$、$\gTh$ 引割线 $\gZ\gH\gB$ 与 $\gZ\gTh\gD$，并连接弦 $\gD\gH$ 与 $\gB\gTh$，使两者相交于点 $\gK$——由对称性，点 $\gK$ 显然必落在直径 $\gA\gG$ 之上（《几何原本》I.4、III.7）。
+
+\ptolfig{figures/book12/fig_b12_ch01_01.tex}{本轮与偏心圆最远近距比等价性（调和分割 $\gA\gZ:\gZ\gG = \gA\gK:\gK\gG$；据海伯格本 \textsf{H452} 原图复原）}{fig:b12_ch01_01}
+
+\textbf{命题 1（最远距与最近距之比等价）}：我们首先断言，直线 $\gA\gZ$ 与 $\gZ\gG$ 之比，等于 $\gA\gK$ 与 $\gK\gG$ 之比：
+\[
+  \gA\gZ : \gZ\gG = \gA\gK : \gK\gG\text{。}
+\]
+\textbf{证明}：连接 $\gA\gD$ 与 $\gD\gG$，并过点 $\gG$ 作直线 $\gL\gG\gM$ 平行于 $\gA\gD$。由于直径所对圆周角 $\angle\gA\gD\gG$ 为直角（《几何原本》III.31），故 $\gL\gG\gM$ 显然与 $\gD\gG$ 垂直（《几何原本》I.29）。\hpage{H453}又因等弧 $\gG\gH = \gG\gTh$ 所对的圆周角 $\angle\gG\gD\gH$ 与 $\angle\gG\gD\gTh$ 相等（《几何原本》III.27），故在直角三角形 $\triangle\gG\gD\gL$ 与 $\triangle\gG\gD\gM$ 中，线段 $\gG\gL$ 必等于 $\gG\gM$（《几何原本》I.26）。因此，$\gA\gD$ 与 $\gG\gL$、$\gG\gM$ 两者各自构成相同的比值。然而由相似三角形（《几何原本》VI.4）：
+\[
+  \gA\gD : \gG\gM = \gA\gZ : \gZ\gG\text{，}\qquad \gA\gD : \gL\gG = \gA\gK : \gK\gG\text{，}
+\]
+故得 $\gA\gZ : \gZ\gG = \gA\gK : \gK\gG$。
+
+由此可见，倘若我们将本轮 $\gA\gB\gG\gD$ 直接视作偏心圆假说中的\textbf{偏心圆自身}，那么点 $\gK$ 就正是该假说中的\textbf{黄道中心}，且点 $\gK$ 分割直径 $\gA\gG$ 所成的比例与本轮假说完全相同——因为我们刚刚证得：本轮假说中的最大距离 $\gA\gZ$ 与最小距离 $\gZ\gG$ 之比，恰好等于偏心圆假说中的最大距离 $\gA\gK$ 与最小距离 $\gK\gG$ 之比！
+
+\medskip
+\textbf{命题 2（割线半弦比例等价）}：其次，我们断言，直线 $\gD\gZ$ 与 $\gZ\gTh$ 之比，也等于直线 $\gB\gK$ 与 $\gK\gTh$ 之比：
+\[
+  \gD\gZ : \gZ\gTh = \gB\gK : \gK\gTh\text{。}
+\]
+\textbf{证明}：在同样的构型中（图~\ref{fig:b12_ch01_02}），连接弦 $\gB\gN\gD$——由对称性它显然与直径 $\gA\gG$ 垂直（《几何原本》I.4）——\hpage{H454}再自点 $\gTh$ 作 $\gTh\gXi$ 平行于 $\gB\gN\gD$。既然 $\gB\gN = \gN\gD$，故两者各自与 $\gXi\gTh$ 之比相等。然而由相似三角形（《几何原本》VI.4）：
+\[
+  \gN\gD : \gXi\gTh = \gD\gZ : \gZ\gTh\text{，}\qquad \gB\gN : \gXi\gTh = \gB\gK : \gK\gTh\text{，}
+\]
+故得 $\gD\gZ : \gZ\gTh = \gB\gK : \gK\gTh$。
+
+\ptolfig{figures/book12/fig_b12_ch01_02.tex}{本轮半弦比 $\gO\gTh:\gZ\gTh$ 与偏心圆半弦比 $\gP\gTh:\gK\gTh$ 的等价转换（据海伯格本 \textsf{H454} 原图复原）}{fig:b12_ch01_02}
+
+现施以\textbf{合比}（\grk{συνθέντι}，《几何原本》V.18），得：
+\[
+  (\gD\gZ + \gZ\gTh) : \gZ\gTh = \gB\gTh : \gTh\gK\text{。}
+\]
+再自圆心 $\gE$ 分别向弦 $\gD\gTh$ 与 $\gB\gTh$ 作垂线 $\gE\gO$ 与 $\gE\gP$（故 $\gO$ 平分 $\gD\gTh$，$\gP$ 平分 $\gB\gTh$，《几何原本》III.3），将前项各取其半（《几何原本》V.15），便得：
+\[
+  \gO\gZ : \gZ\gTh = \gP\gTh : \gK\gTh\text{。}
+\]
+进一步施以\textbf{分比}（\grk{διελόντι}，《几何原本》V.17），即得：
+\[
+  \gO\gTh : \gZ\gTh = \gP\gK : \gK\gTh\text{。}
+\]
+因此，若在本轮假说中引出割线 $\gD\gZ$，使 $\gO\gTh$ 与 $\gZ\gTh$ 之比等于本轮速率与行星速率之比，\hpage{H455}则在偏心圆假说中，线段 $\gP\gK$ 与 $\gK\gTh$ 也必具有同样的比值。
+
+至于在偏心圆假说中推求留点时，何以并非取用分比后的 $\gP\gK : \gK\gTh$，而是取用未分比的 $\gP\gTh : \gK\gTh$，其原因在于：在本轮假说中，本轮速率与行星速率之比，仅等于\textbf{黄经运动与异常运动之比}；而在偏心圆假说中，偏心圆速率与行星速率之比，等于\textbf{太阳平运动——也就是行星的黄经运动与异常运动两者之和——与异常运动之比}。
+
+以火星为例说明：在本轮假说中，本轮速率与行星速率之比约为 $42 : 37$——因为我们在卷 IX.3 中证得，火星的黄经运动与异常运动之比正近似于此——故线段 $\gO\gTh : \gTh\gZ = 42 : 37$。而在偏心圆假说中，偏心圆速率与行星速率之比则等于两者之和与异常运动之比 $79 : 37$，即合比后的 $\gP\gTh : \gTh\gK = 79 : 37$，因为分比后的 $\gP\gK : \gK\gTh$ 正等于\hpage{H456} $\gO\gTh : \gTh\gZ = 42 : 37$。
+\end{ptolprop}
+
+\subsection*{二、阿波罗尼奥斯三角不等式引理}
+
+上述准备已经就绪，剩下的便是证明：在两种假说中按上述比例作出割线后，交点 $\gH$ 与 $\gTh$ 必界定留的表观现象，且弧段 $\gH\gG\gTh$ 必为逆行弧，其余圆周则必为顺行弧。为此，阿波罗尼奥斯先引入如下精巧引理：
+
+\begin{ptolprop}{阿波罗尼奥斯引理：线段比与对角比不等式（\texttt{XII.1.Lemma}）}
+设三角形 $\triangle\gA\gB\gG$ 中，边 $\gB\gG > \gA\gG$；在边 $\gB\gG$ 上截取线段 $\gG\gD$，使 $\gG\gD$ 不小于 $\gA\gG$（即 $\gG\gD \ge \gA\gG$）。则：
+\[
+  \gG\gD : \gB\gD > \angle\gA\gB\gG : \angle\gB\gG\gA\text{。}
+\]
+
+\ptolfig{figures/book12/fig_b12_ch01_03.tex}{阿波罗尼奥斯引理：$\gG\gD:\gB\gD > \angle\gA\gB\gG:\angle\gB\gG\gA$（据海伯格本 \textsf{H456} 原图复原）}{fig:b12_ch01_03}
+
+\textbf{证明}（图~\ref{fig:b12_ch01_03}）：阿波罗尼奥斯的证法如下。\hpage{H457}补全平行四边形 $\gA\gD\gG\gE$，并延长直线 $\gB\gA$ 与 $\gG\gE$，使其相交于点 $\gZ$。既然 $\gA\gE$（等于 $\gG\gD$）不小于 $\gA\gG$，则以点 $\gA$ 为圆心、$\gA\gE$ 为半径所作的圆，必或恰好通过点 $\gG$，或落在点 $\gG$ 之外。现先令该圆恰好通过点 $\gG$，记作圆弧 $\gH\gE\gG$（与 $\gA\gZ$ 交于 $\gH$）。
+
+显然，三角形 $\triangle\gA\gE\gZ$ 大于扇形 $\gA\gE\gH$，而三角形 $\triangle\gA\gE\gG$ 小于扇形 $\gA\gE\gG$；因此，两三角形面积之比必大于两扇形面积之比：
+\[
+  \triangle\gA\gE\gZ : \triangle\gA\gE\gG > \text{扇形}\,\gA\gE\gH : \text{扇形}\,\gA\gE\gG\text{。}
+\]
+然而，两扇形面积之比等于其圆心角之比，即：
+\[
+  \text{扇形}\,\gA\gE\gH : \text{扇形}\,\gA\gE\gG = \angle\gE\gA\gZ : \angle\gE\gA\gG\text{；}
+\]
+而同高两三角形面积之比等于其底边之比（《几何原本》VI.1），即：
+\[
+  \triangle\gA\gE\gZ : \triangle\gA\gE\gG = \gZ\gE : \gE\gG\text{。}
+\]
+由此推得：
+\[
+  \gZ\gE : \gE\gG > \angle\gZ\gA\gE : \angle\gE\gA\gG\text{。}
+\]
+又因 $\gA\gE \parallel \gG\gD$ 且 $\gZ\gE\gG \parallel \gA\gD$，据平行线截比例线段定理（《几何原本》VI.2）有 $\gZ\gE : \gE\gG = \gG\gD : \gD\gB$，且由内错角与同位角相等（《几何原本》I.29）有 $\angle\gZ\gA\gE = \angle\gA\gB\gG$、$\angle\gE\gA\gG = \angle\gB\gG\gA$。代入上式，即得：
+\[
+  \gG\gD : \gD\gB > \angle\gA\gB\gG : \angle\gA\gG\gB\text{。}
+\]
+更显而易见的是，\hpage{H458}倘若假定 $\gG\gD$（即 $\gA\gE$）并非恰好等于 $\gA\gG$，而是严格大于 $\gA\gG$，则上述不等式中的线段比必将更为显著地大于该两角之比。证毕。
+\end{ptolprop}
+
+\subsection*{三、阿波罗尼奥斯留点主定理（本轮与偏心圆统一证明）}
+
+\begin{ptolprop}{阿波罗尼奥斯留点与顺逆行分界定理（\texttt{XII.1.StationThm}）}
+确立上述引理后，设本轮为 $\gA\gB\gG\gD$（图~\ref{fig:b12_ch01_04}），圆心为 $\gE$，直径为 $\gA\gE\gG$；将直径延长至我们视线所在的点 $\gZ$，并设距离满足如下条件：
+\[
+  \gE\gG : \gG\gZ > v_{\text{本轮}} : v_{\text{行星}}\text{。}
+\]
+于是（据《几何原本》III.8，割线内弦的一半自 $\gE\gG$ 连续递减至切点处的零，而外段自 $\gG\gZ$ 连续递增至切线长），必可自 $\gZ$ 引出一条割线 $\gZ\gH\gB$，使内弦 $\gB\gH$ 的一半与外段 $\gH\gZ$ 之比恰等于本轮速率与行星速率之比：
+\[
+  \tfrac{1}{2}\gB\gH : \gH\gZ = v_{\text{本轮}} : v_{\text{行星}}\text{。}
+\]
+再依前文所证，截取圆弧 $\gA\gD = \gA\gB$，并连接弦 $\gD\gTh\gH$（交直径 $\gA\gG$ 于 $\gTh$）；那么在偏心圆假说中，点 $\gTh$ 就可视作我们的视线，而全弦 $\gD\gH$ 的一半与较短段 $\gTh\gH$ 之比，恰等于偏心圆速率与行星速率之比（如 \textsf{H455} 所证）：
+\[
+  \tfrac{1}{2}\gD\gH : \gTh\gH = v_{\text{偏心圆}} : v_{\text{行星}}\text{。}
+\]
+
+\ptolfig{figures/book12/fig_b12_ch01_04.tex}{阿波罗尼奥斯留点主定理（一）：点 $\gH$ 远地点侧任取弧 $\gK\gH$ 都呈顺行（据海伯格本 \textsf{H458} 原图复原）}{fig:b12_ch01_04}
+
+\hpage{H459}我们断言：当行星运行至点 $\gH$ 时，在两种假说下都将产生\textbf{留}的表观现象；且无论我们在点 $\gH$ 两侧任取多么微小的圆弧，位于\textbf{远地点一侧}的圆弧必呈\textbf{顺行}，位于\textbf{近地点一侧}的圆弧必呈\textbf{逆行}。
+
+\medskip
+\noindent\textbf{第一步：证明远地点侧任一圆弧 $\gK\gH$ 都呈顺行}（图~\ref{fig:b12_ch01_04}）。\\
+先在点 $\gH$ 靠近远地点的一侧任取一圆弧 $\gK\gH$；作割线 $\gZ\gK\gL$ 与弦 $\gK\gTh\gM$，并连接 $\gB\gK$、$\gD\gK$ 以及半径 $\gE\gK$、$\gE\gH$。
+
+\begin{enumerate}
+  \item \textbf{本轮假说情形}：在三角形 $\triangle\gB\gK\gZ$ 中，由于弦 $\gB\gH$ 比弦 $\gB\gK$ 更近圆心，故 $\gB\gH > \gB\gK$（《几何原本》III.15）。由阿波罗尼奥斯引理（\textsf{H456}），即得：
+  \[
+    \gB\gH : \gH\gZ > \angle\gH\gZ\gK : \angle\gH\gB\gK\text{。}
+  \]
+  将左式前项减半、右式后项加倍，得：
+  \[
+    \tfrac{1}{2}\gB\gH : \gH\gZ > \angle\gH\gZ\gK : 2\angle\gK\gB\gH\text{。}
+  \]
+  而圆心角 $\angle\gK\gE\gH = 2\angle\gK\gB\gH$（《几何原本》III.20），且 $\tfrac{1}{2}\gB\gH : \gH\gZ = v_{\text{本轮}} : v_{\text{行星}}$，故：
+  \[
+    \angle\gH\gZ\gK : \angle\gK\gE\gH < v_{\text{本轮}} : v_{\text{行星}}\text{。}
+  \]
+  因此，那个与 $\angle\gK\gE\gH$ 之比恰等于 $v_{\text{本轮}} : v_{\text{行星}}$ 的角，\hpage{H460}必\textbf{严格大于} $\angle\gH\gZ\gK$——不妨设此角为 $\angle\gH\gZ\gN$。
+
+  既然在行星沿本轮走过弧 $\gK\gH$ 的同一段时间内，本轮圆心沿相反方向（向黄道后随方向）行进了恰好等于从 $\gZ\gH$ 至 $\gZ\gN$ 张角（即 $\angle\gH\gZ\gN$）的黄经角距，那么显而易见：在同一时间内，本轮弧 $\gK\gH$ 在我们视线处使行星向黄道前导方向（向西）退移的角度 $\angle\gH\gZ\gK$，\textbf{小于}本轮自身将行星带向黄道后随方向（向东）推进的角度 $\angle\gH\gZ\gN$。于是，行星净向东\textbf{顺行}了角度 $\angle\gK\gZ\gN$。
+
+  \item \textbf{偏心圆假说情形}：若按偏心圆假说推演，同理可证。既然已有 $\gB\gH : \gH\gZ > \angle\gH\gZ\gK : \angle\gH\gB\gK$，施以合比（且由外角定理《几何原本》I.32 知 $\angle\gH\gZ\gK + \angle\gH\gB\gK = \angle\gB\gK\gL$），得：
+  \[
+    \gB\gZ : \gZ\gH > \angle\gB\gK\gL : \angle\gH\gB\gK\text{。}
+  \]
+  然而前文已经证得 $\gB\gZ : \gZ\gH = \gD\gTh : \gTh\gH$（\textsf{H454}），且 $\angle\gB\gK\gL = \angle\gD\gK\gM$、$\angle\gH\gB\gK = \angle\gH\gD\gK$（《几何原本》III.27）\transnote{由命题 1 的调和分割与对称性质，弦 $\gK\gTh\gM$ 与割线 $\gZ\gK\gL$ 的另一端交点 $\gM$ 与 $\gL$ 关于直径 $\gA\gG$ 对称，加之弧 $\gA\gB = \gA\gD$，故弧 $\gB\gL = \gD\gM$，其所对圆周角 $\angle\gB\gK\gL = \angle\gD\gK\gM$（《几何原本》III.27）；而 $\angle\gH\gB\gK$ 与 $\angle\gH\gD\gK$ 同对弧 $\gH\gK$，故也相等（《几何原本》III.21）。}。\hpage{H461}因此：
+  \[
+    \gD\gTh : \gTh\gH > \angle\gD\gK\gM : \angle\gH\gD\gK\text{。}
+  \]
+  再次施以合比（并由《几何原本》I.32，在 $\triangle\gD\gK\gTh$ 中外角 $\angle\gH\gTh\gK = \angle\gD\gK\gM + \angle\gH\gD\gK$），得：
+  \[
+    \gD\gH : \gH\gTh > \angle\gH\gTh\gK : \angle\gH\gD\gK\text{。}
+  \]
+  再将左式前项减半、右式后项加倍（其中 $2\angle\gH\gD\gK = \angle\gH\gE\gK$，《几何原本》III.20），即得：
+  \[
+    \tfrac{1}{2}\gD\gH : \gH\gTh > \angle\gH\gTh\gK : \angle\gH\gE\gK\text{。}
+  \]
+  既然 $\tfrac{1}{2}\gD\gH : \gTh\gH = v_{\text{偏心圆}} : v_{\text{行星}}$，故：
+  \[
+    \angle\gH\gTh\gK : \angle\gH\gE\gK < v_{\text{偏心圆}} : v_{\text{行星}}\text{。}
+  \]
+  因此，那个与 $\angle\gH\gE\gK$ 之比恰等于 $v_{\text{偏心圆}} : v_{\text{行星}}$ 的角，必\textbf{严格大于} $\angle\gH\gTh\gK$——仍设此角为 $\angle\gH\gTh\gN$。
+
+  既然在同一段时间内，行星自身走过偏心圆弧 $\gK\gH$（对应圆心角 $\angle\gK\gE\gH$）而向黄道前导方向（向西）视移了 $\angle\gK\gTh\gH$，与此同时偏心圆自身的运动将其带向黄道后随方向（向东）推进了更大的角度 $\angle\gH\gTh\gN$，那么显而易见，在此假说下行星也同样显得向东\textbf{顺行}了角度 $\angle\gK\gTh\gN$。
+\end{enumerate}
+
+\medskip
+\noindent\textbf{第二步：证明近地点侧任一圆弧 $\gK\gH$ 都呈逆行}（图~\ref{fig:b12_ch01_05}）。\\
+一目了然的是，借由完全相同的步骤即可证明相反的一侧：\hpage{H462}在同样的构型中，今改设割线 $\gZ\gK\gL$ 满足留点条件，即 $\tfrac{1}{2}\gL\gK : \gK\gZ = v_{\text{本轮}} : v_{\text{行星}}$（从而在偏心圆假说中相应有 $\tfrac{1}{2}\gM\gK : \gTh\gK = v_{\text{偏心圆}} : v_{\text{行星}}$），并设圆弧 $\gK\gH$ 截取于割线 $\gL\gZ$ 偏向\textbf{近地点 $\gG$} 的一侧。
+
+\ptolfig{figures/book12/fig_b12_ch01_05.tex}{阿波罗尼奥斯留点主定理（二）：点 $\gK$ 近地点侧任取弧 $\gK\gH$ 都呈逆行（据海伯格本 \textsf{H462} 原图复原）}{fig:b12_ch01_05}
+
+连接弦 $\gL\gH$ 构成三角形 $\triangle\gL\gZ\gH$。在此三角形中，所截线段 $\gZ\gK > \gZ\gH$（《几何原本》III.8，因点 $\gH$ 较点 $\gK$ 更近于近地点 $\gG$）。因此，对三角形 $\triangle\gL\gZ\gH$ 及线段 $\gZ\gK$ 应用阿波罗尼奥斯引理（\textsf{H456}），得 $\gZ\gK : \gL\gK > \angle\gH\gL\gK : \angle\gH\gZ\gK$，取其反比即得：
+\[
+  \gL\gK : \gK\gZ < \angle\gH\gZ\gK : \angle\gH\gL\gK\text{。}
+\]
+于是将前项减半、后项加倍（其中 $2\angle\gH\gL\gK = \angle\gK\gE\gH$，《几何原本》III.20），得：
+\[
+  \tfrac{1}{2}\gL\gK : \gK\gZ < \angle\gH\gZ\gK : \angle\gK\gE\gH\text{，}
+\]
+其不等号方向恰好与前文所证完全相反！由此循完全相同的推演便得出相反的结论：角 $\angle\gK\gE\gH$ 与 $\angle\gH\gZ\gK$ 之比，\hpage{H463}小于行星速率与本轮速率之比；而 $\angle\gK\gE\gH$ 与 $\angle\gH\gTh\gK$ 之比，也小于行星速率与偏心圆速率之比：
+\[
+  \angle\gK\gE\gH : \angle\gH\gZ\gK < v_{\text{行星}} : v_{\text{本轮}}\text{，}\qquad
+  \angle\gK\gE\gH : \angle\gH\gTh\gK < v_{\text{行星}} : v_{\text{偏心圆}}\text{。}
+\]
+因此，与 $\angle\gH\gZ\gK$（或 $\angle\gH\gTh\gK$）构成上述速率之比的圆心角必大于 $\angle\gK\gE\gH$——换言之，行星在走过弧 $\gK\gH$ 的时间内，其向西的\textbf{逆行视移}必大于本轮（或偏心圆）向东的\textbf{顺行推移}，从而整体呈现出逆行！
+
+\medskip
+\noindent\textbf{第三步：绝不发生留或逆行的判据}。\\
+此外同样显而易见：凡在本轮距离使比值 $\gE\gG : \gG\gZ$ \textbf{不大于} $v_{\text{本轮}} : v_{\text{行星}}$（即 $\gE\gG : \gG\gZ \le v_{\text{本轮}} : v_{\text{行星}}$）的一切情形下，既不可能作出任何其他满足留点比例的割线，行星也绝不会显现出留或逆行。
+
+因为，在三角形 $\triangle\gE\gK\gZ$ 中，所截线段 $\gE\gG$ 不小于 $\gE\gK$（两者都是本轮半径而相等），故据阿波罗尼奥斯引理（\textsf{H456}），必有：
+\[
+  \angle\gG\gZ\gK : \angle\gG\gE\gK < \gE\gG : \gG\gZ\text{。}
+\]
+然而前提已定 $\gE\gG : \gG\gZ \le v_{\text{本轮}} : v_{\text{行星}}$，故恒有：
+\[
+  \angle\gG\gZ\gK : \angle\gG\gE\gK < v_{\text{本轮}} : v_{\text{行星}}\text{。}
+\]
+既然我们前已证得，凡满足这一不等式时，\hpage{H464}行星必呈顺行，故在本轮与偏心圆上都将找不到任何一段使行星显得逆行的圆弧。证毕。
+\end{ptolprop}
+
+\begin{modernnote}[阿波罗尼奥斯留点定理的微积分证明与物理意涵]
+阿波罗尼奥斯（约公元前 200 年）凭借纯欧几里得几何所证出的留点准则，与现代微积分中的驻点条件 $\mathrm{d}\lambda/\mathrm{d}t = 0$ \textbf{严密等价}！设均轮半径为 $R = \gE\gZ$、本轮半径为 $r = \gE\gG$，均轮匀速角速率为 $\omega_e$，行星在本轮上的异常角速率为 $\omega_a$（自本轮远地点起算的异常角 $\alpha = \omega_a t$）。则在 $t$ 时刻，行星的地心视黄经为：
+\[
+  \lambda(t) = \omega_e t + \arctan\!\left(\frac{r\sin\alpha}{R + r\cos\alpha}\right)\text{。}
+\]
+对时间 $t$ 求导并令其为零：
+\[
+  \frac{\mathrm{d}\lambda}{\mathrm{d}t} = \omega_e + \omega_a\,\frac{r^2 + Rr\cos\alpha}{R^2 + r^2 + 2Rr\cos\alpha} = 0\text{。}
+\]
+记行星至地心的瞬时距离为 $\rho = \gH\gZ = \sqrt{R^2 + r^2 + 2Rr\cos\alpha}$。当行星处于本轮近地点半周（$\cos\alpha < -r/R$）时，自地心 $\gZ$ 过行星 $\gH$ 所引割线截于本轮内部的半弦长恰为
+\[
+  \tfrac{1}{2}\gB\gH = -r\cos(\angle\gE\gH\gZ) = -\frac{r^2 + Rr\cos\alpha}{\rho}\text{。}
+\]
+代入驻点方程立得：
+\[
+  \omega_e - \omega_a\,\frac{\tfrac{1}{2}\gB\gH}{\gH\gZ} = 0
+  \quad\Longleftrightarrow\quad
+  \frac{\tfrac{1}{2}\gB\gH}{\gH\gZ} = \frac{\omega_e}{\omega_a}\text{！}
+\]
+更进一步，此式也立即解释了为何\textbf{月球永不逆行}：按卷 IV–V 数据，月球 $r = \sexp{5;15}$、$R = 60^{\mathrm{p}}$，故 $\frac{r}{R-r} = \frac{5;15}{54;45} \approx 0.0959$，而 $\frac{\omega_e}{\omega_a} = \frac{13^\circ 11'}{13^\circ 04'} \approx 1.009 \gg 0.0959$，远不满足逆行必要条件 $\frac{r}{R-r} > \frac{\omega_e}{\omega_a}$。至于后文将此定理推广至带\textbf{等距点}（偏心均轮）的五大行星模型时，托勒密以留点瞬时的\textbf{表观角速度比}（经中心差微商校正）和瞬时地心距 $\gG\gA$ 代入阿波罗尼奥斯公式——这本质上是在留点附近做“瞬时常半径圆近似”（忽略本轮圆心径向速度 $\mathrm{d}\rho/\mathrm{d}t$），其精度与局限将在各星推算后量化核验。
+\end{modernnote}
+
+% =============================================================================
+\section{土星逆行的证明}
+\almagestmark{XII.2.SaturnRetro}{H464–H473}
+
+前置定理已经如上确立，接下来我们将依据前文所证得的各项运动假说，逐一展开五大行星逆行弧度与日数的数值推算，并按如下方法自\textbf{土星}率先开始。
+
+\subsection*{一、土星中距处的逆行推算}
+
+\begin{ptolprop}{土星中距逆行弧与日数（\texttt{XII.2.SaturnMean}）}
+设携载土星本轮圆心的均轮为圆 $\gA\gB$（图~\ref{fig:b12_ch02_01}），直径为 $\gA\gG\gB$；令黄道中心（即我们的视线所在处）位于直径上的点 $\gG$。以点 $\gA$ 为圆心作本轮 $\gD\gE\gZ\gH$，并自 $\gG$ 引割线 $\gG\gZ\gE$，使其满足：自 $\gA$ 向该割线作垂线 $\gA\gTh$ 后，弦 $\gE\gZ$ 的一半——即 $\gTh\gZ$（《几何原本》III.3）——与 $\gZ\gG$ 之比，等于本轮速率与行星速率之比。
+
+先假定本轮位于\textbf{中距}（\grk{μέσον ἀπόστημα}）位置，从而周期性的黄经与异常平运动速率，近似等同于自黄道中心所观测到的视运动速率。
+
+\ptolfig{figures/book12/fig_b12_ch02_01.tex}{土星中距逆行留点几何推算（海伯格本 \textsf{H465} 原图，抄本 A 编号 \grk{Ϛʹ}）}{fig:b12_ch02_01}
+
+\hpage{H465}对于土星，前已证得（卷 XI.6）：当中距 $\gG\gA = 60^{\mathrm{p}}$ 时，本轮半径 $\gA\gD = \sexp{6;30}$。于是：
+\begin{align*}
+  \gD\gG &= \gG\gA + \gA\gD = \sexp{66;30}\text{，}\\
+  \gG\gH &= \gG\gA - \gA\gH = \sexp{53;30}\text{，}\\
+  \gD\gG \cdot \gG\gH &= \sex{66;30} \times \sex{53;30} = \sex{3557;45}\text{。}
+\end{align*}
+由圆幂定理（《几何原本》III.36），矩形 $\gD\gG \cdot \gG\gH$ 等于矩形 $\gE\gG \cdot \gG\gZ$，故同尺度下 $\gE\gG \cdot \gG\gZ = \sex{3557;45}$。
+
+又按照土星的平运动速率，当本轮速率（即线段 $\gTh\gZ$）取 1 份时，行星异常速率（即线段 $\gZ\gG$）约为 $\sex{28;25,46}$ 份\erratanote{程序复核：按卷 IX.4 土星日平运动表，日平黄经 $v_l = \sex{0;02,00,33,31,28,51}^\circ$，日平异常 $v_a = \sex{0;57,07,43,41,43,40}^\circ$，精确比值 $v_a / v_l = \sex{28;25,55,16}$，较正文所取 $\sex{28;25,46}$ 大 $0;00,09$（此微差是托勒密以截断速率约除所致，并于下文最远、最近距推算中一并承袭）。}；从而在同一度量下：
+\begin{align*}
+  \gE\gG &= \gZ\gG + 2\gTh\gZ = \sex{30;25,46}\text{，}\\
+  \gE\gG \cdot \gG\gZ &= \sex{30;25,46} \times \sex{28;25,46} = \sex{865;05,32}\text{。}
+\end{align*}
+\hpage{H466}今以 $\sex{3557;45}$ 除以 $\sex{865;05,32}$，得商 $\sex{4;06,45}$；取其平方根得比例因子 $\sex{2;01,40}$，分别乘以 $\gTh\gZ = 1$ 与 $\gZ\gG = \sex{28;25,46}$，便求得以 $\gE\gG \cdot \gG\gZ = \sex{3557;45}$（即 $\gG\gA = 60^{\mathrm{p}}$、$\gA\gZ = \sexp{6;30}$）计的实际线段长：
+\[
+  \gTh\gZ = \sexp{2;01,40}\text{，}\qquad \gZ\gG = \sexp{57;38,55}\text{。}
+\]
+
+现连接半径 $\gA\gZ$：
+\begin{enumerate}
+  \item 在直角三角形 $\triangle\gA\gZ\gTh$ 中，当斜边 $\gA\gZ = \sexp{6;30}$ 时，$\gZ\gTh = \sexp{2;01,40}$；换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 的尺度下，得 $\gZ\gTh = \sexp{37;26,09}$。查弦表得其在外接圆（全周 \dego{360}）上所对的弧为 $\degms{36}{21}{15}$\erratanote{程序复核：弦 $\sexp{37;26,09}$ 查卷 I.11 弦表线性插值及精确反弦都得 $\degms{36}{21}{20}$（正文作 $\degms{36}{21}{15}$，偏小 $5''$）；下步弦 $\sexp{119;21,10}$ 查表及精确反弦得 $\degms{168}{05}{36}$（正文作 $\degms{168}{05}{39}$，偏大 $3''$）。}。故角 $\angle\gZ\gA\gTh$ 等于：
+  \begin{itemize}
+    \item 以 2 直角为 \dego{360} 计：\degms{36}{21}{15}；
+    \item 以 4 直角为 \dego{360} 计：约 \degms{18}{10}{38}。
+  \end{itemize}
+  \item 在直角三角形 $\triangle\gA\gG\gTh$ 中，当斜边 $\gG\gH\gA = 60^{\mathrm{p}}$ 时，全段 $\gG\gZ\gTh = \gG\gZ + \gZ\gTh = \sexp{59;40,35}$；换算至斜边 $\gG\gA = 120^{\mathrm{p}}$ 的尺度下，得 $\gG\gTh = \sexp{119;21,10}$。查弦表得其在外接圆（全周 \dego{360}）上所对的弧为 $\degms{168}{05}{39}$。故角 $\angle\gG\gA\gTh$ 等于：
+  \begin{itemize}
+    \item 以 2 直角为 \dego{360} 计：\degms{168}{05}{39}；
+    \item 以 4 直角为 \dego{360} 计：约 \degms{84}{02}{50}。
+  \end{itemize}
+\end{enumerate}
+
+由此求得两个余角（以 4 直角为 \dego{360} 计）：\hpage{H467}
+\begin{align*}
+  \angle\gA\gG\gTh &= \dego{90} - \angle\gG\gA\gTh = \degms{5}{57}{10}\text{，}\\
+  \angle\gZ\gA\gH &= \angle\gG\gA\gTh - \angle\gZ\gA\gTh = \degms{65}{52}{12}\text{。}
+\end{align*}
+既然行星在第一次留时显现于射线 $\gG\gZ$ 之上，而在\textbf{冲日}（\grk{ἀκρώνυκτος}）时显现于射线 $\gG\gH$ 之上，那么显然：倘若本轮圆心完全不向黄道后随方向移动，本轮弧 $\gZ\gH$ 的 $\degms{65}{52}{12}$ 本将产生等于角 $\angle\gA\gG\gZ$ 的逆行弧 $\degms{5}{57}{10}$。然而实际上，按上述本轮与行星的速率之比（$1 : \sex{28;25,46}$），与这段 $\degms{65}{52}{12}$ 异常弧相对应的黄经顺行弧约为 $\degm{2}{19}$。两相抵减，便求得：
+\begin{itemize}
+  \item \textbf{自任一留点至冲日（半逆行）}：逆行弧 $\degms{5}{57}{10} - \degm{2}{19} = \mathbf{\degms{3}{38}{10}}$，历时约 \textbf{69 日}（土星大致在 69 日内行经 $\degm{2}{19}$ 周期黄经）；
+  \item \textbf{整个逆行过程（由第一留至第二留）}：总逆行弧 \textbf{\degms{7}{16}{20}}，总历时 \textbf{138 日}。
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{二、土星最远距（远地点）处的逆行推算}
+
+\begin{ptolprop}{土星最远距逆行弧与日数（\texttt{XII.2.SaturnMax}）}
+接下来，我们以同样的方法考察土星在\textbf{最远距}处的逆行量值——即当居中于两次留之间的冲日恰使本轮圆心落在偏心圆的\textbf{最远地点}，\hpage{H468}从而两次留分别位于距冲日（即订正黄经远地点）大约相当于前述中距所得的 $\degm{2}{19}$ 处。
+
+在此位置上，借助前文已证明的各定理可知：第一，当时的地心距 $\gA\gG$ 与最远距之间并无值得计较的差别（仍取 $\gG\gA = \sexp{63;25}$）；第二，每 $1^\circ$ 平黄经所对应的中心差（加减均差）约合 $\sex{0;06,30}$（即 $6\frac{1}{2}$ 分）\transnote{查卷 XI.11 土星异常表第 3、4 栏之和：平近点角 $6^\circ$ 处中心差为 $0^\circ 39'$，折合每 $1^\circ$ 变化 $39'/6 = 6'30''$（即 $\sex{0;06,30}$）。在远地点附近，中心差从平黄经中\textbf{减去}、而向平异常中\textbf{加上}（因本轮真远地点落后于平远地点）；故每行 $1^\circ$ 平黄经，表观（订正）黄经仅前进 $1 - \sex{0;06,30} = \sex{0;53,30}$，而表观异常却推进 $\sex{28;25,46} + \sex{0;06,30} = \sex{28;32,16}$。}。因此，订正黄经与订正异常之比——也就是当时表观的本轮速率与表观的行星速率之比——等于：
+\[
+  \sex{0;53,30} : \sex{28;32,16}\text{。}
+\]
+
+沿用同样的作图（图~\ref{fig:b12_ch02_02}）：当本轮半径 $\gD\gA = \sexp{6;30}$ 时，与最远距没有差别的距离 $\gG\gA = \sexp{63;25}$，由此：
+\begin{align*}
+  \gD\gG &= \sexp{69;55}\text{，}\qquad \gG\gH = \sexp{56;55}\text{，}\\
+  \gD\gG \cdot \gG\gH &= \gE\gG \cdot \gG\gZ = \sex{3979;25,25}\text{。}
+\end{align*}
+又当代表本轮表观速率的 $\gZ\gTh = \sex{0;53,30}$ 时，\hpage{H469}代表行星表观速率的 $\gG\gZ = \sex{28;32,16}$，全段 $\gE\gG = \gG\gZ + 2\gZ\gTh = \sex{30;19,16}$，其乘积：
+\[
+  \gE\gG \cdot \gG\gZ = \sex{30;19,16} \times \sex{28;32,16} = \sex{865;17,50}\text{。}
+\]
+
+\ptolfig{figures/book12/fig_b12_ch02_02.tex}{土星最远距（远地点附近）逆行留点几何推算（海伯格本 \textsf{H469} 原图，抄本 A 编号 \grk{ζʹ}）}{fig:b12_ch02_02}
+
+仍以 $\sex{3979;25,25}$ 除以 $\sex{865;17,50}$，得商 $\sex{4;35,56}$；取其平方根得比例因子 $\sex{2;08,40}$，分别乘以 $\gTh\gZ = \sex{0;53,30}$ 与 $\gZ\gG = \sex{28;32,16}$，便求得以 $\gA\gZ = \sexp{6;30}$、$\gA\gG = \sexp{63;25}$ 计的实际线段长：
+\[
+  \gTh\gZ = \sexp{1;54,44}\text{，}\qquad \gG\gZ = \sexp{61;11,52}\text{，}\qquad \gG\gTh = \sexp{63;06,36}\text{。}
+\]
+将其分别换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与斜边 $\gG\gA = 120^{\mathrm{p}}$ 的尺度下：
+\begin{itemize}
+  \item 在 $\triangle\gA\gZ\gTh$ 外接圆（全周 \dego{360}）上：弦 $\gTh\gZ = \sexp{35;18,09}$，所对的弧为 $\degms{34}{13}{04}$；
+  \item 在 $\triangle\gA\gG\gTh$ 外接圆（全周 \dego{360}）上：弦 $\gG\gTh = \sexp{119;25,11}$，所对的弧为 $\degms{168}{43}{38}$。\hpage{H470}
+\end{itemize}
+故两角大小为：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{34}{13}{04}\;\text{（以 2 直角计）} = \degms{17}{06}{32}\;\text{（以 4 直角计），}\\
+  \angle\gG\gA\gTh &= \degms{168}{43}{38}\;\text{（以 2 直角计）} = \degms{84}{21}{49}\;\text{（以 4 直角计）。}
+\end{align*}
+于是求得两余角：
+\begin{itemize}
+  \item 假定本轮不顺行时自任一留点至冲日的逆行角：$\angle\gA\gG\gTh = \dego{90} - \degms{84}{21}{49} = \degms{5}{38}{11}$；
+  \item 该段间隔内的本轮表观异常弧：$\angle\gZ\gA\gH = \degms{84}{21}{49} - \degms{17}{06}{32} = \degms{67}{15}{17}$。
+\end{itemize}
+按照远地点处的速率之比（详见卷 XII.6 末 \textsf{H493–H494} 所述换算法），与上述 $\degms{67}{15}{17}$ 表观异常相对应的\textbf{订正黄经}为 $\degms{2}{06}{06}$，其对应的\textbf{周期平黄经}为 $\degms{2}{21}{25}$（中心差减量 $\degms{0}{15}{19}$）。由此求得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{5}{38}{11} - \degms{2}{06}{06} = \mathbf{\degms{3}{32}{05}}$，历时约 \textbf{$70\frac{1}{3}$ 日}（土星大致在 $70\frac{1}{3}$ 日内平黄经行进 $\degms{2}{21}{25}$）；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{7}{04}{10}}，总历时 \textbf{$140\frac{2}{3}$ 日}。
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{三、土星最近距（近地点）处的逆行推算}
+
+\begin{ptolprop}{土星最近距逆行弧与日数（\texttt{XII.2.SaturnMin}）}
+再其次，我们沿用同样作图（图~\ref{fig:b12_ch02_03}），考察土星在\textbf{最近距}处的逆行量值——即当居中的冲日恰发生于偏心圆的\hpage{H471}\textbf{最近地点}，且两次留分别位于距冲日（即近地点）约如前述的黄经角距处。
+
+\ptolfig{figures/book12/fig_b12_ch02_03.tex}{土星最近距（近地点附近）逆行留点几何推算（海伯格本 \textsf{H471} 原图，抄本 A 编号 \grk{ηʹ}）}{fig:b12_ch02_03}
+
+在此位置上，当时的距离 $\gA\gG$ 同样与最近距没有差别（取 $\gA\gG = \sexp{56;35}$），而每 $1^\circ$ 平黄经对应的中心差约为 $\sex{0;07,20}$（即 $7\frac{1}{3}$ 分；在近地点处中心差加于黄经而减于异常）。因此，此处表观本轮速率与表观行星速率之比等于 $\sex{1;07,20} : \sex{28;18,26}$。由此，当 $\gTh\gZ = \sex{1;07,20}$ 时，有 $\gG\gZ = \sex{28;18,26}$、$\gE\gG = \gG\gZ + 2\gTh\gZ = \sex{30;33,06}$，从而两者所围矩形为\variantnote{海伯格底本 \textsf{H471} 第 19 行印作 $\sex{864;49,50}$（\grk{ωξδ μθ ν}），是脱漏个位 \grk{η}（8）的古抄误；仅隔四行至 \textsf{H472} 第 3 行执行除法时就恢复为正确的 $\sex{864;49,58}$（\grk{ωξδ μθ νη}，精确乘积为 $\sex{864;49,58,08,36}$）。此处直接统一。}：
+\[
+  \gE\gG \cdot \gG\gZ = \sex{30;33,06} \times \sex{28;18,26} = \sex{864;49,58}\text{。}
+\]
+又当本轮半径 $\gD\gA = \sexp{6;30}$ 时，与最近距没有差别的距离 $\gA\gG = \sexp{56;35}$，由此：
+\begin{align*}
+  \gD\gG &= \sexp{63;05}\text{，}\qquad \gG\gH = \sexp{50;05}\text{，}\\
+  \gD\gG \cdot \gG\gH &= \gE\gG \cdot \gG\gZ = \sex{3159;25,25}\text{。}
+\end{align*}
+
+\hpage{H472}仍以 $\sex{3159;25,25}$ 除以 $\sex{864;49,58}$，得商 $\sex{3;39,12}$；取其平方根得比例因子 $\sex{1;54,42}$\erratanote{程序复核与抄本校勘：精确算得 $\sqrt{\sex{3;39,12}} = \sex{1;54,40,56} \approx \sex{1;54,41}$。各古抄本此处分别讹作 $\sex{1;54,45}$（抄本 A）与 $\sex{1;54,49}$（抄本 BCD），海伯格校改为 $\sex{1;54,42}$（以合 $\gTh\gZ = \sex{1;54,42} \times \sex{1;07,20} = \sex{2;08,43,08}$）。但令人惊叹的是，下文托勒密所写 $\gG\gZ = \sexp{54;06,22}$ 恰由更精确的 $\sex{1;54,41} \times \sex{28;18,26} = \sex{54;06,21,58} \approx \sexp{54;06,22}$ 算出（若用 $\sex{1;54,42}$ 乘则得 $\sexp{54;06,50}$，偏大 $0;00,28^{\mathrm{p}}$）！可见托勒密草算时实际取用了更精准的平方根 $\sex{1;54,41}$（乃至 $\sex{1;54,40,56}$）。}，分别乘以 $\gTh\gZ = \sex{1;07,20}$ 与 $\gZ\gG = \sex{28;18,26}$，得（以 $\gA\gZ = \sexp{6;30}$、$\gA\gG = \sexp{56;35}$ 计）：
+\[
+  \gTh\gZ = \sexp{2;08,43}\text{，}\qquad \gG\gZ = \sexp{54;06,22}\text{，}\qquad \gG\gTh = \sexp{56;15,05}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与斜边 $\gG\gA = 120^{\mathrm{p}}$ 的尺度下：
+\begin{itemize}
+  \item 在 $\triangle\gA\gZ\gTh$ 外接圆（全周 \dego{360}）上：弦 $\gTh\gZ = \sexp{39;36,18}$，所对的弧为 $\degms{38}{32}{34}$；
+  \item 在 $\triangle\gA\gG\gTh$ 外接圆（全周 \dego{360}）上：弦 $\gG\gTh = \sexp{119;17,46}$，所对的弧为 $\degms{167}{34}{54}$。
+\end{itemize}
+故两角大小为：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{38}{32}{34}\;\text{（以 2 直角计）} = \degms{19}{16}{17}\;\text{（以 4 直角计），}\\
+  \angle\gG\gA\gTh &= \degms{167}{34}{54}\;\text{（以 2 直角计）} = \degms{83}{47}{27}\;\text{（以 4 直角计）。}
+\end{align*}
+\hpage{H473}于是求得两余角：
+\begin{itemize}
+  \item 仅因行星异常速率所生的半逆行角：$\angle\gA\gG\gTh = \dego{90} - \degms{83}{47}{27} = \degms{6}{12}{33}$；
+  \item 该段间隔内的本轮表观异常弧：$\angle\gZ\gA\gH = \degms{83}{47}{27} - \degms{19}{16}{17} = \degms{64}{31}{10}$。
+\end{itemize}
+按照近地点处的速率之比，与上述 $\degms{64}{31}{10}$ 表观异常相对应的\textbf{订正黄经}为 $\degms{2}{33}{28}$，其对应的\textbf{周期平黄经}为 $\degms{2}{16}{45}$（中心差增量 $\degms{0}{16}{43}$）。由此求得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{6}{12}{33} - \degms{2}{33}{28} = \mathbf{\degms{3}{39}{05}}$，历时约 \textbf{68 日}（土星大致在 68 日内平黄经行进 $\degms{2}{16}{45}$）；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{7}{18}{10}}，总历时 \textbf{136 日}。
+\end{itemize}
+\end{ptolprop}
+
+% =============================================================================
+\section{木星逆行的证明}
+\almagestmark{XII.3.JupiterRetro}{H473–H478}
+
+\subsection*{一、木星中距处的逆行推算}
+
+\begin{ptolprop}{木星中距逆行弧与日数（\texttt{XII.3.JupiterMean}）}
+对于\textbf{木星}，在\textbf{中距}推算中（图~\ref{fig:b12_ch03_01}），线段 $\gTh\gZ$ 与 $\gG\gZ$ 之比（本轮与行星平运动速率之比）为 $1 : \sex{10;51,29}$\erratanote{程序复核：按卷 IX.4 木星日平运动表，$v_l = \sex{0;04,59,14,26,46,31}^\circ$，$v_a = \sex{0;54,09,02,46,26,00}^\circ$，精确比值 $v_a/v_l = \sex{10;51,27,29}$，较正文所取 $\sex{10;51,29}$ 略小 $0;00,01.5$。}，从而 $\gE\gG : \gZ\gG = \sex{12;51,29} : \sex{10;51,29}$，两者所围矩形为：
+\[
+  \gE\gG \cdot \gG\gZ = \sex{139;37,39}\text{。}\erratanote{程序复核：精确乘积 $\sex{12;51,29} \times \sex{10;51,29} = \sex{139;36,48,32,01} \approx \sex{139;36,49}$，正文 $\sex{139;37,39}$ 偏大 $0;00,50$（抄本 D\textsuperscript{2} 旁注也已标出精确尾数 \grk{λϛ μη λβ} = $36,48,32$！）。托勒密下文确以 $\sex{139;37,39}$ 作除数算出商 $\sex{24;50,09}$（精确 $\sex{3467;45}/\sex{139;37,39} = \sex{24;50,08,35}$）。}
+\]
+又\hpage{H474}当 $\gG\gA = 60^{\mathrm{p}}$ 时，木星本轮半径 $\gA\gD = \sexp{11;30}$（卷 XI.2），故 $\gG\gD : \gG\gH = \sexp{71;30} : \sexp{48;30}$，两者所围矩形为：
+\[
+  \gG\gD \cdot \gG\gH = \sex{3467;45}\text{。}
+\]
+
+\ptolfig{figures/book12/fig_b12_ch03_01.tex}{木星逆行留点几何推算（海伯格本 \textsf{H474} 原图，抄本 A 编号 \grk{Θʹ}）}{fig:b12_ch03_01}
+
+以 $\sex{3467;45}$ 除以 $\sex{139;37,39}$，得商 $\sex{24;50,09}$；取其平方根得比例因子 $\sex{4;59,01}$，分别乘以 $\gTh\gZ = 1$ 与 $\gZ\gG = \sex{10;51,29}$，求得在 $\gG\gA = 60^{\mathrm{p}}$、$\gA\gZ = \sexp{11;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{4;59,01}\text{，}\qquad \gG\gZ = \sexp{54;06,44}\text{，}\qquad \gG\gTh = \sexp{59;05,45}\text{。}
+\]
+将两直角边分别换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gTh\gZ = \sexp{52;00,10}$，所对的弧为 $\degms{51}{21}{41}$；
+  \item $\gG\gTh = \sexp{118;11,30}$，所对的弧为 $\degms{160}{04}{55}$。
+\end{itemize}
+相应地，以 4 直角为 \dego{360} 计，求得两角及其余角：\hpage{H475}
+\begin{align*}
+  \angle\gZ\gA\gTh &\approx \degms{25}{40}{50}\text{，} &
+  \angle\gG\gA\gTh &= \degms{80}{02}{28}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{9}{57}{32}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{54}{21}{38}\text{（表观异常弧）。}
+\end{align*}
+按上述速率之比，与 $\degms{54}{21}{38}$ 异常弧相对应的黄经顺行弧为 $\degms{5}{01}{24}$\erratanote{程序复核：此处托勒密出现一处 $+1'$ 的除法疏漏！按 $\degms{54}{21}{38} / \sex{10;51,29}$ 精确计算实得 $\degms{5}{00}{24}$（即便用精确日速率比 $\sex{10;51,27,29}$ 相除也得 $\degms{5}{00}{25}$），正文误作 $\degms{5}{01}{24}$，从而使半逆行弧偏小 $1'$（$\degms{4}{56}{08}$ 对比精确 $\degms{4}{57}{08}$）、总逆行弧偏小 $2'$（$\degms{9}{52}{16}$ 对比精确 $\degms{9}{54}{16}$）。}。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{9}{57}{32} - \degms{5}{01}{24} = \mathbf{\degms{4}{56}{08}}$，历时约 \textbf{$60\frac{1}{2}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{9}{52}{16}}，总历时 \textbf{121 日}。
+\end{itemize}
+此外，在距远地点或近地点约 $5^\circ$ 处的本轮地心距，分别仅比最远距小、或比最近距大一个微不足道的量（故下文最远、最近距仍直接取偏心圆极值距 $\sexp{62;45}$ 与 $\sexp{57;15}$）。
+\end{ptolprop}
+
+\subsection*{二、木星最远距（远地点）处的逆行推算}
+
+\begin{ptolprop}{木星最远距逆行弧与日数（\texttt{XII.3.JupiterMax}）}
+在\textbf{最远距}推算中，每 $1^\circ$ 平黄经对应的中心差校订量为 $\sex{0;05,10}$（即 $5\frac{1}{6}$ 分）。由此得表观速率之比：
+\begin{align*}
+  \gTh\gZ : \gG\gZ &= \sex{0;54,50} : \sex{10;56,39}\text{，}\\
+  \gE\gG : \gG\gZ &= \sex{12;46,19} : \sex{10;56,39}\text{，}\qquad
+  \gE\gG \cdot \gG\gZ = \sex{139;46,42}\text{。}
+\end{align*}
+又当 $\gG\gA = \sexp{62;45}$、$\gA\gD = \sexp{11;30}$ 时：
+\[
+  \gD\gG : \gG\gH = \sexp{74;15} : \sexp{51;15}\text{，}\qquad
+  \gD\gG \cdot \gG\gH = \sex{3805;18,45}\text{。}
+\]
+\hpage{H476}两矩形相除得商 $\sex{27;13,26}$，开方得比例因子 $\sex{5;13,04}$，分别乘以 $\gTh\gZ = \sex{0;54,50}$ 与 $\gZ\gG = \sex{10;56,39}$，求得在 $\gG\gA = \sexp{62;45}$、$\gA\gZ = \sexp{11;30}$ 尺度下的线段长：
+\[
+  \gZ\gTh = \sexp{4;46,06}\text{，}\qquad \gG\gZ = \sexp{57;06,19}\text{，}\erratanote{程序复核：$\sex{5;13,04} \times \sex{10;56,39} = \sex{57;06,15,15} \approx \sexp{57;06,15}$，正文作 $\sexp{57;06,19}$（偏大 $0;00,04^{\mathrm{p}}$），也连带使 $\gG\gTh$ 略大 $0;00,04^{\mathrm{p}}$。}\qquad \gG\gTh = \sexp{61;52,25}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{49;45,23}$，所对的弧为 $\degms{48}{59}{34}$；
+  \item $\gG\gTh = \sexp{118;19,27}$，所对的弧为 $\degms{160}{49}{36}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{24}{29}{47}\text{，} &
+  \angle\gG\gA\gTh &= \degms{80}{24}{48}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{9}{35}{12}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{55}{55}{01}\text{（表观异常弧）。}
+\end{align*}
+按照远地点处的速率之比，与 $\degms{55}{55}{01}$ 表观异常弧相对应的\textbf{订正黄经}为 $\degms{4}{40}{35}$，\textbf{周期平黄经}为 $\degms{5}{06}{35}$（中心差减量 $\degm{0}{26}$）。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{9}{35}{12} - \degms{4}{40}{35} = \mathbf{\degms{4}{54}{37}}$，历时约 \textbf{$61\frac{1}{2}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{9}{49}{14}}，总历时 \textbf{123 日}。
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{三、木星最近距（近地点）处的逆行推算}
+
+\begin{ptolprop}{木星最近距逆行弧与日数（\texttt{XII.3.JupiterMin}）}
+\hpage{H477}在\textbf{最近距}推算中，每 $1^\circ$ 平黄经对应的中心差校订量为 $\sex{0;05,40}$（即 $5\frac{2}{3}$ 分）。由此得表观速率之比：
+\begin{align*}
+  \gTh\gZ : \gZ\gG &= \sex{1;05,40} : \sex{10;45,49}\text{，}\\
+  \gE\gG : \gZ\gG &= \sex{12;57,09} : \sex{10;45,49}\text{，}\qquad
+  \gE\gG \cdot \gZ\gG = \sex{139;24,56}\text{。}
+\end{align*}
+又当 $\gG\gA = \sexp{57;15}$、$\gA\gD = \sexp{11;30}$ 时：
+\[
+  \gD\gG : \gG\gH = \sexp{68;45} : \sexp{45;45}\text{，}\qquad
+  \gD\gG \cdot \gG\gH = \sex{3145;18,45}\text{。}
+\]
+两矩形相除得商 $\sex{22;33,39}$，开方得比例因子 $\sex{4;45,00}$，分别乘以 $\gTh\gZ = \sex{1;05,40}$ 与 $\gZ\gG = \sex{10;45,49}$，求得在 $\gG\gA = \sexp{57;15}$、$\gA\gZ = \sexp{11;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{5;11,55}\text{，}\qquad \gZ\gG = \sexp{51;07,38}\text{，}\qquad \gG\gTh = \sexp{56;19,33}\text{。}
+\]
+换算至斜边 $\gZ\gA = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{54;14,47}$，所对的弧为 $\degms{53}{45}{04}$；
+  \item $\gG\gTh = \sexp{118;03,46}$，所对的弧为 $\degms{159}{22}{40}$\erratanote{程序复核：弦 $\sexp{118;03,46}$ 查卷 I.11 弦表线性插值得 $\degms{159}{22}{51}$（精确反弦 $\degms{159}{22}{54}$），正文 $\degms{159}{22}{40}$ 偏小 $11''$。}。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：\hpage{H478}
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{26}{52}{32}\text{，} &
+  \angle\gG\gA\gTh &= \degms{79}{41}{20}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{10}{18}{40}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{52}{48}{48}\text{（表观异常弧）。}
+\end{align*}
+按照近地点处的速率之比，与 $\degms{52}{48}{48}$ 表观异常弧相对应的\textbf{订正黄经}为 $\degms{5}{21}{20}$，\textbf{周期平黄经}为 $\degms{4}{54}{20}$\erratanote{程序复核：托勒密此处所取中心差为 $\degms{5}{21}{20} - \degms{4}{54}{20} = \degm{0}{27}$；而查卷 XI.11 木星异常表第 3、4 栏在 $180^\circ - 4^\circ 54' = 175^\circ 06'$ 处插值得中心差 $\degms{0}{29}{04}$（精确等距点模型也得 $\degms{0}{28}{14}$），较正文略大 $1'\text{–}2'$，故按数表严算应得周期平黄经 $\degms{4}{54}{32}$、订正黄经 $\degms{5}{23}{36}$。}。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{10}{18}{40} - \degms{5}{21}{20} = \mathbf{\degms{4}{57}{20}}$，历时约 \textbf{59 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{9}{54}{40}}，总历时 \textbf{118 日}。
+\end{itemize}
+\end{ptolprop}
+
+% =============================================================================
+\section{火星逆行的证明}
+\almagestmark{XII.4.MarsRetro}{H478–H483}
+
+\subsection*{一、火星中距处的逆行推算}
+
+\begin{ptolprop}{火星中距逆行弧与日数（\texttt{XII.4.MarsMean}）}
+再看\textbf{火星}，在\textbf{中距}推算中（图~\ref{fig:b12_ch04_01}），线段 $\gTh\gZ$ 与 $\gZ\gG$ 之比（本轮与行星平运动速率之比）为 $1 : \sex{0;52,51}$，从而 $\gE\gG : \gG\gZ = \sex{2;52,51} : \sex{0;52,51}$，两者所围矩形为：
+\[
+  \gE\gG \cdot \gG\gZ = \sex{2;32,15}\text{。}
+\]
+又当 $\gG\gA = 60^{\mathrm{p}}$ 时，火星本轮半径 $\gA\gH = \sexp{39;30}$（卷 X.8），故 $\gD\gG : \gG\gH = \sexp{99;30} : \sexp{20;30}$，两者所围矩形为：
+\[
+  \gD\gG \cdot \gG\gH = \sex{2039;45}\text{。}
+\]
+\hpage{H479}两矩形相除得商 $\sex{803;50,50}$\erratanote{程序复核：$\sex{2039;45} / \sex{2;32,15} = \sex{803;50,32,54} \approx \sex{803;50,33}$，正文作 $\sex{803;50,50}$（偏大 $0;00,17$）；但开方后 $\sqrt{\sex{803;50,33}} = \sex{28;21,07,38} \approx \sex{28;21,08}$，与正文平方根完全一致！}，开方得比例因子 $\sex{28;21,08}$，分别乘以 $\gTh\gZ = 1$ 与 $\gZ\gG = \sex{0;52,51}$，求得在 $\gG\gA = 60^{\mathrm{p}}$、$\gA\gZ = \sexp{39;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{28;21,08}\text{，}\qquad \gG\gZ = \sexp{24;58,25}\text{，}\qquad \gG\gTh = \sexp{53;19,33}\text{。}
+\]
+
+\ptolfig{figures/book12/fig_b12_ch04_01.tex}{火星逆行留点几何推算（海伯格本 \textsf{H479} 原图，抄本 A 编号 \grk{ιʹ}）}{fig:b12_ch04_01}
+
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{86;08,00}$，所对的弧为 $\degms{91}{44}{34}$；
+  \item $\gG\gTh = \sexp{106;39,06}$，所对的弧为 $\degms{125}{26}{10}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{45}{52}{17}\text{，} &
+  \angle\gG\gA\gTh &= \degms{62}{43}{05}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{27}{16}{55}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{16}{50}{48}\text{（异常弧）。}
+\end{align*}
+按上述速率之比，与 $\degms{16}{50}{48}$ 异常弧相对应的黄经顺行弧为 $\degms{19}{07}{33}$。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{27}{16}{55} - \degms{19}{07}{33} = \mathbf{\degms{8}{09}{22}}$，历时约 \textbf{$36\frac{1}{2}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{16}{18}{44}}，总历时 \textbf{73 日}。
+\end{itemize}
+
+\hpage{H480}此外，在留点距远地点或近地点相应角距（约 $19^\circ$）处，火星本轮的地心距比最远距（$66^{\mathrm{p}}$）约小 $\sexp{0;20}$（中距的 20 六十分之一），比最近距（$54^{\mathrm{p}}$）约大 $\sexp{0;20}$\transnote{程序复核：按火星等距点模型（$R = 60^{\mathrm{p}}$、$e = 6^{\mathrm{p}}$），平近点角 $\bar{\kappa} = 21^\circ$（远地点侧留点）处精确地心距为 $\sexp{65;42,17}$，比最远距 $66^{\mathrm{p}}$ 小 $\sexp{0;17,43} \approx \sexp{0;20}$；$\bar{\kappa} = 180^\circ - 16^\circ 53' = 163^\circ 07'$（近地点侧留点）处精确地心距为 $\sexp{54;20,42}$，比最近距 $54^{\mathrm{p}}$ 大 $\sexp{0;20,42} \approx \sexp{0;20}$。托勒密取 $\pm \sexp{0;20}$ 极为精准！}。
+\end{ptolprop}
+
+\subsection*{二、火星最远距（远地点）处的逆行推算}
+
+\begin{ptolprop}{火星最远距逆行弧与日数（\texttt{XII.4.MarsMax}）}
+在\textbf{最远距}推算中，每 $1^\circ$ 平黄经对应的中心差校订量为 $\sex{0;10,20}$（即 $10\frac{1}{3}$ 分）。由此得表观速率之比：
+\begin{align*}
+  \gTh\gZ : \gZ\gG &= \sex{0;49,40} : \sex{1;03,11}\text{，}\\
+  \gE\gG : \gG\gZ &= \sex{2;42,31} : \sex{1;03,11}\text{，}\qquad
+  \gE\gG \cdot \gG\gZ = \sex{2;51,08}\text{。}
+\end{align*}
+又当 $\gG\gA = \sexp{65;40}$、$\gA\gH = \sexp{39;30}$ 时：
+\[
+  \gD\gG : \gG\gH = \sexp{105;10} : \sexp{26;10}\text{，}\qquad
+  \gD\gG \cdot \gG\gH = \sex{2751;51,40}\text{。}
+\]
+两矩形相除得商 $\sex{964;48,47}$，开方得比例因子 $\sex{31;03,41}$，分别乘以 $\gTh\gZ = \sex{0;49,40}$ 与 $\gZ\gG = \sex{1;03,11}$，求得在 $\gG\gA = \sexp{65;40}$、$\gA\gZ = \sexp{39;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{25;42,43}\text{，}\qquad \gG\gZ = \sexp{32;42,34}\text{，}\qquad \gG\gTh = \sexp{58;25,17}\text{。}
+\]
+\hpage{H481}换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{78;06,44}$，所对的弧为 $\degms{81}{13}{08}$\erratanote{程序复核与抄本校勘：弦 $\sexp{78;06,44}$ 查卷 I.11 弦表插值及精确反弦都得 $\degms{81}{13}{28}$（抄本 BC 此处确作 \grk{κη} = $28''$，而抄本 AD 作 \grk{η} = $8''$！）。因托勒密紧接着将此弧减半为 $\angle\gZ\gA\gTh = \degms{40}{36}{34}$（而非 $\degms{40}{36}{44}$），故此 $20''$ 差实际是托勒密本人查表或折算时留下的。}；
+  \item $\gG\gTh = \sexp{106;45,36}$，所对的弧为 $\degms{125}{39}{46}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{40}{36}{34}\text{，} &
+  \angle\gG\gA\gTh &= \degms{62}{49}{53}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{27}{10}{07}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{22}{13}{19}\text{（表观异常弧）。}
+\end{align*}
+按照远地点处的速率之比（详参卷 XII.6 末 \textsf{H493–H494} 以此例所作的逐行示范），与 $\degms{22}{13}{19}$ 表观异常弧相对应的\textbf{订正黄经}为 $\degms{17}{13}{21}$，\textbf{周期平黄经}为 $\degms{20}{58}{21}$（中心差减量 $\degm{3}{45}$）。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{27}{10}{07} - \degms{17}{13}{21} = \mathbf{\degms{9}{56}{46}}$，历时约 \textbf{40 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{19}{53}{32}}，总历时 \textbf{80 日}。
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{三、火星最近距（近地点）处的逆行推算}
+
+\begin{ptolprop}{火星最近距逆行弧与日数（\texttt{XII.4.MarsMin}）}
+在\textbf{最近距}推算中，每 $1^\circ$ 平黄经对应的中心差校订量为 $\sex{0;12,40}$（即 $12\frac{2}{3}$ 分）。由此得表观速率之比：
+\begin{align*}
+  \gTh\gZ : \gZ\gG &= \sex{1;12,40} : \sex{0;40,11}\text{，}\\
+  \gE\gG : \gG\gZ &= \sex{3;05,31} : \sex{0;40,11}\text{，}\qquad
+  \gE\gG \cdot \gG\gZ = \sex{2;04,14}\text{。}
+\end{align*}
+又当 $\gG\gA = \sexp{54;20}$、$\gA\gH = \sexp{39;30}$ 时：\hpage{H482}
+\[
+  \gD\gG : \gG\gH = \sexp{93;50} : \sexp{14;50}\text{，}\qquad
+  \gD\gG \cdot \gG\gH = \sex{1391;51,40}\text{。}
+\]
+两矩形相除得商 $\sex{672;13,00}$，开方得比例因子 $\sex{25;55,38}$，分别乘以 $\gTh\gZ = \sex{1;12,40}$ 与 $\gZ\gG = \sex{0;40,11}$，求得在 $\gG\gA = \sexp{54;20}$、$\gA\gZ = \sexp{39;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{31;24,03}\text{，}\qquad \gG\gZ = \sexp{17;21,51}\text{，}\qquad \gG\gTh = \sexp{48;45,54}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{95;23,42}$，所对的弧为 $\degms{105}{18}{10}$；
+  \item $\gG\gTh = \sexp{107;42,07}$，所对的弧为 $\degms{127}{40}{22}$\erratanote{程序复核：弦 $\sexp{107;42,07}$ 查卷 I.11 弦表插值及精确反弦都得 $\degms{127}{40}{01}$，正文作 $\degms{127}{40}{22}$（偏大 $21''$）。}。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{52}{39}{05}\text{，} &
+  \angle\gG\gA\gTh &= \degms{63}{50}{11}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{26}{09}{49}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{11}{11}{06}\text{（表观异常弧）。}
+\end{align*}
+按照近地点处的速率之比，与 $\degms{11}{11}{06}$ 表观异常弧相对应的\textbf{订正黄经}为 $\degms{20}{33}{42}$，\textbf{周期平黄经}为 $\degms{16}{52}{52}$（中心差增量 $\degms{3}{40}{50}$）。由此得：\hpage{H483}
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{26}{09}{49} - \degms{20}{33}{42} = \mathbf{\degms{5}{36}{07}}$，历时约 \textbf{$32\frac{1}{4}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{11}{12}{14}}，总历时 \textbf{$64\frac{1}{2}$ 日}。
+\end{itemize}
+\end{ptolprop}
+
+\begin{modernnote}[火星大偏心率下的检验：瞬时圆近似与严格等距点驻点 $\mathrm{d}\lambda/\mathrm{d}t = 0$]
+火星兼具五大行星中最大的均轮偏心距（$e = 6^{\mathrm{p}}$，等距点偏距 $2e = 12^{\mathrm{p}}$）与巨大的本轮半径（$r = \sexp{39;30}$），最能考验托勒密“以留点瞬时距离与瞬时角速率套用阿波罗尼奥斯定理”的近似精度！我们对火星严格等距点模型直接数值求解驻点方程 $\mathrm{d}\lambda/\mathrm{d}t = 0$，结果显示：
+\begin{itemize}
+  \item \textbf{远地点冲日}：严格驻点发生在冲日前后 $\pm 40.97^{\mathrm{d}}$（总历时 \textbf{81.93 日}，对比托勒密 80 日，差约 2 日），总逆行弧 \textbf{\degms{19}{50}{45}}（对比托勒密 \degms{19}{53}{32}，仅差 $2'47''$！）；
+  \item \textbf{近地点冲日}：严格驻点发生在冲日前后 $\pm 30.23^{\mathrm{d}}$（总历时 \textbf{60.47 日}，对比托勒密 64.5 日，差达 \textbf{4.0 日}！），总逆行弧 \textbf{\degms{11}{17}{49}}（对比托勒密 \degms{11}{12}{14}，仍仅差 $5'35''$！）。
+\end{itemize}
+这种“留点时刻偏移 2–4 日、逆行总弧却仍吻合至数角分”的奇特现象，背后有着深刻的微积分原理：其一，在火星近地点留点处（距近地点约 $17^\circ$），本轮圆心正以不可忽略的径向速度 $\mathrm{d}\rho/\mathrm{d}t \neq 0$ 远离或趋近地心，阿波罗尼奥斯定半径定理恰恰忽略了径向速度项，因而导致留点时刻偏移数日；其二，因为留点本是黄经函数 $\lambda(t)$ 的一阶极值点（$\mathrm{d}\lambda/\mathrm{d}t = 0$），时间误差 $\delta t$ 对视黄经 $\lambda$ 的影响是二阶小量 $\mathcal{O}((\delta t)^2)$，所以逆行总弧长对时刻误差天然极其钝感！
+\end{modernnote}
+
+% =============================================================================
+\section{金星逆行的证明}
+\almagestmark{XII.5.VenusRetro}{H483–H488}\nopagebreak
+
+\subsection*{一、金星中距处的逆行推算}\nopagebreak
+
+\begin{ptolprop}{金星中距逆行弧与日数（\texttt{XII.5.VenusMean}）}
+再看\textbf{金星}，在\textbf{中距}推算中（图~\ref{fig:b12_ch05_01}），线段 $\gTh\gZ$ 与 $\gZ\gG$ 之比（本轮与行星平运动速率之比）为 $1 : \sex{0;37,31}$，从而 $\gE\gG : \gG\gZ = \sex{2;37,31} : \sex{0;37,31}$，两者所围矩形为：
+\[
+  \gE\gG \cdot \gG\gZ = \sex{1;38,30}\text{。}
+\]
+又当 $\gG\gA = 60^{\mathrm{p}}$ 时，金星本轮半径 $\gA\gH = \sexp{43;10}$（卷 X.2），故 $\gD\gG : \gG\gH = \sexp{103;10} : \sexp{16;50}$，两者所围矩形为：
+\[
+  \gD\gG \cdot \gG\gH = \sex{1736;38,20}\text{。}
+\]
+
+\ptolfig{figures/book12/fig_b12_ch05_01.tex}{金星逆行留点几何推算（海伯格本 \textsf{H483} 原图，抄本 A 编号 \grk{ιαʹ}）}{fig:b12_ch05_01}
+
+两矩形相除得商 $\sex{1057;50,06}$\erratanote{程序复核与抄本校勘：以舍入值 $\sex{1;38,30}$ 相除实得 $\sex{1736;38,20}/\sex{1;38,30} = \sex{1057;51,04}$（而以未舍入精确乘积 $\sex{2;37,31}\times\sex{0;37,31} = \sex{1;38,30,11,01}$ 相除则得 $\sex{1057;49,05}$）。海伯格底本 \textsf{H483} 第 22 行依各古抄本 \grk{νϛ} 校分作 $\sex{1057;50,06}$（\grk{ν ϛ}），其平方根为 $\sex{32;31,28}$（正文作 $\sex{32;31,29}$）。}，开方得比例因子 $\sex{32;31,29}$，\hpage{H484}分别乘以 $\gTh\gZ = 1$ 与 $\gZ\gG = \sex{0;37,31}$，求得在 $\gG\gA = 60^{\mathrm{p}}$、$\gA\gZ = \sexp{43;10}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{32;31,29}\text{，}\qquad \gG\gZ = \sexp{20;20,11}\text{，}\qquad \gG\gTh = \sexp{52;51,40}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{90;24,58}$，所对的弧为 $\degms{97}{47}{00}$；
+  \item $\gG\gTh = \sexp{105;43,20}$，所对的弧为 $\degms{123}{31}{49}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{48}{53}{30}\text{，} &
+  \angle\gG\gA\gTh &\approx \degms{61}{45}{54}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{28}{14}{06}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{12}{52}{24}\text{（异常弧）。}
+\end{align*}
+按上述中距速率之比，与 $\degms{12}{52}{24}$ 异常弧相对应的黄经顺行弧为 $\degms{20}{35}{19}$。由此得\transnote{对于金星与水星两颗内行星而言，两次留的正中央对称点并非“冲日”（\grk{ἀκρώνυκτος}），而是行星行经本轮近地点、与太阳同经度的\textbf{下合}（inferior conjunction）；其几何图式与外行星冲日完全相同，都位于射线 $\gG\gH$ 之上。}：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{28}{14}{06} - \degms{20}{35}{19} = \mathbf{\degms{7}{38}{47}}$，历时约 \textbf{$20\frac{5}{6}$ 日}（$20\frac{1}{2}\frac{1}{3}$ 日）；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{15}{17}{34}}，总历时 \textbf{$41\frac{2}{3}$ 日}。
+\end{itemize}
+
+此外，在留点距远地点或近地点相应角距（约 $21^\circ$）处，金星本轮的地心距比最远距（$\sexp{61;15}$）约小 $\sexp{0;05}$，比最近距（$\sexp{58;45}$）约大 $\sexp{0;05}$。
+\end{ptolprop}
+
+\subsection*{二、金星最远距（远地点）处的逆行推算}
+
+\begin{ptolprop}{金星最远距逆行弧与日数（\texttt{XII.5.VenusMax}）}
+\hpage{H485}在\textbf{最远距}推算中，每 $1^\circ$ 平黄经对应的中心差校订量为 $\sex{0;02,20}$（即 $2\frac{1}{3}$ 分）。由此得表观速率之比：
+\begin{align*}
+  \gTh\gZ : \gZ\gG &= \sex{0;57,40} : \sex{0;39,51}\text{，}\\
+  \gE\gG : \gG\gZ &= \sex{2;35,11} : \sex{0;39,51}\text{，}\qquad
+  \gE\gG \cdot \gG\gZ = \sex{1;43,04}\text{。}
+\end{align*}
+又当 $\gG\gA = \sexp{61;10}$、$\gA\gH = \sexp{43;10}$ 时：
+\[
+  \gD\gG : \gH\gG = \sexp{104;20} : \sexp{18;00}\text{，}\qquad
+  \gD\gG \cdot \gH\gG = \sex{1878;00}\text{。}
+\]
+两矩形相除得商 $\sex{1093;16,23}$，开方得比例因子 $\sex{33;03,53}$，分别乘以 $\gTh\gZ = \sex{0;57,40}$ 与 $\gZ\gG = \sex{0;39,51}$，求得在 $\gG\gA = \sexp{61;10}$、$\gA\gZ = \sexp{43;10}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{31;46,44}\text{，}\qquad \gG\gZ = \sexp{21;57,38}\text{，}\qquad \gG\gTh = \sexp{53;44,22}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{88;20,34}$，所对的弧为 $\degms{94}{48}{54}$；
+  \item $\gG\gTh = \sexp{105;25,44}$，所对的弧为 $\degms{122}{56}{27}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：\hpage{H486}
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{47}{24}{27}\text{，} &
+  \angle\gG\gA\gTh &= \degms{61}{28}{14}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{28}{31}{46}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{14}{03}{47}\text{（表观异常弧）。}
+\end{align*}
+按照远地点处的速率之比，与 $\degms{14}{03}{47}$ 表观异常弧相对应的\textbf{订正黄经}为 $\degms{20}{19}{03}$，\textbf{周期平黄经}为 $\degms{21}{09}{03}$（中心差减量 $\degm{0}{50}$）。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{28}{31}{46} - \degms{20}{19}{03} = \mathbf{\degms{8}{12}{43}}$，历时约 \textbf{$21\frac{1}{2}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{16}{25}{26}}，总历时 \textbf{43 日}。
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{三、金星最近距（近地点）处的逆行推算}
+
+\begin{ptolprop}{金星最近距逆行弧与日数（\texttt{XII.5.VenusMin}）}
+在\textbf{最近距}推算中，每 $1^\circ$ 平黄经对应的中心差校订量仍同为 $\sex{0;02,20}$（即 $2\frac{1}{3}$ 分）。由此得表观速率之比：
+\begin{align*}
+  \gZ\gTh : \gZ\gG &= \sex{1;02,20} : \sex{0;35,11}\text{，}\\
+  \gE\gG : \gG\gZ &= \sex{2;39,51} : \sex{0;35,11}\text{，}\qquad
+  \gE\gG \cdot \gG\gZ = \sex{1;33,44}\text{。}
+\end{align*}
+又当 $\gG\gA = \sexp{58;50}$、$\gA\gD = \sexp{43;10}$ 时：
+\[
+  \gD\gG : \gG\gH = \sexp{102;00} : \sexp{15;40}\text{，}\qquad
+  \gD\gG \cdot \gG\gH = \sex{1598;00}\text{。}
+\]
+\hpage{H487}两矩形相除得商 $\sex{1022;54,07}$，开方得比例因子 $\sex{31;58,58}$，分别乘以 $\gTh\gZ = \sex{1;02,20}$ 与 $\gZ\gG = \sex{0;35,11}$，求得在 $\gG\gA = \sexp{58;50}$、$\gA\gZ = \sexp{43;10}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{33;13,36}\text{，}\qquad \gG\gZ = \sexp{18;45,16}\text{，}\qquad \gG\gTh = \sexp{51;58,52}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{92;22,03}$，所对的弧为 $\degms{100}{39}{34}$；
+  \item $\gG\gTh = \sexp{106;01,23}$\erratanote{程序复核：$\sex{51;58,52} \times 120 / \sex{58;50} = \sex{106;01,25,43} \approx \sexp{106;01,26}$，正文作 $\sexp{106;01,23}$（偏小 $0;00,03^{\mathrm{p}}$），并致其所对的弧作 $\degms{124}{08}{22}$（精确为 $\degms{124}{08}{29}$）。}，所对的弧为 $\degms{124}{08}{22}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{50}{19}{47}\text{，} &
+  \angle\gG\gA\gTh &= \degms{62}{04}{11}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{27}{55}{49}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{11}{44}{24}\text{（表观异常弧）。}
+\end{align*}
+按照近地点处的速率之比，与 $\degms{11}{44}{24}$ 表观异常弧相对应的\textbf{订正黄经}为 $\degms{20}{53}{30}$，\textbf{周期平黄经}为 $\degms{20}{04}{30}$（中心差增量 $\degm{0}{49}$）。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{27}{55}{49} - \degms{20}{53}{30} = \mathbf{\degms{7}{02}{19}}$，历时约 \textbf{$20\frac{1}{3}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{14}{04}{38}}，总历时 \textbf{$40\frac{2}{3}$ 日}。
+\end{itemize}
+\end{ptolprop}
+
+% =============================================================================
+\section{水星逆行的证明}
+\almagestmark{XII.6.MercuryRetro}{H488–H494}
+
+\subsection*{一、水星中距处的逆行推算}
+
+\begin{ptolprop}{水星中距逆行弧与日数（\texttt{XII.6.MercuryMean}）}
+\hpage{H488}最后论及\textbf{水星}。在\textbf{中距}推算中（图~\ref{fig:b12_ch06_01}），线段 $\gTh\gZ$ 与 $\gZ\gG$ 之比（本轮与行星平运动速率之比）为 $1 : \sex{3;09,08}$，从而 $\gE\gG : \gG\gZ = \sex{5;09,08} : \sex{3;09,08}$，两者所围矩形为：
+\[
+  \gE\gG \cdot \gG\gZ = \sex{16;14,27}\text{。}
+\]
+又当 $\gG\gA = 60^{\mathrm{p}}$ 时，水星本轮半径 $\gA\gH = \sexp{22;30}$（卷 IX.9），故 $\gD\gG : \gG\gH = \sexp{82;30} : \sexp{37;30}$，两者所围矩形为：
+\[
+  \gD\gG \cdot \gG\gH = \sex{3093;45}\text{。}
+\]
+两矩形相除得商 $\sex{190;29,31}$，开方得比例因子 $\sex{13;48,07}$，分别乘以 $\gTh\gZ = 1$ 与 $\gZ\gG = \sex{3;09,08}$，求得在 $\gG\gA = 60^{\mathrm{p}}$、$\gA\gZ = \sexp{22;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{13;48,07}\text{，}\qquad \gZ\gG = \sexp{43;30,24}\text{，}\qquad \gG\gTh = \sexp{57;18,31}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：\hpage{H489}
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{73;36,37}$，所对的弧为 $\degms{75}{40}{28}$；
+  \item $\gG\gTh = \sexp{114;37,02}$，所对的弧为 $\degms{145}{32}{52}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{37}{50}{14}\text{，} &
+  \angle\gTh\gA\gG &= \degms{72}{46}{26}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{17}{13}{34}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{34}{56}{12}\text{（异常弧）。}
+\end{align*}
+按上述速率之比，与 $\degms{34}{56}{12}$ 异常弧相对应的黄经顺行弧为 $\degms{11}{04}{59}$。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{17}{13}{34} - \degms{11}{04}{59} = \mathbf{\degms{6}{08}{35}}$，历时约 \textbf{$11\frac{1}{4}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{12}{17}{10}}，总历时 \textbf{$22\frac{1}{2}$ 日}。
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{二、水星最远距（远地点）处的逆行推算}
+
+\begin{ptolprop}{水星最远距逆行弧与日数（\texttt{XII.6.MercuryMax}）}
+在\textbf{最远距}推算中——即当订正黄经距最远地点约 $11^\circ$（相应周期平黄经约为 $11\frac{1}{2}^\circ$）时——每 $1^\circ$ 平黄经对应的中心差校订量约为 $\sex{0;02,20}$（即 $2\frac{1}{3}$ 分）。由此得表观速率之比：
+\begin{align*}
+  \gTh\gZ : \gZ\gG &= \sex{0;57,40} : \sex{3;11,28}\text{，}\\
+  \gE\gG : \gG\gZ &= \sex{5;06,48} : \sex{3;11,28}\text{，}\qquad \hpage{H490}
+  \gE\gG \cdot \gG\gZ = \sex{16;19,02}\text{。}
+\end{align*}
+又当 $\gG\gA = \sexp{68;36}$（水星双曲柄模型于距远地点约 $11^\circ$ 处的地心距，较极值远距 $69^{\mathrm{p}}$ 略小）、$\gA\gH = \sexp{22;30}$ 时：
+\[
+  \gD\gG : \gG\gH = \sexp{91;06} : \sexp{46;06}\text{，}\qquad
+  \gD\gG \cdot \gG\gH = \sex{4199;42,36}\text{。}
+\]
+
+\ptolfig{figures/book12/fig_b12_ch06_01.tex}{水星逆行留点几何推算（海伯格本 \textsf{H490} 原图，抄本 A 编号 \grk{ιβʹ}）}{fig:b12_ch06_01}
+
+两矩形相除得商 $\sex{257;22,44}$，开方得比例因子 $\sex{16;02,35}$，分别乘以 $\gTh\gZ = \sex{0;57,40}$ 与 $\gZ\gG = \sex{3;11,28}$，求得在 $\gG\gA = \sexp{68;36}$、$\gA\gZ = \sexp{22;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{15;25,09}\text{，}\qquad \gZ\gG = \sexp{51;11,43}\text{，}\qquad \gG\gTh = \sexp{66;36,52}\text{。}
+\]
+换算至斜边 $\gZ\gA = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gZ\gTh = \sexp{82;14,08}$，所对的弧为 $\degms{86}{31}{04}$；
+  \item $\gG\gTh = \sexp{116;31,36}$，所对的弧为 $\degms{152}{27}{56}$\erratanote{程序复核（水星远地点第一处著名疏漏）：弦 $\sexp{116;31,36}$ 无论查卷 I.11 弦表线性插值（$\crd(152^\circ)=\sexp{116;26,38}$，$\crd(152^\circ 30')=\sexp{116;33,30}$）还是严格反弦，都得 $\degms{152}{21}{46}$（精确 $\degms{152}{21}{44}$），正文 $\degms{152}{27}{56}$ 偏大整整 $+6'10''$！由此减半所得的 $\angle\gTh\gA\gG = \degms{76}{13}{58}$ 偏大 $+3'05''$，$\angle\gZ\gG\gA = \degms{13}{46}{02}$ 偏小 $-3'05''$。}。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：\hpage{H491}
+\begin{align*}
+  \angle\gZ\gA\gTh &= \degms{43}{15}{32}\text{，} &
+  \angle\gTh\gA\gG &= \degms{76}{13}{58}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{13}{46}{02}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{32}{52}{26}\text{（表观异常弧）。}
+\end{align*}
+按照远地点处的速率之比，与上述 $\degms{32}{52}{26}$ 表观异常弧\erratanote{程序复核与海伯格校注（水星远地点第二处著名疏漏——竟与前误正负抵消！）：由紧邻上式相减，$\angle\gZ\gA\gH = \angle\gTh\gA\gG - \angle\gZ\gA\gTh = \degms{76}{13}{58} - \degms{43}{15}{32} = \mathbf{\degms{32}{58}{26}}$；然而所有古抄本都作 $\degms{32}{52}{26}$（\grk{νβ} 误替 \grk{νη}，偏小整整 $-6'00''$！），海伯格 \textsf{H491} 校勘注也特加按语指出，托勒密本人确已将此误值一路带入下文黄经换算及第 8 章留点表（\textsf{H500} 第 23 行）之中！奇妙的是，由于前一步查表偏大 $+3'05''$ 而此步减法偏小 $-6'00''$，两处失误恰巧反向大幅抵消，致使最终总逆行弧 $\degms{7}{54}{22}$ 与严格等距双曲柄模型的真实值 $\degms{7}{53}{01}$ 仅差 $1'21''$！}相对应的\textbf{订正黄经}为 $\degms{9}{48}{51}$，\textbf{周期平黄经}为 $\degms{10}{16}{51}$（中心差减量 $\degm{0}{28}$）。由此得：
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{13}{46}{02} - \degms{9}{48}{51} = \mathbf{\degms{3}{57}{11}}$，历时约 \textbf{$10\frac{1}{2}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{7}{54}{22}}，总历时 \textbf{21 日}。
+\end{itemize}
+\end{ptolprop}
+
+\subsection*{三、水星双最近距（距远地点 $\pm 120^\circ$）处的逆行推算}
+
+\begin{ptolprop}{水星双最近距逆行弧与日数（\texttt{XII.6.MercuryMin}）}
+在\textbf{两处最近距}的推算中——如卷 IX.8 所证，水星的最近地点并非发生在距远地点 $180^\circ$ 处，而是发生在距远地点周期平黄经约为\textbf{\dego{120}}（及 \dego{240}）的位置——由最近地点两侧各约 $11^\circ$ 区间内推算出的每 $1^\circ$ 中心差校订量约为 $\sex{0;01,30}$（即 $1\frac{1}{2}$ 分）\transnote{查卷 XI.11 水星异常表第 3、4 栏之和：平近点角 $109^\circ$（$120^\circ - 11^\circ$）处中心差约 $2^\circ 55'$，$120^\circ$ 处为 $2^\circ 41'$，$131^\circ$（$120^\circ + 11^\circ$）处约 $2^\circ 20'$；跨度 $22^\circ$ 内中心差递减 $35'$，折合每 $1^\circ$ 变化约 $1'35'' \approx 1\frac{1}{2}'$。因中心差随平近点角递增而减小，故订正黄经较平黄经行进得更快（$+0;01,30$），而表观异常相应减慢（$-0;01,30$）。}。由此得表观速率之比：
+\begin{align*}
+  \gTh\gZ : \gZ\gG &= \sex{1;01,30} : \sex{3;07,38}\text{，}\\
+  \gE\gG : \gG\gZ &= \sex{5;10,38} : \sex{3;07,38}\text{，}\qquad
+  \gE\gG \cdot \gG\gZ = \sex{16;11,25}\text{。}
+\end{align*}
+又当 $\gG\gA \approx \sexp{55;42}$（水星双曲柄模型于 $120^\circ \pm 11^\circ$ 处的平均地心距）、$\gA\gH = \sexp{22;30}$ 时：\hpage{H492}
+\[
+  \gD\gG : \gG\gH = \sexp{78;12} : \sexp{33;12}\text{，}\qquad
+  \gD\gG \cdot \gG\gH = \sex{2596;14,24}\text{。}
+\]
+两矩形相除得商 $\sex{160;21,29}$，开方得比例因子 $\sex{12;39,48}$，分别乘以 $\gTh\gZ = \sex{1;01,30}$ 与 $\gZ\gG = \sex{3;07,38}$，求得在 $\gG\gA = \sexp{55;42}$、$\gA\gZ = \sexp{22;30}$ 尺度下的线段长：
+\[
+  \gTh\gZ = \sexp{12;58,47}\text{，}\qquad \gZ\gG = \sexp{39;36,04}\text{，}\qquad \gG\gTh = \sexp{52;34,51}\text{。}
+\]
+换算至斜边 $\gA\gZ = 120^{\mathrm{p}}$ 与 $\gA\gG = 120^{\mathrm{p}}$ 的尺度下，得弦长及其所对的弧：
+\begin{itemize}
+  \item $\gTh\gZ = \sexp{69;13,31}$，所对的弧为 $\degms{70}{27}{44}$；
+  \item $\gTh\gG = \sexp{113;16,48}$，所对的弧为 $\degms{141}{28}{14}$。
+\end{itemize}
+由此求得各角（以 4 直角为 \dego{360} 计）：
+\begin{align*}
+  \angle\gTh\gA\gZ &= \degms{35}{13}{52}\text{，} &
+  \angle\gTh\gA\gG &= \degms{70}{44}{07}\text{，}\\
+  \angle\gZ\gG\gA &= \degms{19}{15}{53}\text{（异常所生逆行角），} &
+  \angle\gZ\gA\gH &= \degms{35}{30}{15}\text{（表观异常弧）。}
+\end{align*}
+按照上述近地点处的速率之比，与 $\degms{35}{30}{15}$ 表观异常弧相对应的\textbf{订正黄经}为 $\degms{11}{39}{30}$，\textbf{周期平黄经}为 $\degms{11}{21}{30}$（中心差增量 $\degm{0}{18}$）。由此得：\hpage{H493}
+\begin{itemize}
+  \item \textbf{半逆行}：逆行弧 $\degms{19}{15}{53} - \degms{11}{39}{30} = \mathbf{\degms{7}{36}{23}}$，历时约 \textbf{$11\frac{1}{2}$ 日}；
+  \item \textbf{总逆行}：总逆行弧 \textbf{\degms{15}{12}{46}}，总历时 \textbf{23 日}。
+\end{itemize}
+\end{ptolprop}
+
+综上所述，我们由此证得的五大行星各项逆行量值，都与就每一颗行星分别观测到的实际天象高度吻合。
+
+\subsection*{四、附论：最远距与最近距处由表观异常反推黄经弧的精密算法}
+
+\begin{ptolalgo}{最远距与最近距处订正黄经与周期黄经的二步迭代换算法（\texttt{XII.6.LonMethod}）}
+上文在最远距与最近距各情形下所求得的黄经行进弧度，具体是按下述步骤推算出来的。今举\textbf{火星最远距}（\textsf{H481}）为例作为示范：
+
+\begin{enumerate}
+  \item \textbf{初估周期黄经与中心差}：我们已证得火星自任一留点至冲日的本轮\textbf{表观异常弧}——即相对于黄道中心（本轮真近地点）所计的弧度——为 $\degms{22}{13}{19}$。若暂且直接按留点处的瞬时速率比（$1 : \sex{1;03,11}$，即周期平黄经与表观异常之比）推算，与此对应的周期平黄经约为 $\degm{21}{10}$。确实，这 $\degm{21}{10}$ 并不绝对精确，因为前文在留点处确立的瞬时速率比，并不会在整个逆行区间内始终保持丝毫不变；不过，它与真实值之间的偏离尚不至于令其对应的\textbf{中心差}——约合 $\degm{3}{45}$——产生任何值得计较的误差\transnote{查卷 XI.11 火星异常表第 3、4 栏之和：平近点角 $18^\circ$ 处中心差为 $2^\circ 58' + 0^\circ 15' = 3^\circ 13'$，$24^\circ$ 处为 $3^\circ 56' + 0^\circ 20' = 4^\circ 16'$；居中 $21^\circ$ 处恰为 $\frac{1}{2}(3^\circ 13' + 4^\circ 16') = 3^\circ 44'30'' \approx 3^\circ 45'$。}。
+
+  \item \textbf{还原周期异常与精确周期黄经}：既然在最远距（远地点附近），本轮上的\textbf{表观异常弧大于周期异常弧}（多出中心差的量），\hpage{H494}我们将这 $\degm{3}{45}$ 从本轮表观异常 $\degms{22}{13}{19}$ 中减去，便求得自任一留点至冲日所对应的\textbf{周期异常弧}为：
+  \[
+    \degms{22}{13}{19} - \degm{3}{45} = \degms{18}{28}{19}\text{。}
+  \]
+  接着，由行星的\textbf{平运动速率之比}（火星为 $1 : \sex{0;52,51}$），算出与这 $\degms{18}{28}{19}$ 周期异常弧严格对应的\textbf{周期平黄经}为：
+  \[
+    \frac{\degms{18}{28}{19}}{\sex{0;52,51}} = \degms{20}{58}{21}\text{。}
+  \]
+  此值具备严格精度，因此我们用它取代粗估的 $\degm{21}{10}$。
+
+  \item \textbf{求订正（表观）黄经弧}：最后，由于在 $\degms{20}{58}{21}$ 处中心差几乎保持不变（仍为 $\degm{3}{45}$），且在最远距处\textbf{表观（订正）黄经弧小于周期平黄经弧}，我们将 $\degm{3}{45}$ 从 $\degms{20}{58}{21}$ 中减去，便精确求得所论区间的\textbf{表观（订正）黄经行进弧}为：
+  \[
+    \degms{20}{58}{21} - \degm{3}{45} = \degms{17}{13}{21}\text{。}
+  \]
+\end{enumerate}
+\end{ptolalgo}
+
+\begin{modernnote}[卷 XII 第 2–6 章五大行星留逆行总汇与严格等距点数值核验]
+下表将托勒密在卷 XII 第 2–6 章（\textsf{H464–H494}）中推算出的五大行星十五组留逆行总弧长与总日数，与我们基于托勒密原等距点（及水星双曲柄）模型直接求解驻点方程 $\mathrm{d}\lambda/\mathrm{d}t = 0$ 的现代数值解并列对照：
+\begin{center}
+\vspace{-4pt}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+\textbf{行星} & \textbf{位置} & \textbf{托勒密弧} & \textbf{严格模型弧} & \textbf{托勒密日数} & \textbf{严格日数} & \textbf{主要偏差简析} \\
+\midrule
+\multirow{3}{*}{土星}
+  & 中距 & \degms{7}{16}{20} & \degms{7}{10}{44} & $138^{\mathrm{d}}$ & $138.4^{\mathrm{d}}$ & $v_a/v_l$ 约除与查表微差 \\
+  & 远距 & \degms{7}{04}{10} & \degms{7}{02}{16} & $140\frac{2}{3}^{\mathrm{d}}$ & $140.8^{\mathrm{d}}$ & 高度吻合（弧差 $1.9'$）\\
+  & 近距 & \degms{7}{18}{10} & \degms{7}{20}{35} & $136^{\mathrm{d}}$ & $136.1^{\mathrm{d}}$ & 高度吻合（弧差 $2.4'$）\\
+\midrule
+\multirow{3}{*}{木星}
+  & 中距 & \degms{9}{52}{16} & \degms{9}{52}{42} & $121^{\mathrm{d}}$ & $120.9^{\mathrm{d}}$ & \textsf{H475} 除法 $+1'$ 误差 \\
+  & 远距 & \degms{9}{49}{14} & \degms{9}{52}{57} & $123^{\mathrm{d}}$ & $123.0^{\mathrm{d}}$ & 日数零差，弧差 $3.7'$ \\
+  & 近距 & \degms{9}{54}{40} & \degms{9}{53}{04} & $118^{\mathrm{d}}$ & $117.9^{\mathrm{d}}$ & 中心差略低 $1'\text{–}2'$ \\
+\midrule
+\multirow{3}{*}{火星}
+  & 中距 & \degms{16}{18}{44} & \degms{16}{18}{44} & $73^{\mathrm{d}}$ & $73.0^{\mathrm{d}}$ & 惊人零差（精确至秒）\\
+  & 远距 & \degms{19}{53}{32} & \degms{19}{50}{45} & $80^{\mathrm{d}}$ & $81.9^{\mathrm{d}}$ & 忽略径向速度 $\mathrm{d}\rho/\mathrm{d}t$ \\
+  & 近距 & \degms{11}{12}{14} & \degms{11}{17}{49} & $64\frac{1}{2}^{\mathrm{d}}$ & $60.5^{\mathrm{d}}$ & 大偏心率下 $\mathrm{d}\rho/\mathrm{d}t$ 致差 $4^{\mathrm{d}}$ \\
+\midrule
+\multirow{3}{*}{金星}
+  & 中距 & \degms{15}{17}{34} & \degms{15}{17}{08} & $41\frac{2}{3}^{\mathrm{d}}$ & $41.8^{\mathrm{d}}$ & 极高吻合（弧差 $0.4'$）\\
+  & 远距 & \degms{16}{25}{26} & \degms{16}{28}{28} & $43^{\mathrm{d}}$ & $43.3^{\mathrm{d}}$ & 极高吻合（弧差 $3.0'$）\\
+  & 近距 & \degms{14}{04}{38} & \degms{13}{58}{34} & $40\frac{2}{3}^{\mathrm{d}}$ & $40.1^{\mathrm{d}}$ & 径向速度略缩日数 $0.5^{\mathrm{d}}$ \\
+\midrule
+\multirow{3}{*}{水星}
+  & 中距 & \degms{12}{17}{10} & \degms{12}{17}{12} & $22\frac{1}{2}^{\mathrm{d}}$ & $22.5^{\mathrm{d}}$ & 精确至 $2''$ \\
+  & 远距 & \degms{7}{54}{22} & \degms{7}{53}{01} & $21^{\mathrm{d}}$ & $21.4^{\mathrm{d}}$ & 两处 $6'$ 失误正负抵消 \\
+  & 近距 & \degms{15}{12}{46} & \degms{15}{11}{03} & $23^{\mathrm{d}}$ & $22.8^{\mathrm{d}}$ & $120^\circ$ 双近距微不对称 \\
+\bottomrule
+\end{tabular}
+\end{center}
+尤为引人注目的是土星、木星与火星三颗外行星呈现出的\textbf{相反极值规律}：土星在近地点逆行弧最大（$7^\circ 18'$）而远地点最小（$7^\circ 04'$），火星（及金星）却截然相反——在\textbf{远地点}逆行弧极大（火星近 $20^\circ$，历时 80 日），而在\textbf{近地点}反倒缩至最小（火星仅 $11^\circ 12'$，历时约 60–64 日）！其物理机制在开普勒日心轨道中一目了然：当地球与火星在火星近日点大冲时，火星公转角速度极快（仅略慢于地球），因而相对地球“倒退”得又短又快；而在火星远日点小冲时，火星公转角速度最慢，地球高速超越它时反倒显得漫长而大幅度地逆行！托勒密的地心等距点模型借由本轮表观角速率在远近地点的反向涨落，竟无比精妙地复现了这一真实天体力学奇观！
+\end{modernnote}

@@ -1,0 +1,66 @@
+% book/figures/book13/fig_b13_ch03_01.tex
+% Book XIII Ch. 3 (H538, MS A1 fig. αʹ): Separating eccentric & epicycle inclinations for superior planets
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\angEcc{56}     % Angle of eccentric line E->G from +x axis (34 deg clockwise from vertical EA)
+  \def\dEG{2.45}      % Distance E to apogee G
+  \def\dED{2.05}      % Distance E to perigee D
+  \def\rEp{1.05}      % Radius of both polar circles
+  \def\angTilt{29}    % Tilt angle of epicycle diameter relative to eccentric line
+
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (0, 3.40);
+  \coordinate (B) at (0,-3.15);
+
+  \coordinate (G) at (\angEcc:\dEG);
+  \coordinate (D) at ({\angEcc-180}:\dED);
+
+  % Upper circle Z-H-Th-K around G
+  \coordinate (Z)  at ($(G) + (\angEcc:\rEp)$);
+  \coordinate (Th) at ($(G) + ({\angEcc-180}:\rEp)$);
+  \coordinate (H)  at ($(G) + ({\angEcc+\angTilt}:\rEp)$);
+  \coordinate (K)  at ($(G) + ({\angEcc+\angTilt-180}:\rEp)$);
+
+  % Lower circle L-M-N-Xi around D
+  \coordinate (N)  at ($(D) + (\angEcc:\rEp)$);
+  \coordinate (L)  at ($(D) + ({\angEcc-180}:\rEp)$);
+  \coordinate (Xi) at ($(D) + ({\angEcc+\angTilt}:\rEp)$);
+  \coordinate (M)  at ($(D) + ({\angEcc+\angTilt-180}:\rEp)$);
+
+  % Circles
+  \draw[epicycle] (G) circle (\rEp);
+  \draw[epicycle] (D) circle (\rEp);
+
+  % Main reference lines
+  \draw[mainline] (A) -- (B);
+  \draw[eccentric] (L) -- (Z);
+
+  % Inclined epicycle diameters
+  \draw[mainline] (H) -- (K);
+  \draw[mainline] (Xi) -- (M);
+
+  % Sightlines from E to apogees (H, M) and perigees (K, Xi)
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (E) -- (K);
+  \draw[thinaux] (E) -- (Xi);
+  \draw[thinaux] (E) -- (M);
+
+  % Points
+  \foreach \p in {A,B,E,G,D,Z,H,Th,K,L,M,N,Xi} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H538 (clean separation around Th, Xi, N)
+  \node[lbl, left=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, right=3pt] at (E) {$\gE$};
+
+  \node[lbl, right=2pt] at (G) {$\gG$};
+  \node[lbl, above right=1pt] at (Z) {$\gZ$};
+  \node[lbl, above=2pt] at (H) {$\gH$};
+  \node[lbl, left=3pt] at (Th) {$\gTh$};
+  \node[lbl, below=2pt] at (K) {$\gK$};
+
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, below left=1pt] at (L) {$\gL$};
+  \node[lbl, below=2pt] at (M) {$\gM$};
+  \node[lbl, right=2pt] at ($(N)+(0.02,-0.14)$) {$\gN$};
+  \node[lbl, above left=1pt] at (Xi) {$\gXi$};
+\end{tikzpicture}

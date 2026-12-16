@@ -1,0 +1,83 @@
+% book/figures/book13/fig_b13_ch04b_01.tex
+% Book XIII Ch. 4 Part 2 (H568, MS A1 fig. 12): Slant lemma (λοξώσεις) — maximum latitude at tangency & proportional rule
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.62}
+  \def\yA{-4.05}
+  % Oblique projection shift (sx, sy) for points in epicycle plane (x < 0) projected onto ecliptic plane
+  \def\sx{0.42}
+  \def\sy{0.38}
+
+  \coordinate (B) at (0,0);
+  \coordinate (G) at (0,\R);
+  \coordinate (H) at (0,-\R);
+  \coordinate (A) at (0,\yA);
+
+  % Exact tangency point E on left arc from A(0, yA)
+  \pgfmathsetmacro{\sinEta}{\R/abs(\yA)}
+  \pgfmathsetmacro{\cosEta}{sqrt(1 - \sinEta*\sinEta)}
+  \pgfmathsetmacro{\xE}{-\R*\cosEta}
+  \pgfmathsetmacro{\yE}{-\R*\sinEta}
+  \coordinate (E) at (\xE, \yE);
+  \coordinate (K) at (0, \yE);
+
+  % Secant AZD from A at angle 13.5 deg left of vertical axis
+  \def\secAng{13.5}
+  \pgfmathsetmacro{\dx}{-sin(\secAng)}
+  \pgfmathsetmacro{\dy}{cos(\secAng)}
+  % Solve (t*dx)^2 + (yA + t*dy)^2 = R^2 => t^2 + 2*yA*dy*t + (yA^2 - R^2) = 0
+  \pgfmathsetmacro{\bcoef}{\yA*\dy}
+  \pgfmathsetmacro{\disc}{sqrt(\bcoef*\bcoef - (\yA*\yA - \R*\R))}
+  \pgfmathsetmacro{\tZ}{-\bcoef - \disc}
+  \pgfmathsetmacro{\tD}{-\bcoef + \disc}
+  \pgfmathsetmacro{\xZ}{\tZ*\dx}
+  \pgfmathsetmacro{\yZ}{\yA + \tZ*\dy}
+  \pgfmathsetmacro{\xD}{\tD*\dx}
+  \pgfmathsetmacro{\yD}{\yA + \tD*\dy}
+  \coordinate (Z) at (\xZ, \yZ);
+  \coordinate (D) at (\xD, \yD);
+  \coordinate (Th) at (0, \yD);
+  \coordinate (L) at (0, \yZ);
+
+  % Ecliptic-plane feet M, N, Xi via linear oblique projection (guarantees exact collinearity A-Xi-M and exact triangle similarity!)
+  \coordinate (M) at ({\xD*(1-\sx)}, {\yD - \sy*\xD});
+  \coordinate (N) at ({\xE*(1-\sx)}, {\yE - \sy*\xE});
+  \coordinate (Xi) at ({\xZ*(1-\sx)}, {\yZ - \sy*\xZ});
+
+  % Epicycle circle & axis
+  \draw[epicycle] (B) circle (\R);
+  \draw[mainline] (G) -- (A);
+
+  % Rays in epicycle plane
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (A) -- (D);
+
+  % Perpendiculars to common section GH
+  \draw[mainline] (D) -- (Th);
+  \draw[mainline] (E) -- (K);
+  \draw[mainline] (Z) -- (L);
+
+  % Perpendiculars to ecliptic plane (DM, EN, ZXi) and ecliptic-plane base segments (ThM, KN, LXi)
+  \draw[thinaux] (D) -- (M) -- (Th);
+  \draw[thinaux] (E) -- (N) -- (K);
+  \draw[thinaux] (Z) -- (Xi) -- (L);
+
+  % Projected sightlines in ecliptic plane (AN and collinear AXiM)
+  \draw[eccentric] (A) -- (N);
+  \draw[eccentric] (A) -- (M);
+
+  % Points & Labels matching Heiberg H568
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N,Xi} \node[pt] at (\p) {};
+  \node[lbl, below] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, above] at (G) {$\gG$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, left=2pt, yshift=2pt] at (Z) {$\gZ$};
+  \node[lbl, below right=1pt] at (H) {$\gH$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, right=2pt] at (K) {$\gK$};
+  \node[lbl, right=2pt] at (L) {$\gL$};
+  \node[lbl, above=1pt, xshift=-1pt] at (M) {$\gM$};
+  \node[lbl, above left=0.5pt, xshift=-1.5pt] at (N) {$\gN$};
+  \node[lbl, above right=0pt, xshift=1pt, yshift=0.5pt] at (Xi) {$\gXi$};
+\end{tikzpicture}

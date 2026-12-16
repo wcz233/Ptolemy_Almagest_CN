@@ -1,0 +1,71 @@
+% book/figures/book05/fig_b05_ch10_01.tex
+% Book V Ch. 10 (H395-H396): Proof 1 — Negligible eccentric distance effect at syzygy
+% Mathematically faithful to Ptolemy's Greek proof (H396): tangent E-Th from E, B-Th perp E-Th, D-M perp B-E
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric circle ABG centered at D(0,0), radius R = 2.25
+  % Earth E at (0, -e), Prosneusis point Z at (0, -2e), e = 0.56
+  % B in upper-left near apogee A (angle AEB ~ 34° visually exaggerated from 14°48' for clarity)
+  \def\R{2.25}
+  \def\e{0.56}
+  \def\r{0.78}
+  \def\phiB{126} % ray E->B at 126° (angle AEB = 36°)
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (Z) at (0,-2*\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % B on eccentric circle along ray from E at angle phiB
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(E) + (\phiB:\tB)$);
+
+  % True apogee H and true perigee K on line E-K-B-H
+  \coordinate (H) at ($(B) + (\phiB:\r)$);
+  \coordinate (K) at ($(B) + (\phiB-180:\r)$);
+
+  % Line B-Z: L is intersection of segment BZ with epicycle (mean perigee)
+  \pgfmathsetmacro{\angBZ}{atan2(-2*\e - (-\e + \tB*sin(\phiB)), 0 - \tB*cos(\phiB))}
+  \coordinate (L) at ($(B) + (\angBZ:\r)$);
+
+  % Tangent E-Th from E to upper-right side of epicycle centered at B
+  \pgfmathsetmacro{\angTan}{asin(\r / \tB)}
+  \pgfmathsetmacro{\ETlen}{sqrt(\tB*\tB - \r*\r)}
+  \pgfmathsetmacro{\angET}{\phiB - \angTan}
+  \coordinate (Th) at ($(E) + (\angET:\ETlen)$);
+
+  % M = foot of perpendicular from D onto segment BE
+  \coordinate (M) at ($(E)!(D)!(B)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\r);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (H) -- (E);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (E) -- (Th);
+  \draw[mainline] (B) -- (Th);
+
+  % Perpendicular DM
+  \draw[thinaux] (D) -- (M);
+
+  % Right-angle mark at Theta
+  \draw[thinaux] ($(Th)!5pt!(E)$) -- ($($(Th)!5pt!(E)$) + ($(Th)!5pt!(B)$) - (Th)$) -- ($(Th)!5pt!(B)$);
+
+  % Points & Labels matching Ptolemy's H395-H396 proof
+  \foreach \p in {A,D,E,Z,G,B,H,K,L,Th,M} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, above left=0pt] at (H) {$\gH$};
+  \node[lbl, above right=1pt] at (K) {$\gK$};
+  \node[lbl, below left=2pt] at (L) {$\gL$};
+  \node[lbl, above right=0pt] at (Th) {$\gTh$};
+  \node[lbl, below left=2pt] at (M) {$\gM$};
+\end{tikzpicture}

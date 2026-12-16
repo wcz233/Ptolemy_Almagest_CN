@@ -1,0 +1,69 @@
+% book/figures/book10/fig_b10_ch06_02.tex
+% Book X Ch. 6 (H320): Parallelism of epicycle radius BN and mean-Sun ray EXi for outer planets
+\begin{tikzpicture}[geom, scale=0.98]
+  % Same eccentric circle ABG centered at D(0,0), vertical diameter AG, equant Z, zodiac center E
+  \def\R{2.05}
+  \def\e{0.72}
+  \def\rEp{0.85}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, -\R);
+  \coordinate (Z) at (0, \e);
+  \coordinate (E) at (0, -\e);
+
+  % Epicycle center B on upper-left arc at y = e
+  \pgfmathsetmacro{\xB}{-sqrt(\R*\R - \e*\e)}
+  \coordinate (B) at (\xB, \e);
+
+  % L (mean perigee) and Theta (mean apogee) on horizontal ZLBTheta
+  \coordinate (L) at ({\xB + \rEp}, \e);
+  \coordinate (Th) at ({\xB - \rEp}, \e);
+
+  % Ray EBH to true apogee H
+  \pgfmathsetmacro{\vx}{\xB}
+  \pgfmathsetmacro{\vy}{2*\e}
+  \pgfmathsetmacro{\vLen}{sqrt(\vx*\vx + \vy*\vy)}
+  \pgfmathsetmacro{\ux}{\vx / \vLen}
+  \pgfmathsetmacro{\uy}{\vy / \vLen}
+  \coordinate (H) at ({\xB + \rEp * \ux}, {\e + \rEp * \uy});
+
+  % Arbitrary planet N on lower-left epicycle arc (angle 212 deg from +x, i.e. 32 deg ccw past Theta)
+  \def\nAng{212}
+  \pgfmathsetmacro{\nx}{cos(\nAng)}
+  \pgfmathsetmacro{\ny}{sin(\nAng)}
+  \coordinate (N) at ({\xB + \rEp * \nx}, {\e + \rEp * \ny});
+
+  % Mean-Sun ray EXi from E strictly parallel to BN, hitting eccentric circle (D, R) at Xi
+  % |E + s*n|^2 = R^2 -> s^2 + 2 s (E.n) + (e^2 - R^2) = 0
+  \pgfmathsetmacro{\en}{(-\e) * \ny}
+  \pgfmathsetmacro{\sXi}{-\en + sqrt(\en*\en + \R*\R - \e*\e)}
+  \coordinate (Xi) at ({\sXi * \nx}, {-\e + \sXi * \ny});
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\rEp);
+
+  % Lines matching Heiberg H320
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (Z) -- (Th);
+  \draw[mainline] (E) -- (H);
+  \draw[mainline] (B) -- (N);
+  \draw[mainline] (E) -- (Xi);
+
+  % Points
+  \foreach \p in {A,G,D,Z,E,B,L,Th,H,N,Xi} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H320
+  \node[lbl, above=2pt] at (A) {$\gA$};
+  \node[lbl, below=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, above right=2pt, xshift=1pt] at (B) {$\gB$};
+  \node[lbl, above right=1pt] at (L) {$\gL$};
+  \node[lbl, left=2pt] at (Th) {$\gTh$};
+  \node[lbl, above left=1pt] at (H) {$\gH$};
+  \node[lbl, below left=1pt] at (N) {$\gN$};
+  \node[lbl, below left=1pt] at (Xi) {$\gX$};
+\end{tikzpicture}

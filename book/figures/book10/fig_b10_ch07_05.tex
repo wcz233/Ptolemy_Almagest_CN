@@ -1,0 +1,57 @@
+% book/figures/book10/fig_b10_ch07_05.tex
+% Book X Ch. 7 (H334): First iteration correction for Opposition 2 (arc Lambda-T)
+\begin{tikzpicture}[geom, scale=1.02]
+  \def\R{3.10}
+  \def\e{0.62}
+
+  \coordinate (N)  at (0, 0);
+  \coordinate (D)  at (0, \e);
+  \coordinate (Th) at (0, 2*\e);
+
+  \coordinate (Xi) at (0, 2*\e + \R);
+  \coordinate (O)  at (0, \R);
+
+  \draw[mainline] (Xi) -- (N);
+
+  % Three circular arcs (left quadrant)
+  \draw[eccentric, name path=arcEq]   (Xi) arc[start angle=90, end angle=152, radius=\R];
+  \draw[circleline, name path=arcDef] ($(D)+(0,\R)$) arc[start angle=90, end angle=150, radius=\R];
+  \draw[thinaux, name path=arcEcl]    (O)  arc[start angle=90, end angle=148, radius=\R];
+
+  \coordinate (Z) at ($(Th) + (135:\R)$);
+  \path[name path=ray2] (Th) -- ($(Th)+(135:1.25*\R)$);
+  \path[name intersections={of=ray2 and arcDef, by=B}];
+
+  \coordinate (X)   at ($(Z)!(N)!(Th)$);
+  \coordinate (Phi) at ($(Z)!(D)!(Th)$);
+
+  \path[name path=nB] (N) -- (B);
+  \path[name path=nZ] (N) -- (Z);
+  \path[name intersections={of=nB and arcEcl, by=Lam}];
+  \path[name intersections={of=nZ and arcEcl, by=T}];
+
+  \draw[mainline]  (Z) -- (X);
+  \draw[mainline]  (D) -- (B);
+  \draw[mainline]  (N) -- (B);
+  \draw[auxline]   (N) -- (Z);
+  \draw[eccentric] (D) -- (Phi);
+  \draw[eccentric] (N) -- (X);
+
+  \draw[thinaux] ($(Phi)!4pt!(Th)$) -- ($($(Phi)!4pt!(Th)$) + ($(Phi)!4pt!(D)$) - (Phi)$) -- ($(Phi)!4pt!(D)$);
+  \draw[thinaux] ($(X)!4pt!(Th)$)   -- ($($(X)!4pt!(Th)$)   + ($(X)!4pt!(N)$)   - (X)$)   -- ($(X)!4pt!(N)$);
+
+  \foreach \p in {Xi,O,Th,D,N,Z,B,Lam,T,Phi,X}
+    \node[pt] at (\p) {};
+
+  \node[lbl, right=2pt]               at (Xi)  {$\gX$};
+  \node[lbl, right=2pt]               at (O)   {$\gO$};
+  \node[lbl, right=2pt, yshift=3pt]   at (Th)  {$\gTh$};
+  \node[lbl, left=2.5pt]              at (D)   {$\gD$};
+  \node[lbl, below=1.5pt]             at (N)   {$\gN$};
+  \node[lbl, above left]              at (Z)   {$\gZ$};
+  \node[lbl, above=2.5pt, xshift=2pt] at (B)   {$\gB$};
+  \node[lbl, below left=1.5pt]        at (T)   {$\gT$};
+  \node[lbl, below=3.5pt, xshift=1pt] at (Lam) {$\gL$};
+  \node[lbl, right=2.5pt, yshift=1pt] at (Phi) {$\gPh$};
+  \node[lbl, right=2.5pt]             at (X)   {$\gCh$};
+\end{tikzpicture}

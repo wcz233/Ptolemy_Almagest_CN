@@ -1,0 +1,65 @@
+% book/figures/book11/fig_b11_ch02_01.tex
+% Book XI Ch. 2 (H384): Determination of the size of Jupiter's epicycle
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{2.05}
+  \def\e{0.46}
+  \def\repi{0.82}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % Epicycle center B past perigee G (ray from Z at 332 deg = 62 deg past G, schematic for 83°53')
+  \def\angZB{332}
+  \path[name path=deferent] (D) circle (\R);
+  \path[overlay, name path=rayZB] (Z) -- ($(Z)+(\angZB:3.5)$);
+  \path[name intersections={of=deferent and rayZB, by={B}}];
+
+  % Epicycle around B
+  \path[name path=epi] (B) circle (\repi);
+  \path[overlay, name path=rayZBH] (B) -- ($(Z)!1.6!(B)$);
+  \path[name intersections={of=epi and rayZBH, by={H}}];
+  \path[overlay, name path=rayEBTh] (B) -- ($(E)!1.6!(B)$);
+  \path[name intersections={of=epi and rayEBTh, by={Th}}];
+
+  % Planet K at 48 deg ccw past mean apogee H on epicycle (schematic for 41°18')
+  \coordinate (K) at ($(B)+(\angZB+48:\repi)$);
+
+  % Perpendiculars: DM perp ZB, EL (Lambda) perp ZB, BN perp EK
+  \coordinate (M) at ($(Z)!(D)!(B)$);
+  \coordinate (L) at ($(Z)!(E)!(B)$);
+  \coordinate (N) at ($(E)!(B)!(K)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle]  (B) circle (\repi);
+
+  % Main lines
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (E) -- (Th);
+  \draw[mainline] (E) -- (K);
+  \draw[mainline] (B) -- (K);
+
+  % Perpendiculars
+  \draw[thinaux] (D) -- (M);
+  \draw[thinaux] (E) -- (L);
+  \draw[thinaux] (B) -- (N);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {A,Z,D,E,G,B,H,Th,K,M,L,N} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (A)  {$\gA$};
+  \node[lbl, below=1pt]        at (G)  {$\gG$};
+  \node[lbl, left=2pt]         at (Z)  {$\gZ$};
+  \node[lbl, left=2pt]         at (D)  {$\gD$};
+  \node[lbl, left=2pt]         at (E)  {$\gE$};
+  \node[lbl, below left=1pt]   at (B)  {$\gB$};
+  \node[lbl, below right=1pt]  at (H)  {$\gH$};
+  \node[lbl, right=2pt]        at (Th) {$\gTh$};
+  \node[lbl, above right=1pt]  at (K)  {$\gK$};
+  \node[lbl, above=2pt]        at (M)  {$\gM$};
+  \node[lbl, above right=0pt]  at (L)  {$\gL$};
+  \node[lbl, above=2pt]        at (N)  {$\gN$};
+\end{tikzpicture}

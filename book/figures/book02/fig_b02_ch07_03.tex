@@ -1,0 +1,47 @@
+% fig_b02_ch07_03.tex — 卷二第 7 章：罗得岛白羊宫与金牛宫斜球升度直接推导图（据海伯格 H121）
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{1.80}
+  \coordinate (O) at (0,0);
+  % Exact orientation matching Heiberg H121:
+  % A ~ 120 deg (upper-left equator), G ~ 312 deg (lower-right equator)
+  % Z ~ 152 deg (ecliptic upper-left), Th ~ 344 deg (ecliptic right)
+  % B ~ 172 deg (left horizon), D ~ 2 deg (right horizon)
+  % K ~ 35 deg (north pole, upper-right)
+  \coordinate (A)  at (120:\R);
+  \coordinate (G)  at (312:\R);
+  \coordinate (Z)  at (152:\R);
+  \coordinate (Th) at (344:\R);
+  \coordinate (B)  at (172:\R);
+  \coordinate (D)  at (2:\R);
+  \coordinate (K)  at (35:\R);
+
+  % Interior intersections matching Heiberg H121:
+  \coordinate (H)  at (-0.48, 0.72);
+  \coordinate (E)  at (-0.02, -0.02);
+  \coordinate (L)  at (1.10, 0.04);
+  \coordinate (M)  at (0.78, -0.94);
+
+  \draw[circleline] (O) circle (\R);
+  % Horizon B - E - L - D
+  \draw[mainline]  (B) to[bend right=5] (E) to[bend right=3] (L) to[bend right=2] (D);
+  % Equator A - H - E - M - G
+  \draw[eccentric] (A) to[bend right=3] (H) to[bend right=2] (E) to[bend right=2] (M) to[bend right=2] (G);
+  % Ecliptic Z - H - L - Th
+  \draw[mainline]  (Z) to[bend left=4] (H) to[bend left=8] (L) to[bend left=4] (Th);
+  % North pole meridian K - L - M
+  \draw[epicycle]  (K) to[bend left=4] (L) to[bend left=5] (M);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+
+  \node[lbl, above left]         at (A)  {$\gA$};
+  \node[lbl, left]               at (Z)  {$\gZ$};
+  \node[lbl, left]               at (B)  {$\gB$};
+  \node[lbl, above right]        at (K)  {$\gK$};
+  \node[lbl, right]              at (D)  {$\gD$};
+  \node[lbl, right]              at (Th) {$\gTh$};
+  \node[lbl, below right]        at (G)  {$\gG$};
+  \node[lbl, above right=0pt]    at (H)  {$\gH$};
+  \node[lbl, below left=1pt]     at (E)  {$\gE$};
+  \node[lbl, below=2pt, xshift=1pt] at (L) {$\gL$};
+  \node[lbl, below left=1pt]     at (M)  {$\gM$};
+\end{tikzpicture}

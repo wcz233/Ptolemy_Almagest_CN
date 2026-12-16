@@ -1,0 +1,57 @@
+% book/figures/book10/fig_b10_ch07_06.tex
+% Book X Ch. 7 (H337): First iteration correction for Opposition 3 (arc M-Upsilon)
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{3.10}
+  \def\e{0.52}
+
+  \coordinate (N)  at (0, 0);
+  \coordinate (D)  at (0, \e);
+  \coordinate (Th) at (0, 2*\e);
+
+  \coordinate (Pi) at (0, 2*\e - \R);
+  \coordinate (P)  at (0, -\R);
+
+  \draw[mainline] (Th) -- (P);
+
+  % Three circular arcs (lower-left quadrant)
+  \draw[eccentric, name path=arcEq]   (Pi) arc[start angle=270, end angle=208, radius=\R];
+  \draw[circleline, name path=arcDef] ($(D)+(0,-\R)$) arc[start angle=270, end angle=210, radius=\R];
+  \draw[thinaux, name path=arcEcl]    (P)  arc[start angle=270, end angle=212, radius=\R];
+
+  \coordinate (H) at ($(Th) + (231:\R)$);
+  \path[name path=ray3] (Th) -- ($(Th)+(231:1.35*\R)$);
+  \path[name intersections={of=ray3 and arcDef, by=G}];
+
+  \coordinate (Phi) at ($(Th)!(D)!(G)$);
+  \coordinate (X)   at ($(Th)!(N)!(G)$);
+
+  \path[name path=nG] (N) -- ($(N)!1.5!(G)$);
+  \path[name path=nH] (N) -- ($(N)!1.8!(H)$);
+  \path[name intersections={of=nG and arcEcl, by=M}];
+  \path[name intersections={of=nH and arcEcl, by=Ups}];
+
+  \draw[mainline]  (Th) -- (G);
+  \draw[mainline]  (D)  -- (G);
+  \draw[mainline]  (N)  -- (M);
+  \draw[auxline]   (N)  -- (Ups);
+  \draw[eccentric] (D)  -- (Phi);
+  \draw[eccentric] (N)  -- (X);
+
+  \draw[thinaux] ($(Phi)!4pt!(G)$) -- ($($(Phi)!4pt!(G)$) + ($(Phi)!4pt!(D)$) - (Phi)$) -- ($(Phi)!4pt!(D)$);
+  \draw[thinaux] ($(X)!4pt!(G)$)   -- ($($(X)!4pt!(G)$)   + ($(X)!4pt!(N)$)   - (X)$)   -- ($(X)!4pt!(N)$);
+
+  \foreach \p in {Th,D,N,Pi,P,H,G,M,Ups,Phi,X}
+    \node[pt] at (\p) {};
+
+  \node[lbl, right=2pt]         at (Th)  {$\gTh$};
+  \node[lbl, right=2pt]         at (D)   {$\gD$};
+  \node[lbl, right=2pt]         at (N)   {$\gN$};
+  \node[lbl, right=2pt]         at (Pi)  {$\gP$};
+  \node[lbl, right=2pt]         at (P)   {$\gR$};
+  \node[lbl, above left=0.5pt]  at (Phi) {$\gPh$};
+  \node[lbl, above left=0.5pt]  at (X)   {$\gCh$};
+  \node[lbl, above=2pt]         at (H)   {$\gH$};
+  \node[lbl, below right=0.5pt] at (G)   {$\gG$};
+  \node[lbl, left=2pt]          at (Ups) {$\gU$};
+  \node[lbl, below left]        at (M)   {$\gM$};
+\end{tikzpicture}

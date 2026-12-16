@@ -1,0 +1,28 @@
+% fig_b01_ch13_05.tex — 卷一第 13 章引理 4：圆弦外分比定理（据海伯格 H72）
+\begin{tikzpicture}[geom, scale=0.88]
+  \def\R{1.22}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (180:\R);
+  \coordinate (Rgt) at (0:\R);
+  \coordinate (B) at (158:\R);
+  \coordinate (G) at (44:\R);
+  \coordinate (E) at (intersection of G--B and D--A);
+  \coordinate (Z) at ({ \R*cos(158) }, 0);
+  \coordinate (H) at ({ \R*cos(44) }, 0);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[mainline] (E) -- (Rgt);
+  \draw[mainline] (E) -- (G);
+  \draw[thinaux]  (B) -- (Z);
+  \draw[thinaux]  (G) -- (H);
+
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+
+  \node[lbl, left]           at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (A) {$\gA$};
+  \node[lbl, below=2pt]      at (Z) {$\gZ$};
+  \node[lbl, below=2pt]      at (D) {$\gD$};
+  \node[lbl, below=2pt]      at (H) {$\gH$};
+  \node[lbl, above left=1pt] at (B) {$\gB$};
+  \node[lbl, above right=1pt] at (G) {$\gG$};
+\end{tikzpicture}

@@ -1,0 +1,84 @@
+% book/figures/book10/fig_b10_ch04_02.tex
+% Book X Ch. 4 (H312): Timocharis's 272 BC Oct 12 observation of Venus (preceding perigee)
+\begin{tikzpicture}[geom, scale=0.92]
+  % Vertical apsidal line A-B-G-D-E on the right with BG = GD = 0.85
+  \def\yA{2.38}
+  \def\yB{1.70}
+  \def\yG{0.85}
+  \def\yD{0.00}
+  \def\yE{-1.25}
+
+  \coordinate (A) at (0, \yA);
+  \coordinate (B) at (0, \yB);
+  \coordinate (G) at (0, \yG);
+  \coordinate (D) at (0, \yD);
+  \coordinate (E) at (0, \yE);
+
+  % Epicycle center Z to the left (on horizontal DZTheta, matching Heiberg H312 layout)
+  \def\xZ{-4.60}
+  \def\yZ{0.00}
+  \coordinate (Z) at (\xZ, \yZ);
+  \def\rEp{1.35}
+
+  % Unit vector u along ray BZ (from B toward Z)
+  \pgfmathsetmacro{\bzx}{\xZ - 0}
+  \pgfmathsetmacro{\bzy}{\yZ - \yB}
+  \pgfmathsetmacro{\bzLen}{sqrt(\bzx*\bzx + \bzy*\bzy)}
+  \pgfmathsetmacro{\ux}{\bzx / \bzLen}
+  \pgfmathsetmacro{\uy}{\bzy / \bzLen}
+  \pgfmathsetmacro{\uAng}{atan2(\uy, \ux)}
+
+  % Exact feet of perpendiculars L (from G) and M (from D) onto line BZ
+  \pgfmathsetmacro{\tL}{(0 - 0)*\ux + (\yG - \yB)*\uy}
+  \pgfmathsetmacro{\tM}{(0 - 0)*\ux + (\yD - \yB)*\uy}
+  \coordinate (L) at ({\tL * \ux}, {\yB + \tL * \uy});
+  \coordinate (M) at ({\tM * \ux}, {\yB + \tM * \uy});
+
+  % True apogee Theta (on DZ extended left) and mean apogee H (on BZ extended down-left)
+  \coordinate (Th) at ({\xZ - \rEp}, \yZ);
+  \coordinate (H) at ($(Z) + (\uAng:\rEp)$);
+
+  % Planet K on upper-left arc of epicycle (angle 124 deg from +x at Z)
+  \def\kAng{124}
+  \pgfmathsetmacro{\Kx}{\xZ + \rEp * cos(\kAng)}
+  \pgfmathsetmacro{\Ky}{\yZ + \rEp * sin(\kAng)}
+  \coordinate (K) at (\Kx, \Ky);
+
+  % Exact foot N of perpendicular from Z onto line DK
+  \pgfmathsetmacro{\dkx}{\Kx - 0}
+  \pgfmathsetmacro{\dky}{\Ky - \yD}
+  \pgfmathsetmacro{\dkSq}{\dkx*\dkx + \dky*\dky}
+  \pgfmathsetmacro{\sN}{((\xZ - 0)*\dkx + (\yZ - \yD)*\dky) / \dkSq}
+  \coordinate (N) at ({\sN * \dkx}, {\yD + \sN * \dky});
+
+  % Epicycle HThetaK
+  \draw[epicycle] (Z) circle (\rEp);
+
+  % Main lines matching Heiberg H312
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (G) -- (Z);
+  \draw[mainline] (D) -- (Th);
+  \draw[mainline] (D) -- (K);
+  \draw[thinaux] (G) -- (L);
+  \draw[thinaux] (D) -- (M);
+  \draw[thinaux] (Z) -- (K);
+  \draw[thinaux] (Z) -- (N);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,L,M,H,Th,K,N} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H312
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, right=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, above=2pt, xshift=-1pt] at (L) {$\gL$};
+  \node[lbl, above left=2pt] at (M) {$\gM$};
+  \node[lbl, below=2pt] at (Z) {$\gZ$};
+  \node[lbl, left=2pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (H) {$\gH$};
+  \node[lbl, above left=1pt] at (K) {$\gK$};
+  \node[lbl, below right=1pt, xshift=1pt] at (N) {$\gN$};
+\end{tikzpicture}

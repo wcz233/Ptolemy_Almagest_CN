@@ -1,0 +1,39 @@
+% fig_b01_ch14_01.tex — 卷一第 14 章与第 16 章球面黄赤偏角及正球升度图（据海伯格 H76、H82）
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{1.95}
+  \coordinate (O) at (0,0);
+  % Outer circle: solstitial colure ABGD (matching exact orientation of Heiberg H76/H82)
+  % B = winter solstice (90 deg), D = summer solstice (270 deg)
+  % A = equator top-right (62 deg), G = equator bottom-left (242 deg)
+  % Z = equatorial pole (170 deg, left)
+  \coordinate (B)  at (90:\R);
+  \coordinate (D)  at (270:\R);
+  \coordinate (A)  at (62:\R);
+  \coordinate (G)  at (242:\R);
+  \coordinate (Z)  at (170:\R);
+
+  % Exact shared intersection points on smooth arcs (matching Heiberg H76/H82 visually):
+  \coordinate (E)  at (0.14, -0.18);
+  \coordinate (H)  at (0.17, 0.44);
+  \coordinate (Th) at (0.42, 0.40);
+
+  \draw[circleline] (O) circle (\R);
+
+  % Ecliptic semicircle B - H - E - D
+  \draw[eccentric] (B) to[bend left=6] (H) to[bend left=4] (E) to[bend left=6] (D);
+  % Equator semicircle A - Th - E - G
+  \draw[mainline]  (A) to[bend left=4] (Th) to[bend left=4] (E) to[bend left=6] (G);
+  % Equatorial meridian arc Z - H - Th
+  \draw[epicycle]  (Z) to[bend left=8] (H) to[bend left=3] (Th);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+
+  \node[lbl, above right]       at (A)  {$\gA$};
+  \node[lbl, above]             at (B)  {$\gB$};
+  \node[lbl, below left]        at (G)  {$\gG$};
+  \node[lbl, below]             at (D)  {$\gD$};
+  \node[lbl, below right=1pt]   at (E)  {$\gE$};
+  \node[lbl, left]              at (Z)  {$\gZ$};
+  \node[lbl, above left=1pt]    at (H)  {$\gH$};
+  \node[lbl, right=2pt, yshift=-1pt] at (Th) {$\gTh$};
+\end{tikzpicture}

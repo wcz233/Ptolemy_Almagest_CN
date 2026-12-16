@@ -1,0 +1,42 @@
+% Book III.5 Fig 7 — Heiberg I.1 H249: 本轮近地点侧 30° 异常差推算（垂线 ΗΚ）
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.36}
+  \def\r{0.64}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (E) at (0,{\R+\r});
+  \coordinate (Th) at (0,{\R-\r});
+  \coordinate (H) at ($(A)+(-55:\r)$);
+  \coordinate (K) at ($(A)!(H)!(Th)$);
+
+  \path[name path=conc] (D) circle (\R);
+  \path[name path=epi] (A) circle (\r);
+  \path[name path=dh] (D) -- ($(D)!2.2!(H)$);
+  \path[name intersections={of=conc and dh, by=B}];
+  \path[name path=dh_far] ($(D)!1.1!(H)$) -- ($(D)!2.2!(H)$);
+  \path[name intersections={of=epi and dh_far, by=Z}];
+
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (A) -- (H);
+  \draw[thinaux] (H) -- (K);
+
+  % Right-angle mark at K
+  \coordinate (k1) at ($(K)!0.13cm!(A)$);
+  \coordinate (k2) at ($(K)!0.13cm!(H)$);
+  \draw[thinaux] (k1) -- ($(k1)+(k2)-(K)$) -- (k2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above] at (E) {$\gE$};
+  \node[lbl, above left=1.5pt] at (A) {$\gA$};
+  \node[lbl, left=1pt] at (K) {$\gK$};
+  \node[lbl, below left=1pt] at (Th) {$\gTh$};
+  \node[lbl, right=1pt] at (D) {$\gD$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above right=1pt] at (Z) {$\gZ$};
+  \node[lbl, right=2.5pt] at (B) {$\gB$};
+  \node[lbl, below right=1pt] at (H) {$\gH$};
+\end{tikzpicture}

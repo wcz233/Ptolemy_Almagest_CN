@@ -1,0 +1,201 @@
+% =============================================================================
+% public_chapters/book02/b02_ch01_05.tex
+% 卷二分目 + 第一章至第五章（居住地位置、最长白昼与地平截弧、北极高度互求、太阳过天顶、立表影长比）
+% 底本依据：Heiberg Vol. I, Pars I (1898), pp. 86–101 (H86–H101)
+% 文风标准：现代雅洁书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\chapter{斜球天文学、地理纬度带与黄道升度}
+\booksubtitle{\grk{Κλαυδίου Πτολεμαίου Μαθηματικῆς Συντάξεως Βʹ}}
+
+\subsection*{托勒密《数学汇编》第二卷目录\hpage{H86–H87}}
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=1pt]
+  \item 论我们所居住大地的总体位置。
+  \item 已知最长白昼的长度，如何求得地平圈上位于赤道与斜圈之间的弧。
+  \item 在相同前提下，如何求得天极高度，以及如何反推。
+  \item 如何推算太阳在哪些地区、何时以及多少次经过天顶。
+  \item 如何由上述已知量求得立表与二分二至日正午日影的长度之比。
+  \item 各平行纬度带的特征详述。
+  \item 论斜球上黄道与赤道的同升（升度）。
+  \item 各平行纬度带每十度升度表。
+  \item 论与升度相关的各项具体推论。
+  \item 论黄道与子午圈所夹的角。
+  \item 论斜圈（黄道）与地平圈所夹的角。
+  \item 论过地平圈两极的大圆（地平经圈）与斜圈所夹的角及所截的弧。
+  \item 按平行纬度带列出的上述各角与各弧数表。
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{论我们所居住大地的总体位置}
+\almagestmark{II.1.Oikoumene}{H87}
+
+在《汇编》第一卷中，我们已经概括论述了关于宇宙整体关系所必须预先确立的原理，以及在正球上对后续理论大有裨益的各项结论。接下来，我们将尽可能以简明易用的方法，探讨\textbf{斜球}（\grk{ἐγκεκλιμένη σφαῖρα}）上所呈现的各项主要现象。
+
+在这里，首先需要在总体上预先确立以下事实：如果把地球表面按赤道大圆以及穿过赤道两极的某一个大圆划分成四个四分之一球面（象限球面），\hpage{H88}那么我们所居住的世界（\grk{οἰκουμένη}）\transnote{古希腊语 \grk{οἰκουμένη} 原义“有人居住的大地”，指希腊罗马地理学视野中的欧亚非已知世界。}的疆域大体上就包含在\textbf{北半球的两个象限球面之一}当中。
+
+这一点可以从纬度与经度两个方面最为清楚地看出：
+\begin{itemize}
+  \item \textbf{在纬度（\grk{πλάτος}，即南北跨度）方面}：在已知世界的任何地方，春分与秋分日正午时立表投下的阴影总是朝向北方，从未朝向南方（表明全部疆域均在赤道以北）。
+  \item \textbf{在经度（\grk{μῆκος}，即东西跨度）方面}：同一场交食——尤其是月食——在已知世界最东端与最西端居民同时观测时，其地方时刻的超前或落后之差不超过 12 个\textbf{分点小时}（\grk{ὧραι ἰσημεριναί}）\transnote{“分点小时”（equinoctial hours）即全长恒定、全年一律的现代意义小时（一昼夜为 24 个分点小时，每小时对应赤道旋转 $15^\circ$），以区别于古代随季节昼夜长短伸缩的“季节小时”（\grk{ὧραι καιρικαί}，将白昼与黑夜各自恒分为 12 个季节小时）。}；而一个象限球面在东西经度上所涵盖的跨度恰好就是 12 小时，因为它是由半个赤道圈界定的。
+\end{itemize}
+
+至于需要逐一探讨的具体课题，与本书宗旨最为契合的，当属赤道以北各条平行纬度带及其所经居住地所展现的各项主要天文特征，\hpage{H89}包括：
+\begin{enumerate}
+  \item 第一运动（周日旋转）的天极距地平圈的度数（即子午圈上天顶距赤道的度数）；
+  \item 哪些地区太阳会经过天顶，以及何时、一年中经过几次；
+  \item 二分日与二至日正午时，日影与立表的长度之比；
+  \item 最长白昼或最短白昼与昼夜平分日（12 小时）之间的时长差；
+  \item 伴随昼夜逐日增减、赤道与黄道的同升同落，以及各主要大圆相互交角性质与大小而产生的其余各种现象。
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section[已知最长白昼的长度，如何求得地平圈上位于赤道与斜圈之间的弧]{已知最长白昼的长度，如何求得地平圈上位于赤道与斜圈之间的弧\sectionmark{由最长白昼求地平截弧}}
+\sectionmark{由最长白昼求地平截弧}
+\almagestmark{II.2.RisingAmplitude}{H89}
+
+为了统一示范各项计算方法，我们总体上选取\textbf{穿过罗得岛（\grk{Ῥόδος}）的平行纬度圈}作为范例：在该纬度带上，北天极高出地平圈 $36^\circ$，最长白昼为 $14\frac{1}{2}$ 分点小时。\hpage{H90}
+
+\begin{ptolprop}{由最长白昼长度求冬至点日出方位弧（日出幅，罗得岛范例）}
+\almagestid{II.2.OrtiveAmplitude}
+\leanref{Almagest.Book2.Ch2.ortive_amplitude_from_longest_day}
+
+设子午圈为大圆 $\gA\gB\gG\gD$，东方地平半圆为 $\gB\gE\gD$，赤道半圆为 $\gA\gE\gG$，其南天极为点 $\gZ$（见图~\ref{fig:b02_ch02_01}）。设黄道上的冬至点正从地平圈上的点 $\gH$ 处升起，过 $\gZ$、$\gH$ 作大圆象限弧 $\widehat{\gZ\gH\gTh}$（交赤道于 $\gTh$）。首先假定最长白昼的长度已知，要求出地平圈上正东点 $\gE$ 与日出点 $\gH$ 之间的弧 $\widehat{\gE\gH}$。
+
+\ptolfig{figures/book02/fig_b02_ch02_01.tex}{斜球子午圈、地平圈、赤道与冬至日出点关系图（据海伯格 \textsf{H90}）}{fig:b02_ch02_01}
+
+因为天球绕赤道两极旋转，所以显然点 $\gH$ 与点 $\gTh$ 将在同一时刻抵达子午圈 $\gA\gB\gG\gD$：点 $\gH$ 从升起到地上中天所经历的时间由赤道弧 $\widehat{\gTh\gA}$ 度量，而从地下中天到升起所经历的时间\hpage{H91}由赤道弧 $\widehat{\gG\gTh}$ 度量。由此推知，整个白昼时长是弧 $\widehat{\gTh\gA}$ 所含时长的两倍，整个黑夜时长是弧 $\widehat{\gG\gTh}$ 所含时长的两倍，因为赤道的所有平行圈，其地上部分和地下部分都分别被子午圈平分。
+
+因此，弧 $\widehat{\gE\gTh}$ 恰好等于最短白昼（或最长白昼）与昼夜平分日（$12^{\mathrm{h}}$）之差的一半。在所设罗得岛纬度带上（最长白昼 $14\frac{1}{2}^{\mathrm{h}}$，与 $12^{\mathrm{h}}$ 之差为 $2\frac{1}{2}^{\mathrm{h}}$），这一差值的一半为 $1\frac{1}{4}$ 分点小时，合赤道时间度 $18^\circ 45'$；补足一象限余下的弧 $\widehat{\gTh\gA}$ 为 $71^\circ 15'$。
+
+仿照前卷已经证明的定理，在大圆弧构成的图形中，向两条大圆弧 $\widehat{\gA\gE}$ 与 $\widehat{\gA\gZ}$ 引出了两条大圆弧 $\widehat{\gE\gB}$ 与 $\widehat{\gZ\gTh}$，相交于点 $\gH$；由球面梅涅劳斯定理合比形式（\textsf{H76}），有
+\[
+  \frac{\operatorname{crd}(2\widehat{\gTh\gA})}{\operatorname{crd}(2\widehat{\gA\gE})}
+  = \frac{\operatorname{crd}(2\widehat{\gTh\gZ})}{\operatorname{crd}(2\widehat{\gZ\gH})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gH\gB})}{\operatorname{crd}(2\widehat{\gB\gE})}\text{。}
+\]
+代入各项已知数值：
+\begin{itemize}
+  \item $2\widehat{\gTh\gA} = 142^\circ 30'$，查弦表得 $\operatorname{crd}(2\widehat{\gTh\gA}) = \sexp{113;37,54}$；
+  \item $2\widehat{\gA\gE} = 180^\circ$，其弦 $\operatorname{crd}(2\widehat{\gA\gE}) = 120^{\mathrm{p}}$；
+  \item \hpage{H92}$2\widehat{\gTh\gZ} = 180^\circ$\variantnote{First1KGreek XML OCR 误将 \grk{ρπ}（$180^\circ$）识作 \grk{ρκ}（$120^\circ$），经核海伯格印本 \textsf{H92} 第 2 行清晰作 \grk{ρπ}。}，其弦 $\operatorname{crd}(2\widehat{\gTh\gZ}) = 120^{\mathrm{p}}$；
+  \item $2\widehat{\gZ\gH} = 180^\circ - 47^\circ 42' 40'' = 132^\circ 17' 20''$，其弦 $\operatorname{crd}(2\widehat{\gZ\gH}) = \sexp{109;44,53}$。
+\end{itemize}
+因此，若从比值 $\sex{113;37,54} : 120$ 中消去比值 $120 : \sex{109;44,53}$，便余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gH\gB})}{\operatorname{crd}(2\widehat{\gB\gE})}
+  = \frac{\sex{103;55,23}}{120}\text{。}
+\]
+\noindent\variantnote{精确乘除得 $113;37,54 \times 109;44,53 / 120 = 103;55,26$（抄本 C、D 作 \grk{κς}，抄本 A 在 \grk{κγ} 旁注 \grk{ς}）；海伯格据抄本 B 及其在 \textsf{H93} 第 10 行的承接值取作 \grk{ργ νε κγ}（$103;55,23$），即精确的 $\operatorname{crd}(120^\circ)$。}因为 $\widehat{\gB\gE}$ 是一象限弧，其倍弧弦为 $120^{\mathrm{p}}$，所以 $\operatorname{crd}(2\widehat{\gH\gB}) = \sexp{103;55,23}$。反查弦表得 $2\widehat{\gB\gH} \approx 120^\circ$，因此 $\widehat{\gB\gH} = 60^\circ$；余下的地平弧 $\widehat{\gH\gE}$ 就是 $30^\circ$（按地平圈为 $360^\circ$ 计）。证毕。
+\end{ptolprop}
+
+% -----------------------------------------------------------------------------
+\section[在相同前提下，如何求得天极高度，以及如何反推]{在相同前提下，如何求得天极高度，以及如何反推\sectionmark{天极高度与最长白昼互求}}
+\sectionmark{天极高度与最长白昼互求}
+\almagestmark{II.3.PoleElevation}{H92}
+
+\begin{ptolprop}{由最长白昼求天极高度（地理纬度），以及由天极高度反求最长白昼与日出方位弧}
+\almagestid{II.3.PoleAndDaylength}
+\leanref{Almagest.Book2.Ch3.pole_elevation_daylength_duality}
+
+\textbf{一、已知最长白昼，求天极高度 $\widehat{\gB\gZ}$}：沿用图~\ref{fig:b02_ch02_01}，现在求子午圈上的天极高度（等于南天极在南方地平圈下的俯角 $\widehat{\gB\gZ}$）。应用球面梅涅劳斯定理分比形式（\textsf{H74–H75}），\hpage{H93}有
+\[
+  \frac{\operatorname{crd}(2\widehat{\gE\gTh})}{\operatorname{crd}(2\widehat{\gTh\gA})}
+  = \frac{\operatorname{crd}(2\widehat{\gE\gH})}{\operatorname{crd}(2\widehat{\gH\gB})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gB\gZ})}{\operatorname{crd}(2\widehat{\gZ\gA})}\text{。}
+\]
+其中：$2\widehat{\gE\gTh} = 37^\circ 30'$，其弦为 $\sexp{38;34,22}$；$2\widehat{\gTh\gA} = 142^\circ 30'$，其弦为 $\sexp{113;37,54}$；$2\widehat{\gE\gH} = 60^\circ$，其弦为 $60^{\mathrm{p}}$；$2\widehat{\gH\gB} = 120^\circ$，其弦为 $\sexp{103;55,23}$。从比值 $\sex{38;34,22} : \sex{113;37,54}$ 中消去比值 $60 : \sex{103;55,23}$，余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gB\gZ})}{\operatorname{crd}(2\widehat{\gZ\gA})}
+  \approx \frac{\sex{70;33}}{120}\text{。}
+\]
+因为 $\operatorname{crd}(2\widehat{\gZ\gA}) = 120^{\mathrm{p}}$，所以 $\operatorname{crd}(2\widehat{\gB\gZ}) = \sexp{70;33}$。反查弦表得 $2\widehat{\gB\gZ} = 72^\circ 01'$，因此天极高度 $\widehat{\gB\gZ} \approx 36^\circ$。
+
+\medskip
+\textbf{二、反推：已知天极高度，求最长白昼与日出方位弧}：再在同一图形上作反推：设实测得天极高度 $\widehat{\gB\gZ} = 36^\circ$，\hpage{H94}要求出最短（或最长）白昼与昼夜平分日之差，即 $2\widehat{\gE\gTh}$。同样由球面梅涅劳斯定理分比形式（\textsf{H74–H75}），有
+\[
+  \frac{\operatorname{crd}(2\widehat{\gZ\gB})}{\operatorname{crd}(2\widehat{\gB\gA})}
+  = \frac{\operatorname{crd}(2\widehat{\gZ\gH})}{\operatorname{crd}(2\widehat{\gH\gTh})}
+    \cdot \frac{\operatorname{crd}(2\widehat{\gTh\gE})}{\operatorname{crd}(2\widehat{\gE\gA})}\text{。}
+\]
+其中：$2\widehat{\gZ\gB} = 72^\circ$，其弦为 $\sexp{70;32,03}$；$2\widehat{\gB\gA} = 108^\circ$，其弦为 $\sexp{97;04,56}$；$2\widehat{\gZ\gH} = 132^\circ 17' 20''$，其弦为 $\sexp{109;44,53}$；$2\widehat{\gH\gTh} = 47^\circ 42' 40''$，其弦为 $\sexp{48;31,55}$。从比值 $\sex{70;32,03} : \sex{97;04,56}$ 中消去比值 $\sex{109;44,53} : \sex{48;31,55}$，余下：
+\[
+  \frac{\operatorname{crd}(2\widehat{\gTh\gE})}{\operatorname{crd}(2\widehat{\gE\gA})}
+  = \frac{\sex{31;11,23}}{\sex{97;04,56}}
+  \approx \frac{\sex{38;34}}{120}\text{。}
+\]
+因为 $\operatorname{crd}(2\widehat{\gE\gA}) = 120^{\mathrm{p}}$，\hpage{H95}所以 $\operatorname{crd}(2\widehat{\gE\gTh}) = \sexp{38;34}$，反查弦表得 $2\widehat{\gE\gTh} \approx 37^\circ 30'$，合 $2\frac{1}{2}$ 分点小时。证毕。
+
+同理，也能直接求得地平圈上的弧 $\widehat{\gE\gH}$：由合比形式（\textsf{H76}），已知比值 $\operatorname{crd}(2\widehat{\gZ\gA}) : \operatorname{crd}(2\widehat{\gA\gB})$ 由已知比值 $\operatorname{crd}(2\widehat{\gZ\gTh}) : \operatorname{crd}(2\widehat{\gTh\gH})$ 与 $\operatorname{crd}(2\widehat{\gH\gE}) : \operatorname{crd}(2\widehat{\gE\gB})$ 复合而成，既然 $\widehat{\gE\gB}$ 已知（一象限），便立刻得出 $\widehat{\gE\gH}$ 的大小。
+\end{ptolprop}
+
+显而易见，即便点 $\gH$ 不是冬至点，而是黄道上的任意其他分点，上述两段弧 $\widehat{\gE\gTh}$ 与 $\widehat{\gE\gH}$ 同样可以按完全相同的方法求出——因为我们已在《黄赤偏角表》（卷 I.15）中预先列出了黄道各分点与赤道之间的子午圈弧（即相当于 $\widehat{\gH\gTh}$ 的赤纬弧）。
+
+\begin{ptolprop}{推论：黄道对称点的日出方位与昼夜时长对称性}
+\almagestid{II.3.ParallelSymmetry}
+\leanref{Almagest.Book2.Ch3.ecliptic_symmetry_daylength}
+
+由此直接得出两条对称规律：\hpage{H96}
+\begin{enumerate}
+  \item \textbf{同侧等距于同一至点}：黄道上落在同一平行圈上的两点（即与同一至点相距相等的两点），在地平圈上截于赤道同一侧的日出方位弧完全相同，其白昼与白昼相等、黑夜与黑夜相等。
+  \item \textbf{异侧等距于同一分点}：黄道上落在南北两个相等平行圈上的两点（即与同一二分点相距相等的两点），在赤道两侧截出的地平方位弧彼此相等，而两者的白昼与黑夜长度恰好互换相等。
+\end{enumerate}
+
+\ptolfig{figures/book02/fig_b02_ch03_01.tex}{南北对称平行圈日出方位弧与昼夜对称性证明图（据海伯格 \textsf{H96}）}{fig:b02_ch03_01}
+
+\textbf{证明}：在前述图形中另取点 $\gK$，作为与过 $\gH$ 的平行圈等大的北侧平行圈同东方地平半圆 $\gB\gE\gD$ 的交点；补全两段平行圈弧 $\widehat{\gH\gL}$ 与 $\widehat{\gK\gM}$（显然两者交替对称且相等），并过北天极 $\gN$ 与点 $\gK$ 作大圆象限弧 $\widehat{\gN\gK\gXi}$（见图~\ref{fig:b02_ch03_01}）。因为 $\widehat{\gTh\gA}$ 相似于 $\widehat{\gL\gH}$、$\widehat{\gXi\gG}$ 相似于 $\widehat{\gM\gK}$，所以 $\widehat{\gTh\gA} = \widehat{\gXi\gG}$；从而余下的弧 $\widehat{\gE\gTh} = \widehat{\gE\gXi}$。这样，在两个同类球面三角形 $\triangle \gE\gH\gTh$ 与 $\triangle \gE\gK\gXi$ 中，\hpage{H97}两边分别对应相等（$\widehat{\gE\gTh} = \widehat{\gE\gXi}$ 且 $\widehat{\gH\gTh} = \widehat{\gK\gXi}$），且夹在 $\gTh$ 与 $\gXi$ 处的角都是直角，因此底边 $\widehat{\gE\gH} = \widehat{\gK\gE}$。证毕。
+\end{ptolprop}
+
+% -----------------------------------------------------------------------------
+\section[如何推算太阳在哪些地区、何时以及多少次经过天顶]{如何推算太阳在哪些地区、何时以及多少次经过天顶\sectionmark{推算太阳经过天顶}}
+\sectionmark{推算太阳经过天顶}
+\almagestmark{II.4.SunAtZenith}{H97}
+
+确立上述结论后，推算太阳在哪些地区、何时以及多少次经过天顶，就变得轻而易举。显而易见：
+\begin{itemize}
+  \item 凡居住在距赤道超过夏至点总偏角（约 $23^\circ 51' 20''$）的平行纬度带上的居民，太阳\textbf{永远不会}经过天顶；
+  \item 凡居住在距赤道恰好等于 $23^\circ 51' 20''$（即北回归线）的居民，太阳每年只在夏至当日经过天顶\textbf{一次}；
+  \item 凡居住在距赤道小于 $23^\circ 51' 20''$（回归线以内）的居民，太阳每年会经过天顶\textbf{两次}。
+\end{itemize}
+
+至于具体发生在何时，借助《黄赤偏角表》（卷 I.15）便可随手查得：所求平行纬度圈（当然位于北回归线以内）距赤道多少度，就在表内第二栏（子午圈弧/赤纬栏）查到该度数，\hpage{H98}再在第一栏（黄道弧栏）读出与之对应的象限度数，即可得知太阳距春分点或秋分点（向夏至点方向）多少度时会经过该纬度带居民的天顶。
+
+% -----------------------------------------------------------------------------
+\section[如何由上述已知量求得立表与二分二至日正午日影的长度之比]{如何由上述已知量求得立表与二分二至日正午日影的长度之比\sectionmark{立表与分至日影长比}}
+\sectionmark{立表与分至日影长比}
+\almagestmark{II.5.GnomonShadows}{H98}
+
+一旦已知两至点之间的弧（$2\varepsilon$）以及天极高出地平圈的弧（纬度 $\varphi$），求取正午日影与立表长度之比就更加简便，这一点可证明如下。
+
+\begin{ptolprop}{由地理纬度与黄赤交角求二分二至日正午日影长度（罗得岛范例）}
+\almagestid{II.5.ShadowCalc}
+\leanref{Almagest.Book2.Ch5.gnomon_shadow_ratios}
+
+设子午圈为圆 $\gA\gB\gG\gD$，圆心为 $\gE$；设天顶为点 $\gA$，作竖直直径 $\gA\gE\gG$，在子午圈平面内过 $\gG$ 作 $\gG\gK\gZ\gN \perp \gA\gE\gG$（显然它平行于地平圈与子午圈的交线）。由于整个大地相对于太阳天球，对感官而言仅相当于一个点或圆心，因此立表顶端可视作与圆心 $\gE$ 无异：设 $\gG\gE$ 为立表，直线 $\gG\gK\gZ\gN$ 为正午时日影末端所落的水平线。\hpage{H99}过 $\gE$ 分别作二分日与二至日的正午太阳光线：二分日光线为 $\gB\gE\gD\gZ$，夏至日光线为 $\gH\gE\gTh\gK$，冬至日光线为 $\gL\gE\gM\gN$（见图~\ref{fig:b02_ch05_01}）。于是 $\gG\gK$ 为夏至日影，$\gG\gZ$ 为二分日影，$\gG\gN$ 为冬至日影。
+
+\ptolfig{figures/book02/fig_b02_ch05_01.tex}{二分二至日正午立表与日影几何关系图（据海伯格 \textsf{H99}）}{fig:b02_ch05_01}
+
+在所设罗得岛纬度带上，弧 $\widehat{\gG\gD}$ 等于北天极高出地平圈的高度，即 $36^\circ$（按子午圈为 $360^\circ$ 计）；而 $\widehat{\gTh\gD} = \widehat{\gD\gM} = 23^\circ 51' 20''$。显然，余弧 $\widehat{\gG\gTh} = 12^\circ 08' 40''$，合弧 $\widehat{\gG\gM} = 59^\circ 51' 20''$。因此，就它们所对的圆心角而言：
+\begin{itemize}
+  \item 按四直角为 $360^\circ$ 计：$\angle \gK\gE\gG = 12^\circ 08' 40''$，$\angle \gZ\gE\gG = 36^\circ$，$\angle \gN\gE\gG = 59^\circ 51' 20''$；
+  \item 按两直角为 $360^\circ$ 计：$\angle \gK\gE\gG = 24^\circ 17' 20''$，$\angle \gZ\gE\gG = 72^\circ$，$\angle \gN\gE\gG = 119^\circ 42' 40''$。
+\end{itemize}
+
+\hpage{H100}于是，在分别外接于三个直角三角形 $\triangle \gK\gE\gG$、$\triangle \gZ\gE\gG$ 与 $\triangle \gN\gE\gG$ 的圆上：
+\begin{itemize}
+  \item \textbf{夏至日（$\triangle \gK\gE\gG$）}：$\gG\gK$ 所对弧为 $24^\circ 17' 20''$，立表 $\gG\gE$ 所对补成半圆的余弧为 $155^\circ 42' 40''$\variantnote{First1KGreek XML OCR 误作 \grk{ριθ μβ μ}（$119^\circ 42' 40''$），经核海伯格印本 \textsf{H100} 第 5 行清晰作 \grk{ρνε μβ μ}（$155^\circ 42' 40''$）。}。查弦表，当 $\gG\gK = \sexp{25;14,43}$ 时，$\gG\gE = \sexp{117;18,51}$；折算为立表 $\gG\gE = 60^{\mathrm{p}}$ 时，夏至日影 $\gG\gK \approx \sexp{12;55}$。
+  \item \textbf{二分日（$\triangle \gZ\gE\gG$）}：$\gG\gZ$ 所对弧为 $72^\circ$，$\gG\gE$ 所对余弧为 $108^\circ$。查弦表，当 $\gG\gZ = \sexp{70;32,04}$ 时，$\gG\gE = \sexp{97;04,56}$；折算为 $\gG\gE = 60^{\mathrm{p}}$ 时，二分日影 $\gG\gZ \approx \sexp{43;36}$。
+  \item \textbf{冬至日（$\triangle \gN\gE\gG$）}：$\gG\gN$ 所对弧为 $119^\circ 42' 40''$，$\gG\gE$ 所对余弧为 $60^\circ 17' 20''$。查弦表，当 $\gG\gN = \sexp{103;46,16}$ 时，$\gG\gE = \sexp{60;15,42}$；折算为 $\gG\gE = 60^{\mathrm{p}}$ 时，冬至日影 $\gG\gN \approx \sexp{103;20}$。
+\end{itemize}
+\end{ptolprop}
+
+由此也显而易见，反过来只要已知立表 $\gG\gE$ 对上述三种日影的三个比值中的任意两个，天极高度与两至点之间的弧就都随之确定——因为只要已知顶点 $\gE$ 处的任意两个角，由于 $\widehat{\gTh\gD} = \widehat{\gD\gM}$，第三个角也就确定了。然而，\hpage{H101}就实际观测的精确度而言，按我们前文示范的方法直接测定纬度与黄赤交角可以毫无疑问地做到精密可靠，而单凭日影与立表的比值则难以达到同等精度——因为二分日的准确时刻本身就很难确定，而冬至日正午日影顶端的边界又模糊难辨。\transnote{因太阳并非几何点而具有约 $0.5^\circ$ 的视直径，冬至日太阳高度角最低、日影最长，立表顶端投出的半影区尤为宽阔模糊。}
+
+\begin{modernnote}[卷 II.2–5 的现代球面三角与日影公式对照]
+以 $\varphi$ 记观测地北纬、$\delta$ 记太阳赤纬（至点取 $\pm\varepsilon = \pm 23^\circ 51' 20''$），则托勒密在第 2–5 章借球面梅涅劳斯定理确立的各量关系在现代记法下等价于：
+\begin{itemize}
+  \item 半昼差（$\Delta H = \widehat{\gE\gTh}$）：$\sin(\Delta H) = \tan\varphi \tan\varepsilon$；因此最长白昼 $M = 12^{\mathrm{h}} + \frac{2}{15^\circ}\arcsin(\tan\varphi\tan\varepsilon)$；
+  \item 日出方位幅（$\psi = \widehat{\gE\gH}$）：$\sin\psi = \frac{\sin\varepsilon}{\cos\varphi}$；
+  \item 立表影长（表高 $g = 60^{\mathrm{p}}$）：$s_{\text{夏}} = 60\tan(\varphi - \varepsilon)$，$s_{\text{分}} = 60\tan\varphi$，$s_{\text{冬}} = 60\tan(\varphi + \varepsilon)$。
+\end{itemize}
+代入罗得岛 $\varphi = 36^\circ$、$\varepsilon = 23^\circ 51' 20''$：现代精确值 $M = 14^{\mathrm{h}} 30^{\mathrm{m}} 02^{\mathrm{s}}$、$\psi = 30^\circ 00' 14''$、$s_{\text{夏}} = 12;54,53$、$s_{\text{分}} = 43;35,34$、$s_{\text{冬}} = 103;19,48$——托勒密数值精确至每一分！
+\end{modernnote}

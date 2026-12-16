@@ -1,0 +1,95 @@
+% book/figures/book13/fig_b13_ch08_04.tex
+% Book XIII Ch. 8 (Heiberg H602): Twin diagram for Mercury's missing evening rising (Scorpius 0°)
+% and missing morning rising (Taurus 0°).
+% Both have BED = 34°30' (69°/2), BD = 10°, ED = 17°39';
+% Left (Scorpius 0°): ThL = 3°00' S -> LE = 4°22' -> DL = 22°01' > max elong 20°58';
+% Right (Taurus 0°):  ThL = 3°10' S -> LE = 4°37' -> DL = 22°16' > max elong 22°13'.
+\begin{tikzpicture}[geom, scale=0.82]
+  \def\ang{34.5}
+
+  % --- Left diagram: Scorpius 0° (evening setting angle, missing evening rising) ---
+  \begin{scope}[xshift=-3.75cm]
+    \coordinate (E)  at (0,0);
+    \coordinate (A)  at (-2.35, 0);
+    \coordinate (B)  at (2.25, 0);
+    \coordinate (Z)  at (2.25, 1.30);
+    \coordinate (D)  at (2.25, {-2.25*tan(\ang)});
+    \coordinate (G)  at (-2.15, {2.15*tan(\ang)});
+    \coordinate (Th) at (-1.15, 0);
+    \coordinate (L)  at ({-1.15*cos(\ang)*cos(\ang)}, {1.15*cos(\ang)*sin(\ang)});
+    \coordinate (H)  at (1.20, 0);
+    \coordinate (K)  at ({1.20*cos(\ang)*cos(\ang)}, {-1.20*cos(\ang)*sin(\ang)});
+
+    \draw[thinaux] ($(B)+(-0.16,0)$) -- ($(B)+(-0.16,-0.16)$) -- ($(B)+(0,-0.16)$);
+    \coordinate (L1) at ($(L)!0.15cm!(E)$);
+    \coordinate (L2) at ($(L)!0.15cm!(Th)$);
+    \draw[thinaux] (L1) -- ($(L1)+(L2)-(L)$) -- (L2);
+    \coordinate (K1) at ($(K)!0.15cm!(E)$);
+    \coordinate (K2) at ($(K)!0.15cm!(H)$);
+    \draw[thinaux] (K1) -- ($(K1)+(K2)-(K)$) -- (K2);
+
+    \draw[mainline]  (A) -- (B);
+    \draw[eccentric] (G) -- (D);
+    \draw[epicycle]  (Z) -- (D);
+    \draw[mainline, ptolamber] (Th) -- (L);
+    \draw[thinaux]   (H) -- (K);
+
+    \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+    \node[lbl, left]              at (A)  {$\gA$};
+    \node[lbl, right]             at (B)  {$\gB$};
+    \node[lbl, above left]        at (G)  {$\gG$};
+    \node[lbl, below right]       at (D)  {$\gD$};
+    \node[lbl, below left=1.5pt]  at (E)  {$\gE$};
+    \node[lbl, above]             at (Z)  {$\gZ$};
+    \node[lbl, above=2pt]         at (H)  {$\gH$};
+    \node[lbl, below=2pt]         at (Th) {$\gTh$};
+    \node[lbl, below left=1.5pt]  at (K)  {$\gK$};
+    \node[lbl, above right=1.5pt] at (L)  {$\gL$};
+
+    \node[font=\scriptsize\kaishu, ptolnavy] at (0, -2.05) {（左）天蝎座初度昏见缺失};
+  \end{scope}
+
+  % --- Right diagram: Taurus 0° (morning rising angle, missing morning rising) ---
+  \begin{scope}[xshift=3.75cm]
+    \coordinate (E)  at (0,0);
+    \coordinate (A)  at (-2.35, 0);
+    \coordinate (B)  at (2.25, 0);
+    \coordinate (Z)  at (2.25, 1.30);
+    \coordinate (D)  at (2.25, {-2.25*tan(\ang)});
+    \coordinate (G)  at (-2.15, {2.15*tan(\ang)});
+    \coordinate (Th) at (-1.22, 0);
+    \coordinate (L)  at ({-1.22*cos(\ang)*cos(\ang)}, {1.22*cos(\ang)*sin(\ang)});
+    \coordinate (H)  at (1.20, 0);
+    \coordinate (K)  at ({1.20*cos(\ang)*cos(\ang)}, {-1.20*cos(\ang)*sin(\ang)});
+
+    \draw[thinaux] ($(B)+(-0.16,0)$) -- ($(B)+(-0.16,-0.16)$) -- ($(B)+(0,-0.16)$);
+    \coordinate (L1) at ($(L)!0.15cm!(E)$);
+    \coordinate (L2) at ($(L)!0.15cm!(Th)$);
+    \draw[thinaux] (L1) -- ($(L1)+(L2)-(L)$) -- (L2);
+    \coordinate (K1) at ($(K)!0.15cm!(E)$);
+    \coordinate (K2) at ($(K)!0.15cm!(H)$);
+    \draw[thinaux] (K1) -- ($(K1)+(K2)-(K)$) -- (K2);
+
+    \draw[mainline]  (A) -- (B);
+    \draw[eccentric] (G) -- (D);
+    \draw[epicycle]  (Z) -- (D);
+    \draw[mainline, ptolamber] (Th) -- (L);
+    \draw[thinaux]   (H) -- (K);
+
+    \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+    \node[lbl, left]              at (A)  {$\gA$};
+    \node[lbl, right]             at (B)  {$\gB$};
+    \node[lbl, above left]        at (G)  {$\gG$};
+    \node[lbl, below right]       at (D)  {$\gD$};
+    \node[lbl, below left=1.5pt]  at (E)  {$\gE$};
+    \node[lbl, above]             at (Z)  {$\gZ$};
+    \node[lbl, above=2pt]         at (H)  {$\gH$};
+    \node[lbl, below=2pt]         at (Th) {$\gTh$};
+    \node[lbl, below left=1.5pt]  at (K)  {$\gK$};
+    \node[lbl, above right=1.5pt] at (L)  {$\gL$};
+
+    \node[font=\scriptsize\kaishu, ptolnavy] at (0, -2.05) {（右）金牛座初度晨见缺失};
+  \end{scope}
+\end{tikzpicture}

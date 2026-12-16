@@ -1,0 +1,58 @@
+% book/figures/book05/fig_b05_ch04_01.tex
+% Book V Ch. 4 (H366): Determination of the lunar eccentricity ratio (R = 49;41, e = 10;19)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric circle ABG centered at D, radius R = 2.15; Earth E below D by e = 0.55
+  % Epicycle ZHT centered at perigee G, radius r = 0.68
+  \def\R{2.15}
+  \def\e{0.55}
+  \def\r{0.68}
+  \pgfmathsetmacro{\EG}{\R - \e} % 1.60
+  % Tangent angle sin(alpha) = r / EG
+  \pgfmathsetmacro{\angAlpha}{asin(\r / \EG)}
+  \pgfmathsetmacro{\ETlen}{sqrt(\EG*\EG - \r*\r)}
+  % Ray from E(0,-e) in direction (-sin(angAlpha), -cos(angAlpha))
+  % Direction vector u = (-sin(a), -cos(a))
+  \pgfmathsetmacro{\ux}{-sin(\angAlpha)}
+  \pgfmathsetmacro{\uy}{-cos(\angAlpha)}
+  % Point Theta = E + ETlen * u
+  \pgfmathsetmacro{\Tx}{\ETlen * \ux}
+  \pgfmathsetmacro{\Ty}{-\e + \ETlen * \uy}
+  % Point B = intersection of ray E + t*u with eccentric circle x^2 + y^2 = R^2
+  % t^2 - 2*e*uy*t + (e^2 - R^2) = 0
+  \pgfmathsetmacro{\bcoef}{-\e * \uy}
+  \pgfmathsetmacro{\tB}{-\bcoef + sqrt(\bcoef*\bcoef + \R*\R - \e*\e)}
+  \pgfmathsetmacro{\Bx}{\tB * \ux}
+  \pgfmathsetmacro{\By}{-\e + \tB * \uy}
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (H) at (0,-\R+\r);
+  \coordinate (Z) at (0,-\R-\r);
+  \coordinate (Th) at (\Tx,\Ty);
+  \coordinate (B) at (\Bx,\By);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (G) circle (\r);
+
+  % Lines
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (G) -- (Th);
+
+  % Subtle right-angle mark at Theta
+  \draw[thinaux] ($(Th)!6pt!(E)$) -- ($($(Th)!6pt!(E)$) + ($(Th)!6pt!(G)$) - (Th)$) -- ($(Th)!6pt!(G)$);
+
+  % Points & Labels matching Heiberg H366
+  \foreach \p in {A,D,E,H,G,Z,Th,B} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, above right=0pt] at (H) {$\gH$};
+  \node[lbl, below right=0pt] at (G) {$\gG$};
+  \node[lbl, below] at (Z) {$\gZ$};
+  \node[lbl, above left=0pt] at (Th) {$\gTh$};
+  \node[lbl, below left=0pt] at (B) {$\gB$};
+\end{tikzpicture}

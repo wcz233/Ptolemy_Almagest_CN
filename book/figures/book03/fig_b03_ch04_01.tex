@@ -1,0 +1,80 @@
+% Book III.4 Fig 1 — Heiberg I.1 H235: 由春秋分与夏至间隔反演太阳偏心率与远地点
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{2.15}      % Ecliptic ABGD centered at E
+  \def\recc{1.22}   % Solar eccentric ThKLM centered at Z
+  \def\zx{-0.46}    % Exaggerated eccentricity for visual clarity matching Heiberg H235
+  \def\zy{0.34}
+
+  \coordinate (E) at (0,0);
+  \coordinate (Z) at (\zx,\zy);
+  \coordinate (A) at (0,\R);
+  \coordinate (B) at (-\R,0);
+  \coordinate (G) at (0,-\R);
+  \coordinate (D) at (\R,0);
+
+  % Line EZH (apogee H in upper-left, perigee I in lower-right)
+  \pgfmathsetmacro{\angH}{atan2(\zy,\zx)}
+  \coordinate (H) at (\angH:\R);
+  \coordinate (I) at ({\angH+180}:\R);
+
+  % Vertical parallel N-Xi-O through Z, horizontal parallel Pi-P-Sigma through Z
+  \coordinate (Xi) at (\zx,0);
+  \coordinate (P) at (0,\zy);
+  \coordinate (N) at (\zx,{\zy+\recc});
+  \coordinate (O) at (\zx,{\zy-\recc});
+  \coordinate (Pi) at ({\zx-\recc},\zy);
+  \coordinate (S) at ({\zx+\recc},\zy);
+
+  % Exact intersections of eccentric(Z, recc) with AG (x=0) and BD (y=0)
+  \pgfmathsetmacro{\thY}{\zy + sqrt(\recc*\recc - \zx*\zx)}
+  \pgfmathsetmacro{\laY}{\zy - sqrt(\recc*\recc - \zx*\zx)}
+  \pgfmathsetmacro{\kX}{\zx - sqrt(\recc*\recc - \zy*\zy)}
+  \pgfmathsetmacro{\mX}{\zx + sqrt(\recc*\recc - \zy*\zy)}
+
+  \coordinate (Th) at (0,\thY);
+  \coordinate (L) at (0,\laY);
+  \coordinate (K) at (\kX,0);
+  \coordinate (M) at (\mX,0);
+
+  % Perpendiculars Th-T-U onto N-Xi-O (horizontal at y=thY) and K-Phi-X onto Pi-P-S (vertical at x=kX)
+  \coordinate (T) at (\zx,\thY);
+  \coordinate (U) at ({2*\zx},\thY);
+  \coordinate (Ph) at (\kX,\zy);
+  \coordinate (Ch) at (\kX,{2*\zy});
+
+  \draw[circleline] (E) circle (\R);
+  \draw[eccentric] (Z) circle (\recc);
+
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (H) -- (I);
+  \draw[thinaux] (N) -- (O);
+  \draw[thinaux] (Pi) -- (S);
+  \draw[mainline] (Th) -- (U);
+  \draw[mainline] (K) -- (Ch);
+
+  \foreach \p in {A,B,G,D,E,Z,H,I,N,Xi,O,Pi,P,S,Th,K,L,M,T,U,Ph,Ch} \node[pt] at (\p) {};
+
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, left] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+  \node[lbl, above right=0.5pt] at (Z) {$\gZ$};
+  \node[lbl, above left] at (H) {$\gH$};
+  \node[lbl, below right] at (I) {$\gI$};
+  \node[lbl, above] at (N) {$\gN$};
+  \node[lbl, below left=1pt] at (Xi) {$\gX$};
+  \node[lbl, below] at (O) {$\gO$};
+  \node[lbl, above left=0.5pt] at (Pi) {$\gP$};
+  \node[lbl, above right=0.5pt] at (P) {$\gR$};
+  \node[lbl, above right=0.5pt] at (S) {$\gS$};
+  \node[lbl, above right=0.5pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (K) {$\gK$};
+  \node[lbl, below right=0.5pt] at (L) {$\gL$};
+  \node[lbl, below right=0.5pt] at (M) {$\gM$};
+  \node[lbl, below left=0.5pt] at (T) {$\gT$};
+  \node[lbl, left=1pt] at (U) {$\gU$};
+  \node[lbl, above right=0.5pt] at (Ph) {$\gPh$};
+  \node[lbl, above right=0.5pt] at (Ch) {$\gCh$};
+\end{tikzpicture}

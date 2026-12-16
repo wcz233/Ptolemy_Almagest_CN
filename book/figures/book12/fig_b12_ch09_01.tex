@@ -1,0 +1,77 @@
+% book/figures/book12/fig_b12_ch09_01.tex
+% Book XII Ch. 9 (H509, MS A fig. 13): Venus morning greatest elongation at Aries 0°
+\begin{tikzpicture}[geom, scale=1.0]
+  % Apsidal line ABGDE vertical on the left; eccentricity exaggerated for clarity
+  % D = zodiac center (Earth), G = deferent center, B = equant, A = apogee, E = perigee
+  \def\e{0.85}        % BG = GD (exaggerated from 1;15 to separate B, G, D, K, M cleanly)
+  \def\R{3.25}        % Deferent radius GZ (scaled from 60)
+  \def\rep{1.28}      % Epicycle radius ZTh (exaggerated/clean proportion so Z is well above DTh)
+  \def\angADTh{68.0}  % Angle ADTh (actual 55°; 68° preserves acute AGZ ~ 35° & clean B,G,D layout)
+
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (0, \e);
+  \coordinate (B) at (0, {2*\e});
+  \coordinate (A) at (0, {2*\e + 1.45});
+  \coordinate (E) at (0, -0.95);
+
+  % Unit vector along D -> Th: u = (sin(ang), cos(ang)); upward normal n = (-cos(ang), sin(ang))
+  \pgfmathsetmacro{\ux}{sin(\angADTh)}
+  \pgfmathsetmacro{\uy}{cos(\angADTh)}
+  \pgfmathsetmacro{\nx}{-cos(\angADTh)}
+  \pgfmathsetmacro{\ny}{sin(\angADTh)}
+
+  % Projection of G onto ray D->Th: K = D + (G.u) u
+  \pgfmathsetmacro{\dDK}{\e*\uy}
+  \pgfmathsetmacro{\dGK}{\e*\ux} % Note: (G-D).n = e*sin(angADTh) = dGK (G is on +n side of DTh)
+  \coordinate (K) at ({\dDK*\ux}, {\dDK*\uy});
+
+  % Epicycle center Z is on +n side of DTh at distance rep from DTh, and |Z - G| = R:
+  % Z - G = dGL * u + dZL * n, where dZL = rep - dGK, dGL = sqrt(R^2 - dZL^2)
+  \pgfmathsetmacro{\dZL}{\rep - \dGK}
+  \pgfmathsetmacro{\dGL}{sqrt(\R*\R - \dZL*\dZL)}
+  \coordinate (Z)  at ({\dGL*\ux + \dZL*\nx}, {\e + \dGL*\uy + \dZL*\ny});
+  \coordinate (L)  at ({\dGL*\ux}, {\e + \dGL*\uy});
+  \coordinate (Th) at ({(\dDK + \dGL)*\ux}, {(\dDK + \dGL)*\uy});
+
+  % Point H on far rim of epicycle along ray B -> Z (distance \rep cm past Z away from B)
+  \coordinate (H) at ($(Z)!-\rep cm!(B)$);
+
+  % Foot M of perpendicular from B onto GZ
+  \coordinate (M) at ($(G)!(B)!(Z)$);
+
+  % Draw epicycle
+  \draw[epicycle] (Z) circle (\rep);
+
+  % Main lines
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (D) -- (Th);
+  \draw[mainline] (G) -- (Z);
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (Z) -- (Th);
+
+  % Perpendiculars GK, GL, BM
+  \draw[thinaux] (G) -- (K);
+  \draw[thinaux] (G) -- (L);
+  \draw[thinaux] (B) -- (M);
+
+  % Right-angle marks at K, L, Th, M
+  \foreach \v/\a/\b in {K/G/Th, L/G/Z, Th/Z/D, M/B/Z} {
+    \coordinate (ra1) at ($(\v)!0.13cm!(\a)$);
+    \coordinate (ra2) at ($(\v)!0.13cm!(\b)$);
+    \draw[thinaux] (ra1) -- ($(ra1)+(ra2)-(\v)$) -- (ra2);
+  }
+
+  % Points & exact Heiberg H509 labels
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+  \node[lbl, right=1pt] at (A) {$\gA$};
+  \node[lbl, left=2pt]  at (B) {$\gB$};
+  \node[lbl, left=2pt]  at (G) {$\gG$};
+  \node[lbl, left=2pt]  at (D) {$\gD$};
+  \node[lbl, right=1pt] at (E) {$\gE$};
+  \node[lbl, above left=0pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, below right=0pt] at (Th) {$\gTh$};
+  \node[lbl, below right=-1pt] at (K) {$\gK$};
+  \node[lbl, right=2pt] at (L) {$\gL$};
+  \node[lbl, below right=-1pt] at (M) {$\gM$};
+\end{tikzpicture}

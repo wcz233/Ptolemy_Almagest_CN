@@ -1,0 +1,41 @@
+% Book III.3 Fig 4 — Heiberg I.1 H223: 本轮最大异常差证明（切线 DHG）
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.55}
+  \def\r{0.62}
+  \pgfmathsetmacro{\sinA}{\r/\R}
+  \pgfmathsetmacro{\ang}{asin(\sinA)} % angle ADH
+  % Tangent point H on epicycle centered at A=(0,R), from D=(0,0)
+  % AH is perp to DH, so H is at angle -(ang) from +x around A!
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (B) at (0,-\R);
+  \coordinate (E) at (0,{\R+\r});
+  \coordinate (Z) at (0,{\R-\r});
+  \coordinate (H) at ($(A)+({-\ang}:\r)$);
+  % Extend DH to meet circle (D,R) at G and further to Th (on horizontal line AK through A)
+  % Line DH has direction (90 - ang)
+  \coordinate (G) at ({90-\ang}:\R);
+  % Horizontal line from A: y = R; intersects DH at x = R * tan(ang)
+  \pgfmathsetmacro{\thx}{\R*tan(\ang)}
+  \coordinate (Th) at (\thx,\R);
+  \coordinate (K) at (\r,\R);
+  \coordinate (Oext) at ({90-\ang}:{\R*1.28});
+
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (D) -- (Oext);
+  \draw[mainline] (A) -- (H);
+  \draw[thinaux] (A) -- (Th);
+
+  \foreach \p in {A,B,G,D,E,Z,H,K,Th} \node[pt] at (\p) {};
+  \node[lbl, above left=1pt] at (A) {$\gA$};
+  \node[lbl, below] at (B) {$\gB$};
+  \node[lbl, right] at (G) {$\gG$};
+  \node[lbl, left] at (D) {$\gD$};
+  \node[lbl, above] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, below right=1pt] at (H) {$\gH$};
+  \node[lbl, above=1pt] at (K) {$\gK$};
+  \node[lbl, above right=0.5pt] at (Th) {$\gTh$};
+\end{tikzpicture}

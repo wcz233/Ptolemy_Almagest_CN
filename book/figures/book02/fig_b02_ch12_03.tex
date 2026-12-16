@@ -1,0 +1,43 @@
+% 卷二第 12 章图 3（引理 2 情形 2：两中天点 Α、Β 皆在天顶 Γ 之北，海伯格 H164）
+\begin{tikzpicture}[geom, scale=0.88]
+  \coordinate (G) at (-1.58, -0.32);
+  \coordinate (B) at (-0.80, 0.24);
+  \coordinate (A) at (-0.28, 0.56);
+  \coordinate (D) at (2.25, 1.32);
+  \coordinate (H) at (-1.08, 0.94);
+  \coordinate (L) at (-0.72, 1.40);
+  \coordinate (Th) at (-1.22, 1.52);
+  \coordinate (E) at (-0.54, -0.60);
+  \coordinate (K) at (0.08, -0.66);
+  \coordinate (Z) at (-0.58, -1.04);
+
+  % 子午圈 Γ-Β-Α-Δ
+  \draw[mainline] (G) .. controls (-1.20, -0.04) and (-1.00, 0.11) .. (B)
+                      .. controls (-0.56, 0.40) and (-0.42, 0.48) .. (A)
+                      .. controls (0.48, 0.95) and (1.35, 1.24) .. (D);
+  % 高弧圈 Γ-Η-Λ 与 Γ-Ε-Κ
+  \draw[mainline] (G) .. controls (-1.42, 0.25) and (-1.26, 0.65) .. (H)
+                      .. controls (-0.96, 1.14) and (-0.84, 1.28) .. (L);
+  \draw[mainline] (G) .. controls (-1.22, -0.48) and (-0.86, -0.56) .. (E)
+                      .. controls (-0.32, -0.63) and (-0.12, -0.65) .. (K);
+  % 黄道 Β-Η-Θ 与 Α-Ε-Ζ
+  \draw[mainline] (B) .. controls (-0.94, 0.52) and (-1.02, 0.74) .. (H)
+                      .. controls (-1.14, 1.16) and (-1.19, 1.35) .. (Th);
+  \draw[mainline] (A) .. controls (-0.42, 0.12) and (-0.50, -0.28) .. (E) -- (Z);
+  % 极距弧 Δ-Η 与 Δ-Ε
+  \draw[mainline] (D) .. controls (1.15, 1.45) and (-0.12, 1.28) .. (H);
+  \draw[mainline] (D) .. controls (1.28, 0.78) and (0.28, 0.05) .. (E);
+
+  \foreach \p in {G,B,A,D,H,E}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, left=1pt] at (G) {$\gG$};
+  \node[lbl, below right=0.5pt] at (B) {$\gB$};
+  \node[lbl, below right=0.5pt] at (A) {$\gA$};
+  \node[lbl, right=1pt] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (H) {$\gH$};
+  \node[lbl, above right=0.5pt] at (L) {$\gL$};
+  \node[lbl, above left=0.5pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+  \node[lbl, below right=0.5pt] at (K) {$\gK$};
+  \node[lbl, below=0.5pt] at (Z) {$\gZ$};
+\end{tikzpicture}

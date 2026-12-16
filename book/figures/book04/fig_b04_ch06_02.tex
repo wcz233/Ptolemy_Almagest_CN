@@ -1,0 +1,43 @@
+% Book IV.6 Fig 2 — Heiberg I.1 H306: 巴比伦三次月食对应的偏心圆构型（Δ 位于圆内）
+\begin{tikzpicture}[geom, scale=1.12]
+  \def\r{1.32}
+  \coordinate (C) at (0,0);
+  \coordinate (B) at (0,\r);
+  \coordinate (E) at (0,-\r);
+  \coordinate (D) at (0,-0.25);
+  \coordinate (A) at (36:\r);
+  \coordinate (G) at (-40:\r);
+
+  \coordinate (Z) at ($(A)!(E)!(D)$);
+  \coordinate (H) at ($(D)!(E)!(G)$);
+  \coordinate (Th) at ($(A)!(G)!(E)$);
+
+  \draw[eccentric] (C) circle (\r);
+  \draw[mainline] (B) -- (E);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (D) -- (G);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (E) -- (A);
+  \draw[mainline] (E) -- (G);
+  \draw[thinaux] (E) -- (Z);
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (G) -- (Th);
+
+  % Right-angle marks at Z, Th
+  \coordinate (z1) at ($(Z)!0.12cm!(D)$);
+  \coordinate (z2) at ($(Z)!0.12cm!(E)$);
+  \draw[thinaux] (z1) -- ($(z1)+(z2)-(Z)$) -- (z2);
+  \coordinate (t1) at ($(Th)!0.11cm!(E)$);
+  \coordinate (t2) at ($(Th)!0.11cm!(G)$);
+  \draw[thinaux] (t1) -- ($(t1)+(t2)-(Th)$) -- (t2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above] at (B) {$\gB$};
+  \node[lbl, above right=1pt] at (A) {$\gA$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, below] at (E) {$\gE$};
+  \node[lbl, left=1.5pt] at (D) {$\gD$};
+  \node[lbl, left=1.5pt] at (Z) {$\gZ$};
+  \node[lbl, below=1.5pt, xshift=3pt] at (H) {$\gH$};
+  \node[lbl, below left=1.5pt] at (Th) {$\gTh$};
+\end{tikzpicture}

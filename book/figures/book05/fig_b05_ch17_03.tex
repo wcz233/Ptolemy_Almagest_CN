@@ -1,0 +1,43 @@
+% book/figures/book05/fig_b05_ch17_03.tex
+% Book V Ch. 17 (H437): Eccentric deferent distance interpolation (Col. 9)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric ABGD centered at E(0,0), radius R = 2.05; Earth Z at (0, -e), e = 0.92
+  % Chord B-Z-D with angle AZB = GZD = 60° (so ray Z->B at 150°, ray Z->D at -30°)
+  \def\R{2.05}
+  \def\e{0.92}
+  \def\phiB{150}
+  \def\phiD{-30}
+
+  \coordinate (E) at (0,0);
+  \coordinate (Z) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % Intersect ray Z + t*(cos p, sin p) with x^2 + y^2 = R^2:
+  % t^2 - 2 e sin(p) t + (e^2 - R^2) = 0
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \pgfmathsetmacro{\tD}{\e*sin(\phiD) + sqrt(\e*\e*sin(\phiD)*sin(\phiD) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(Z) + (\phiB:\tB)$);
+  \coordinate (D) at ($(Z) + (\phiD:\tD)$);
+
+  % H = foot of perpendicular from E onto chord BD
+  \coordinate (H) at ($(B)!(E)!(D)$);
+
+  % Circle & Lines
+  \draw[eccentric] (E) circle (\R);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (E) -- (D);
+  \draw[thinaux] (E) -- (H);
+
+  % Points & Labels matching Heiberg H437
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, below right=0pt] at (D) {$\gD$};
+  \node[lbl, above left=0pt] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, below left=0pt] at (H) {$\gH$};
+\end{tikzpicture}

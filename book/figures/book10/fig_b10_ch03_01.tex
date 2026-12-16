@@ -1,0 +1,52 @@
+% book/figures/book10/fig_b10_ch03_01.tex
+% Book X Ch. 3 (H304): Determination of Venus equant center D and eccentricity bisection at Theta
+\begin{tikzpicture}[geom, scale=0.95]
+  % Vertical apsidal line A-D-Theta-B-G on the left (BTheta = ThetaD = 0.65)
+  \coordinate (A) at (0, 2.25);
+  \coordinate (D) at (0, 0.80);
+  \coordinate (Th) at (0, 0.15);
+  \coordinate (B) at (0, -0.50);
+  \coordinate (G) at (0, -1.75);
+
+  % Horizontal perpendicular DE to epicycle center E
+  \def\xE{4.00}
+  \def\rEp{1.15}
+  \coordinate (E) at (\xE, 0.80);
+
+  % Exact tangents BZ (upper) and BH (lower) from B(0, -0.50) to circle (E, rEp)
+  \pgfmathsetmacro{\dx}{\xE}
+  \pgfmathsetmacro{\dy}{0.80 - (-0.50)}
+  \pgfmathsetmacro{\L}{sqrt(\dx*\dx + \dy*\dy)}
+  \pgfmathsetmacro{\phi}{atan2(\dy, \dx)}
+  \pgfmathsetmacro{\del}{asin(\rEp / \L)}
+
+  \coordinate (Z) at ({\xE + \rEp * cos(\phi + 90 + \del)}, {0.80 + \rEp * sin(\phi + 90 + \del)});
+  \coordinate (H) at ({\xE + \rEp * cos(\phi - 90 - \del)}, {0.80 + \rEp * sin(\phi - 90 - \del)});
+
+  % Epicycle ZH centered at E
+  \draw[epicycle] (E) circle (\rEp);
+
+  % Main lines matching Heiberg H304
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- ({\xE + \rEp}, 0.80);
+  \draw[mainline] (B) -- (E);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (B) -- (H);
+
+  % Perpendicular radii EZ, EH
+  \draw[thinaux] (E) -- (Z);
+  \draw[thinaux] (E) -- (H);
+
+  % Points
+  \foreach \p in {A,D,Th,B,G,E,Z,H} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H304
+  \node[lbl, left=2pt] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (G) {$\gG$};
+  \node[lbl, above right=1pt] at (E) {$\gE$};
+  \node[lbl, above=2pt] at (Z) {$\gZ$};
+  \node[lbl, below=2pt] at (H) {$\gH$};
+\end{tikzpicture}

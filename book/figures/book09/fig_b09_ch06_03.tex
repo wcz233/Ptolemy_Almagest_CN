@@ -1,0 +1,84 @@
+% book/figures/book09/fig_b09_ch06_03.tex
+% Book IX Ch. 6 (Heiberg H258): Symmetry theorem for the four planets (Saturn, Jupiter, Mars, Venus)
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{2.15}
+  \def\h{0.52}     % EH = h (H above E, per Heiberg H258 & text "λοιπαί" H259.3)
+  \def\z{0.92}     % EZ = z (Z below E; visually faithful to Heiberg H258)
+  \def\phiAng{58}  % angle AHB = AHD = 58 deg
+  \def\repi{0.56}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, -\R);
+  \coordinate (H) at (0, \h);
+  \coordinate (Z) at (0, -\z);
+
+  % Chord B-H-Th: direction from H to B is (-sin phi, cos phi), i.e., angle 90+phi
+  % Distance from H along u = (-sin phi, cos phi) to circle centered at E(0,0) radius R:
+  % t^2 + 2 h t cos phi + (h^2 - R^2) = 0
+  \pgfmathsetmacro{\bterm}{\h * cos(\phiAng)}
+  \pgfmathsetmacro{\disc}{sqrt(\bterm*\bterm + \R*\R - \h*\h)}
+  \pgfmathsetmacro{\tPos}{-\bterm + \disc} % BH = DH
+  \pgfmathsetmacro{\tNeg}{\bterm + \disc}  % HTh = HK
+
+  \coordinate (B)  at ($(H) + ({90+\phiAng}:\tPos)$);
+  \coordinate (Th) at ($(H) + ({-90+\phiAng}:\tNeg)$);
+  \coordinate (D)  at ($(H) + ({90-\phiAng}:\tPos)$);
+  \coordinate (K)  at ($(H) + ({-90-\phiAng}:\tNeg)$);
+
+  % Perpendicular feet from E onto BTh (foot N, on HTh side) and onto DK (foot Xi, on HK side)
+  % Projection of (E - H) = (0, -h) onto unit vector of H->Th = (sin phi, -cos phi) is +h cos phi
+  \coordinate (N)  at ($(H) + ({-90+\phiAng}:{\h*cos(\phiAng)})$);
+  \coordinate (Xi) at ($(H) + ({-90-\phiAng}:{\h*cos(\phiAng)})$);
+
+  % Tangency points L (outer left on epicycle B) and M (outer right on epicycle D) from Z
+  \pgfmathsetmacro{\Bx}{-\tPos*sin(\phiAng)}
+  \pgfmathsetmacro{\By}{\h + \tPos*cos(\phiAng)}
+  \pgfmathsetmacro{\dBZ}{sqrt(\Bx*\Bx + (\By+\z)*(\By+\z))}
+  \pgfmathsetmacro{\angZB}{atan2(\By+\z, \Bx)}
+  \pgfmathsetmacro{\angTan}{asin(\repi / \dBZ)}
+  \pgfmathsetmacro{\tLen}{sqrt(\dBZ*\dBZ - \repi*\repi)}
+  % Outer-left tangent from Z to circle B: angle angZB + angTan
+  \coordinate (L) at ($(Z) + ({\angZB + \angTan}:\tLen)$);
+  % Mirror across y-axis for M
+  \pgfmathsetmacro{\angZD}{180 - \angZB}
+  \coordinate (M) at ($(Z) + ({\angZD - \angTan}:\tLen)$);
+
+  % Circles
+  \draw[eccentric] (E) circle (\R);
+  \draw[epicycle] (B) circle (\repi);
+  \draw[epicycle] (D) circle (\repi);
+
+  % Main lines
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (Th);
+  \draw[mainline] (D) -- (K);
+  \draw[mainline] (Z) -- (B);
+  \draw[mainline] (Z) -- (D);
+  \draw[mainline] (Z) -- (L);
+  \draw[mainline] (Z) -- (M);
+
+  % Perpendiculars BL, DM, EN, EXi
+  \draw[thinaux] (B) -- (L);
+  \draw[thinaux] (D) -- (M);
+  \draw[thinaux] (E) -- (N);
+  \draw[thinaux] (E) -- (Xi);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N,Xi} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H258 (with N strictly on BTh and Xi strictly on DK per text)
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above left=1pt] at (B) {$\gB$};
+  \node[lbl, below left=1pt] at (G) {$\gG$};
+  \node[lbl, above right=1pt] at (D) {$\gD$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, above right=4pt, xshift=0pt] at (H) {$\gH$};
+  \node[lbl, below right=1pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (K) {$\gK$};
+  \node[lbl, left=2pt] at (L) {$\gL$};
+  \node[lbl, right=2pt] at (M) {$\gM$};
+  \node[lbl, right=4pt, yshift=-3pt] at (N) {$\gN$};
+  \node[lbl, left=4pt, yshift=-3pt] at (Xi) {$\gXi$};
+\end{tikzpicture}

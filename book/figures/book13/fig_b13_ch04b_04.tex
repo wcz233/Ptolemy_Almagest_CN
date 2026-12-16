@@ -1,0 +1,42 @@
+% book/figures/book13/fig_b13_ch04b_04.tex
+% Book XIII Ch. 4 Part 2 (H576, MS A1 fig. 15): Venus slant latitude verification at greatest & least distances
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.40}
+  \def\yA{-3.45}
+  \def\sx{0.44}
+  \def\sy{0.52}
+
+  \coordinate (B) at (0,0);
+  \coordinate (Top) at (0,\R);
+  \coordinate (E) at (0,-\R);
+  \coordinate (A) at (0,\yA);
+
+  % Tangency point D on left arc
+  \pgfmathsetmacro{\sinEta}{\R/abs(\yA)}
+  \pgfmathsetmacro{\cosEta}{sqrt(1 - \sinEta*\sinEta)}
+  \pgfmathsetmacro{\xD}{-\R*\cosEta}
+  \pgfmathsetmacro{\yD}{-\R*\sinEta}
+  \coordinate (D) at (\xD, \yD);
+  \coordinate (Z) at (0, \yD);
+
+  % Ecliptic-plane foot H
+  \coordinate (H) at ({\xD*(1-\sx)}, {\yD - \sy*\xD});
+
+  % Draw epicycle & lines
+  \draw[epicycle] (B) circle (\R);
+  \draw[mainline] (Top) -- (A);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (D) -- (Z);
+  \draw[thinaux] (D) -- (H) -- (Z);
+  \draw[eccentric] (A) -- (H);
+
+  % Points & Labels matching Heiberg H576 (A, B, Delta, E, Z, H)
+  \foreach \p in {A,B,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, below] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, above=2pt] at (H) {$\gH$};
+\end{tikzpicture}

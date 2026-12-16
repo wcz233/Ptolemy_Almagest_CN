@@ -1,0 +1,29 @@
+% fig_b01_ch13_02.tex — 卷一第 13 章引理 2：平面梅涅劳斯定理（分比形式，据海伯格 H70）
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A) at (0.35, 2.7);
+  \coordinate (B) at (-0.15, 0);
+  \coordinate (G) at (2.85, 0.15);
+  % D on AB, E on AG
+  \coordinate (D) at ($(A)!0.56!(B)$);
+  \coordinate (E) at ($(A)!0.30!(G)$);
+  \coordinate (Z) at (intersection of B--E and G--D);
+  % Line through A parallel to EB, meeting GD extended at H
+  \coordinate (Adir) at ($(A)+(B)-(E)$);
+  \coordinate (H) at (intersection of A--Adir and G--D);
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (E);
+  \draw[mainline] (G) -- (H);
+  \draw[thinaux]  (A) -- (H);
+
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+
+  \node[lbl, above]       at (A) {$\gA$};
+  \node[lbl, below left]  at (B) {$\gB$};
+  \node[lbl, below right] at (G) {$\gG$};
+  \node[lbl, below left=1pt] at (D) {$\gD$};
+  \node[lbl, above right] at (E) {$\gE$};
+  \node[lbl, below right=1pt] at (Z) {$\gZ$};
+  \node[lbl, left]        at (H) {$\gH$};
+\end{tikzpicture}

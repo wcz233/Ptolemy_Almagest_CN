@@ -1,0 +1,26 @@
+% 卷二第 10 章图 3（冬至点与夏至点处黄道与子午圈交角均为直角，海伯格 H149）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.48}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (D) at (0, \R);
+  \coordinate (B) at (0, -\R);
+  \coordinate (A) at (-\R, 0);
+  \coordinate (G) at (\R, 0);
+
+  % 黄道半圆 Α-Ε-Γ（微向下弯）
+  \path[name path=ec] (A) .. controls (-0.45, -0.18) and (0.45, -0.18) .. (G);
+  % 以 Α 为极的大圆半圆 Δ-Ε-Β（微向右弯）
+  \path[name path=pol] (D) .. controls (0.16, 0.50) and (0.16, -0.50) .. (B);
+  \path[name intersections={of=ec and pol, by=E}];
+
+  \draw[mainline] (A) .. controls (-0.45, -0.18) and (0.45, -0.18) .. (G);
+  \draw[mainline] (D) .. controls (0.16, 0.50) and (0.16, -0.50) .. (B);
+
+  \foreach \p in {A,B,G,D,E}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, below] at (B) {$\gB$};
+  \node[lbl, right] at (G) {$\gG$};
+  \node[lbl, above] at (D) {$\gD$};
+  \node[lbl, above left=1pt] at (E) {$\gE$};
+\end{tikzpicture}

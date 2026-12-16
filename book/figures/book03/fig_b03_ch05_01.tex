@@ -1,0 +1,40 @@
+% Book III.5 Fig 1 — Heiberg I.1 H241: 偏心圆远地点侧 30° 异常差推算（垂线 ΔΚ）
+\begin{tikzpicture}[geom, scale=1.18]
+  \def\R{1.42}
+  \def\e{0.42}
+  \coordinate (D) at (0,0);
+  \coordinate (Th) at (0,\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (E) at (0,{\e+\R});
+  \coordinate (H) at (0,{\e-\R});
+  \coordinate (Z) at ($(Th)+(136:\R)$);
+
+  \path[name path=conc] (D) circle (\R);
+  \path[name path=dz] (D) -- (Z);
+  \path[name intersections={of=conc and dz, by=B}];
+  \coordinate (K) at ($(Z)!(D)!(Th)$);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[eccentric] (Th) circle (\R);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (Z) -- (D);
+  \draw[mainline] (Z) -- (K);
+  \draw[thinaux] (D) -- (K);
+
+  % Right-angle mark at K
+  \coordinate (k1) at ($(K)!0.13cm!(Th)$);
+  \coordinate (k2) at ($(K)!0.13cm!(D)$);
+  \draw[thinaux] (k1) -- ($(k1)+(k2)-(K)$) -- (k2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above] at (E) {$\gE$};
+  \node[lbl, below right=1pt] at (A) {$\gA$};
+  \node[lbl, above right=1pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (D) {$\gD$};
+  \node[lbl, above left=1pt] at (H) {$\gH$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above left=1pt] at (Z) {$\gZ$};
+  \node[lbl, left=2.5pt] at (B) {$\gB$};
+  \node[lbl, right=1pt] at (K) {$\gK$};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Book I.10 Fig 5 — Heiberg I.1 H41: 两弧之和的弦（双直径 AD、BZE）
+\begin{tikzpicture}[geom, scale=1.25]
+  \def\R{1.65}
+  \coordinate (Z) at (0,0);
+  \coordinate (A) at (180:\R);
+  \coordinate (D) at (0:\R);
+  \coordinate (B) at (132:\R);
+  \coordinate (E) at (-48:\R);
+  \coordinate (G) at (54:\R);
+
+  \draw[circleline] (Z) circle (\R);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (E);
+  \draw[mainline] (A) -- (B) -- (G) -- (D) -- (E) -- (G);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, above right] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, below right] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+\end{tikzpicture}

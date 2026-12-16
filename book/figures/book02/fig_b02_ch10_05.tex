@@ -1,0 +1,38 @@
+% 卷二第 10 章图 5（室女座初度与狮子座初度处黄道与子午圈交角，海伯格 H151）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.55}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (A) at (88:\R);
+  \coordinate (B) at (70:\R);
+  \coordinate (G) at (-78:\R);
+  \coordinate (D) at (-112:\R);
+  \coordinate (H) at (164:\R);
+  \coordinate (K) at (-4:\R);
+
+  % 赤道半圆 Α-Ζ-Ε-Γ
+  \path[name path=eq] (A) .. controls (-0.14, 0.45) and (-0.08, -0.48) .. (G);
+  % 黄道半圆 Β-Ζ-Θ-Δ
+  \path[name path=ec] (B) .. controls (0.04, 0.56) and (-0.40, -0.42) .. (D);
+  % 以 Β 为极之大圆半圆 Η-Θ-Ε-Κ
+  \path[name path=pol] (H) .. controls (-0.52, -0.02) and (0.45, -0.18) .. (K);
+
+  \path[name intersections={of=eq and ec, by=Z}];
+  \path[name intersections={of=ec and pol, by=Th}];
+  \path[name intersections={of=eq and pol, by=E}];
+
+  \draw[mainline] (A) .. controls (-0.14, 0.45) and (-0.08, -0.48) .. (G);
+  \draw[mainline] (B) .. controls (0.04, 0.56) and (-0.40, -0.42) .. (D);
+  \draw[mainline] (H) .. controls (-0.52, -0.02) and (0.45, -0.18) .. (K);
+
+  \foreach \p in {A,B,G,D,H,K,Z,Th,E}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above right=0.5pt] at (B) {$\gB$};
+  \node[lbl, below right=0.5pt] at (G) {$\gG$};
+  \node[lbl, below left=0.5pt] at (D) {$\gD$};
+  \node[lbl, left] at (H) {$\gH$};
+  \node[lbl, right] at (K) {$\gK$};
+  \node[lbl, left=3pt] at (Z) {$\gZ$};
+  \node[lbl, below left=1.5pt] at (Th) {$\gTh$};
+  \node[lbl, above right=2pt] at (E) {$\gE$};
+\end{tikzpicture}

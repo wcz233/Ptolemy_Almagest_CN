@@ -1,0 +1,61 @@
+% book/figures/book09/fig_b09_ch09_02.tex
+% Book IX Ch. 9 (H278): Side-by-side manuscript diagrams (Fig. 1 collinear approx & Fig. 2 exact perpendiculars)
+\begin{tikzpicture}[geom, scale=0.95]
+  % ---- Left diagram: Heiberg H278 Fig. 1 (collinear approximation N-M-Z-Theta) ----
+  \begin{scope}
+    \coordinate (A1) at (0, 2.05);
+    \coordinate (Z1) at (0, 1.05);
+    \coordinate (H1) at (0, 0.15);
+    \coordinate (B1) at (0, -0.75);
+    \coordinate (G1) at (0, -1.85);
+    \coordinate (M1) at (-1.15, 1.05);
+    \coordinate (N1) at (-2.30, 1.05);
+    \coordinate (Th1) at (2.25, 1.05);
+
+    \draw[mainline] (A1) -- (G1);
+    \draw[mainline] (N1) -- (Th1);
+    \draw[mainline] (H1) -- (Th1);
+    \draw[mainline] (B1) -- (Th1);
+
+    \foreach \p in {A1,Z1,H1,B1,G1,M1,N1,Th1} \node[pt] at (\p) {};
+    \node[lbl, right=2pt] at (A1) {$\gA$};
+    \node[lbl, above right=1pt] at (Z1) {$\gZ$};
+    \node[lbl, left=2pt] at (H1) {$\gH$};
+    \node[lbl, left=2pt] at (B1) {$\gB$};
+    \node[lbl, right=2pt] at (G1) {$\gG$};
+    \node[lbl, above=2pt] at (M1) {$\gM$};
+    \node[lbl, left=2pt] at (N1) {$\gN$};
+    \node[lbl, right=2pt] at (Th1) {$\gTh$};
+    \node[font=\footnotesize\kaishu, color=ptolgray] at (0, -2.35) {（一）抄本近似直连图};
+  \end{scope}
+
+  % ---- Right diagram: Heiberg H278 Fig. 2 (exact perpendiculars HTheta and ZMN) ----
+  \begin{scope}[xshift=6.4cm]
+    \coordinate (A2) at (0, 2.05);
+    \coordinate (Z2) at (0, 1.05);
+    \coordinate (H2) at (0, 0.05);
+    \coordinate (B2) at (0, -0.95);
+    \coordinate (G2) at (0, -1.85);
+    \coordinate (M2) at (-1.15, 1.05);
+    \coordinate (N2) at (-2.30, 1.05);
+    \coordinate (Th2) at (2.60, 0.05);
+
+    \draw[mainline] (A2) -- (G2);
+    \draw[mainline] (N2) -- (Z2);
+    \draw[mainline] (H2) -- (Th2);
+    \draw[mainline] (Z2) -- (Th2);
+    \draw[mainline] (B2) -- (Th2);
+    \draw[thinaux] (N2) -- (Th2);
+
+    \foreach \p in {A2,Z2,H2,B2,G2,M2,N2,Th2} \node[pt] at (\p) {};
+    \node[lbl, right=2pt] at (A2) {$\gA$};
+    \node[lbl, above right=1pt] at (Z2) {$\gZ$};
+    \node[lbl, left=2pt] at (H2) {$\gH$};
+    \node[lbl, left=2pt] at (B2) {$\gB$};
+    \node[lbl, right=2pt] at (G2) {$\gG$};
+    \node[lbl, above=2pt] at (M2) {$\gM$};
+    \node[lbl, left=2pt] at (N2) {$\gN$};
+    \node[lbl, right=2pt] at (Th2) {$\gTh$};
+    \node[font=\footnotesize\kaishu, color=ptolgray] at (0.15, -2.35) {（二）严格垂线位置图};
+  \end{scope}
+\end{tikzpicture}

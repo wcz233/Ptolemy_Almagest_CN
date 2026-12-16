@@ -1,0 +1,63 @@
+% book/figures/book13/fig_b13_ch04_05.tex
+% Book XIII Ch. 4 (H552, MS A1 fig. ϛʹ): Saturn inclined eccentric + epicycle at 45° from perigee
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.60}
+  \def\yA{-3.65}
+  \def\angE{-56}     % Direction of GE (epicycle perigee diameter)
+  \def\angTh{-20}    % Point Th on arc EH
+
+  \coordinate (G)   at (0,0);
+  \coordinate (A)   at (0,\yA);
+  \coordinate (Top) at (0,\R);
+  \coordinate (Z)   at (-\R,0);
+  \coordinate (H)   at (\R,0);
+  \coordinate (E)   at (\angE:\R);
+  \coordinate (D)   at ({\angE+180}:\R);
+  \coordinate (Th)  at (\angTh:\R);
+
+  % Orthogonal projection K of Th onto GE
+  \pgfmathsetmacro{\dGK}{\R*cos(\angTh - \angE)}
+  \coordinate (K)   at (\angE:\dGK);
+
+  % Perpendicular foot M of K onto AG (below K-B cleanly like H552)
+  \coordinate (M)   at (0, -1.42);
+
+  % Ecliptic intersection ray A -> B -> upper-left circle (B placed lower so L sits well below G!)
+  \coordinate (Btop) at (154:\R);
+  \coordinate (B)    at ($(A)!0.54!(Btop)$);
+
+  % Parallelogram B-K-Th-L in schematic 3D projection: L = B + (Th - K)
+  \coordinate (L)    at ($(B) + (Th) - (K)$);
+
+  % Circle & main reference lines
+  \draw[epicycle]  (G) circle (\R);
+  \draw[eccentric] (A) -- (Top);
+  \draw[mainline]  (A) -- (Btop);
+  \draw[mainline]  (D) -- (E);
+  \draw[thinaux]   (Z) -- (H);
+
+  % Construction segments (matching H552)
+  \draw[mainline] (G) -- (Th);
+  \draw[mainline] (Th) -- (K);
+  \draw[thinaux]  (K) -- (M);
+  \draw[mainline] (K) -- (B);
+  \draw[mainline] (B) -- (L);
+  \draw[mainline] (Th) -- (L);
+  \draw[mainline] (A) -- (K);
+  \draw[mainline] (A) -- (L);
+  \draw[mainline] (A) -- (Th);
+
+  % Points & labels matching Heiberg H552
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+  \node[lbl, below] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, above right=0pt] at (G) {$\gG$};
+  \node[lbl, above left=1pt] at (D) {$\gD$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, right=3pt] at ($(K)+(0.03,-0.02)$) {$\gK$};
+  \node[lbl, above left=-1pt] at (L) {$\gL$};
+  \node[lbl, left=2pt] at (M) {$\gM$};
+\end{tikzpicture}

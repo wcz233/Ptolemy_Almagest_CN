@@ -1,0 +1,25 @@
+% book/figures/book06/fig_b06_ch11_01.tex
+% Book VI Ch. 11 (Heiberg H541): Eclipse prosneusis angles BAE and BAD relative to ecliptic AB
+\begin{tikzpicture}[geom, scale=1.05]
+  \coordinate (A) at (0, 2.30);
+  \coordinate (B) at (3.20, 2.30);
+  \coordinate (G) at (0, 0);
+  \coordinate (D) at (1.55, 0);
+  \coordinate (E) at (2.85, 0);
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (A) -- (E);
+  % Right angle markers at A and G
+  \draw[thinaux] (0, 2.14) -- (0.16, 2.14) -- (0.16, 2.30);
+  \draw[thinaux] (0, 0.16) -- (0.16, 0.16) -- (0.16, 0);
+
+  \foreach \p in {A,B,G,D,E} \node[pt] at (\p) {};
+  \node[lbl, left=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (G) {$\gG$};
+  \node[lbl, below=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Book III.3 Fig 1 — Heiberg I.1 H217: 偏心圆假说（等时等弧 AB = GD 产生不等视角）
+\begin{tikzpicture}[geom, scale=1.2]
+  \def\R{1.65}
+  \coordinate (E) at (0,0);
+  \coordinate (Z) at (0,-0.48);
+  \coordinate (A) at (0,\R);
+  \coordinate (D) at (0,-\R);
+  \coordinate (B) at (62:\R);
+  \coordinate (G) at (-62:\R);
+
+  \draw[eccentric] (E) circle (\R);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (Z) -- (B);
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (Z) -- (G);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above right] at (B) {$\gB$};
+  \node[lbl, below right] at (G) {$\gG$};
+  \node[lbl, below] at (D) {$\gD$};
+  \node[lbl, left] at (E) {$\gE$};
+  \node[lbl, left] at (Z) {$\gZ$};
+\end{tikzpicture}

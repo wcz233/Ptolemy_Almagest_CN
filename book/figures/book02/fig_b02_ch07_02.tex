@@ -1,0 +1,45 @@
+% fig_b02_ch07_02.tex — 卷二第 7 章引理 2：距同一至点等距两黄道弧斜球升度之和等于正球升度之和（据海伯格 H120）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.75}
+  \coordinate (O) at (0,0);
+  % Exact orientation matching Heiberg H120:
+  % A ~ 125 deg (upper-left equator), G ~ 318 deg (lower-right equator)
+  % B ~ 172 deg (left horizon), D ~ 2 deg (right horizon)
+  % K ~ 225 deg (south pole, lower-left)
+  \coordinate (A) at (125:\R);
+  \coordinate (G) at (318:\R);
+  \coordinate (B) at (172:\R);
+  \coordinate (D) at (2:\R);
+  \coordinate (K) at (225:\R);
+
+  % Interior intersections matching Heiberg H120:
+  \coordinate (E)  at (-0.02, 0.00);
+  \coordinate (H)  at (-0.78, 0.06);
+  \coordinate (L)  at (-0.42, 0.50);
+  \coordinate (Z)  at (-0.88, 1.18);
+  \coordinate (Th) at (0.58, -0.62);
+
+  \draw[circleline] (O) circle (\R);
+  % Horizon B - H - E - D
+  \draw[mainline]  (B) to[bend right=4] (H) to[bend right=3] (E) to[bend right=4] (D);
+  % Equator A - Z - L - E - Th - G
+  \draw[eccentric] (A) -- (Z) -- (L) -- (E) -- (Th) -- (G);
+  % South pole meridian K - H - L
+  \draw[epicycle]  (K) to[bend left=6] (H) to[bend left=4] (L);
+  % Ecliptic arcs Z - H and H - Th
+  \draw[mainline]  (Z) to[bend right=12] (H);
+  \draw[mainline]  (H) to[bend right=10] (Th);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L} \node[pt] at (\p) {};
+
+  \node[lbl, above left]        at (A)  {$\gA$};
+  \node[lbl, left]              at (B)  {$\gB$};
+  \node[lbl, below left]        at (K)  {$\gK$};
+  \node[lbl, right]             at (D)  {$\gD$};
+  \node[lbl, below right]       at (G)  {$\gG$};
+  \node[lbl, above right=0pt]   at (Z)  {$\gZ$};
+  \node[lbl, above right=0pt]   at (L)  {$\gL$};
+  \node[lbl, above right=1pt]   at (E)  {$\gE$};
+  \node[lbl, below=2pt]         at (H)  {$\gH$};
+  \node[lbl, above right=1pt]   at (Th) {$\gTh$};
+\end{tikzpicture}

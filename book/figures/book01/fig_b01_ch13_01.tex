@@ -1,0 +1,29 @@
+% fig_b01_ch13_01.tex — 卷一第 13 章引理 1：平面梅涅劳斯定理（合比形式，据海伯格 H69）
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A) at (0, 3.0);
+  \coordinate (B) at (-1.55, 0);
+  \coordinate (G) at (1.15, 0);
+  % D on AB (t=0.65 from A), E on AG (t=0.48 from A)
+  \coordinate (D) at ($(A)!0.65!(B)$);
+  \coordinate (E) at ($(A)!0.48!(G)$);
+  % Z = intersection of BE and GD
+  \coordinate (Z) at (intersection of B--E and G--D);
+  % H on AB such that EH || GD: since E = 0.48 along AG, H = 0.48*0.65? Wait: EH || GD => AH/AD = AE/AG = 0.48
+  \coordinate (H) at ($(A)!0.48!(D)$);
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (E);
+  \draw[mainline] (G) -- (D);
+  \draw[thinaux]  (E) -- (H);
+
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+
+  \node[lbl, above]       at (A) {$\gA$};
+  \node[lbl, below left]  at (B) {$\gB$};
+  \node[lbl, below right] at (G) {$\gG$};
+  \node[lbl, left]        at (D) {$\gD$};
+  \node[lbl, right]       at (E) {$\gE$};
+  \node[lbl, above=2pt]   at (Z) {$\gZ$};
+  \node[lbl, left]        at (H) {$\gH$};
+\end{tikzpicture}

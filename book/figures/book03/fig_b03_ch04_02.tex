@@ -1,0 +1,24 @@
+% Book III.4 Fig 2 — Heiberg I.1 H238: 偏心圆模型求太阳最大异常差 2°23'
+\begin{tikzpicture}[geom, scale=1.2]
+  \def\R{1.55}
+  \def\e{0.34}
+  \pgfmathsetmacro{\bx}{sqrt(\R*\R - \e*\e)}
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (B) at (-\bx,-\e);
+
+  \draw[eccentric] (D) circle (\R);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (D) -- (B);
+  \draw[thinaux] ($(E)+(-0.15,0)$) -- ($(E)+(-0.15,0.15)$) -- ($(E)+(0,0.15)$);
+
+  \foreach \p in {A,B,G,D,E} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, left] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, right] at (E) {$\gE$};
+\end{tikzpicture}

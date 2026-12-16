@@ -1,0 +1,48 @@
+% book/figures/book12/fig_b12_ch02_02.tex
+% Book XII Ch. 2 (H469, MS A fig. 7): Saturn retrogradation at greatest distance (apogee)
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{2.05}
+  \def\yG{-0.26}  % Apogee: Gamma shifted below deferent center so GA > GB
+  \def\rep{0.92}
+  \def\alp{19.5}
+
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (B) at (0,-\R);
+  \coordinate (G) at (0,\yG);
+  \coordinate (D) at (0,{\R+\rep});
+  \coordinate (H) at (0,{\R-\rep});
+
+  \pgfmathsetmacro{\GA}{\R - \yG}
+  \pgfmathsetmacro{\ux}{-sin(\alp)}
+  \pgfmathsetmacro{\uy}{cos(\alp)}
+  \pgfmathsetmacro{\dGT}{\GA*cos(\alp)}
+  \pgfmathsetmacro{\dAT}{\GA*sin(\alp)}
+  \pgfmathsetmacro{\hch}{sqrt(\rep*\rep - \dAT*\dAT)}
+
+  \coordinate (Th) at ({\dGT*\ux}, {\yG + \dGT*\uy});
+  \coordinate (Z)  at ({(\dGT-\hch)*\ux}, {\yG + (\dGT-\hch)*\uy});
+  \coordinate (E)  at ({(\dGT+\hch)*\ux}, {\yG + (\dGT+\hch)*\uy});
+
+  \draw[eccentric] (O) circle (\R);
+  \draw[epicycle] (A) circle (\rep);
+
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (G) -- (E);
+  \draw[thinaux] (A) -- (Th);
+  \draw[thinaux] (A) -- (Z);
+
+  \coordinate (r1) at ($(Th)!0.14cm!(A)$);
+  \coordinate (r2) at ($(Th)!0.14cm!(Z)$);
+  \draw[thinaux] (r1) -- ($(r1)+(r2)-(Th)$) -- (r2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above] at (D) {$\gD$};
+  \node[lbl, above left] at (E) {$\gE$};
+  \node[lbl, above right=-1pt] at (A) {$\gA$};
+  \node[lbl, below left=1pt] at (Th) {$\gTh$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, below right=1pt] at (H) {$\gH$};
+  \node[lbl, right=2pt] at (G) {$\gG$};
+  \node[lbl, below] at (B) {$\gB$};
+\end{tikzpicture}

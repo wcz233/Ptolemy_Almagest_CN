@@ -1,0 +1,46 @@
+% book/figures/book09/fig_b09_ch08_01.tex
+% Book IX Ch. 8 (H271): Greatest elongations at apogee A (Libra 10°) and opposite point Gamma (Aries 10°)
+\begin{tikzpicture}[geom, scale=0.95]
+  % Geometrically faithful proportions: AB = 2.90, BGamma = 2.25, r_ep = 0.92
+  % Midpoint Z of AGamma lies between A and B (AZ = ZGamma = 2.575, BZ = 0.325)
+  \def\yA{5.15}
+  \def\yB{2.25}
+  \def\yG{0.00}
+  \def\yZ{2.575}
+  \def\rEp{0.92}
+
+  \coordinate (A) at (0, \yA);
+  \coordinate (Z) at (0, \yZ);
+  \coordinate (B) at (0, \yB);
+  \coordinate (G) at (0, \yG);
+
+  % Exact tangency points Delta (upper epicycle) and E (lower epicycle) on right side
+  \pgfmathsetmacro{\angTop}{asin(\rEp / (\yA - \yB))}
+  \pgfmathsetmacro{\angBot}{asin(\rEp / (\yB - \yG))}
+  \coordinate (D) at ({\rEp * cos(\angTop)}, {\yA - \rEp * sin(\angTop)});
+  \coordinate (E) at ({\rEp * cos(\angBot)}, {\yG + \rEp * sin(\angBot)});
+
+  % Epicycles
+  \draw[epicycle] (A) circle (\rEp);
+  \draw[epicycle] (G) circle (\rEp);
+
+  % Apsidal line through top of upper epicycle and bottom of lower epicycle
+  \draw[mainline] (0, {\yA + \rEp}) -- (0, {\yG - \rEp});
+
+  % Tangents & perpendicular radii
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (B) -- (E);
+  \draw[thinaux] (A) -- (D);
+  \draw[thinaux] (G) -- (E);
+
+  % Points
+  \foreach \p in {A,Z,B,G,D,E} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H271
+  \node[lbl, left=2pt] at (A) {$\gA$};
+  \node[lbl, left=2pt, yshift=2pt] at (Z) {$\gZ$};
+  \node[lbl, left=2pt, yshift=-3pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+\end{tikzpicture}

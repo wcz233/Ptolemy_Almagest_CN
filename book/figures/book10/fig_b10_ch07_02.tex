@@ -1,0 +1,50 @@
+% book/figures/book10/fig_b10_ch07_02.tex
+% Book X Ch. 7 (H325): First geometric theorem for 3-opposition inversion
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.15}
+
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (40:\R);
+  \coordinate (B) at (132:\R);
+  \coordinate (G) at (198:\R);
+  \coordinate (E) at (-18:\R);
+
+  % Point Delta on chord G-E slightly left of B's x-projection so angle BDG > 90 deg
+  % (matching Mars's 93°44' > 90° and Heiberg H325 so H falls cleanly ON segment BD!)
+  \coordinate (D) at ($(G)!0.18!(E)$);
+
+  % Exact orthogonal projections
+  \coordinate (Z)  at ($(A)!(E)!(D)$);
+  \coordinate (H)  at ($(B)!(E)!(D)$);
+  \coordinate (Th) at ($(B)!(A)!(E)$);
+
+  \draw[circleline] (O) circle (\R);
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (E) -- (A);
+  \draw[mainline] (E) -- (B);
+
+  \draw[eccentric] (E) -- (Z);
+  \draw[eccentric] (E) -- (H);
+  \draw[eccentric] (A) -- (Th);
+
+  % Right-angle marks
+  \draw[thinaux] ($(Z)!4.5pt!(A)$)  -- ($($(Z)!4.5pt!(A)$)  + ($(Z)!4.5pt!(E)$)  - (Z)$)  -- ($(Z)!4.5pt!(E)$);
+  \draw[thinaux] ($(H)!4.5pt!(B)$)  -- ($($(H)!4.5pt!(B)$)  + ($(H)!4.5pt!(E)$)  - (H)$)  -- ($(H)!4.5pt!(E)$);
+  \draw[thinaux] ($(Th)!4.5pt!(B)$) -- ($($(Th)!4.5pt!(B)$) + ($(Th)!4.5pt!(A)$) - (Th)$) -- ($(Th)!4.5pt!(A)$);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th}
+    \node[pt] at (\p) {};
+
+  \node[lbl, above right]      at (A)  {$\gA$};
+  \node[lbl, above left]       at (B)  {$\gB$};
+  \node[lbl, left=2pt]         at (G)  {$\gG$};
+  \node[lbl, below=1.5pt]      at (D)  {$\gD$};
+  \node[lbl, right=2pt]        at (E)  {$\gE$};
+  \node[lbl, above left=0.5pt] at (Z)  {$\gZ$};
+  \node[lbl, left=2.5pt]       at (H)  {$\gH$};
+  \node[lbl, below left=0.5pt] at (Th) {$\gTh$};
+\end{tikzpicture}

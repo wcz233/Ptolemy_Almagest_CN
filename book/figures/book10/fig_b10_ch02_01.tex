@@ -1,0 +1,49 @@
+% book/figures/book10/fig_b10_ch02_01.tex
+% Book X Ch. 2 (H301): Venus epicycle at apogee A (Taurus 25°) and perigee Gamma (Scorpius 25°)
+\begin{tikzpicture}[geom, scale=0.95]
+  % Eccentric circle ABG centered at D, zodiac center E on AG below D
+  \def\R{2.15}
+  \def\yE{-0.42}
+  \def\rEp{0.68}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (E) at (0, \yE);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, -\R);
+  \coordinate (B) at (\R, 0);
+
+  % Exact tangency points Z (upper epicycle, left) and H (lower epicycle, left)
+  \pgfmathsetmacro{\dA}{\R - \yE}
+  \pgfmathsetmacro{\dG}{\R + \yE}
+  \pgfmathsetmacro{\angA}{asin(\rEp / \dA)}
+  \pgfmathsetmacro{\angG}{asin(\rEp / \dG)}
+
+  \coordinate (Z) at ({-\rEp * cos(\angA)}, {\R - \rEp * sin(\angA)});
+  \coordinate (H) at ({-\rEp * cos(\angG)}, {-\R + \rEp * sin(\angG)});
+
+  % Eccentric circle & epicycles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (A) circle (\rEp);
+  \draw[epicycle] (G) circle (\rEp);
+
+  % Vertical apsidal diameter extending through both epicycles (matching Heiberg H301)
+  \draw[mainline] (0, {\R + \rEp}) -- (0, {-\R - \rEp});
+
+  % Tangents EZ, EH and perpendicular radii AZ, GH
+  \draw[mainline] (E) -- (Z);
+  \draw[mainline] (E) -- (H);
+  \draw[thinaux] (A) -- (Z);
+  \draw[thinaux] (G) -- (H);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H301
+  \node[lbl, above right=1pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, above left=1pt] at (H) {$\gH$};
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+% book/figures/book11/fig_b11_ch05_01.tex
+% Book XI Ch. 5 (H394): Three oppositions of Saturn on a single eccentric circle
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.25}
+  \coordinate (O) at (0,0);
+  % Points on eccentric circle matching Heiberg H394 orientation:
+  % B near top, A upper-right, E lower-right, G left
+  \coordinate (B) at (96:\R);
+  \coordinate (A) at (30:\R);
+  \coordinate (E) at (306:\R);
+  \coordinate (G) at (168:\R);
+  % Zodiac center Delta on chord GE (closer to G, matching H394)
+  \coordinate (D) at ($(G)!0.38!(E)$);
+
+  % Exact perpendicular feet: EH perp BD extended, EZ perp AD, ATh perp BE
+  \coordinate (H)  at ($(B)!(E)!(D)$);
+  \coordinate (Z)  at ($(A)!(E)!(D)$);
+  \coordinate (Th) at ($(B)!(A)!(E)$);
+
+  % Eccentric circle
+  \draw[eccentric] (O) circle (\R);
+
+  % Main chords & rays
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (B) -- (A) -- (E) -- (B);
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (A) -- (D);
+
+  % Perpendiculars
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (E) -- (Z);
+  \draw[thinaux] (A) -- (Th);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (B)  {$\gB$};
+  \node[lbl, above right=1pt]  at (A)  {$\gA$};
+  \node[lbl, below right=1pt]  at (E)  {$\gE$};
+  \node[lbl, left=2pt]         at (G)  {$\gG$};
+  \node[lbl, above left=0pt]   at (D)  {$\gD$};
+  \node[lbl, below left=1pt]   at (H)  {$\gH$};
+  \node[lbl, below left=1pt]   at (Z)  {$\gZ$};
+  \node[lbl, above right=0pt]  at (Th) {$\gTh$};
+\end{tikzpicture}

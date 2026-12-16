@@ -1,0 +1,51 @@
+% book/figures/book11/fig_b11_ch05_03.tex
+% Book XI Ch. 5 (H400): Equant shift difference at 1st opposition of Saturn (before apogee)
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{1.95}
+  \def\e{0.52}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+  \coordinate (N) at (0,\R+\e);
+
+  % Ray from equant Z before apogee (upper-right, angle 36 deg, matching 55°52' before apogee)
+  \def\angA{36}
+  \path[name path=deferent] (D) circle (\R);
+  \path[name path=rayZA]    (Z) -- ($(Z)+(\angA:3.2)$);
+  \path[name intersections={of=deferent and rayZA, by={A}}];
+  \coordinate (Xi) at ($(Z)+(\angA:\R)$);
+
+  % Perpendiculars from D and E onto Xi-A-Z extended down-left
+  \coordinate (H)  at ($(Z)!(D)!(Xi)$);
+  \coordinate (Th) at ($(Z)!(E)!(Xi)$);
+
+  % Circles
+  \draw[eccentric]  (D) circle (\R);
+  \draw[circleline] (Z) circle (\R);
+
+  % Main lines
+  \draw[mainline] (N) -- (M);
+  \draw[mainline] (Xi) -- (Th);
+  \draw[mainline] (D) -- (A);
+  \draw[mainline] (E) -- (A);
+  \draw[mainline] (E) -- (Xi);
+
+  % Perpendiculars
+  \draw[thinaux] (D) -- (H);
+  \draw[thinaux] (E) -- (Th);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {N,L,M,Z,D,E,A,Xi,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (N)  {$\gN$};
+  \node[lbl, above left=0pt]   at (L)  {$\gL$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, above left=0pt]   at (Z)  {$\gZ$};
+  \node[lbl, right=3pt, below=0pt] at (D) {$\gD$};
+  \node[lbl, below right=0pt]  at (E)  {$\gE$};
+  \node[lbl, above left=0pt]   at (A)  {$\gA$};
+  \node[lbl, above right=1pt]  at (Xi) {$\gXi$};
+  \node[lbl, above left=0pt]   at (H)  {$\gH$};
+  \node[lbl, left=2pt]         at (Th) {$\gTh$};
+\end{tikzpicture}

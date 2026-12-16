@@ -1,0 +1,76 @@
+% book/figures/book05/fig_b05_ch05_01.tex
+% Book V Ch. 5 (H370): Prosneusis proof — Case 1 (Hipparchus, 127 BC May 2)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Eccentric circle ABG centered at D(0,0), radius R = 2.35
+  % Earth E at (0, -e) with e = 0.65; Prosneusis point N at (0, -2e) = (0, -1.30)
+  % Ray EB at angle phi = +10° above horizontal (so angle AEB = 80°, acute as in Heiberg H370)
+  \def\R{2.35}
+  \def\e{0.65}
+  \def\r{0.72}
+  \def\phiB{10}
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (N) at (0,-2*\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  % Compute B on eccentric circle along ray from E at angle phiB:
+  % (t cos p)^2 + (-e + t sin p)^2 = R^2 -> t^2 - 2 e sin(p) t + (e^2 - R^2) = 0
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(E) + (\phiB:\tB)$);
+
+  % Epicycle ZHT centered at B: true apogee Z along E->B, true perigee Th opposite
+  \coordinate (Z) at ($(B) + (\phiB:\r)$);
+  \coordinate (Th) at ($(B) + (\phiB+180:\r)$);
+
+  % K = foot of perpendicular from D onto line EB
+  \coordinate (K) at ($(E)!(D)!(B)$);
+
+  % Line B-N: M is intersection of segment BN with epicycle (mean perigee)
+  \pgfmathsetmacro{\angBN}{atan2(-2*\e - (-\e + \tB*sin(\phiB)), 0 - \tB*cos(\phiB))}
+  \coordinate (M) at ($(B) + (\angBN:\r)$);
+
+  % Xi = foot of perpendicular from E onto line BN
+  \coordinate (Xi) at ($(B)!(E)!(N)$);
+
+  % Moon H on epicycle between Th (angle phiB+180 = 190°) and M (angle angBN ~ 214°): choose 201°
+  \pgfmathsetmacro{\angH}{\phiB + 180 + 13}
+  \coordinate (H) at ($(B) + (\angH:\r)$);
+
+  % L = foot of perpendicular from B onto line EH extended
+  \coordinate (L) at ($(E)!(B)!(H)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\r);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (E) -- (Z);
+  \draw[mainline] (B) -- (N);
+  \draw[mainline] (E) -- (L);
+
+  % Perpendiculars & thin radius BH
+  \draw[thinaux] (D) -- (K);
+  \draw[thinaux] (E) -- (Xi);
+  \draw[thinaux] (B) -- (L);
+  \draw[auxline] (B) -- (H);
+
+  % Points & Labels matching Heiberg H370
+  \foreach \p in {A,D,E,N,G,B,Z,Th,K,M,Xi,H,L} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, left=2pt] at (N) {$\gN$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above left=1pt] at (B) {$\gB$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, above=2pt] at (Th) {$\gTh$};
+  \node[lbl, above right=-1pt] at (K) {$\gK$};
+  \node[lbl, below right=-1pt] at (M) {$\gM$};
+  \node[lbl, below right=0pt] at (Xi) {$\gX$};
+  \node[lbl, below left=2pt] at (H) {$\gH$};
+  \node[lbl, below=1pt] at (L) {$\gL$};
+\end{tikzpicture}

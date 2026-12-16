@@ -1,0 +1,46 @@
+% book/figures/book11/fig_b11_ch01_09.tex
+% Book XI Ch. 1 (H381): Epicycle H-Theta-K around Gamma at 3rd opposition
+% Note: Geometrically corrected so sightline E-K-Gamma starts from Earth E (Heiberg H381 woodcut drew from Delta)
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.00}
+  \def\e{0.52}
+  \def\repi{0.92}
+  \coordinate (D) at (0,0);
+  \coordinate (Z) at (0,\e);
+  \coordinate (E) at (0,-\e);
+  \coordinate (L) at (0,\R);
+  \coordinate (M) at (0,-\R);
+
+  % Point Gamma on deferent (past perigee M, drawn at -18 deg so E-K-G and Z-Th-G-H separate clearly)
+  \coordinate (G) at (-18:\R);
+
+  % Epicycle around Gamma
+  \path[name path=epi] (G) circle (\repi);
+  \path[name path=rayZGin]  (Z) -- (G);
+  \path[overlay, name path=rayZGout] (G) -- ($(Z)!1.65!(G)$);
+  \path[name intersections={of=epi and rayZGin,  by={Th}}];
+  \path[name intersections={of=epi and rayZGout, by={H}}];
+
+  % Sightline from Earth E to Gamma intersects epicycle at K (nearer E)
+  \path[name path=rayEG] (E) -- (G);
+  \path[name intersections={of=epi and rayEG, by={K}}];
+
+  % Circles & lines
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle]  (G) circle (\repi);
+  \draw[mainline]  (L) -- (M);
+  \draw[mainline]  (Z) -- (H);
+  \draw[mainline]  (E) -- (G);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {L,Z,D,E,M,G,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above=1pt]        at (L)  {$\gL$};
+  \node[lbl, below=1pt]        at (M)  {$\gM$};
+  \node[lbl, left=2pt]         at (Z)  {$\gZ$};
+  \node[lbl, left=2pt]         at (D)  {$\gD$};
+  \node[lbl, left=2pt]         at (E)  {$\gE$};
+  \node[lbl, above right=1pt]  at (G)  {$\gG$};
+  \node[lbl, below right=1pt]  at (H)  {$\gH$};
+  \node[lbl, above=2pt]        at (Th) {$\gTh$};
+  \node[lbl, below left=1pt]   at (K)  {$\gK$};
+\end{tikzpicture}

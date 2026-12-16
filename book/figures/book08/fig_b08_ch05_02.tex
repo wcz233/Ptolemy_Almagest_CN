@@ -1,0 +1,51 @@
+% book/figures/book08/fig_b08_ch05_02.tex
+% Book VIII Ch. 5 (Heiberg H196): Simultaneous risings and settings of fixed stars
+% Outer circle ABGD = meridian; AEG = equator (south pole Z); BED = eastern horizon;
+% star rises at H; Z-H-Th = equatorial meridian quadrant; K on equator westward of Th (ThK = ThE).
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\R{2.05}
+  \coordinate (O) at (0,0);
+
+  % Outer circle points matching Heiberg H196 exact orientation
+  \coordinate (A) at (164:\R);
+  \coordinate (B) at (200:\R);
+  \coordinate (Z) at (240:\R);
+  \coordinate (G) at (332:\R);
+  \coordinate (D) at (8:\R);
+
+  % Outer circle: meridian ABGD
+  \draw[circleline] (O) circle (\R);
+
+  % Equator semicircle AEG and Eastern horizon semicircle BED
+  \draw[eccentric, name path=eq]  (A) to[bend right=30] (G);
+  \draw[mainline,  name path=hor] (B) to[bend right=34] (D);
+
+  % Intersection E (due east point)
+  \path[name intersections={of=eq and hor, by=E}];
+
+  % Quadrant Z - H - Th from south celestial pole Z through rising star H to equator point Th
+  \path[name path=mer_ext] (Z) to[bend right=12] (-1.05, 0.15);
+  \path[name intersections={of=mer_ext and eq,  by=Th}];
+  \path[name intersections={of=mer_ext and hor, by=H}];
+
+  % Draw quadrant Z - H - Th cleanly ending at Th
+  \draw[epicycle] (Z) to[bend right=6] (H) to[bend right=5] (Th);
+
+  % Point K on equator AEG between A and Th (in advance of Th, representing ThK = ThE for setting)
+  \path[name path=rayK] (O) -- (172:2.5);
+  \path[name intersections={of=eq and rayK, by=K}];
+
+  % Draw points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H196
+  \node[lbl, left]                  at (A)  {$\gA$};
+  \node[lbl, left]                  at (B)  {$\gB$};
+  \node[lbl, below left]            at (Z)  {$\gZ$};
+  \node[lbl, below right]           at (G)  {$\gG$};
+  \node[lbl, right]                 at (D)  {$\gD$};
+  \node[lbl, above=2pt, xshift=2pt] at (E)  {$\gE$};
+  \node[lbl, below right=0.5pt]     at (H)  {$\gH$};
+  \node[lbl, above right=0.5pt]     at (Th) {$\gTh$};
+  \node[lbl, above right=0.5pt]     at (K)  {$\gK$};
+\end{tikzpicture}

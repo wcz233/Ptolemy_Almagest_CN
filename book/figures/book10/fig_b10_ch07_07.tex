@@ -1,0 +1,42 @@
+% book/figures/book10/fig_b10_ch07_07.tex
+% Book X Ch. 7 (H341): Final verification for Opposition 1 (single deferent EZ)
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{2.10}
+  \def\e{0.50}
+
+  \coordinate (D)  at (0, 0);
+  \coordinate (Th) at (0, \e);
+  \coordinate (N)  at (0, -\e);
+  \coordinate (E)  at (0, \R);
+  \coordinate (Z)  at (0, -\R);
+
+  \draw[circleline, name path=cDef] (D) circle (\R);
+  \draw[mainline] (E) -- (Z);
+
+  \path[name path=rayA] (Th) -- ($(Th)+(48.5:1.5*\R)$);
+  \path[name intersections={of=rayA and cDef, by=A}];
+
+  \coordinate (Phi) at ($(A)!(D)!(Th)$);
+  \coordinate (X)   at ($(A)!(N)!(Th)$);
+
+  \draw[mainline]  (A) -- (X);
+  \draw[mainline]  (D) -- (A);
+  \draw[mainline]  (N) -- (A);
+  \draw[eccentric] (D) -- (Phi);
+  \draw[eccentric] (N) -- (X);
+
+  \draw[thinaux] ($(Phi)!4pt!(Th)$) -- ($($(Phi)!4pt!(Th)$) + ($(Phi)!4pt!(D)$) - (Phi)$) -- ($(Phi)!4pt!(D)$);
+  \draw[thinaux] ($(X)!4pt!(Th)$)   -- ($($(X)!4pt!(Th)$)   + ($(X)!4pt!(N)$)   - (X)$)   -- ($(X)!4pt!(N)$);
+
+  \foreach \p in {E,Z,Th,D,N,A,Phi,X}
+    \node[pt] at (\p) {};
+
+  \node[lbl, above]                  at (E)   {$\gE$};
+  \node[lbl, below]                  at (Z)   {$\gZ$};
+  \node[lbl, above right]            at (A)   {$\gA$};
+  \node[lbl, left=2pt, yshift=3pt]   at (Th)  {$\gTh$};
+  \node[lbl, right=2.5pt]            at (D)   {$\gD$};
+  \node[lbl, below right=1pt]        at (N)   {$\gN$};
+  \node[lbl, left=2.5pt, yshift=1pt] at (Phi) {$\gPh$};
+  \node[lbl, left=2.5pt]             at (X)   {$\gCh$};
+\end{tikzpicture}

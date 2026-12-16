@@ -1,0 +1,54 @@
+% book/figures/book11/fig_b11_ch10_01.tex
+% Book XI Ch. 10 (H432): Geometric derivation of Col. 8 interpolation sixtieths via maximum epicycle equation
+\begin{tikzpicture}[geom, scale=1.08]
+  % Apsidal line ABGD on the right (matching Heiberg H432)
+  \coordinate (A) at (0,  2.25);
+  \coordinate (B) at (0, -0.35);
+  \coordinate (G) at (0, -0.95);
+  \coordinate (D) at (0, -1.95);
+
+  % Epicycle center E on ray BEZ (acute angle ABE = 52 deg schematically; example uses 30 deg)
+  \def\angABE{52}
+  \def\distBE{2.65}
+  \def\repi{1.05}
+  \pgfmathsetmacro{\Ex}{-\distBE*sin(\angABE)}
+  \pgfmathsetmacro{\Ey}{-0.35 + \distBE*cos(\angABE)}
+  \coordinate (E) at (\Ex, \Ey);
+
+  % Mean apogee Z on BE extended (same direction as B->E = 90+angABE)
+  \coordinate (Z) at ($(E)+({90+\angABE}:\repi)$);
+
+  % Exact tangent point H on lower side of epicycle from G (angle EHG = 90 deg)
+  \pgfmathsetmacro{\dx}{0 - \Ex}
+  \pgfmathsetmacro{\dy}{-0.95 - \Ey}
+  \pgfmathsetmacro{\dEG}{sqrt(\dx*\dx + \dy*\dy)}
+  \pgfmathsetmacro{\angEG}{atan2(\dy, \dx)}
+  \pgfmathsetmacro{\angOff}{acos(\repi / \dEG)}
+  \pgfmathsetmacro{\angEH}{\angEG - \angOff}
+  \coordinate (H) at ($(\Ex,\Ey)+(\angEH:\repi)$);
+
+  % Epicycle circle
+  \draw[epicycle] (E) circle (\repi);
+
+  % Main lines
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (E) -- (H);
+
+  % Right-angle mark at H (Eucl. III.18: EH perp GH)
+  \coordinate (uHE) at ($(H)!0.15cm!(E)$);
+  \coordinate (uHG) at ($(H)!0.15cm!(G)$);
+  \draw[thinaux] (uHE) -- ($(uHE)+(uHG)-(H)$) -- (uHG);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, left=2pt]        at (A) {$\gA$};
+  \node[lbl, right=2pt]       at (B) {$\gB$};
+  \node[lbl, right=2pt]       at (G) {$\gG$};
+  \node[lbl, left=2pt]        at (D) {$\gD$};
+  \node[lbl, above right=1pt] at (E) {$\gE$};
+  \node[lbl, left=2pt]        at (Z) {$\gZ$};
+  \node[lbl, below left=1pt]  at (H) {$\gH$};
+\end{tikzpicture}

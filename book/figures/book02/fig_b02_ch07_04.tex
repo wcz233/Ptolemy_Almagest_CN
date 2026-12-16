@@ -1,0 +1,53 @@
+% fig_b02_ch07_04.tex — 卷二第 7 章引理 3：正球与斜球升度差 EN 几何图（据海伯格 H125）
+\begin{tikzpicture}[geom, scale=0.98]
+  \def\R{1.75}
+  \coordinate (O) at (0,0);
+  % Exact orientation matching Heiberg H125:
+  % A ~ 125 deg, G ~ 320 deg (equator AEG)
+  % Z ~ 152 deg, H ~ 346 deg (ecliptic ZEH)
+  % B ~ 174 deg, D ~ 8 deg (horizon BED)
+  % L ~ 228 deg (south pole, lower-left)
+  \coordinate (A) at (125:\R);
+  \coordinate (G) at (320:\R);
+  \coordinate (Z) at (152:\R);
+  \coordinate (H) at (346:\R);
+  \coordinate (B) at (174:\R);
+  \coordinate (D) at (8:\R);
+  \coordinate (L) at (228:\R);
+
+  % Shared intersections matching Heiberg H125:
+  \coordinate (E)  at (0.04, 0.00);
+  \coordinate (M)  at (-0.64, 0.72);
+  \coordinate (N)  at (-0.30, 0.36);
+  \coordinate (Th) at (-0.75, 0.34);
+  \coordinate (K)  at (-0.58, 0.02);
+
+  \draw[circleline] (O) circle (\R);
+  % Horizon B - K - E - D
+  \draw[mainline]  (B) to[bend right=4] (K) to[bend right=3] (E) to[bend right=4] (D);
+  % Equator A - M - N - E - G
+  \draw[eccentric] (A) -- (M) -- (N) -- (E) -- (G);
+  % Ecliptic Z - Th - E - H
+  \draw[mainline]  (Z) to[bend right=4] (Th) to[bend right=3] (E) to[bend right=4] (H);
+  % Parallel arc Th - K
+  \draw[thinaux]   (Th) to[bend right=8] (K);
+  % Polar quadrants L-Th-M, L-K-N, L-E
+  \draw[epicycle]  (L) to[bend left=5] (Th) to[bend left=3] (M);
+  \draw[epicycle]  (L) to[bend left=4] (K)  to[bend left=2] (N);
+  \draw[epicycle]  (L) to[bend left=4] (E);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N} \node[pt] at (\p) {};
+
+  \node[lbl, above left]        at (A)  {$\gA$};
+  \node[lbl, left]              at (Z)  {$\gZ$};
+  \node[lbl, left]              at (B)  {$\gB$};
+  \node[lbl, below left]        at (L)  {$\gL$};
+  \node[lbl, right]             at (D)  {$\gD$};
+  \node[lbl, right]             at (H)  {$\gH$};
+  \node[lbl, below right]       at (G)  {$\gG$};
+  \node[lbl, above right=0pt]   at (M)  {$\gM$};
+  \node[lbl, above right=0pt]   at (N)  {$\gN$};
+  \node[lbl, above=2pt]         at (E)  {$\gE$};
+  \node[lbl, above left=0pt]    at (Th) {$\gTh$};
+  \node[lbl, below=2pt]         at (K)  {$\gK$};
+\end{tikzpicture}

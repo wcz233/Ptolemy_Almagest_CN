@@ -1,0 +1,67 @@
+% book/figures/book05/fig_b05_ch06_01.tex
+% Book V Ch. 6 (H381): Direct geometric calculation of true lunar anomaly from mean motions
+\begin{tikzpicture}[geom, scale=1.0]
+  % Same eccentric/epicycle geometry as Ch. 5 Case 2 (H376),
+  % but perpendiculars are now N-Xi onto BE and H-L onto BZ (matching Heiberg H381)
+  \def\R{2.35}
+  \def\e{0.62}
+  \def\r{0.78}
+  \def\phiB{198}
+
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,-\e);
+  \coordinate (N) at (0,-2*\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+
+  \pgfmathsetmacro{\tB}{\e*sin(\phiB) + sqrt(\e*\e*sin(\phiB)*sin(\phiB) + \R*\R - \e*\e)}
+  \coordinate (B) at ($(E) + (\phiB:\tB)$);
+
+  \coordinate (Z) at ($(B) + (\phiB:\r)$);
+  \coordinate (K) at ($(B)!(D)!(E)$);
+
+  \pgfmathsetmacro{\angNB}{atan2((-\e + \tB*sin(\phiB)) - (-2*\e), \tB*cos(\phiB) - 0)}
+  \coordinate (M) at ($(B) + (\angNB:\r)$);
+
+  % Xi = foot of perpendicular from N onto line BE (symmetric to K across E!)
+  \coordinate (Xi) at ($(B)!(N)!(E)$);
+
+  % Moon H below Z on epicycle
+  \pgfmathsetmacro{\angH}{\phiB + 38}
+  \coordinate (H) at ($(B) + (\angH:\r)$);
+
+  % L = foot of perpendicular from H onto line BZ
+  \coordinate (L) at ($(B)!(H)!(Z)$);
+
+  % Circles
+  \draw[eccentric] (D) circle (\R);
+  \draw[epicycle] (B) circle (\r);
+
+  % Main segments
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (Z) -- (K);
+  \draw[mainline] (M) -- (N);
+  \draw[mainline] (E) -- (H);
+  \draw[mainline] (B) -- (H);
+
+  % Perpendiculars DK, NXi, HL
+  \draw[thinaux] (D) -- (K);
+  \draw[thinaux] (N) -- (Xi);
+  \draw[thinaux] (H) -- (L);
+
+  % Points & Labels matching Heiberg H381
+  \foreach \p in {A,D,E,N,G,B,Z,K,M,Xi,H,L} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above right=0pt] at (D) {$\gD$};
+  \node[lbl, below right=0pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (N) {$\gN$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, above=2pt] at (B) {$\gB$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (K) {$\gK$};
+  \node[lbl, above left=1pt] at (M) {$\gM$};
+  \node[lbl, above left=-1pt] at (Xi) {$\gX$};
+  \node[lbl, below left=0pt] at (H) {$\gH$};
+  \node[lbl, above=2pt] at (L) {$\gL$};
+\end{tikzpicture}

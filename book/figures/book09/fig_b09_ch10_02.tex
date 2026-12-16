@@ -1,0 +1,93 @@
+% book/figures/book09/fig_b09_ch10_02.tex
+% Book IX Ch. 10 (H290): Dionysius 265 BC Nov 15 observation (44°50' from apogee A)
+\begin{tikzpicture}[geom, scale=0.90]
+  % Vertical apsidal line A-B-Gamma-Delta-E on the right (x=0)
+  % BGamma = GammaDelta = 1.40; angle ABH = angle AGZ = 44°50'
+  \def\eUnit{1.40}
+  \def\kDeg{44.833} % 44°50'
+  \coordinate (A) at (0, 2.75);
+  \coordinate (B) at (0, 1.05);
+  \coordinate (G) at (0, -0.35);
+  \coordinate (D) at (0, -1.75);
+  \coordinate (E) at (0, -2.55);
+
+  % H up-right from B at angle kDeg from BA, BH = eUnit
+  \pgfmathsetmacro{\Hx}{\eUnit * sin(\kDeg)}
+  \pgfmathsetmacro{\Hy}{1.05 + \eUnit * cos(\kDeg)}
+  \coordinate (H) at (\Hx, \Hy);
+
+  % Ray GZ up-left from G at angle kDeg from GA: direction u = (-sin k, cos k)
+  \pgfmathsetmacro{\ux}{-sin(\kDeg)}
+  \pgfmathsetmacro{\uy}{cos(\kDeg)}
+  \pgfmathsetmacro{\uAng}{atan2(\uy, \ux)}
+
+  % Foot M of H on GZ (above-left of G)
+  \pgfmathsetmacro{\tM}{(\Hx - 0)*\ux + (\Hy - (-0.35))*\uy}
+  \coordinate (M) at ({\tM * \ux}, {-0.35 + \tM * \uy});
+
+  % Foot N of D on backward extension of GZ (below-right of G)
+  \pgfmathsetmacro{\tN}{(0 - 0)*\ux + (-1.75 - (-0.35))*\uy}
+  \coordinate (N) at ({\tN * \ux}, {-0.35 + \tN * \uy});
+
+  % Epicycle center Z on ray GZ
+  \def\tZ{4.35}
+  \pgfmathsetmacro{\Zx}{\tZ * \ux}
+  \pgfmathsetmacro{\Zy}{-0.35 + \tZ * \uy}
+  \coordinate (Z) at (\Zx, \Zy);
+  \def\rEp{1.08}
+
+  % Near-side perigees: K on GZ (mean perigee) and Theta on DZ (true perigee)
+  \pgfmathsetmacro{\kAng}{\uAng - 180}
+  \coordinate (K) at ($(Z) + (\kAng:\rEp)$);
+  \pgfmathsetmacro{\vAng}{atan2(\Zy - (-1.75), \Zx - 0)}
+  \pgfmathsetmacro{\thAng}{\vAng - 180}
+  \coordinate (Th) at ($(Z) + (\thAng:\rEp)$);
+
+  % Planet Lambda at 32°34' ccw from mean perigee K (toward preceding side, before max morning elong)
+  \pgfmathsetmacro{\lamAng}{\kAng + 32.567}
+  \pgfmathsetmacro{\Lx}{\Zx + \rEp * cos(\lamAng)}
+  \pgfmathsetmacro{\Ly}{\Zy + \rEp * sin(\lamAng)}
+  \coordinate (L) at (\Lx, \Ly);
+
+  % Perpendicular ZXi from Z onto extension of DL beyond Lambda (above ZL!)
+  \pgfmathsetmacro{\dlx}{\Lx - 0}
+  \pgfmathsetmacro{\dly}{\Ly - (-1.75)}
+  \pgfmathsetmacro{\dlLenSq}{\dlx*\dlx + \dly*\dly}
+  \pgfmathsetmacro{\tXi}{((\Zx - 0)*\dlx + (\Zy - (-1.75))*\dly) / \dlLenSq}
+  \coordinate (Xi) at ({\tXi * \dlx}, {-1.75 + \tXi * \dly});
+
+  % Epicycle
+  \draw[epicycle] (Z) circle (\rEp);
+
+  % Main lines
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (H) -- (G);
+  \draw[mainline] (H) -- (Z);
+  \draw[mainline] (H) -- (M);
+  \draw[mainline] (D) -- (N);
+  \draw[mainline] (N) -- (Z);
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (D) -- (Xi);
+  \draw[thinaux] (Z) -- (L);
+  \draw[thinaux] (Z) -- (Xi);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,H,M,N,Z,K,Th,L,Xi} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H290
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, right=2pt, yshift=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, right=2pt] at (H) {$\gH$};
+  \node[lbl, above=2.5pt, xshift=-1pt] at (M) {$\gM$};
+  \node[lbl, right=2pt] at (N) {$\gN$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, below=3pt] at (Th) {$\gTh$};
+  \node[lbl, right=18pt, yshift=-2pt] (Klbl) at (K) {$\gK$};
+  \draw[thinaux, ->, shorten >=1.5pt, shorten <=1pt] (Klbl.west) -- (K);
+  \node[lbl, above right=1.5pt, xshift=1pt] at (L) {$\gL$};
+  \node[lbl, above right=1pt] at (Xi) {$\gX$};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% Book I.10 Fig 7 — Heiberg I.1 H45: crd(1°) 夹逼图（弦 AB 与 AG）
+\begin{tikzpicture}[geom, scale=1.2]
+  \def\R{1.5}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (172:\R);
+  \coordinate (B) at (42:\R);
+  \coordinate (G) at (8:\R);
+
+  \draw[circleline] (O) circle (\R);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (A) -- (G);
+
+  \foreach \p in {A,B,G} \node[pt] at (\p) {};
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, above right] at (B) {$\gB$};
+  \node[lbl, right] at (G) {$\gG$};
+\end{tikzpicture}

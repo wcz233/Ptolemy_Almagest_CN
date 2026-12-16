@@ -1,0 +1,67 @@
+% book/figures/book10/fig_b10_ch08_01.tex
+% Book X Ch. 8 (H349): Determination of Mars's epicycle radius (AD 139 May 30)
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.45}
+  \def\e{0.52}
+  \def\r{1.15}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (Z) at (0, \e);
+  \coordinate (E) at (0, -\e);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, -\R);
+
+  \draw[circleline, name path=cDef] (D) circle (\R);
+  \draw[mainline] (A) -- (G);
+
+  \path[name path=rayB] (Z) -- ($(Z)+(227:1.5*\R)$);
+  \path[name intersections={of=rayB and cDef, by=B}];
+
+  \draw[epicycle] (B) circle (\r);
+
+  % Exact points on epicycle of radius \r cm!
+  \coordinate (K)   at ($(B)!\r cm!(Z)$);
+  \coordinate (H)   at ($(B)!-\r cm!(Z)$);
+  \coordinate (Th)  at ($(B)!\r cm!(E)$);
+  \coordinate (M)   at ($(Z)!(D)!(B)$);
+  \coordinate (Lam) at ($(Z)!(E)!(B)$);
+
+  % Planet N lies on epicycle between K and Theta (angle KBN = 7°14' < KBTh = 8°22',
+  % so E-N passes slightly above B and perpendicular B-Xi goes up-left, matching H349!)
+  \path let \p1 = ($(K)-(B)$), \p2 = ($(Th)-(B)$),
+        \n1 = {atan2(\y1,\x1)}, \n2 = {atan2(\y2,\x2)}
+        in coordinate (N) at ($(B) + ({\n1*0.42 + \n2*0.58}:\r)$);
+
+  % Foot Xi of perpendicular from B onto E-N extended past N
+  \coordinate (Xi) at ($(E)!(B)!(N)$);
+
+  \draw[mainline]  (Z) -- (H);
+  \draw[mainline]  (D) -- (B);
+  \draw[mainline]  (E) -- (B);
+  \draw[mainline]  (E) -- (Xi);
+  \draw[mainline]  (B) -- (N);
+  \draw[eccentric] (D) -- (M);
+  \draw[eccentric] (E) -- (Lam);
+  \draw[eccentric] (B) -- (Xi);
+
+  \draw[thinaux] ($(M)!3.5pt!(B)$)   -- ($($(M)!3.5pt!(B)$)   + ($(M)!3.5pt!(D)$)   - (M)$)   -- ($(M)!3.5pt!(D)$);
+  \draw[thinaux] ($(Lam)!3.5pt!(B)$) -- ($($(Lam)!3.5pt!(B)$) + ($(Lam)!3.5pt!(E)$) - (Lam)$) -- ($(Lam)!3.5pt!(E)$);
+  \draw[thinaux] ($(Xi)!3.5pt!(E)$)  -- ($($(Xi)!3.5pt!(E)$)  + ($(Xi)!3.5pt!(B)$)  - (Xi)$)  -- ($(Xi)!3.5pt!(B)$);
+
+  \foreach \p in {A,G,Z,D,E,B,H,K,Th,M,Lam,N,Xi}
+    \node[pt] at (\p) {};
+
+  \node[lbl, above]                  at (A)   {$\gA$};
+  \node[lbl, below]                  at (G)   {$\gG$};
+  \node[lbl, right=2.5pt]            at (Z)   {$\gZ$};
+  \node[lbl, right=2.5pt]            at (D)   {$\gD$};
+  \node[lbl, right=2.5pt]            at (E)   {$\gE$};
+  \node[lbl, below=2pt, xshift=-2pt] at (B)   {$\gB$};
+  \node[lbl, below left]             at (H)   {$\gH$};
+  \node[lbl, above left=1pt]         at (K)   {$\gK$};
+  \node[lbl, below right=1pt]        at (Th)  {$\gTh$};
+  \node[lbl, above left=1pt]         at (M)   {$\gM$};
+  \node[lbl, above left=1pt]         at (Lam) {$\gL$};
+  \node[lbl, above right=0.5pt, xshift=2pt, yshift=-1pt] at (N) {$\gN$};
+  \node[lbl, above=2pt, xshift=-1pt] at (Xi)  {$\gX$};
+\end{tikzpicture}

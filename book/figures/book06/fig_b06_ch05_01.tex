@@ -1,0 +1,42 @@
+% book/figures/book06/fig_b06_ch05_01.tex
+% Book VI Ch. 5 (Heiberg H481): Apparent contact of Sun & Moon with parallax components
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{1.45}
+  \def\dy{0.62}
+  \def\dx{1.05}
+
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (\R, 0);
+  \coordinate (Aleft) at (-\R, 0);
+  \coordinate (Z) at (0, \R);
+  \coordinate (E) at (0, 2*\R);
+  \coordinate (Eleft) at (-\R, 2*\R);
+  \coordinate (Eright) at (\R, 2*\R);
+  \coordinate (G) at (0, 2*\R+\dy);
+  \coordinate (Gleft) at (-\R-0.1, 2*\R+\dy);
+  \coordinate (Gright) at (\R+0.1, 2*\R+\dy);
+  \coordinate (D) at (\dx, 2*\R+\dy);
+
+  % Ecliptic AB & lunar orbit GD (parallel arcs)
+  \draw[mainline] (Aleft) -- (B);
+  \draw[mainline] (Gleft) -- (Gright);
+
+  % Sun semicircle (centered at A, upper half)
+  \draw[eccentric] (B) arc[start angle=0, end angle=180, radius=\R];
+  % Apparent Moon semicircle (centered at E, lower half)
+  \draw[epicycle] (Eleft) -- (Eright);
+  \draw[epicycle] (Eleft) arc[start angle=180, end angle=360, radius=\R];
+
+  % Great circle through poles of lunar orbit AEG and total parallax DE
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (E);
+
+  % Points and labels matching Heiberg H481
+  \foreach \p in {A,B,Z,E,G,D} \node[pt] at (\p) {};
+  \node[lbl, below=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, above right=1pt] at (Z) {$\gZ$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+  \node[lbl, above=2pt] at (G) {$\gG$};
+  \node[lbl, above=2pt] at (D) {$\gD$};
+\end{tikzpicture}

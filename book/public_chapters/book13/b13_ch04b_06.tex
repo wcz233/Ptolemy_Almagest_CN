@@ -1,0 +1,311 @@
+% =============================================================================
+% public_chapters/book13/b13_ch04b_06.tex
+% 卷十三第 4 章后半部 + 第 5–6 章（Heiberg Vol. I Pars II, H567–H589）：
+%   第 4 章（后半部）：内行星（金星、水星）第 4 栏偏斜黄纬定理、倾角推算、远近距检验、
+%           黄经误差核验与五星第 5 栏六十分数编算法（H567–H581，含海伯格图 ιβʹ–ιϛʹ 共 5 幅）
+%   第 5 章：黄纬理论诸数表——五大行星黄纬表（H582–H586，CSV 驱动生成与 675 项全量审计）
+%   第 6 章：五大行星黄纬偏离的计算方法（H587–H589，含外/内行星查表算法规范与现代力学旁注）
+% 底本依据：Heiberg Vol. I, Pars II (1903), pp. 567–589 (H567–H589)
+% 参校公有领域译本：Manitius (1913), Halma (1816)
+% 文风标准：典雅、明晰、严密的现代书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+\subsection*{三、金星与水星：第 4 栏偏斜黄纬定理、倾角推算与远近距检验}
+\almagestmark{XIII.4.InfSlant}{H567–H581}
+
+至于\textbf{金星与水星}两张数表的\textbf{第 4 栏}，我们将载入由它们本轮的\textbf{最大偏斜}（\grk{μέγισται λοξώσεις}）——也就是在偏心圆远地点与近地点附近所形成的偏斜——所产生的黄纬运行。不过，这一栏数值由我们\textbf{独立编算}，并不合并由偏心圆倾斜所引起的黄纬差异。其原因有二：第一，若将两者合并，则昏见与晨见两侧的黄纬运行不仅互不相等，而且也并非总是落在黄道的同一侧，势必需要增设更多数表并使推算程序大为繁复；第二，由于内行星偏心圆的倾斜并非恒定不变，由偏心圆最大倾斜递减而生的差额，与由本轮最大偏斜递减而生的差额，在变化规律上本就不相一致。\transnote{正如后文第 6 章（\textsf{H589}）所示，内行星本轮偏斜产生的黄纬分量随偏心圆距角 $\kappa_0$ 按一次余弦（$c_5/60$）变化，而偏心圆倾斜因其倾角自身也作同相摆动，所产生的黄纬分量实按余弦平方（$(c_5/60)^2$）变化，故两者衰减律并不一致，必须分栏独立处理。}相反，只要将偏心圆倾斜的差异分离出来，各项数值的推算就会变得格外简便，这一点从下文即将展开的论述中便会一目了然。\hpage{H568}
+
+\begin{ptolprop}{内行星本轮偏斜的极值与比例引理（\texttt{XIII.4.SlantLemma}）}
+设直线 $\gA\gB$ 为黄道平面与本轮平面的交线，设点 $\gA$ 为黄道中心（地心），点 $\gB$ 为本轮中心；以 $\gB$ 为圆心作本轮 $\gG\gD\gE\gZ\gH$（图~\ref{fig:b13_ch04b_01}），使其相对于黄道平面呈\textbf{偏斜}（\grk{λοξός}）姿态——也就是说，凡在两个平面内垂直于公共交线 $\gG\gH$ 所引出的直线，在交线 $\gG\gH$ 上任意一点处所夹的二面角都彼此相等。\variantnote{海伯格 \textsf{H568} 校勘注：抄本 A\textsuperscript{1}CD 此处重复绘制两幅残缺图形（均漏绘切线 $\gA\gE$），其中前图由 A\textsuperscript{1} 编号 \grk{ιβʹ}；抄本 B 则绘作双圆。海伯格依正文逐句几何构作复原标准图 \grk{ιβʹ}。}
+
+\ptolfig{figures/book13/fig_b13_ch04b_01.tex}{内行星本轮偏斜（\grk{λόξωσις}）一般几何引理图（海伯格本 \textsf{H568} 图 \grk{ιβʹ}）}{fig:b13_ch04b_01}
+
+现自点 $\gA$ 作本轮的切线 $\gA\gE$，并任作一条截割本轮的割线 $\gA\gZ\gD$；再自点 $\gD$、$\gE$、$\gZ$ 分别向公共交线 $\gG\gH$ 作垂线 $\gD\gTh$、$\gE\gK$、$\gZ\gL$，并分别向黄道平面作垂线 $\gD\gM$、$\gE\gN$、\hpage{H569}$\gZ\gXi$；然后连接 $\gTh\gM$、$\gK\gN$、$\gL\gXi$，并连接 $\gA\gN$ 与 $\gA\gXi\gM$——须知 $\gA\gXi\gM$ 必为一条直线，因为 $\gA$、$\gXi$、$\gM$ 三点同时落在两个平面之内，即黄道平面以及过直线 $\gA\gZ\gD$ 且垂直于黄道平面的平面。\transnote{按欧几里得《几何原本》XI.3，两个相交平面的公共交线必为一条直线。}
+
+显而易见，在上述偏斜配置下：
+\begin{itemize}
+  \item 行星当时的\textbf{黄经加减均差}由角 $\angle\gTh\gA\gM$ 与角 $\angle\gK\gA\gN$ 给出；
+  \item 行星当时的\textbf{黄纬偏离}由角 $\angle\gD\gA\gM$ 与角 $\angle\gE\gA\gN$ 给出。
+\end{itemize}
+
+下面我们依次证明三项性质：
+\begin{enumerate}
+  \item \textbf{最大偏斜黄纬恰发生于切点 $\gE$ 处}：首先须证，发生于切点 $\gE$ 处的黄纬偏离角 $\angle\gE\gA\gN$ 大于所有其他位置上的黄纬偏离角，恰如切点处的黄经加减均差为最大一样。
+
+  \textbf{证明}：因为切线所成的角 $\angle\gE\gA\gK$ 大于所有其他同类角，故线段 $\gK\gE$ 与 $\gE\gA$ 之比，必分别大于 $\gTh\gD$ 与 $\gD\gA$ 之比及 $\gL\gZ$ 与 $\gZ\gA$ 之比：
+  \[
+    \gK\gE : \gE\gA > \gTh\gD : \gD\gA\text{，}\qquad \gK\gE : \gE\gA > \gL\gZ : \gZ\gA\text{。}
+  \]
+  然而，由相似三角形（《几何原本》VI.4）：
+  \[
+    \gE\gK : \gE\gN = \gTh\gD : \gD\gM = \gL\gZ : \gZ\gXi\text{，}
+  \]
+  因为正如前文所述，如此构成的所有三角形 $\triangle\gE\gN\gK$、$\triangle\gD\gM\gTh$、$\triangle\gZ\gXi\gL$ 都彼此等角，且顶点 $\gM$、$\gN$、$\gXi$ 处的角都为直角。于是立得：
+  \[
+    \gN\gE : \gE\gA > \gM\gD : \gD\gA\text{，}\qquad \gN\gE : \gE\gA > \gXi\gZ : \gZ\gA\text{。}
+  \]
+  又因角 $\angle\gD\gM\gA$、\hpage{H570}$\angle\gE\gN\gA$ 与 $\angle\gZ\gXi\gA$ 同样都为直角，故角 $\angle\gE\gA\gN$ 必大于角 $\angle\gD\gA\gM$，且显然大于所有以同样方式构成的其余黄纬角。
+
+  \item \textbf{由偏斜引起的黄经误差也在切点 $\gE$ 处达到极大}：由此也立即可知，因偏斜而在黄经加减均差中产生的差异，同样在切点 $\gE$ 处的最大距角位置达到极大。因为这些黄经差异分别正对着 $\gTh\gD$ 与 $\gTh\gM$ 之差、$\gK\gE$ 与 $\gK\gN$ 之差、以及 $\gL\gZ$ 与 $\gL\gXi$ 之差；既然各三角形对应边之比彼此恒等，故这一比例关系也必然保持于上述差值之上，由此推知差值 $(\gE\gK - \gK\gN)$ 与 $\gE\gA$ 之比，也必然大于其余各差值与对应线段（如 $\gA\gD$）之比。
+
+  \item \textbf{各本轮弧段上的偏斜黄纬与黄经均差成定比}：由此同样显而易见，\textbf{最大黄经加减均差与最大偏斜黄纬之比，等于本轮上一切逐点弧段处各自的黄经加减均差与偏斜黄纬之比}——因为 $\gK\gE : \gE\gN$ 恒等于一切类似于 $\gL\gZ$、$\gTh\gD$ 的线段与类似于 $\gZ\gXi$、$\gD\gM$ 的线段之比。证毕。
+\end{enumerate}
+\end{ptolprop}
+
+\begin{ptolprop}{金星与水星平均距离处的本轮偏斜角推算及黄经误差检验（\texttt{XIII.4.SlantAngles}）}
+上述引理已经备妥，\hpage{H571}我们首先求算这两颗行星各自因平面偏斜所夹的二面角量值。依照前文开篇（第 3 章 \textsf{H535}）已经确立的观测结论：在最大距离与最小距离之间的中距附近，两颗行星在本轮相对两侧位置上的南北黄纬之差，各自至多达到 $5^\circ$（即向黄道南北两侧各偏离 $\degm{2}{30}$）；之所以取中距为基准，是因为金星在偏心圆近地点与远地点处的黄纬偏离与 $5^\circ$ 相差几不可察，而水星在两处与 $5^\circ$ 之差则各约为半度（$\frac{1}{2}^\circ$，即单侧各约 $\frac{1}{4}^\circ$）。
+
+\textbf{构图}：再次设直线 $\gA\gB\gG$ 为黄道平面与本轮平面的公共交线；以点 $\gB$ 为圆心作本轮 $\gG\gD\gE$，使其按前述方式偏斜于黄道平面；自黄道中心 $\gA$ 作本轮的切线 $\gA\gD$，自切点 $\gD$ 分别向直径 $\gG\gB\gE$ 作垂线 $\gD\gZ$、向黄道平面作垂线 $\gD\gH$，并连接 $\gB\gD$、$\gZ\gH$ 与 $\gA\gH$。假定单侧最大黄纬偏离角 $\angle\gD\gA\gH$ 在两颗行星上均等于上述全幅的一半，即以 $4$ 直角为 $360^\circ$ 计为\hpage{H572} $\degm{2}{30}$。现求两颗行星各自本轮平面的偏斜角，也就是二面角 $\angle\gD\gZ\gH$ 的量值。
+
+\medskip
+\noindent\textbf{（1）金星：偏斜角 $\degm{3}{30}$ 与黄经误差检验（平均距离 $\gA\gB = 60^{\mathrm{p}}$）}
+
+先论\textbf{金星}（图~\ref{fig:b13_ch04b_02}）。\variantnote{海伯格 \textsf{H572} 校勘注：抄本 A\textsuperscript{1} 为此图编号 \grk{ιγʹ}，抄本 D 图中脱漏字母 \grk{Ε}。}以本轮半径 $\gB\gD = \sexp{43;10}$ 的单位计，前文（卷 X.3）已证得偏心圆最大距离为 $\sexp{61;15}$、最小距离为 $\sexp{58;45}$，两者的中值恰为 $60^{\mathrm{p}}$；故有：
+\[
+  \gA\gB : \gB\gD = 60^{\mathrm{p}} : \sexp{43;10}\text{。}
+\]
+
+\ptolfig{figures/book13/fig_b13_ch04b_02.tex}{金星中距处本轮偏斜角推算与黄经误差检验图（$\gA\gB = 60^{\mathrm{p}}$，$\gB\gD = \sexp{43;10}$；海伯格本 \textsf{H572} 图 \grk{ιγʹ}）}{fig:b13_ch04b_02}
+
+由于直角三角形 $\triangle\gA\gD\gB$ 中 $\gA\gB^2 - \gB\gD^2 = \gA\gD^2$（《几何原本》I.47），故算得切线长 $\gA\gD = \sexp{41;40}$。同样地，由相似三角形 $\gB\gA : \gA\gD = \gB\gD : \gD\gZ$（《几何原本》VI.4），算得同一单位下的垂线 $\gD\gZ = \sexp{29;58}$。
+
+其次，因为假定角 $\angle\gD\gA\gH$ 以 $4$ 直角为 $360^\circ$ 计为 $\degm{2}{30}$，以 $2$ 直角为 $360^\circ$ 计为 $5^\circ$，所以在直角三角形 $\triangle\gA\gD\gH$ 的外接圆（全周 $360^\circ$）上，\hpage{H573}$\gD\gH$ 所对的弧为 $5^\circ$，查弦表得 $\gD\gH = \sexp{5;14}$（以斜边 $\gA\gD = 120^{\mathrm{p}}$ 计）。换算至 $\gA\gD = \sexp{41;40}$ 的单位下，则有 $\gD\gH = \sexp{1;50}$。\erratanote{程序复核（金星偏斜角，\textsf{H572–H573}）：由 $\gA\gD = \sqrt{60^2 - \sex{43;10}^2} = \sexp{41;40,23} \approx \sexp{41;40}$，$\gD\gZ = \sex{43;10}\times\gA\gD/60 = \sexp{29;58,53}$（托勒密取 $\sexp{29;58}$），$\gD\gH = \sex{41;40}\times\sex{5;14}/120 = \sexp{1;49,02}$（完全精确值 $\sexp{1;49,04}$），托勒密向上取整作 $\sexp{1;50}$（偏高 $+0;00,58^{\mathrm{p}}$）。由此换算得 $120\cdot\gD\gH/\gD\gZ = \sexp{7;20,29} \approx \sexp{7;20}$，反查弦表得 $2\angle\gD\gZ\gH = \degms{7}{00}{26} \approx 7^\circ$，折半得 $\degm{3}{30}$；若全程不经取整严格计算，$\arcsin(\frac{60}{\sex{43;10}}\sin\degm{2}{30}) = \degms{3}{28}{34}$，与托勒密所取整值 $\degm{3}{30}$ 仅相差 $1'26''$。}而在同一单位下，前已证得 $\gD\gZ = \sexp{29;58}$。于是，令直角三角形 $\triangle\gD\gH\gZ$ 的斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{7;20}$，反查弦表得\textbf{金星本轮偏斜角} $\angle\gD\gZ\gH$ 为：
+\begin{itemize}
+  \item 以 $2$ 直角为 $360^\circ$ 计：$7^\circ$；
+  \item 以 $4$ 直角为 $360^\circ$ 计：$\mathbf{\degm{3}{30}}$。
+\end{itemize}
+
+进一步说，既然角 $\angle\gD\gA\gZ$ 与角 $\angle\gH\gA\gZ$ 之差正是本轮偏斜在黄经加减均差上所造成的差异，我们不妨就地依托已求得的线段长度将其一并算出。在 $\gD\gH = \sexp{1;50}$ 的单位下，已经证得斜边 $\gA\gD = \sexp{41;40}$、$\gD\gZ = \sexp{29;58}$，由 $\gA\gD^2 - \gD\gH^2 = \gA\gH^2$ 及 $\gD\gZ^2 - \gD\gH^2 = \gH\gZ^2$（《几何原本》I.47），算得：
+\[
+  \gA\gH = \sexp{41;37}\text{，}\qquad \gH\gZ = \sexp{29;55}\text{。}
+\]
+由此，令斜边 $\gA\gH = 120^{\mathrm{p}}$，则 $\gZ\gH = \sexp{86;16}$，反查弦表得偏斜时的黄经加减均差角 $\angle\gZ\gA\gH$ 为：
+\begin{itemize}
+  \item 以 $2$ 直角为 $360^\circ$ 计：$\degm{91}{56}$；
+  \item 以 $4$ 直角为 $360^\circ$ 计：$\mathbf{\degm{45}{58}}$。
+\end{itemize}
+同理，令无偏斜时的斜边 $\gA\gD = 120^{\mathrm{p}}$，\hpage{H574}则 $\gD\gZ = \sexp{86;18}$，反查弦表得无偏斜时的黄经加减均差角 $\angle\gD\gA\gZ$ 为：以 $2$ 直角为 $360^\circ$ 计合 $\degm{91}{58}$，以 $4$ 直角为 $360^\circ$ 计合 $\mathbf{\degm{45}{59}}$。可见，\textbf{金星的黄经加减均差因本轮偏斜而减少的量仅为 $0^\circ 01'$}。\erratanote{程序复核（金星偏斜的黄经差，\textsf{H573–H574}）：由托勒密前步所得 $\gA\gD=\sexp{41;40}$、$\gD\gZ=\sexp{29;58}$、$\gD\gH=\sexp{1;50}$，算得 $\gA\gH = \sexp{41;37,35}$（向下取 $\sexp{41;37}$）与 $\gH\gZ = \sexp{29;54,38}$（向上取 $\sexp{29;55}$）；此一降一升使比值 $120\cdot\gH\gZ/\gA\gH = \sexp{86;15,49} \approx \sexp{86;16}$，故角差看似仅 $1'$。若全程不经取整按精确球面投影 $\tan\eta' = \tan\eta\cos i_2$ 计算（$\eta = \arcsin(\sex{43;10}/60) = \degms{46}{00}{31}$，$i_2 = \degm{3}{30}$），得 $\eta' = \degms{45}{57}{17}$，真实黄经缩减量为 $3'14''$（取精确 $i_2 = \degms{3}{28}{34}$ 时为 $3'11''$），仍完全在古代观测误差之内。}
+
+\medskip
+\noindent\textbf{（2）水星：偏斜角 $7^\circ$ 与黄经误差检验（中距 $\gA\gB = 63^{\mathrm{p}}$）}
+
+次论\textbf{水星}（图~\ref{fig:b13_ch04b_03}）。\variantnote{海伯格 \textsf{H574} 校勘注：抄本 A\textsuperscript{1} 为此图编号 \grk{ιδʹ}。}以本轮半径 $\gB\gD = \sexp{22;30}$ 的单位计，前文（卷 IX.9）已证得其最大距离（偏心圆远地点处）为 $69^{\mathrm{p}}$，与之直径相对处的距离（\grk{τὸ δὲ διάμετρον}）为 $57^{\mathrm{p}}$，\transnote{按卷 IX.9 水星曲柄模型，水星地心距的真正极小值（$\sexp{55;34}$）发生在距远地点 $\pm 120^\circ$ 处，而位于拱线另一端（距远地点 $180^\circ$、直径相对点）处的距离恰为 $57^{\mathrm{p}}$。由于本轮偏斜的最大值正发生于偏心圆远地点（$0^\circ$）与直径相对点（$180^\circ$），故托勒密此处精确称 $57^{\mathrm{p}}$ 为“直径相对距离”（\grk{τὸ διάμετρον}），取 $69^{\mathrm{p}}$ 与 $57^{\mathrm{p}}$ 的算术中值 $63^{\mathrm{p}}$ 为中距。}两者的中值恰为 $63^{\mathrm{p}}$；故有：
+\[
+  \gA\gB : \gB\gD = 63^{\mathrm{p}} : \sexp{22;30}\text{。}
+\]
+
+\ptolfig{figures/book13/fig_b13_ch04b_03.tex}{水星中距处本轮偏斜角推算与黄经误差检验图（$\gA\gB = 63^{\mathrm{p}}$，$\gB\gD = \sexp{22;30}$；海伯格本 \textsf{H574} 图 \grk{ιδʹ}）}{fig:b13_ch04b_03}
+
+由于 $\gA\gB^2 - \gD\gB^2 = \gA\gD^2$（《几何原本》I.47），算得切线长 $\gA\gD = \sexp{58;51}$。同样地，由相似三角形 $\gA\gB : \gA\gD = \gB\gD : \gD\gZ$（《几何原本》VI.4），算得同一单位下的垂线 $\gD\gZ = \sexp{21;01}$。
+
+其次，既然假定角 $\angle\gD\gA\gH$\hpage{H575}以 $2$ 直角为 $360^\circ$ 计为 $5^\circ$（即以 $4$ 直角为 $360^\circ$ 计为 $\degm{2}{30}$），则在直角三角形 $\triangle\gA\gD\gH$ 的外接圆上，$\gD\gH$ 所对的弧为 $5^\circ$，查弦表得 $\gD\gH = \sexp{5;14}$（以斜边 $\gA\gD = 120^{\mathrm{p}}$ 计）。换算至 $\gA\gD = \sexp{58;51}$ 的单位下，则有 $\gD\gH = \sexp{2;34}$。而在同一单位下，前已证得 $\gD\gZ = \sexp{21;01}$。于是，令斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{14;40}$，反查弦表得\textbf{水星本轮偏斜角} $\angle\gD\gZ\gH$ 为：
+\begin{itemize}
+  \item 以 $2$ 直角为 $360^\circ$ 计：$14^\circ$；
+  \item 以 $4$ 直角为 $360^\circ$ 计：$\mathbf{7^\circ}$。\erratanote{程序复核（水星偏斜角，\textsf{H574–H575}）：严格算得 $\gA\gD = \sexp{58;50,42} \approx \sexp{58;51}$，$\gD\gZ = \sexp{21;00,58} \approx \sexp{21;01}$，$\gD\gH = \sexp{2;34,00}$，由此 $120\cdot\gD\gH/\gD\gZ = \sexp{14;39,22}$（托勒密取 $\sexp{14;40}$），反查弦表得 $2\angle\gD\gZ\gH = \degms{14}{01}{50}$，折半得精确偏斜角 $\arcsin(\frac{63}{22.5}\sin\degm{2}{30}) = \degms{7}{00}{55}$，与托勒密所取 $7^\circ 00'$ 仅差 $55''$，极为精审！}
+\end{itemize}
+
+同样地，为了比较偏斜前后的黄经加减均差角，既然在 $\gD\gH = \sexp{2;34}$ 的单位下已证得斜边 $\gA\gD = \sexp{58;51}$、$\gD\gZ = \sexp{21;01}$，由 $\gD\gA^2 - \gD\gH^2 = \gA\gH^2$ 与 $\gD\gZ^2 - \gD\gH^2 = \gH\gZ^2$（《几何原本》I.47），我们得到：
+\[
+  \gA\gH = \sexp{58;47}\text{，}\qquad \gZ\gH = \sexp{20;53}\text{。}\erratanote{程序复核（水星 $\gZ\gH$ 算差，\textsf{H575–H576}）：由 $\sqrt{\sex{21;01}^2 - \sex{2;34}^2} = \sqrt{435.1125} = \sexp{20;51,34}$，四舍五入应为 $\sexp{20;52}$；海伯格所据各抄本此处一律作 \grk{κ νγ}（$\sexp{20;53}$），高出约 $1'26''$。受此及下文 $120\cdot\gD\gZ/\gA\gD = \sexp{42;51,17}$ 向下取作 $\sexp{42;50}$ 的双重影响，托勒密算得黄经缩减量为 $\degm{20}{55} - \degm{20}{49} = 0^\circ 06'$；若全程不经取整按精确球面投影计算（$\eta = \arcsin(22.5/63) = \degms{20}{55}{18}$，$i_2 = 7^\circ$），则 $\eta' = \degms{20}{47}{00}$，真实黄经缩减量为 $8'18''$（仍不足 $\frac{1}{7}$ 度，肉眼无从察觉）。}
+\]
+由此，令斜边 $\gA\gH = 120^{\mathrm{p}}$，则 $\gH\gZ = \sexp{42;38}$，反查弦表得偏斜时的黄经加减均差角 $\angle\gZ\gA\gH$ 为：以 $2$ 直角为 $360^\circ$ 计合 $\degm{41}{38}$，以 $4$ 直角为 $360^\circ$ 计合 $\mathbf{\degm{20}{49}}$。依同样方式，令无偏斜时的斜边 $\gA\gD = 120^{\mathrm{p}}$，则 $\gD\gZ = \sexp{42;50}$，反查弦表得无偏斜时的黄经加减均差角 $\angle\gD\gA\gZ$ 为：以 $2$ 直角为 $360^\circ$ 计合\hpage{H576}$\degm{41}{50}$，以 $4$ 直角为 $360^\circ$ 计合 $\mathbf{\degm{20}{55}}$。可见，\textbf{水星的黄经加减均差因本轮偏斜而减少的量也仅为 $0^\circ 06'$}。这正是所要推求的。
+\end{ptolprop}
+
+\begin{ptolprop}{金星与水星最大、最小距离处的偏斜黄纬检验（\texttt{XIII.4.SlantExtremes}）}
+紧接其后，让我们检验：若以上述求得的本轮偏斜角（金星 $\degm{3}{30}$、水星 $7^\circ$）为前提，在最大距离与最小距离处所推算出的最大偏斜黄纬，是否与观测所把握到的数值相吻合。
+
+\medskip
+\noindent\textbf{（1）金星：最大距离 $\sexp{61;15}$ 与最小距离 $\sexp{58;45}$ 检验}
+
+沿用同一构图（图~\ref{fig:b13_ch04b_04}），\variantnote{海伯格 \textsf{H576} 校勘注：抄本 A\textsuperscript{1} 为此图编号 \grk{ιεʹ}，抄本 C 图中脱漏字母 \grk{Η}。}先取\textbf{金星的最大距离}（\textsf{H572}），即令 $\gA\gB : \gB\gD = \sexp{61;15} : \sexp{43;10}$。由 $\gA\gB^2 - \gB\gD^2 = \gA\gD^2$（《几何原本》I.47），算得切线 $\gA\gD = \sexp{43;27}$；又由 $\gA\gB : \gA\gD = \gB\gD : \gD\gZ$（《几何原本》VI.4），得垂线 $\gD\gZ = \sexp{30;37}$。
+
+\ptolfig{figures/book13/fig_b13_ch04b_04.tex}{金星最大距离与最小距离处偏斜黄纬检验图（$\angle\gD\gZ\gH = \degm{3}{30}$；海伯格本 \textsf{H576} 图 \grk{ιεʹ}）}{fig:b13_ch04b_04}
+
+又因本轮偏斜角 $\angle\gD\gZ\gH$ 按前证（\textsf{H573}）以 $2$ 直角为 $360^\circ$ 计为 $7^\circ$，\hpage{H577}故以斜边 $\gD\gZ = 120^{\mathrm{p}}$ 计，$\gD\gH = \sexp{7;20}$。\erratanote{程序复核（偏斜弦值承用，\textsf{H577–H579}）：卷 I.11 弦表所载 $7^\circ$ 的弦为 $\sexp{7;19,33}$、$14^\circ$ 的弦为 $\sexp{14;37,27}$；托勒密此处直接沿用前文（\textsf{H573}、\textsf{H575}）由 $\degm{2}{30}$ 推算出的圆整弦值 $\sexp{7;20}$ 与 $\sexp{14;40}$ 作远近距检验，致使四组算例中的 $\gD\gH$（$\sexp{1;52}$、$\sexp{1;47}$、$\sexp{2;36}$、$\sexp{2;32}$）全部严丝合缝。唯金星最大距离处由 $\gD\gH = \sexp{1;52}$、$\gA\gD = \sexp{43;27}$ 算得 $120\cdot\gD\gH/\gA\gD = \sexp{5;09,19} \approx \sexp{5;09}$，反查弦表得 $2\angle\gD\gA\gH = \degms{4}{55}{27}$，托勒密略向下取偶作 $\degm{4}{54} \Rightarrow \degm{2}{27}$（按严格 $i_2 = \degm{3}{30}$ 计算为 $\degms{2}{27}{57} \approx \degm{2}{28}$）。}换算至 $\gD\gZ = \sexp{30;37}$、$\gA\gD = \sexp{43;27}$ 的单位下，则有 $\gD\gH = \sexp{1;52}$。由此，令斜边 $\gA\gD = 120^{\mathrm{p}}$，得 $\gD\gH = \sexp{5;09}$，反查弦表得最大黄纬偏离角 $\angle\gD\gA\gH$ 为：以 $2$ 直角为 $360^\circ$ 计合 $\degm{4}{54}$，以 $4$ 直角为 $360^\circ$ 计合 $\mathbf{\degm{2}{27}}$。
+
+再取\textbf{金星的最小距离}（\textsf{H572}），即以本轮半径 $\gB\gD = \sexp{43;10}$ 计，$\gA\gB = \sexp{58;45}$。由 $\gA\gB^2 - \gD\gB^2 = \gA\gD^2$（《几何原本》I.47），算得 $\gA\gD = \sexp{39;51}$；再由 $\gA\gB : \gA\gD = \gB\gD : \gD\gZ$（《几何原本》VI.4），算得 $\gD\gZ = \sexp{29;17}$。又按假定 $\gD\gZ : \gD\gH = 120^{\mathrm{p}} : \sexp{7;20}$，换算至 $\gD\gZ = \sexp{29;17}$、$\gA\gD = \sexp{39;51}$ 的单位下，得 $\gD\gH = \sexp{1;47}$。由此，令斜边 $\gA\gD = 120^{\mathrm{p}}$，得 $\gD\gH = \sexp{5;22}$，反查弦表得最大黄纬偏离角 $\angle\gD\gA\gH$ 为：以 $2$ 直角为 $360^\circ$ 计合 $\degm{5}{08}$，以 $4$ 直角为 $360^\circ$ 计合 $\mathbf{\degm{2}{34}}$。
+
+由此可见，\hpage{H578}相对于中距假定的黄纬偏离 $\degm{2}{30}$（\textsf{H535}），金星在远地点处的偏小量与近地点处的偏大量在感官上都不足计较：最大距离处仅少 $3'$，最小距离处仅多 $4'$——如此微小的差额，绝无可能从肉眼观测中清晰辨识出来。
+
+\medskip
+\noindent\textbf{（2）水星：最大距离 $69^{\mathrm{p}}$ 与最小距离 $57^{\mathrm{p}}$ 检验}\par\nobreak
+\noindent 其次取\textbf{水星的最大距离}（\textsf{H574}），即令 $\gA\gB : \gB\gD = 69^{\mathrm{p}} : \sexp{22;30}$。依与上文相同的步骤算得：
+\[
+  \gA\gD = \sexp{65;14}\text{，}\qquad \gD\gZ = \sexp{21;16}\text{。}
+\]
+此处本轮偏斜角 $\angle\gD\gZ\gH$ 按前证（\textsf{H575}）以 $2$ 直角为 $360^\circ$ 计为 $14^\circ$，故以斜边 $\gD\gZ = 120^{\mathrm{p}}$ 计，$\gD\gH = \sexp{14;40}$。换算至 $\gD\gZ = \sexp{21;16}$、$\gA\gD = \sexp{65;14}$ 的单位下，则有 $\gD\gH = \sexp{2;36}$。由此，令斜边 $\gA\gD = 120^{\mathrm{p}}$，得 $\gD\gH = \sexp{4;47}$，反查弦表得最大黄纬偏离角 $\angle\gD\gA\gH$ 为：以 $2$ 直角为 $360^\circ$ 计合\hpage{H579}$\degm{4}{34}$，以 $4$ 直角为 $360^\circ$ 计合 $\mathbf{\degm{2}{17}}$。
+
+再取\textbf{水星的最小距离}（即拱线另一端直径相对距离，\textsf{H574}；图~\ref{fig:b13_ch04b_05}），\variantnote{海伯格 \textsf{H579} 校勘注：抄本 A\textsuperscript{1} 为此图编号 \grk{ιϛʹ}。}令 $\gA\gB : \gB\gD = 57^{\mathrm{p}} : \sexp{22;30}$。依同样步骤算得：
+\[
+  \gA\gD = \sexp{52;22}\text{，}\qquad \gD\gZ = \sexp{20;40}\text{。}
+\]
+
+\ptolfig{figures/book13/fig_b13_ch04b_05.tex}{水星最大距离与最小距离处偏斜黄纬检验图（$\angle\gD\gZ\gH = 7^\circ$；海伯格本 \textsf{H579} 图 \grk{ιϛʹ}）}{fig:b13_ch04b_05}
+
+又因同一偏斜角给出 $\gZ\gD : \gD\gH = 120^{\mathrm{p}} : \sexp{14;40}$，换算至 $\gD\gZ = \sexp{20;40}$、$\gA\gD = \sexp{52;22}$ 的单位下，则有 $\gD\gH = \sexp{2;32}$。由此，令斜边 $\gA\gD = 120^{\mathrm{p}}$，得 $\gD\gH = \sexp{5;48}$，反查弦表得最大黄纬偏离角 $\angle\gD\gA\gH$ 为：以 $2$ 直角为 $360^\circ$ 计合 $\degm{5}{32}$，以 $4$ 直角为 $360^\circ$ 计合 $\mathbf{\degm{2}{46}}$。
+
+由此可见，此处相对于中距假定的最大黄纬偏离 $\degm{2}{30}$（\textsf{H535}），水星在远地点处偏小 $13'$，在近地点处偏大 $16'$。在后文实际推算中，为简化对中距基准值的校正，我们将依观测可辨的差异，统一采用 $1^\circ$ 的四分之一（即 $\mp\degm{0}{15}$，也就是 $\degm{2}{30}$ 的十分之一）来取代这两个差值。\hpage{H580}
+\end{ptolprop}
+
+\subsection*{四、内行星第 4 栏比例编算法与五星第 5 栏六十分数}
+
+以上各项已经证毕，而且我们也已证明：最大黄经加减均差与最大偏斜黄纬之比，同样适用于本轮上其余一切逐点弧段处的黄经加减均差与偏斜黄纬之比；由此一来，在金星与水星两张黄纬表的\textbf{第 4 栏}中编列仅由本轮偏斜产生的黄纬运行（按前所述，是以中距基准算得的数值）便变得极为简便——至于由偏心圆倾斜所生的差异，以及水星因偏心圆远地点与近地点距离变化所生的差异，为了便于计算，将在下文第 6 章的推算步骤中再作校正。
+
+具体编算法如下：在前述中距基准下，金星与水星因本轮偏斜所产生的黄道两侧最大黄纬运行均已证得为 $\degm{2}{30}$，而它们在黄经方向上的最大加减均差则分别约为金星 $46^\circ$、水星 $22^\circ$（卷 XI.11、卷 XII.9）。我们已经在两星各自的黄经异常表（卷 XI.11 第 6 栏）中列出了对应于\hpage{H581}本轮各逐点弧段的黄经加减均差，那么只需看每一逐点黄经均差占各自最大黄经均差（金星 $46^\circ$、水星 $22^\circ$）的几分之几，就对 $\degm{2}{30}$ 取相应的几分之几，将所得结果依相同引数逐行载入黄纬表第 4 栏即可。
+
+至于五张黄纬表的\textbf{第 5 栏}（\grk{ἑξηκοστά}，六十分数），则是为了使我们能够借助所列六十分数，精确求得当本轮位于偏心圆上其他任意位置时的黄纬偏离。正如前文（第 2 章）所述，各本轮的倾斜与偏斜是经由附设的小圆（\grk{κυκλίσκοι}）而作增减复原，其周期与本轮在偏心圆上的运行周期严格同步；而且，所有这些倾斜与偏斜的角幅，都与月球倾斜轨道的倾角（$5^\circ$）相去不远。对于如此微小的倾角，逐点黄纬偏离几乎严格保持相同的比例关系；既然我们早已经在月球总异常表（卷 V.8 第 7 栏）中用几何方法精算出了月球的逐点黄纬，而月球最大黄纬约为 $5^\circ$，如今此处我们要将最大值定为 $60$（六十分），故只需将月球黄纬表中的每一项数值\textbf{乘以 12}，把所得结果依对应引数分别载入各行星黄纬表的第 5 栏即可。五张黄纬数表开列如下。
+
+\begin{modernnote}[第 4 栏比例近似的精确误差与第 5 栏的余弦插值本质]
+\begin{enumerate}
+  \item \textbf{内行星第 4 栏（偏斜黄纬）的严格公式与比例近似}：在图~\ref{fig:b13_ch04b_01} 的三维几何中，对本轮上任意异常角 $\alpha$ 处的行星位置 $\gD$（其在交线 $\gG\gH$ 上的垂足为 $\gTh$，在黄道面上的垂足为 $\gM$），恒有严格恒等式
+  \[
+    \sin\beta_{\text{偏斜}}(\alpha) = \frac{\gD\gM}{\gA\gD} = \frac{\gD\gTh}{\gA\gD}\cdot\frac{\gD\gM}{\gD\gTh} = \sin\eta(\alpha)\cdot\sin i_2\text{，}
+  \]
+  其中 $\eta(\alpha)$ 为无偏斜时的本轮黄经均差角。因而严格成立的是\textbf{正弦比} $\sin\beta_{\text{偏斜}}(\alpha) : \sin\beta_{\max} = \sin\eta(\alpha) : \sin\eta_{\max}$，而非角度本身之比 $\beta_{\text{偏斜}}(\alpha) : \beta_{\max} = \eta(\alpha) : \eta_{\max}$。托勒密在第 4 栏编表时直接用角度比 $\frac{2.5^\circ}{\eta_{\max}}\cdot c_6(\alpha)$ 取代正弦比，这对最大距角较小（$22^\circ$）的水星误差微乎其微（与精确三维解最大偏差仅 $2.8'$），对最大距角高达 $46^\circ$ 的金星则在 $\alpha \approx 168^\circ$ 附近较严格三维解略低约 $7.6'$；但就托勒密所声明的比例编表规则本身而言，全表 45 行与 $\frac{2.5^\circ}{46^\circ}\cdot c_6(\alpha)$ 的最大偏差仅为 $0.63'$（RMS 仅 $0.29'$）！
+  \item \textbf{五星第 5 栏（六十分数）}：在现代三角记法下，托勒密借用月球黄纬表 $\beta_{\text{月}}(\omega) \approx \arcsin(\sin 5^\circ\cos\omega) \approx 5^\circ|\cos\omega|$ 并乘以 12，实质上就是制作了一张按六十分标度的\textbf{绝对余弦插值表}
+  \[
+    c_5(\omega) \approx 60\,|\cos\omega|\text{。}
+  \]
+  在 $\omega = 0^\circ$（或 $180^\circ$）时取满额 $60;00$，在 $\omega = 90^\circ$（或 $270^\circ$）时归零为 $0;00$。后文第 6 章通过移相 $\omega_1 = \kappa_0 \pm 90^\circ$（使 $|\cos\omega_1| = |\sin\kappa_0|$）与 $\omega_2 = \kappa_0$（使 $|\cos\omega_2| = |\cos\kappa_0|$），仅凭这一栏公共六十分数，便同时完成了所有正弦型与余弦型（乃至 $\cos^2$ 型）黄纬因子的查表计算。
+\end{enumerate}
+\end{modernnote}
+
+% =============================================================================
+\section{黄纬理论各数表}
+\almagestmark{XIII.5.LatTables}{H582–H586}
+
+本节依海伯格批判本（\textsf{H582–H586}）逐行完整开列五大行星的黄纬数表。\variantnote{海伯格 \textsf{H582} 校勘注：本章标题 \grk{εʹ. Ἔκθεσις κανονίων τῆς κατὰ πλάτος πραγματείας} 的章号 \grk{εʹ} 仅见于抄本 B，A\textsuperscript{1}CD 省略章号。又各古抄本版面排布各异：抄本 BCD 将土星与木星并列一页、火星与金星并列一页（海伯格本即仿此排布），而抄本 A\textsuperscript{1} 则将五星黄纬表全部并排于同一宽页之上。}五表采用与卷 XI.11 黄经异常总表完全相同的公共引数分档（前 15 行自 $6^\circ$ 至 $90^\circ$ 每 $6^\circ$ 一档，后 30 行自 $93^\circ$ 至 $180^\circ$ 每 $3^\circ$ 一档），各表数据均经独立 Python 程序对照卷 XIII.4 几何模型全量核验。
+
+\input{public_chapters/book13/generated_b13_ch05_latitude.tex}
+
+% =============================================================================
+\section{五大行星黄纬偏离的计算方法}
+\almagestmark{XIII.6.LatCalc}{H587–H589}
+
+上述五张数表已经排定，我们便可依如下方法推算五大行星的黄纬偏离。\variantnote{海伯格 \textsf{H587} 校勘注：本章标题 \grk{ςʹ. Ψηφοφορία τῆς κατὰ πλάτος τῶν ε πλανωμένων παραχωρήσεως} 的章号 \grk{ςʹ} 在抄本 A\textsuperscript{1}D 中省略，海伯格据目录与 B、C 补出。}
+
+\subsection*{一、三颗外行星（土星、木星、火星）的黄纬推算法}
+
+对于\textbf{土星、木星与火星}三颗行星，我们先将各自的\textbf{校正黄经}（\grk{διευκρινημένον μῆκος}，即自偏心圆远地点起算的真黄经位置）\transnote{与卷 XI.12 黄经查表规则一致，托勒密此处所谓“校正黄经”（\grk{διευκρινημένον μῆκος}）是指经黄经中心差修正后、\textbf{自各行星偏心圆远地点起算}的真离心角 $\kappa_0$。因火星北极限几乎与远地点重合（仅差 $4^\circ 30'$），故径用 $\kappa_0$；木星远地点（室女座 $11^\circ$）在北极限（天秤座初度）之前约 $20^\circ$，故减去 $20^\circ$；土星远地点（天蝎座 $23^\circ$）在北极限（天秤座初度）之后约 $50^\circ$，故加上 $50^\circ$。经此平移后，三颗外行星的入表引数 $\omega$ 都统一自各自的\textbf{偏心圆最北极限点}起算。}作如下调整后，代入各自黄纬表的公共引数栏（第 1、2 栏）：
+\begin{itemize}
+  \item \textbf{火星}：径取校正黄经本身；
+  \item \textbf{木星}：取校正黄经减去 $20^\circ$；
+  \item \textbf{土星}：取校正黄经加上 $50^\circ$。
+\end{itemize}
+查出第 5 栏中与之对应的\textbf{六十分数}并记下。接着，将\textbf{校正异常}（\grk{διευκρινημένος τῆς ἀνωμαλίας ἀριθμός}，即自本轮表观远地点起算的真异常角）代入同一公共引数栏，读取与之对应的黄纬差值：
+\begin{itemize}
+  \item 若前述调整后的校正黄经落在表的\textbf{前 15 行之内}（即 $0^\circ\text{--}90^\circ$ 或 $270^\circ\text{--}360^\circ$），则取\textbf{第 3 栏}（北界）数值；
+  \item 若落在\textbf{其后各行之内}（即第 16--45 行，$90^\circ\text{--}270^\circ$），则取\textbf{第 4 栏}（南界）数值。
+\end{itemize}
+将所取黄纬差值乘以先前记下的六十分数（即取其六十分之若干），所得结果即为行星相对于黄道的黄纬偏离：若黄纬差值取自第 3 栏，行星位于黄道\textbf{以北}（北纬）；若取自第 4 栏，行星位于黄道\textbf{以南}（南纬）。
+
+\subsection*{二、两颗内行星（金星、水星）的黄纬推算法}
+
+对于\textbf{金星与水星}，我们先将\textbf{校正异常}代入各自黄纬表的公共引数栏，\hpage{H588}将与之对应的\textbf{第 3 栏}（倾斜）与\textbf{第 4 栏}（偏斜）两个黄纬数值分别记下。其中，其余三栏（金星第 3、4 栏及水星第 3 栏）均照录原值不变；唯有\textbf{水星第 4 栏}的值须按校正黄经所处区间修正：\variantnote{海伯格 \textsf{H588} 校勘注：第 2 行 \grk{γ}（“三〔栏〕”）据抄本 A\textsuperscript{1}，BC 讹作 \grk{τρίτοις}（C\textsuperscript{2} 删去），D 脱漏；第 3 行 \grk{τοῦ}（前）据 1538 年巴塞尔初印本，A\textsuperscript{1}BC 作 \grk{τῷ}，D 脱漏。}
+\begin{itemize}
+  \item 当水星校正黄经落在表的\textbf{前 15 行之内}（远地点半周）时，自第 4 栏原值中\textbf{减去其十分之一}；
+  \item 当落在\textbf{前 15 行之下}（第 16--45 行，近地点半周）时，向第 4 栏原值\textbf{加上其十分之一}。
+\end{itemize}
+
+随后依次推算三项黄纬分量：
+\begin{enumerate}
+  \item \textbf{第一分量（本轮倾斜，由第 3 栏算出）}：始终向校正黄经加上如下定值——\textbf{金星加 $90^\circ$，水星加 $270^\circ$}——若和数满一整圆（$360^\circ$）则减去 $360^\circ$，再将所得度数代入同一公共引数栏。查出第 5 栏中对应的六十分数，按此比例取先前记下的\textbf{第 3 栏}数值的相应份额，将所得结果列为第一分量，其南北方向判定如下：
+  \begin{itemize}
+    \item 若加上上述定值后的黄经引数落在\textbf{前 15 行之内}：当校正异常也落在\textbf{前 15 行之内}时，记为\textbf{向南}（南纬）；当校正异常落在\textbf{其后各行之内}时，记为\textbf{向北}（北纬）。
+    \item 若上述黄经引数落在\textbf{前 15 行之下}：当校正异常落在\textbf{前 15 行之内}时，记为\textbf{向北}（北纬）；当校正异常落在\textbf{其后各行之内}时，记为\textbf{向南}（南纬）。
+  \end{itemize}
+
+  \item \textbf{第二分量（本轮偏斜，由第 4 栏算出）}：接着，再次将校正黄经代入同一公共引数栏——\textbf{金星径取校正黄经本身，水星取校正黄经加上 $180^\circ$}（满 $360^\circ$ 减整圆）。\hpage{H589}查出第 5 栏中与之对应的六十分数，按此比例取先前记下的\textbf{第 4 栏}数值（水星用已加减十分之一的修正值）的相应份额，将所得结果列为第二分量，其南北方向判定如下：
+  \begin{itemize}
+    \item 若依前述方式代入的黄经引数落在\textbf{前 15 行之内}：当校正异常不超过 $180^\circ$ 时，记为\textbf{向北}（北纬）；当校正异常超过 $180^\circ$ 时，记为\textbf{向南}（南纬）。
+    \item 若上述黄经引数落在\textbf{前 15 行之下}：当校正异常不超过 $180^\circ$ 时，记为\textbf{向南}（南纬）；当校正异常超过 $180^\circ$ 时，记为\textbf{向北}（北纬）。
+  \end{itemize}
+
+  \item \textbf{第三分量（偏心圆倾斜，由第二次查得的六十分数自乘算出）}：最后，就第二次代入黄经所查得的那些六十分数本身而言，按它们自己占 $60$ 的相同比例再取其自身的份额；对所得结果，\textbf{金星}取其\textbf{六分之一}（$\frac{1}{6}$），\textbf{始终记为向北}（北纬）；\textbf{水星}取其\textbf{二分之一加四分之一}（即 $\frac{3}{4}$），\textbf{始终记为向南}（南纬），列为第三分量。
+\end{enumerate}
+
+至此，将以上三项分量按南北方向代数合成（同向相加、反向相减），即可求得金星与水星相对于黄道圈的表观黄纬运行。
+
+\begin{ptolalgo}{卷 XIII.6 五大行星黄纬查表计算速查规范（\texttt{XIII.6.Algo}）}
+设由卷 XI.12 黄经算法已知行星的\textbf{校正黄经}（自偏心圆远地点起算的真离心角）$\kappa_0 \in [0^\circ, 360^\circ)$ 及\textbf{校正异常}（自本轮表观远地点起算的真异常角）$\alpha \in [0^\circ, 360^\circ)$。记表的前 15 行区间为 $\mathcal{U} = [0^\circ, 90^\circ] \cup [270^\circ, 360^\circ)$，后 30 行区间为 $\mathcal{L} = (90^\circ, 270^\circ)$；以 $c_3(\cdot)$、$c_4(\cdot)$、$c_5(\cdot)$ 分别表示卷 XIII.5 对应行星黄纬表的第 3、4、5 栏（查表按对称引数 $\min(\theta, 360^\circ-\theta)$ 线性插值），以北纬为正（$+$）、南纬为负（$-$）。
+
+\smallskip
+\noindent\textbf{一、三颗外行星（土星、木星、火星）}：
+\begin{enumerate}
+  \item 计算偏心圆北极限引数 $\omega \equiv \kappa_0 + \Delta\omega \pmod{360^\circ}$，其中：
+  \[
+    \Delta\omega_{\text{土}} = +50^\circ\text{，}\qquad \Delta\omega_{\text{木}} = -20^\circ\text{，}\qquad \Delta\omega_{\text{火}} = 0^\circ\text{。}
+  \]
+  \item 由 $\omega$ 查第 5 栏得六十分数 $c_5(\omega)$；由 $\alpha$ 依 $\omega$ 所属区间查第 3 或第 4 栏，合成黄纬：
+  \[
+    \beta =
+    \begin{cases}
+      +\dfrac{c_5(\omega)}{60}\cdot c_3(\alpha)\quad\text{（北纬），} & \omega \in \mathcal{U}\text{（前 15 行），}\\[8pt]
+      -\dfrac{c_5(\omega)}{60}\cdot c_4(\alpha)\quad\text{（南纬），} & \omega \in \mathcal{L}\text{（后 30 行）。}
+    \end{cases}
+  \]
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{二、两颗内行星（金星、水星）}：
+\begin{enumerate}
+  \item 由 $\alpha$ 查第 3、4 栏得 $c_3(\alpha)$ 与 $c_4(\alpha)$。对金星令 $\tilde{c}_4 = c_4(\alpha)$；对水星按 $\kappa_0$ 修正：
+  \[
+    \tilde{c}_4 =
+    \begin{cases}
+      \frac{9}{10}\,c_4(\alpha)\text{，} & \kappa_0 \in \mathcal{U}\text{（远地点半周），}\\
+      \frac{11}{10}\,c_4(\alpha)\text{，} & \kappa_0 \in \mathcal{L}\text{（近地点半周）。}
+    \end{cases}
+  \]
+  \item \textbf{倾斜分量 $\beta_1$}：令 $\omega_1 \equiv \kappa_0 + 90^\circ$（金星）或 $\kappa_0 + 270^\circ$（水星）$\pmod{360^\circ}$，查 $c_5(\omega_1)$，取 $|\beta_1| = \frac{c_5(\omega_1)}{60}\cdot c_3(\alpha)$，符号按下列四格判定：
+  \[
+    \operatorname{sgn}(\beta_1) =
+    \begin{cases}
+      -1\text{（南），} & (\omega_1 \in \mathcal{U},\;\alpha \in \mathcal{U}) \text{ 或 } (\omega_1 \in \mathcal{L},\;\alpha \in \mathcal{L})\text{，}\\
+      +1\text{（北），} & (\omega_1 \in \mathcal{U},\;\alpha \in \mathcal{L}) \text{ 或 } (\omega_1 \in \mathcal{L},\;\alpha \in \mathcal{U})\text{。}
+    \end{cases}
+  \]
+  \item \textbf{偏斜分量 $\beta_2$}：令 $\omega_2 \equiv \kappa_0$（金星）或 $\kappa_0 + 180^\circ$（水星）$\pmod{360^\circ}$，查 $c_5(\omega_2)$，取 $|\beta_2| = \frac{c_5(\omega_2)}{60}\cdot \tilde{c}_4$，符号按下列四格判定：
+  \[
+    \operatorname{sgn}(\beta_2) =
+    \begin{cases}
+      +1\text{（北），} & (\omega_2 \in \mathcal{U},\;0^\circ \le \alpha \le 180^\circ) \text{ 或 } (\omega_2 \in \mathcal{L},\;180^\circ < \alpha < 360^\circ)\text{，}\\
+      -1\text{（南），} & (\omega_2 \in \mathcal{U},\;180^\circ < \alpha < 360^\circ) \text{ 或 } (\omega_2 \in \mathcal{L},\;0^\circ \le \alpha \le 180^\circ)\text{。}
+    \end{cases}
+  \]
+  \item \textbf{偏心圆倾斜分量 $\beta_3$}：取 $q = c_5(\omega_2)$，则
+  \[
+    \beta_3 =
+    \begin{cases}
+      +\degm{0}{10}\cdot\left(\dfrac{q}{60}\right)^2\quad\text{（恒北），} & \text{金星，}\\[8pt]
+      -\degm{0}{45}\cdot\left(\dfrac{q}{60}\right)^2\quad\text{（恒南），} & \text{水星。}
+    \end{cases}
+  \]
+  \item \textbf{总表观黄纬}：$\beta = \beta_1 + \beta_2 + \beta_3$。
+\end{enumerate}
+\end{ptolalgo}
+
+\begin{modernnote}[解析形式、$\cos^2\kappa_0$ 项的几何渊源与算例核验]
+\begin{enumerate}
+  \item \textbf{内行星三项分量的三角解析式}：将 $c_5(\theta)/60 \approx |\cos\theta|$ 代入上述算法，可一眼看出金星与水星的总黄纬实际上是一次正弦、一次余弦与二次余弦的三项叠加：
+  \begin{align*}
+    \beta_{\text{金}}(\kappa_0, \alpha)
+    &\approx \operatorname{sgn}(\cos\alpha)\,c_3(\alpha)\sin\kappa_0
+      + \operatorname{sgn}(\sin\alpha)\,c_4(\alpha)\cos\kappa_0
+      + 10'\cos^2\kappa_0\text{，}\\
+    \beta_{\text{水}}(\kappa_0, \alpha)
+    &\approx -\operatorname{sgn}(\cos\alpha)\,c_3(\alpha)\sin\kappa_0
+      - \operatorname{sgn}(\sin\alpha)\bigl(1 \mp \tfrac{1}{10}\bigr)c_4(\alpha)\cos\kappa_0
+      - 45'\cos^2\kappa_0\text{，}
+  \end{align*}
+  其中水星第二项的 $\mp\frac{1}{10}$ 在远地点半周（$\cos\kappa_0 \ge 0$）取减号、近地点半周（$\cos\kappa_0 < 0$）取加号。至于 $\beta_3$ 项之所以出现二次因子 $(c_5(\omega_2)/60)^2 \approx \cos^2\kappa_0$，正是卷 XIII.2“跷跷板”假说的直接数学后果：偏心圆平面本身的倾角随本轮黄经按 $i_0(\kappa_0) = i_{0,\max}|\cos\kappa_0|$ 摆动（交点处为零，拱线两端达极大且方向永不翻转），而处在该倾角平面内、距交点为 $90^\circ - \kappa_0$ 的本轮中心所具有的黄纬又为 $i_0(\kappa_0)|\cos\kappa_0|$，两者相乘恰得 $i_{0,\max}\cos^2\kappa_0$！托勒密仅用“取六十分数自身占 $60$ 的相同份额，再取其 $\frac{1}{6}$ 或 $\frac{3}{4}$”一句简炼算法，便在无须增设任何新表的情况下完美实现了 $\frac{1}{6}\times 60'\times(q/60)^2 = 10'(q/60)^2$ 与 $\frac{3}{4}\times 60'\times(q/60)^2 = 45'(q/60)^2$ 的平方缩放！
+  \item \textbf{外行星历史算例核验（公元 138 年 12 月 22 日土星冲月观测，卷 XI.7）}：马尼提乌斯（1913, Vol.\,II, pp.\,428–429）以托勒密卷 XI.7 所载公元 138 年梅希尔月 6 日（12 月 22 日）晚 8 时土星黄经观测为例作检验：该时刻土星校正黄经 $\kappa_0 = \degm{80}{06}$、校正异常 $\alpha = \degm{315}{35}$。按本章外行星规则，土星加 $50^\circ$ 得 $\omega = \degm{130}{06} \in \mathcal{L}$（后 30 行），查土星黄纬表第 5 栏（介于 $129^\circ$ 的 $37;36$ 与 $132^\circ$ 的 $40;00$ 之间线性插值）得 $c_5 = 38;29$；以 $\alpha = \degm{315}{35}$（对称于 $\degm{44}{25}$）查第 4 栏（南界，介于 $42^\circ$ 的 $\degm{2}{08}$ 与 $48^\circ$ 的 $\degm{2}{10}$ 之间）得 $c_4 = \degm{2}{09}$。相乘得土星黄纬 $\beta = -\frac{38;29}{60}\times\degm{2}{09} = -\degm{1}{23}$（南纬 $1^\circ 23'$），与托勒密当晚所观测土星紧贴南偏月球北角的实测天象高度吻合。
+  \item \textbf{内行星完整算例示范（金星一般位置）}：设某时刻金星 $\kappa_0 = 30^\circ$（$\in \mathcal{U}$）、$\alpha = 135^\circ$（$\in \mathcal{L}$，昏见最大距角附近）。查金星黄纬表得 $c_3(135^\circ) = \degm{1}{48}$、$c_4(135^\circ) = \degm{2}{30}$：
+  \begin{itemize}
+    \item $\omega_1 = 30^\circ + 90^\circ = 120^\circ \in \mathcal{L}$，查得 $c_5(120^\circ) = 30;00$；因 $\omega_1 \in \mathcal{L}$ 且 $\alpha \in \mathcal{L}$，故 $\beta_1 = -\frac{30}{60}\times\degm{1}{48} = -\degm{0}{54}$（南）；
+    \item $\omega_2 = 30^\circ \in \mathcal{U}$，查得 $c_5(30^\circ) = 52;00$；因 $\omega_2 \in \mathcal{U}$ 且 $\alpha \le 180^\circ$，故 $\beta_2 = +\frac{52}{60}\times\degm{2}{30} = +\degm{2}{10}$（北）；
+    \item $\beta_3 = +\degm{0}{10}\times(\frac{52}{60})^2 = +\degm{0}{08}$（恒北）。
+  \end{itemize}
+  三项合成得总黄纬 $\beta = -\degm{0}{54} + \degm{2}{10} + \degm{0}{08} = +\degm{1}{24}$（北纬 $1^\circ 24'$）。读者可直观体会倾斜（南）、偏斜（北）与偏心圆恒北偏移三项共同作用的精妙。
+\end{enumerate}
+\end{modernnote}

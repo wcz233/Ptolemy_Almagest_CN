@@ -1,0 +1,370 @@
+% =============================================================================
+% macros/ptolemy_style.tex
+% 托勒密《天文学大成》（Almagest）排版样式、六十进制记法、语义环境与 Lean 接口宏包
+% 适配 XeLaTeX + ctexbook (fontset=none)，零 xeCJK 字体告警
+% =============================================================================
+
+% ---- 版面与页边距（右侧预留 2.1cm 边栏放置海伯格页码与规范 ID 锚点） ----
+\usepackage[
+  a4paper,
+  top=2.4cm,
+  bottom=2.4cm,
+  left=2.3cm,
+  right=3.0cm,
+  headheight=15pt,
+  marginparwidth=2.15cm,
+  marginparsep=0.25cm
+]{geometry}
+
+% ---- 中文字体配置（与 D:\NT\Math\Descartes 保持一致，零告警） ----
+\setCJKmainfont{SimSun}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKsansfont{SimHei}[
+  AutoFakeBold=1.5,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKmonofont{FangSong}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKfamilyfont{zhsong}{SimSun}[BoldFont=SimHei]
+\setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=1.5]
+\setCJKfamilyfont{zhkai}{KaiTi}[BoldFont=SimHei]
+\setCJKfamilyfont{zhfs}{FangSong}[BoldFont=SimHei]
+
+\newcommand{\songti}{\CJKfamily{zhsong}}
+\newcommand{\heiti}{\CJKfamily{zhhei}}
+\newcommand{\kaishu}{\CJKfamily{zhkai}}
+\newcommand{\fangsong}{\CJKfamily{zhfs}}
+
+% ---- 西文与多调古希腊文字体（Gentium Plus 完整支持多调古希腊语与古数字字符） ----
+\setmainfont{Libertinus Serif}
+\newfontfamily\greekfont{Gentium Plus}[Scale=0.98]
+\newcommand{\grk}[1]{{\greekfont #1}}
+
+% ---- 核心数学、表格、绘图与盒式环境宏包 ----
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs, array, multirow, longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{calc, intersections, angles, quotes, arrows.meta, decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{marginnote}
+\usepackage{seqsplit}
+\renewcommand*{\marginfont}{\scriptsize\sffamily\color{ptolgray}}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{chngcntr}
+\usepackage[
+  unicode,
+  hidelinks,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=2,
+  pdfauthor={克劳狄乌斯·托勒密 (Claudius Ptolemaeus)},
+  pdftitle={天文学大成（Almagest / Μαθηματικὴ Σύνταξις）}
+]{hyperref}
+
+\allowdisplaybreaks[2]
+\emergencystretch=2.0em
+\let\cleardoublepage\clearpage
+
+% ---- 学术配色体系（古典深靛蓝 + 暖棕灰 + 柔和米白） ----
+\definecolor{ptolnavy}{RGB}{28, 52, 92}
+\definecolor{ptolteal}{RGB}{32, 96, 104}
+\definecolor{ptolamber}{RGB}{138, 78, 22}
+\definecolor{ptolgray}{gray}{0.42}
+\definecolor{ptolbg}{RGB}{247, 248, 251}
+\definecolor{ptolobsbg}{RGB}{251, 248, 242}
+\definecolor{ptolmodbg}{RGB}{244, 249, 249}
+
+% ---- 图表标题与列表样式 ----
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=quad,
+  justification=centering,
+  hypcap=false
+}
+\setlist[enumerate]{itemsep=0.22em, topsep=0.35em, parsep=0pt}
+\setlist[itemize]{itemsep=0.22em, topsep=0.35em, parsep=0pt}
+
+% ---- TikZ 几何与天文学原图统一样式 ----
+\tikzset{
+  geom/.style={line cap=round, line join=round, >=Stealth},
+  mainline/.style={line width=0.8pt, black},
+  circleline/.style={line width=0.85pt, black},
+  eccentric/.style={line width=0.85pt, ptolnavy},
+  epicycle/.style={line width=0.75pt, ptolteal},
+  auxline/.style={line width=0.55pt, dashed, black!60},
+  thinaux/.style={line width=0.5pt, black!75},
+  pt/.style={fill=black, circle, inner sep=1.15pt},
+  lbl/.style={font=\small}
+}
+
+% ---- 章节层级与编号（第 X 卷 -> 第 Y 章） ----
+\renewcommand{\theHchapter}{\arabic{chapter}}
+\renewcommand{\theHsection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\theHsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+
+\ctexset{
+  chapter = {
+    name = {第, 卷},
+    number = \chinese{chapter},
+    format = \centering\heiti\LARGE\bfseries\color{ptolnavy},
+    aftername = \quad,
+    beforeskip = 0.9\baselineskip,
+    afterskip = 0.75\baselineskip
+  },
+  section = {
+    name = {第, 章},
+    number = \arabic{section},
+    format = \raggedright\heiti\large\bfseries\color{ptolnavy},
+    aftername = \quad,
+    beforeskip = 1.0\baselineskip,
+    afterskip = 0.45\baselineskip
+  },
+  subsection = {
+    name = {},
+    number = {},
+    format = \raggedright\heiti\normalsize\bfseries,
+    aftername = {},
+    beforeskip = 0.65\baselineskip,
+    afterskip = 0.3\baselineskip
+  }
+}
+
+\newcommand{\booksubtitle}[1]{%
+  \vspace{-0.35\baselineskip}%
+  {\centering\kaishu\large\color{ptolgray} #1\par}%
+  \vspace{0.85\baselineskip}%
+}
+
+\newcommand{\enterappendixstyle}{%
+  \ctexset{
+    chapter = {
+      name = {附录, },
+      number = \chinese{chapter},
+      format = \centering\heiti\LARGE\bfseries\color{ptolnavy},
+      aftername = \quad,
+      beforeskip = 0.9\baselineskip,
+      afterskip = 0.8\baselineskip
+    }
+  }%
+  \setcounter{chapter}{0}%
+  \renewcommand{\theHchapter}{A.\arabic{chapter}}%
+  \renewcommand{\theHsection}{A.\arabic{chapter}.\arabic{section}}%
+}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+% ---- 页眉页脚 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\kaishu\leftmark}
+\fancyhead[R]{\small\kaishu\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% =============================================================================
+% 《天文学大成》核心数学与六十进制记法宏
+% =============================================================================
+
+% 六十进制数：如 \sex{37;4,55} -> 37;4,55，附份数单位 \sexp{37;4,55} -> 37;4,55^p
+\newcommand{\sex}[1]{\ensuremath{#1}}
+\newcommand{\sexp}[1]{\ensuremath{#1^{\mathrm{p}}}}
+% 角度/弧度度分秒：\degms{23}{51}{20} 或 \degm{24}{30}
+\newcommand{\degms}[3]{\ensuremath{#1^\circ #2' #3''}}
+\newcommand{\degm}[2]{\ensuremath{#1^\circ #2'}}
+\newcommand{\dego}[1]{\ensuremath{#1^\circ}}
+% 古希腊弦函数记号（仅用于现代旁注或精简表达，正文直译仍用“所对的弦”）
+\DeclareMathOperator{\crd}{crd}
+% 古希腊直立几何顶点字母（确保与海伯格原典及 TikZ 图 100% 对应）
+\newcommand{\gA}{\mathrm{A}}
+\newcommand{\gB}{\mathrm{B}}
+\newcommand{\gG}{\Gamma}
+\newcommand{\gD}{\Delta}
+\newcommand{\gE}{\mathrm{E}}
+\newcommand{\gZ}{\mathrm{Z}}
+\newcommand{\gH}{\mathrm{H}}
+\newcommand{\gTh}{\Theta}
+\newcommand{\gI}{\mathrm{I}}
+\newcommand{\gK}{\mathrm{K}}
+\newcommand{\gL}{\Lambda}
+\newcommand{\gM}{\mathrm{M}}
+\newcommand{\gN}{\mathrm{N}}
+\newcommand{\gX}{\Xi}
+\newcommand{\gO}{\mathrm{O}}
+\newcommand{\gP}{\Pi}
+\newcommand{\gR}{\mathrm{P}}
+\newcommand{\gS}{\Sigma}
+\newcommand{\gT}{\mathrm{T}}
+\newcommand{\gU}{\Upsilon}
+\newcommand{\gPh}{\Phi}
+\newcommand{\gCh}{\mathrm{X}}
+\newcommand{\gPs}{\Psi}
+\newcommand{\gOm}{\Omega}
+\newcommand{\gXi}{\Xi}
+
+% =============================================================================
+% 规范锚点、海伯格边码与四类校注/形式化钩子
+% =============================================================================
+
+% 1. 全局唯一语义锚点：\almagestid{I.10.PtolemyThm}（采用 \marginnote，在 tcolorbox 内外均零冲突）
+\newcommand{\almagestid}[1]{%
+  \phantomsection\label{alm:#1}%
+  \marginnote{\raggedright\tiny\ttfamily\color{ptolnavy}\seqsplit{[#1]}}[-0.95\baselineskip]%
+  \ignorespaces
+}
+
+% 2. 海伯格页码边注：\hpage{H32} 或 \almagestmark{ID}{H-page}（上下分行，永不重叠）
+\newcommand{\hpage}[1]{%
+  \marginnote{\raggedright\scriptsize\sffamily\color{ptolgray}[#1]}%
+  \ignorespaces
+}
+\newcommand{\almagestmark}[2]{%
+  \phantomsection\label{alm:#1}%
+  \marginnote{\raggedright\tiny\ttfamily\color{ptolnavy}\seqsplit{[#1]}\\[-1pt]\scriptsize\sffamily\color{ptolgray}[#2]}%
+  \ignorespaces
+}
+\newcommand{\heibergref}[1]{%
+  \marginnote{\raggedright\scriptsize\sffamily\color{ptolgray}[Heiberg\\[-2pt]\phantom{[}#1]}%
+  \ignorespaces
+}
+
+% 3. 盒内安全无浮动插图宏（彻底消除 tcolorbox 内 figure 环境的 outer par mode / float lost 告警）
+\newcommand{\ptolfig}[3]{%
+  \par\addvspace{0.5\baselineskip}%
+  \noindent\begin{minipage}{\linewidth}%
+    \centering
+    \input{#1}\par\vspace{0.25\baselineskip}
+    \captionof{figure}{#2}\label{#3}%
+  \end{minipage}%
+  \par\addvspace{0.55\baselineskip}\ignorespaces
+}
+\newcommand{\ptolfigpair}[6]{%
+  \par\addvspace{0.5\baselineskip}%
+  \noindent\begin{minipage}[b]{0.47\linewidth}%
+    \centering
+    \input{#1}\par\vspace{0.2\baselineskip}
+    \captionof{figure}{#2}\label{#3}%
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.47\linewidth}%
+    \centering
+    \input{#4}\par\vspace{0.2\baselineskip}
+    \captionof{figure}{#5}\label{#6}%
+  \end{minipage}%
+  \par\addvspace{0.55\baselineskip}\ignorespaces
+}
+
+% 4. 学术脚注体系（遵循 ZH-10：译者注统一标明“——译者注”，与古注/异文注严格区分）
+\newcommand{\variantnote}[1]{\footnote{【传本异文】#1}}
+\newcommand{\theonnote}[1]{\footnote{【赛翁古注】#1}}
+\newcommand{\erratanote}[1]{\footnote{【待核勘误·Lean 钩子】#1}}
+\newcommand{\transnote}[1]{\footnote{#1——译者注}}
+
+% 4. 第三阶段 Lean 4 静默形式化接口（第一、二阶段隐藏输出；切换 \showleantrue 即可批量激活）
+\newif\ifshowlean
+\showleanfalse
+\newcommand{\leanref}[1]{%
+  \ifshowlean
+    \marginnote{\raggedright\tiny\ttfamily\color{ptolteal}Lean:\,#1}[0.8\baselineskip]%
+  \fi
+  \ignorespaces
+}
+\newenvironment{formalcomment}{%
+  \ifshowlean
+    \begin{tcolorbox}[breakable, enhanced, colback=ptolmodbg, colframe=ptolteal,
+      boxrule=0.5pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+      fonttitle=\small\heiti\bfseries, title={【Lean 4 形式化与机器核验注记】}]
+    \small
+  \else
+    \setbox0=\vbox\bgroup
+  \fi
+}{%
+  \ifshowlean
+    \end{tcolorbox}
+  \else
+    \egroup
+  \fi
+}
+
+% =============================================================================
+% 五类《天文学大成》专属语义环境
+% =============================================================================
+
+% A. 几何定理 / 引理块
+\newtcolorbox{ptolprop}[2][]{
+  breakable, enhanced,
+  colback=ptolbg, colframe=ptolnavy,
+  leftrule=2.2pt, rightrule=0.3pt, toprule=0.3pt, bottomrule=0.3pt,
+  arc=1.5pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\heiti\bfseries\small,
+  coltitle=white, colbacktitle=ptolnavy,
+  title={#2}, #1
+}
+
+% B. 天文运动学模型块
+\newtcolorbox{ptolmodel}[2][]{
+  breakable, enhanced,
+  colback=ptolbg, colframe=ptolnavy!80!black,
+  leftrule=2.2pt, rightrule=0.3pt, toprule=0.3pt, bottomrule=0.3pt,
+  arc=1.5pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\heiti\bfseries\small,
+  coltitle=white, colbacktitle=ptolnavy!80!black,
+  title={#2}, #1
+}
+
+% C. 古代天象观测记录块
+\newtcolorbox{ptolobs}[2][]{
+  breakable, enhanced,
+  colback=ptolobsbg, colframe=ptolamber,
+  leftrule=2.2pt, rightrule=0.3pt, toprule=0.3pt, bottomrule=0.3pt,
+  arc=1.5pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\heiti\bfseries\small,
+  coltitle=white, colbacktitle=ptolamber,
+  title={【历史观测记录】#2}, #1
+}
+
+% D. 查表与天文实用算法块
+\newtcolorbox{ptolalgo}[2][]{
+  breakable, enhanced,
+  colback=ptolbg, colframe=ptolteal,
+  leftrule=2.2pt, rightrule=0.3pt, toprule=0.3pt, bottomrule=0.3pt,
+  arc=1.5pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\heiti\bfseries\small,
+  coltitle=white, colbacktitle=ptolteal,
+  title={【算法规范】#2}, #1
+}
+
+% E. 现代数学 / 天体力学旁注块（严格与古文直译分层，便于第三阶段 Lean 抽取目标陈述）
+\newtcolorbox{modernnote}[1][现代数学与天体力学旁注]{
+  breakable, enhanced,
+  colback=ptolmodbg, colframe=ptolteal!75!black,
+  leftrule=1.8pt, rightrule=0.25pt, toprule=0.25pt, bottomrule=0.25pt,
+  arc=1.5pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  fonttitle=\kaishu\bfseries\small,
+  coltitle=ptolteal!85!black, colbacktitle=ptolmodbg,
+  attach title to upper={\quad},
+  title={【#1】}
+}

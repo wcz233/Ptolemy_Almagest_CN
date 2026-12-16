@@ -1,0 +1,27 @@
+% Book IV.5 Fig 2 — Heiberg I.1 H298: 仅比例相等时的本轮构型
+\begin{tikzpicture}[geom, scale=1.12]
+  \def\R{1.38}
+  \def\r{0.52}
+  \coordinate (D) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (146:\R);
+  \coordinate (E) at ($(G)+(146:\r)$);
+  \coordinate (Z) at ($(G)+(108:\r)$);
+  \coordinate (B) at (108:\R);
+
+  \draw[circleline] (D) circle (\R);
+  \draw[epicycle] (G) circle (\r);
+  \draw[mainline] (0,-\R) -- (A);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (G) -- (Z);
+  \draw[mainline] (D) -- (Z);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above left=1pt] at (B) {$\gB$};
+  \node[lbl, below left=1pt] at (G) {$\gG$};
+  \node[lbl, right=1.5pt] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, above=1.5pt] at (Z) {$\gZ$};
+\end{tikzpicture}

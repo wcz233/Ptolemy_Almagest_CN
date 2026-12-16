@@ -1,0 +1,33 @@
+# 默认忽略全部文件，仅白名单跟踪人类公有版十三卷全本源码、数表、星表、矢量图与成书 PDF
+*
+
+# 严格隔离参考底本、受版权现代译注笔记、构建缓存与 Python 字节码
+/sources/
+/book/copyrighted_chapters/
+/book/tmp_build/
+/book/scripts/__pycache__/
+
+# 允许进入公有源码、矢量图、数据与脚本子目录
+!/book/
+!/book/macros/
+!/book/figures/
+!/book/figures/*/
+!/book/data/
+!/book/data/*/
+!/book/scripts/
+!/book/public_chapters/
+!/book/public_chapters/*/
+
+# 白名单跟踪文件
+!.gitignore
+!README.md
+!ROADMAP.md
+!/Ptolemy_Almagest_PublicDomain.pdf
+!/book/.gitignore
+!/book/main_public_domain.tex
+!/book/macros/*.tex
+!/book/figures/**/*.tex
+!/book/data/**/*.csv
+!/book/data/**/*.json
+!/book/scripts/*.py
+!/book/public_chapters/**/*.tex

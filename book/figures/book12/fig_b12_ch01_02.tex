@@ -1,0 +1,60 @@
+% book/figures/book12/fig_b12_ch01_02.tex
+% Book XII Ch. 1 (H454): Ratio equivalence between epicycle (OZ:ZTh, OTh:ZTh) and eccentric (PTh:KTh, PK:KTh)
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.65}
+  \def\yZ{-4.25}
+  \def\angTh{-55}
+
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (Z) at (0,\yZ);
+  \coordinate (Th) at (\angTh:\R);
+  \coordinate (H) at ({-180-\angTh}:\R);
+
+  \pgfmathsetmacro{\xTh}{\R*cos(\angTh)}
+  \pgfmathsetmacro{\yTh}{\R*sin(\angTh)}
+  \pgfmathsetmacro{\dx}{\xTh}
+  \pgfmathsetmacro{\dy}{\yTh - \yZ}
+  \pgfmathsetmacro{\tD}{(\yZ*\yZ - \R*\R)/(\dx*\dx + \dy*\dy)}
+  \pgfmathsetmacro{\xD}{\tD*\dx}
+  \pgfmathsetmacro{\yD}{\yZ + \tD*\dy}
+  \coordinate (D) at (\xD, \yD);
+  \coordinate (B) at (-\xD, \yD);
+
+  \pgfmathsetmacro{\yK}{(\yD*\xTh + \yTh*\xD)/(\xD + \xTh)}
+  \coordinate (K) at (0,\yK);
+  \coordinate (N) at (0,\yD);
+  \coordinate (Xi) at (0,\yTh);
+
+  % Exact perpendicular feet: O = midpoint of D--Th, P = midpoint of B--Th
+  \coordinate (O) at ($(D)!0.5!(Th)$);
+  \coordinate (P) at ($(B)!0.5!(Th)$);
+
+  % Draw circle & segments
+  \draw[epicycle] (E) circle (\R);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (Z) -- (B);
+  \draw[mainline] (Z) -- (D);
+  \draw[mainline] (B) -- (Th);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (Xi) -- (Th);
+  \draw[thinaux] (E) -- (O);
+  \draw[thinaux] (E) -- (P);
+
+  % Points & Labels matching Heiberg H454
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,N,Xi,O,P} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, above right] at (D) {$\gD$};
+  \node[lbl, above right=1pt] at (N) {$\gN$};
+  \node[lbl, above right=1pt] at (E) {$\gE$};
+  \node[lbl, right=5pt] at (O) {$\gO$};
+  \node[lbl, below left=1pt] at (P) {$\gP$};
+  \node[lbl, right=2pt] at (K) {$\gK$};
+  \node[lbl, above left=-1pt] at (Xi) {$\gXi$};
+  \node[lbl, below left=1pt] at (H) {$\gH$};
+  \node[lbl, below left=1pt] at (G) {$\gG$};
+  \node[lbl, below right=1pt] at (Th) {$\gTh$};
+  \node[lbl, below] at (Z) {$\gZ$};
+\end{tikzpicture}

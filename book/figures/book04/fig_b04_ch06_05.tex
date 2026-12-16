@@ -1,0 +1,42 @@
+% Book IV.6 Fig 5 — Heiberg I.1 H317: 亚历山大里亚三次月食本轮反演图
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\r{1.05}
+  \coordinate (C) at (0,2.25);
+  \coordinate (D) at (0,-0.25);
+
+  \path[name path=epi] (C) circle (\r);
+  \path[name path=secL] (D) -- (103:3.8);
+  \path[name intersections={of=epi and secL, by={A,E}}];
+  \coordinate (B) at ($(C)+(24:\r)$);
+  \coordinate (G) at ($(C)+(-58:\r)$);
+
+  \coordinate (Z) at ($(D)!(E)!(B)$);
+  \coordinate (H) at ($(D)!(E)!(G)$);
+  \coordinate (Th) at ($(B)!(G)!(E)$);
+
+  \draw[epicycle] (C) circle (\r);
+  \draw[mainline] (D) -- (A);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (D) -- (G);
+  \draw[mainline] (B) -- (G);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (E) -- (G);
+  \draw[thinaux] (E) -- (Z);
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (G) -- (Th);
+
+  % Right-angle mark at Th
+  \coordinate (t1) at ($(Th)!0.11cm!(E)$);
+  \coordinate (t2) at ($(Th)!0.11cm!(G)$);
+  \draw[thinaux] (t1) -- ($(t1)+(t2)-(Th)$) -- (t2);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, above left=1pt] at (A) {$\gA$};
+  \node[lbl, above right=1pt] at (B) {$\gB$};
+  \node[lbl, right=2pt, yshift=2pt] at (G) {$\gG$};
+  \node[lbl, below] at (D) {$\gD$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+  \node[lbl, above left=0.5pt] at (Th) {$\gTh$};
+  \node[lbl, below right=2pt, yshift=-1pt] at (Z) {$\gZ$};
+  \node[lbl, below left=1.5pt] at (H) {$\gH$};
+\end{tikzpicture}

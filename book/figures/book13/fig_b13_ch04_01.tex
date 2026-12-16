@@ -1,0 +1,57 @@
+% book/figures/book13/fig_b13_ch04_01.tex
+% Book XIII Ch. 4 (H544, MS A1 fig. βʹ): Venus inclined epicycle at 45° from perigee
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.65}
+  \def\yA{-3.15}
+  \def\angE{-32}     % Direction of BE (perigee tilted away from vertical BA)
+  \def\angTh{13}     % ETh = 45° from E toward H (H is at +58°)
+
+  \coordinate (B)  at (0,0);
+  \coordinate (G)  at (0,\R);
+  \coordinate (A)  at (0,\yA);
+  \coordinate (E)  at (\angE:\R);
+  \coordinate (D)  at ({\angE+180}:\R);
+  \coordinate (H)  at ({\angE+90}:\R);
+  \coordinate (Z)  at ({\angE-90}:\R);
+  \coordinate (Th) at (\angTh:\R);
+
+  % Orthogonal projection K of Th onto BE (distance R*cos(45))
+  \pgfmathsetmacro{\dBK}{\R*cos(45)}
+  \coordinate (K)  at (\angE:\dBK);
+
+  % Schematic 3D parallel projection matching Heiberg H544:
+  % L lies on AB well below B so M = L + (Th - K) sits cleanly inside open space below B-Th
+  \coordinate (L)  at (0, -1.28);
+  \coordinate (M)  at ($(L) + (Th) - (K)$);
+
+  % Circle & diameters
+  \draw[epicycle] (B) circle (\R);
+  \draw[mainline] (G) -- (A);
+  \draw[mainline] (D) -- (E);
+  \draw[thinaux]  (Z) -- (H);
+
+  % Construction segments (matching H544)
+  \draw[mainline] (B) -- (Th);
+  \draw[mainline] (Th) -- (K);
+  \draw[mainline] (K) -- (L);
+  \draw[mainline] (Th) -- (M);
+  \draw[mainline] (L) -- (M);
+  \draw[mainline] (A) -- (M);
+  \draw[mainline] (A) -- (Th);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H544
+  \node[lbl, below] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, above] at (G) {$\gG$};
+  \node[lbl, above left=1pt] at (D) {$\gD$};
+  \node[lbl, below right=1pt] at (E) {$\gE$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, above right=1pt] at (H) {$\gH$};
+  \node[lbl, right=2pt] at (Th) {$\gTh$};
+  \node[lbl, below=3pt] at (K) {$\gK$};
+  \node[lbl, left=2pt] at (L) {$\gL$};
+  \node[lbl, above=2pt] at ($(M)+(-0.04,0.02)$) {$\gM$};
+\end{tikzpicture}

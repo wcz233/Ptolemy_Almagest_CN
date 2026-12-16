@@ -1,0 +1,36 @@
+% Book III.3 Fig 2 — Heiberg I.1 H218: 本轮假说（同心圆 ABGD 载本轮 ZHTK）
+\begin{tikzpicture}[geom, scale=1.15]
+  \def\R{1.55}
+  \def\r{0.58}
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (B) at (-\R,0);
+  \coordinate (D) at (\R,0);
+  \coordinate (Z) at (0,{\R+\r});
+  \coordinate (Th) at (0,{\R-\r});
+  % Intersections H (left) and K (right) of epicycle with deferent
+  \pgfmathsetmacro{\ang}{acos(\r/(2*\R))}
+  \coordinate (H) at ($(A)+({180+\ang-90}:\r)$);
+  \coordinate (K) at ($(A)+({90-\ang}:\r)$);
+  % Simpler exact intersection of circle (0,0,R) and (0,R,r): y = R - r^2/(2R)
+  \pgfmathsetmacro{\iy}{\R - \r*\r/(2*\R)}
+  \pgfmathsetmacro{\ix}{sqrt(\R*\R - \iy*\iy)}
+  \coordinate (H) at (-\ix,\iy);
+  \coordinate (K) at (\ix,\iy);
+
+  \draw[circleline] (E) circle (\R);
+  \draw[epicycle] (A) circle (\r);
+  \draw[mainline] (Z) -- (G);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above left=0.5pt] at (A) {$\gA$};
+  \node[lbl, left] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, right] at (E) {$\gE$};
+  \node[lbl, above] at (Z) {$\gZ$};
+  \node[lbl, above left] at (H) {$\gH$};
+  \node[lbl, below right=1pt] at (Th) {$\gTh$};
+  \node[lbl, above right] at (K) {$\gK$};
+\end{tikzpicture}

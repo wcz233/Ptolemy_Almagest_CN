@@ -1,0 +1,49 @@
+% fig_b02_ch05_01.tex — 卷二第 5 章：分至日正午立表影长比图（据海伯格 H99）
+\begin{tikzpicture}[geom, scale=0.98]
+  % Exact Rhodes angles: phi=36 deg, eps=23.855 deg
+  % Summer zenith dist = 12.14 deg, Equinox = 36 deg, Winter = 59.86 deg
+  % Vertical gnomon G-E with E = center (0,0), A = zenith (0,R), G = nadir/foot (0,-R)
+  \def\R{1.70}
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, -\R);
+
+  % Solar ray angles measured west/left from zenith A (90 deg):
+  % Summer H = 90+12.14 = 102.14 -> opposite Th = 270+12.14 = 282.14
+  % Equinox B = 90+36 = 126 -> opposite D = 270+36 = 306
+  % Winter L = 90+59.86 = 149.86 -> opposite M = 270+59.86 = 329.86
+  \coordinate (H)  at (102.14:\R);
+  \coordinate (Th) at (282.14:\R);
+  \coordinate (B)  at (126:\R);
+  \coordinate (D)  at (306:\R);
+  \coordinate (L)  at (149.86:\R);
+  \coordinate (M)  at (329.86:\R);
+
+  % Shadow endpoints on tangent line y = -R: x = R * tan(z)
+  \coordinate (K)  at ({\R*tan(12.14)}, -\R);
+  \coordinate (Z)  at ({\R*tan(36)},    -\R);
+  \coordinate (N)  at ({\R*tan(59.86)}, -\R);
+  \coordinate (GL) at (-1.85, -\R);
+
+  \draw[circleline] (E) circle (\R);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (GL) -- (N);
+  \draw[eccentric] (H) -- (K);
+  \draw[mainline]  (B) -- (Z);
+  \draw[epicycle]  (L) -- (N);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N} \node[pt] at (\p) {};
+
+  \node[lbl, above]         at (A)  {$\gA$};
+  \node[lbl, above left=1pt] at (H) {$\gH$};
+  \node[lbl, above left]    at (B)  {$\gB$};
+  \node[lbl, left]          at (L)  {$\gL$};
+  \node[lbl, left=2pt]      at (E)  {$\gE$};
+  \node[lbl, above left=1pt] at (G) {$\gG$};
+  \node[lbl, below=2pt]     at (K)  {$\gK$};
+  \node[lbl, below=2pt]     at (Z)  {$\gZ$};
+  \node[lbl, below=2pt]     at (N)  {$\gN$};
+  \node[lbl, above right=0pt, xshift=1pt] at (Th) {$\gTh$};
+  \node[lbl, above right=0pt] at (D) {$\gD$};
+  \node[lbl, above right=0pt] at (M) {$\gM$};
+\end{tikzpicture}

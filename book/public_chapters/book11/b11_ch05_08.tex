@@ -1,0 +1,558 @@
+% =============================================================================
+% public_chapters/book11/b11_ch05_08.tex
+% 卷十一第 5–8 章（H392–H425）：土星运动学完整理论
+%   第 5 章：土星偏心率与远地点的证明（H392–H413）
+%   第 6 章：土星本轮大小的证明（H414–H419）
+%   第 7 章：论土星周期运动的订正（H419–H425）
+%   第 8 章：论土星周期运动的历元（H425）
+% 底本依据：Heiberg Vol. I, Pars II (1903), pp. 392–425 (H392–H425)
+% 文风标准：典雅、明晰、严密的现代书面汉语（遵循 grc-to-zh-agent-qa-manual.md Pass 0–4）
+% =============================================================================
+
+% =============================================================================
+\section{土星偏心率与远地点的证明}
+\almagestmark{XI.5.SaturnEcc}{H392–H413}
+
+至此，本卷还剩下\textbf{土星}（\grk{ὁ τοῦ Κρόνου ἀστήρ}）的各项异常与历元有待证明。为考察其远地点与偏心率，我们如同对其余行星一样，首先选取三次土星相对于\textbf{平太阳位置}成直径相对的\textbf{平冲位置}（\grk{ἀκρωνύκτους στάσεις}）\transnote{古希腊语 \grk{ἀκρώνυκτος}（昏升晨落、与太阳对冲）在托勒密外行星理论中专指行星与\textbf{平太阳}黄经相差 \dego{180} 的“平冲”（mean opposition）。依卷 X.6 预备命题，外行星平冲时恰处于本轮真近地点，使地心视线直穿本轮中心，从而暂时消去本轮异常，得以纯粹研究均轮与等距点的黄道异常。}：
+
+\begin{ptolobs}{土星三次平冲亚历山大里亚实测记录（托勒密，\texttt{XI.5.ThreeOpp}）}
+\almagestmark{XI.5.Obs}{H392–H393}
+\begin{enumerate}
+  \item \textbf{第一次平冲（公元 127 年 3 月 26 日傍晚）}：\\
+  我们在哈德良皇帝统治第 11 年埃及历帕孔月（Pachon）第 7 日入第 8 日傍晚，借助浑仪（\grk{διὰ τῶν ἀστρολάβων ὀργάνων}）测得土星位于\textbf{天秤座（螯宫）\degm{1}{13}}（\grk{Χηλῶν μοῖραν ᾱ καὶ ἑξηκοστὰ ιγ̄}）\erratanote{程序复核：哈德良 11 年即纳波纳萨尔 874 年，帕孔月 7/8 日傍晚（按与第二次冲相距 $6^{\mathrm{y}}\,70^{\mathrm{d}}\,22^{\mathrm{h}}$ 反推，为正午后 6 小时即公元 127 年 3 月 26 日 18:00），距历元 $873^{\mathrm{y}}\,246^{\mathrm{d}}\,6^{\mathrm{h}}$（$\mathrm{JD}=1767529.250$）。按卷 III.2 表算得平太阳黄经白羊座 \degms{1}{12}{58}，其对冲点恰为天秤座 \degms{1}{12}{58}，与此处天秤座 \degm{1}{13} 精确吻合！现代历表（Simon 1994 轨道要素加 JPL DE405 大不等项）算得当时土星真回归黄经为天秤座 \degm{2}{47}（托勒密值偏西 $-\dego{1.56}$）。}。
+
+  \item \textbf{第二次平冲（公元 133 年 6 月 3 日午后）}：\\
+  我们在哈德良第 17 年埃及历埃皮菲月（Epiphi）第 18 日附近观测了第二次平冲，\hpage{H393}并根据前后实测推算出精确平冲时刻与位置：发生于该月第 18 日正午之后 4 小时，土星位于\textbf{人马座 \degm{9}{40}}\erratanote{程序复核：哈德良 17 年即纳波纳萨尔 880 年，埃皮菲月 18 日正午后 4 小时（公元 133 年 6 月 3 日 16:00），距历元 $879^{\mathrm{y}}\,317^{\mathrm{d}}\,4^{\mathrm{h}}$（$\mathrm{JD}=1769790.167$）。卷 III.2 平太阳为双子座 \degms{9}{39}{19}，对冲点人马座 \degms{9}{39}{19}（与人马座 \degm{9}{40} 仅差 $+0.7'$）。现代历表土星真黄经为人马座 \degm{11}{03}（差 $-\dego{1.38}$）。}。
+
+  \item \textbf{第三次平冲（公元 136 年 7 月 8 日正午）}：\\
+  我们在哈德良第 20 年埃及历梅索雷月（Mesore）第 24 日附近观测了第三次平冲，同样推算出精确平冲时刻正值该月第 24 日正午，土星位于\textbf{摩羯座 \degm{14}{14}}\erratanote{程序复核：哈德良 20 年即纳波纳萨尔 883 年，梅索雷月 24 日正午（公元 136 年 7 月 8 日 12:00），距历元 $882^{\mathrm{y}}\,353^{\mathrm{d}}\,0^{\mathrm{h}}$（$\mathrm{JD}=1770921.000$）。卷 III.2 平太阳为巨蟹座 \degms{14}{14}{40}，对冲点摩羯座 \degms{14}{14}{40}（与摩羯座 \degm{14}{14} 仅差 $-0.7'$）。现代历表土星真黄经为摩羯座 \degm{15}{22}（差 $-\dego{1.13}$）。}。
+\end{enumerate}
+
+\textbf{两段间距汇总}：在这两段观测间距中，
+\begin{itemize}
+  \item \textbf{第一段间距}（第一次平冲至第二次平冲）：历时 \textbf{6 埃及年 70 日 22 小时}，土星表观行经黄经 \textbf{\degm{68}{27}}；按卷 IX.4 粗略平运动表（\textsf{H222–H225}）算得，相应黄经平运动为 \textbf{\degm{75}{43}}\erratanote{程序复核：按卷 IX.4 土星表，$6^{\mathrm{y}}\,70^{\mathrm{d}}\,22^{\mathrm{h}}$（合 $2260.9167^{\mathrm{d}}$）对应精确平黄经增量为 \degms{75}{42}{53}，圆整为 \degm{75}{43}；表观弧距为 $\degm{249}{40} - \degm{181}{13} = \degm{68}{27}$。}。
+  \item \textbf{第二段间距}（第二次平冲至第三次平冲）：历时 \textbf{3 埃及年 35 日 20 小时}，土星表观行经黄经 \textbf{\degm{34}{34}}；相应黄经平运动为 \textbf{\degm{37}{52}}\erratanote{程序复核：按卷 IX.4 土星表，$3^{\mathrm{y}}\,35^{\mathrm{d}}\,20^{\mathrm{h}}$（合 $1130.8333^{\mathrm{d}}$）对应精确平黄经增量为 \degms{37}{52}{12}，圆整为 \degm{37}{52}；表观弧距为 $\degm{284}{14} - \degm{249}{40} = \degm{34}{34}$。}。
+\end{itemize}
+\end{ptolobs}
+
+既然已经给定上述两段间距，我们仍像先前一样，先将土星视作仅在\textbf{单一偏心圆}上运行，运用同一几何定理推求所要确定的各量，步骤如下。
+
+\subsection*{一、第一次近似：单一偏心圆求解}
+
+\begin{ptolprop}{单一偏心圆下的三冲反演（土星第一次迭代，\texttt{XI.5.Iter1}）}
+为免重复赘述，仍列出此前同类证明（卷 XI.1，\textsf{H361}）的几何图形（图~\ref{fig:b11_ch05_01}）：设偏心圆为 $\gA\gB\gG\gE$，圆周上三点 $\gA, \gB, \gG$ 依次对应三次平冲的位置，点 $\gD$ 为黄道中心（地心），直线 $\gG\gD\gE$ 交偏心圆于 $\gE$；自 $\gE$ 向 $\gB\gD$ 延长线作垂线 $\gE\gH$、向 $\gA\gD$ 作垂线 $\gE\gZ$，并自 $\gA$ 向 $\gB\gE$ 作垂线 $\gA\gTh$。
+
+\ptolfig{figures/book11/fig_b11_ch05_01.tex}{单一偏心圆假说下由土星三次平冲反演偏心距与远地点的几何构图（据海伯格本 \textsf{H394} 原图复原）}{fig:b11_ch05_01}
+
+\begin{enumerate}
+  \item \textbf{在 $\triangle\gD\gE\gH$ 与 $\triangle\gE\gB\gH$ 中求 $\gB\gE$（以 $\gD\gE = 120^{\mathrm{p}}$ 计）}：\\
+  因为偏心圆弧 $\gB\gG$ 按假设\hpage{H394}所对黄道表观弧为 \degm{34}{34}，故位于黄道中心处的角 $\angle\gB\gD\gG$ 及其对顶角 $\angle\gE\gD\gH$（《几何原本》I.15）等于：
+  \begin{align*}
+    \angle\gE\gD\gH = \angle\gB\gD\gG &= \degm{34}{34} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                                      &= \degm{69}{08} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \end{align*}
+  因此，在直角三角形 $\triangle\gD\gE\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gH$ 所对的弧为 \degm{69}{08}；查弦表得，若斜边 $\gD\gE = 120^{\mathrm{p}}$，则 $\gE\gH = \sexp{68;05}$（精算 $\sexp{68;05,02}$）。
+
+  同理，因为偏心圆弧 $\gB\gG$ 的平运动度数为 \degm{37}{52}，故圆周角 $\angle\gB\gE\gG$（《几何原本》III.20）以 2 直角为 \dego{360} 计为 \degm{37}{52}；从而在 $\triangle\gE\gB\gD$ 中，余角（《几何原本》I.32）为：
+  \[
+    \angle\gE\gB\gH = \angle\gE\gD\gH - \angle\gB\gE\gG = \degm{69}{08} - \degm{37}{52} = \degm{31}{16} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \]
+  于是，在直角三角形 $\triangle\gE\gB\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gH$ 所对的弧为 \degm{31}{16}；查弦表得，若斜边 $\gB\gE = 120^{\mathrm{p}}$，则 $\gE\gH = \sexp{32;20}$（精算 $\sexp{32;20,15}$）。\hpage{H395}换算至 $\gE\gH = \sexp{68;05}$、$\gE\gD = 120^{\mathrm{p}}$ 的尺度下，即得：
+  \[
+    \gB\gE = \frac{\sexp{68;05} \times 120^{\mathrm{p}}}{\sexp{32;20}} = \sexp{252;41} \quad\text{（携带圆整值精算 $\sexp{252;40,49}$；全精算 $\sexp{252;38,55}$）。}
+  \]
+
+  \item \textbf{在 $\triangle\gD\gE\gZ$ 与 $\triangle\gA\gE\gZ$ 中求 $\gE\gA$（以 $\gD\gE = 120^{\mathrm{p}}$ 计）}：\\
+  其次，因为整个偏心圆弧 $\gA\gB\gG$ 所对黄道表观弧为两段间距之和 $\degm{68}{27} + \degm{34}{34} = \degm{103}{01}$，故位于黄道中心处的角 $\angle\gA\gD\gG$ 以 4 直角为 \dego{360} 计等于 \degm{103}{01}。由此，其邻补角 $\angle\gA\gD\gE$ 等于：
+  \begin{align*}
+    \angle\gA\gD\gE &= \dego{180} - \degm{103}{01} = \degm{76}{59} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                    &= \degm{153}{58} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \end{align*}
+  因此，在直角三角形 $\triangle\gD\gE\gZ$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gZ$ 所对的弧为 \degm{153}{58}；查弦表得，若斜边 $\gD\gE = 120^{\mathrm{p}}$，则 $\gE\gZ = \sexp{116;55}$（精算 $\sexp{116;55,00}$）。
+
+  同理，因为整个偏心圆弧 $\gA\gB\gG$ 的平运动度数为两段平间距之和 $\degm{75}{43} + \degm{37}{52} = \degm{113}{35}$，故圆周角 $\angle\gA\gE\gG$（《几何原本》III.20）以 2 直角为 \dego{360} 计等于 \degm{113}{35}。又已知按同一单位 $\angle\gA\gD\gE = \degm{153}{58}$，故在 $\triangle\gA\gE\gD$ 中，余角 $\angle\gZ\gA\gE$ 为：
+  \[
+    \angle\gZ\gA\gE = \dego{360} - \degm{153}{58} - \degm{113}{35} = \degm{92}{27} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \]
+  于是，在直角三角形 $\triangle\gA\gE\gZ$ 的外接圆（全周 \dego{360}）上，弦 $\gE\gZ$ 所对的弧为 \degm{92}{27}；查弦表得，若斜边 $\gA\gE = 120^{\mathrm{p}}$，则 $\gE\gZ = \sexp{86;39}$（精算 $\sexp{86;38,51}$）。换算至 $\gE\gZ = \sexp{116;55}$、$\gE\gD = 120^{\mathrm{p}}$ 的尺度下，即得：
+  \[
+    \gE\gA = \frac{\sexp{116;55} \times 120^{\mathrm{p}}}{\sexp{86;39}} = \sexp{161;55} \quad\text{（圆整精算 $\sexp{161;54,57}$；全精算 $\sexp{161;55,13}$）。}
+  \]
+
+  \item \textbf{在 $\triangle\gA\gE\gTh$ 与 $\triangle\gA\gTh\gB$ 中求弦 $\gA\gB$（以 $\gD\gE = 120^{\mathrm{p}}$ 计）}：\\
+  再者，因为偏心圆弧 $\gA\gB$ 的平运动度数为 \degm{75}{43}，故圆周角 $\angle\gA\gE\gB$（《几何原本》III.20）\hpage{H396}以 2 直角为 \dego{360} 计等于 \degm{75}{43}。因此，在直角三角形 $\triangle\gA\gE\gTh$ 的外接圆（全周 \dego{360}）上：
+  \begin{itemize}
+    \item 弦 $\gA\gTh$ 所对的弧为 \degm{75}{43}；
+    \item 弦 $\gE\gTh$ 所对的弧为半周余弧（《几何原本》III.31）$\dego{180} - \degm{75}{43} = \degm{104}{17}$。
+  \end{itemize}
+  查弦表得，若斜边 $\gE\gA = 120^{\mathrm{p}}$，则 $\gA\gTh = \sexp{73;39}$（精算 $\sexp{73;38,43}$），$\gE\gTh = \sexp{94;45}$（精算 $\sexp{94;44,37}$）。换算至 $\gA\gE = \sexp{161;55}$、$\gD\gE = 120^{\mathrm{p}}$ 的尺度下，则有：
+  \begin{align*}
+    \gA\gTh &= \sexp{99;43} \quad\text{〔传本讹作 \sexp{99;43}，实应作 \sexp{99;23}〕，}\\
+    \gE\gTh &= \frac{\sexp{161;55} \times \sexp{94;45}}{120^{\mathrm{p}}} = \sexp{127;51} \quad\text{（精算 $\sexp{127;50,48}$）。}
+  \end{align*}
+  按同一尺度先前已经证得全长 $\gE\gB = \sexp{252;41}$，故余段 $\gTh\gB = \gE\gB - \gE\gTh = \sexp{124;50}$，而 $\gA\gTh = \sexp{99;43}$〔实为 $\sexp{99;23}$〕\erratanote{【关键抄本讹误与反证】程序复核发现一处海伯格正本及现存希腊各抄本共有的源头抄讹：$\gA\gTh = \sexp{161;55} \times \sexp{73;39} / 120 = \mathbf{\sexp{99;22,35}} \approx \mathbf{\sexp{99;23}}$（希腊数字 \grk{Ϟθ κγ}），绝非现存各本（\textsf{H396} 第 10、13 行）所书的 \sexp{99;43}（\grk{Ϟθ μγ}，仅 \grk{κ} 讹作 \grk{μ}）！铁证即在紧邻的第 15 行：托勒密给出的平方值 $\gA\gTh^2 = \mathbf{\sex{9877;03}}$（\grk{θωοζ γ}）恰好等于 $(\sexp{99;23})^2 = \sex{9877;02,49} \approx \sex{9877;03}$（而 $(\sexp{99;43})^2 = \sex{9943;25}$）！由此确证托勒密本人计算时所用的正是正确的 \sexp{99;23}，只是手抄传承中将 \grk{κγ} 抄讹作 \grk{μγ}。}。依勾股定理（《几何原本》I.47）：
+  \begin{align*}
+    \gTh\gB^2 &= (\sexp{124;50})^2 = \sex{15583;22}\text{，}\\
+    \gA\gTh^2 &= \sex{9877;03}\text{，}\\
+    \gA\gB^2 &= \gTh\gB^2 + \gA\gTh^2 = \sex{25460;25}\text{，}\\
+    \gA\gB &= \sqrt{\sex{25460;25}} = \sexp{159;34} \quad\text{（精算 $\sexp{159;33,48}$）。}
+  \end{align*}
+
+  \item \textbf{归算至偏心圆直径 $120^{\mathrm{p}}$ 下求弦 $\gE\gD$、$\gE\gA$ 与 $\gG\gE$}：\\
+  然而，按偏心圆直径为 $120^{\mathrm{p}}$ 计，弦 $\gA\gB$ 所对偏心圆弧为 \degm{75}{43}，故 $\gA\gB = \sexp{73;39}$。将上述各段换算至 $\gA\gB = \sexp{73;39}$、偏心圆直径为 $120^{\mathrm{p}}$ 的标准尺度下，\hpage{H397}即得：
+  \begin{align*}
+    \gE\gD &= \frac{120^{\mathrm{p}} \times \sexp{73;39}}{\sexp{159;34}} = \sexp{55;23} \quad\text{（精算 $\sexp{55;23,15}$），}\\
+    \gE\gA &= \frac{\sexp{161;55} \times \sexp{73;39}}{\sexp{159;34}} = \sexp{74;43}\text{。}
+  \end{align*}
+  反查弦表可知，弦 $\gE\gA = \sexp{74;43}$\erratanote{程序复核：按托勒密圆整值算得 $\gE\gA = \sexp{74;44,05}$（全精算 $\sexp{74;44,45}$），此处托勒密略偏低 $1'$ 取作 $\sexp{74;43}$；随后由弧 $\gG\gE = \degm{169}{24}$ 查弦表得精确弦长 $\sexp{119;29,13}$，托勒密又偏低 $1'$ 取作 $\sexp{119;28}$。由于下文 $\gD\gK = \sqrt{3600 - \gE\gD\cdot\gD\gG}$ 对弦长尾差极为敏感，不作中间圆整的全精算第一次迭代实得 $\gD\gK = \sexp{7;03,32}$、弧 $\gG\gL = \degm{57}{18}$、$\gL\gB = \degm{19}{26}$、$\gA\gL = \degm{56}{17}$（与托勒密 $\sexp{7;08}$ 与 $\degm{57}{43}$ 略有出入，但这仅为迭代初值，第二次迭代中即会自动校正）。} 所对偏心圆弧 $\gE\gA = \degm{77}{01}$（精算 $\degms{77}{01}{06}$）。于是：
+  \begin{align*}
+    \text{全弧 } \gE\gA\gB\gG &= \degm{77}{01} + \degm{113}{35} = \degm{190}{36}\text{，}\\
+    \text{余弧 } \gG\gE &= \dego{360} - \degm{190}{36} = \degm{169}{24}\text{。}
+  \end{align*}
+  因此，按偏心圆直径为 $120^{\mathrm{p}}$ 计，弦 $\gG\gD\gE$ 的长度近似为 $\sexp{119;28}$。
+\end{enumerate}
+\end{ptolprop}
+
+\begin{ptolprop}{定出单一偏心圆圆心 $\gK$、两心距 $\gD\gK$ 与远地点 $\gL$（\texttt{XI.5.Iter1Center}）}
+因为弓形 $\gE\gA\gG$ 大于半圆（$\degm{190}{36} > \dego{180}$），故偏心圆圆心必落于弓形 $\gE\gA\gG$ 内部。设圆心为点 $\gK$（图~\ref{fig:b11_ch05_02}），过 $\gK$ 与 $\gD$ 作穿过两圆心的偏心圆直径 $\gL\gK\gD\gM$，并自 $\gK$ 向弦 $\gG\gE$ 作垂线并延长交圆周于 $\gXi$，得 $\gK\gN\gXi$。
+
+\ptolfig{figures/book11/fig_b11_ch05_02.tex}{由弦 $\gG\gD\gE$ 与直径 $\gL\gK\gD\gM$ 确定偏心圆圆心 $\gK$、两心距 $\gD\gK$ 及远地点 $\gL$（据海伯格本 \textsf{H397} 原图复原）}{fig:b11_ch05_02}
+
+以直径 $\gL\gM = 120^{\mathrm{p}}$ 计，先前已经证得全弦 $\gE\gG = \sexp{119;28}$、$\gE\gD = \sexp{55;23}$，故余段 $\gD\gG = \gE\gG - \gE\gD = \sexp{64;05}$。因为矩形 $\gE\gD \cdot \gD\gG$ 等于矩形 $\gL\gD \cdot \gD\gM$（《几何原本》III.35），\hpage{H398}故以直径 $\gL\gM = 120^{\mathrm{p}}$ 计：
+\[
+  \gL\gD \cdot \gD\gM = \gE\gD \cdot \gD\gG = \sexp{55;23} \times \sexp{64;05} = \sex{3549;09} \quad\text{（精算 $\sex{3549;08,55}$）。}
+\]
+又因为矩形 $\gL\gD \cdot \gD\gM$ 与 $\gD\gK^2$ 之和等于半径 $\gL\gK$ 的平方（《几何原本》II.5），故从半径平方 $60^2 = 3600$ 中减去 $\sex{3549;09}$，便余得：
+\begin{align*}
+  \gD\gK^2 &= 3600 - \sex{3549;09} = \sex{50;51}\text{，}\\
+  \gD\gK &= \sqrt{\sex{50;51}} \approx \mathbf{\sexp{7;08}} \quad\text{（精算 $\sexp{7;07,51}$，以直径 $120^{\mathrm{p}}$ 计）。}
+\end{align*}
+
+再者，因为弦 $\gG\gE$ 的一半 $\gE\gN$（《几何原本》III.3）等于 $\frac{1}{2} \times \sexp{119;28} = \sexp{59;44}$（以直径 $\gL\gM = 120^{\mathrm{p}}$ 计），而 $\gE\gD = \sexp{55;23}$，故余段 $\gD\gN = \gE\gN - \gE\gD = \sexp{4;21}$（此时 $\gD\gK = \sexp{7;08}$）。换算至斜边 $\gD\gK = 120^{\mathrm{p}}$ 计，则：
+\[
+  \gD\gN = \frac{\sexp{4;21} \times 120^{\mathrm{p}}}{\sexp{7;08}} = \sexp{73;11} \quad\text{（精算 $\sexp{73;10,39}$）。}
+\]
+反查弦表得，在直角三角形 $\triangle\gD\gK\gN$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gN$ 所对的弧为 \degm{75}{10}（精算 \degms{75}{09}{32}）。故圆心角 $\angle\gD\gK\gN$ 等于：
+\begin{align*}
+  \angle\gD\gK\gN &= \degm{75}{10} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                  &= \degm{37}{35} \quad\text{（以 4 直角为 \dego{360} 计）。}
+\end{align*}
+由于 $\angle\gD\gK\gN$ 位于偏心圆圆心处，故得圆弧 $\gXi\gM = \degm{37}{35}$。又因为弧 $\gG\gXi$ 为弧 $\gG\gXi\gE$（$\degm{169}{24}$）的一半，\hpage{H399}即 $\gG\gXi = \degm{84}{42}$，由此自半周 $\dego{180}$ 中减去两弧即得第三次平冲距远地点 $\gL$ 的圆弧 $\gG\gL$，并依次推得其余两次平冲距远地点的平弧度：
+\begin{align*}
+  \text{远地点至第三次平冲的弧 } \gG\gL &= \dego{180} - \degm{84}{42} - \degm{37}{35} = \mathbf{\degm{57}{43}}\text{，}\\
+  \text{远地点至第二次平冲的弧 } \gL\gB &= \gG\gL - \gB\gG = \degm{57}{43} - \degm{37}{52} = \mathbf{\degm{19}{51}}\text{，}\\
+  \text{第一次平冲至远地点的弧 } \gA\gL &= \gA\gB - \gL\gB = \degm{75}{43} - \degm{19}{51} = \mathbf{\degm{55}{52}}\text{。}
+\end{align*}
+\end{ptolprop}
+
+\subsection*{二、由均轮转换至等距圆的视角差校正}
+
+然而，如前所述，本轮中心并非运行于上述偏心圆（等距圆）之上，而是运行于以线段 $\gD\gK$ 中点为圆心、以半径 $\gK\gL$ 所作的\textbf{携载偏心圆（均轮）}之上。因此，我们仿照其余外行星的做法，先以上述求得的比例作为近似值，逐一算出：若将本轮中心的运行从携载偏心圆（均轮）转换至前述产生黄道异常的等距偏心圆上，三次平冲在黄道上的表观间距会产生多大的差异。
+
+\begin{ptolprop}{第一次平冲（远地点前导方 \degm{55}{52}）的均轮—等距圆视角差（\texttt{XI.5.Shift1}）}
+列出先前同类证明（卷 XI.1，\textsf{H368}）的图形（图~\ref{fig:b11_ch05_03}），将第一次平冲的构型绘于远地点 $\gL$ 的前导方（西侧）：设均轮为 $\gL\gA\gM$（圆心 $\gD$），等距圆为 $\gN\gXi$（圆心 $\gZ$），黄道中心（地心）为 $\gE$，半径 $\gD\gA = \gZ\gXi = 60^{\mathrm{p}}$，半偏心距 $\gD\gZ = \gD\gE = \frac{1}{2} \times \sexp{7;08} = \sexp{3;34}$；自 $\gD$ 与 $\gE$ 向直线 $\gXi\gA\gZ$ 延长线作垂线 $\gD\gH$ 与 $\gE\gTh$。
+
+\ptolfig{figures/book11/fig_b11_ch05_03.tex}{土星第一次平冲（远地点前导方 \degm{55}{52}）由均轮点 $\gA$ 移至等距圆点 $\gXi$ 的视角差 $\angle\gA\gE\gXi$（据海伯格本 \textsf{H400} 原图复原）}{fig:b11_ch05_03}
+
+由于黄经平运动角 $\angle\gN\gZ\gXi$ 及其对顶角 $\angle\gD\gZ\gH$（《几何原本》I.15）先前已经证得为：
+\begin{align*}
+  \angle\gD\gZ\gH = \angle\gN\gZ\gXi &= \degm{55}{52} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                                      &= \degm{111}{44} \quad\text{（以 2 直角为 \dego{360} 计），}
+\end{align*}
+\hpage{H400}故在直角三角形 $\triangle\gD\gZ\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{111}{44}，弦 $\gZ\gH$ 所对的弧为半周余弧（《几何原本》III.31）$\dego{180} - \degm{111}{44} = \degm{68}{16}$。查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{99;20}$（精算 $\sexp{99;19,41}$），$\gZ\gH = \sexp{67;20}$（精算 $\sexp{67;20,04}$）。换算至两心距 $\gD\gZ = \sexp{3;34}$、均轮半径 $\gD\gA = 60^{\mathrm{p}}$ 计：
+\begin{align*}
+  \gD\gH &= \frac{\sexp{3;34} \times \sexp{99;20}}{120^{\mathrm{p}}} = \sexp{2;57} \quad\text{（精算 $\sexp{2;57,08}$），}\\
+  \gZ\gH &= \frac{\sexp{3;34} \times \sexp{67;20}}{120^{\mathrm{p}}} = \sexp{2;00} \quad\text{（精算 $\sexp{2;00,05}$）。}
+\end{align*}
+在直角三角形 $\triangle\gA\gD\gH$ 中，$\gD\gA^2 - \gD\gH^2 = \gA\gH^2$（《几何原本》I.47），故得 $\gA\gH = \sexp{59;56}$（精算 $\sexp{59;55,38}$）。又因 $\gZ\gD = \gD\gE$，由相似三角形（《几何原本》VI.4）知 $\gZ\gH = \gTh\gH$ 且 $\gTh\gE = 2\,\gH\gD$，从而：
+\begin{align*}
+  \gA\gTh &= \gA\gH + \gH\gTh = \sexp{59;56} + \sexp{2;00} = \sexp{61;56}\text{，}\\
+  \gE\gTh &= 2\,\gD\gH = \sexp{5;54}\text{，}\\
+  \gA\gE &= \sqrt{\gA\gTh^2 + \gE\gTh^2} = \sexp{62;13} \quad\text{（《几何原本》I.47；精算 $\sexp{62;12,49}$）。}
+\end{align*}
+换算至斜边 $\gA\gE = 120^{\mathrm{p}}$ 计，则 $\gE\gTh = \sexp{11;21}$\erratanote{程序复核：$120 \times \sexp{5;54} / \sexp{62;13} = \sexp{11;22,47}$（全精算 $\sexp{11;23,23}$），托勒密此处偏低约 $2'$ 取作 $\sexp{11;21}$，对应弧 \degm{10}{51}（精算 \degm{10}{53}）；而下文 $120 \times \sexp{5;54} / \sexp{64;16} = \sexp{11;01,00}$，托勒密略高 $1'$ 取作 $\sexp{11;02}$，对应弧 \degm{10}{33}（精算 \degm{10}{32}）。两项微差叠加使最终视角差为 \degm{0}{09}（全精算 \degms{0}{10}{32}）。}，在 $\triangle\gA\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧近似为 \degm{10}{51}，故以 2 直角为 \dego{360} 计，$\angle\gE\gA\gTh = \degm{10}{51}$。
+
+\hpage{H401}其次，考察等距圆上点 $\gXi$：按同一尺度，已知 $\gE\gTh = \sexp{5;54}$，等距圆半径 $\gZ\gXi = 60^{\mathrm{p}}$，而 $\gZ\gTh = 2\,\gZ\gH = 4^{\mathrm{p}}$，故全段 $\gTh\gXi = 60^{\mathrm{p}} + 4^{\mathrm{p}} = 64^{\mathrm{p}}$，由此得斜边（《几何原本》I.47）：
+\[
+  \gE\gXi = \sqrt{(64^{\mathrm{p}})^2 + (\sexp{5;54})^2} = \sexp{64;16} \quad\text{（精算 $\sexp{64;16,17}$）。}
+\]
+换算至斜边 $\gE\gXi = 120^{\mathrm{p}}$ 计，则 $\gTh\gE = \sexp{11;02}$，在 $\triangle\gE\gTh\gXi$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{10}{33}，故以 2 直角为 \dego{360} 计，$\angle\gE\gXi\gTh = \degm{10}{33}$。先前已经证得按同一单位 $\angle\gE\gA\gTh = \degm{10}{51}$，故在 $\triangle\gE\gA\gXi$ 中，所求视角差（《几何原本》I.32）为：
+\begin{align*}
+  \angle\gA\gE\gXi = \angle\gE\gA\gTh - \angle\gE\gXi\gTh &= \degm{0}{18} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                                                           &= \mathbf{\degm{0}{09}} \quad\text{（以 4 直角为 \dego{360} 计）。}
+\end{align*}
+然而，在第一次平冲时，土星实际沿视线 $\gA\gE$ 显现于\textbf{天秤座 \degm{1}{13}}。由此可见，假若本轮中心并非运行于均轮 $\gA\gL$、而是运行于等距圆 $\gN\gXi$ 上，它就会位于点 $\gXi$，土星便会沿视线 $\gE\gXi$ 显现于点 $\gA$ 位置的\textbf{前导方（西侧）$9'$ 处}，即位于\textbf{天秤座 \degm{1}{04}}。
+\end{ptolprop}
+
+\begin{ptolprop}{第二次平冲（远地点后随方 \degm{19}{51}）的均轮—等距圆视角差（\texttt{XI.5.Shift2}）}
+其次，按同一证明方法列出第二次平冲的构图（图~\ref{fig:b11_ch05_04}），绘于远地点的后随方（东侧）。\hpage{H402}因为等距圆弧 $\gN\gXi$ 先前已经证得（\textsf{H399}）为 \degm{19}{51}，故角 $\angle\gN\gZ\gXi$ 及其对顶角 $\angle\gD\gZ\gH$（《几何原本》I.15）等于：
+\begin{align*}
+  \angle\gD\gZ\gH = \angle\gN\gZ\gXi &= \degm{19}{51} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                                      &= \degm{39}{42} \quad\text{（以 2 直角为 \dego{360} 计）。}
+\end{align*}
+
+\ptolfig{figures/book11/fig_b11_ch05_04.tex}{土星第二次平冲（远地点后随方 \degm{19}{51}）由均轮点 $\gB$ 移至等距圆点 $\gXi$ 的视角差 $\angle\gB\gE\gXi$（据海伯格本 \textsf{H402} 原图复原）}{fig:b11_ch05_04}
+
+于是，在直角三角形 $\triangle\gD\gZ\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{39}{42}，弦 $\gZ\gH$ 所对的弧为半周余弧（《几何原本》III.31）\degm{140}{18}。查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{40;45}$（精算 $\sexp{40;44,49}$），$\gZ\gH = \sexp{112;52}$（精算 $\sexp{112;52,13}$）。换算至 $\gD\gZ = \sexp{3;34}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 计：
+\begin{align*}
+  \gD\gH &= \sexp{1;13} \quad\text{（精算 $\sexp{1;12,40}$），}\\
+  \gZ\gH &= \sexp{3;21} \quad\text{（精算 $\sexp{3;21,17}$）。}
+\end{align*}
+由 $\gD\gB^2 - \gD\gH^2 = \gB\gH^2$（《几何原本》I.47），得 $\gB\gH \approx \sexp{59;59}$（精算 $\sexp{59;59,16}$）。又因 $\gZ\gH = \gH\gTh$ 且 $\gE\gTh = 2\,\gD\gH$（《几何原本》VI.4），故：
+\begin{align*}
+  \gB\gTh &= \gB\gH + \gH\gTh = \sexp{59;59} + \sexp{3;21} = \sexp{63;20}\text{，}\\
+  \gE\gTh &= 2\,\gD\gH = \sexp{2;26}\text{，}\\
+  \gE\gB &= \sqrt{\gB\gTh^2 + \gE\gTh^2} = \sexp{63;23} \quad\text{（《几何原本》I.47；\hpage{H403}精算 $\sexp{63;22,48}$）。}
+\end{align*}
+换算至斜边 $\gB\gE = 120^{\mathrm{p}}$ 计，则 $\gE\gTh = \sexp{4;36}$（精算 $\sexp{4;36,25}$），在 $\triangle\gB\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{4}{24}（精算 \degms{4}{23}{38}），故以 2 直角为 \dego{360} 计，$\angle\gE\gB\gTh = \degm{4}{24}$。
+
+同理，以等距圆半径 $\gXi\gZ = 60^{\mathrm{p}}$ 计，$\gZ\gTh = 2\,\gZ\gH = \sexp{6;42}$，故全段 $\gXi\gTh = 60^{\mathrm{p}} + \sexp{6;42} = \sexp{66;42}$，已知 $\gE\gTh = \sexp{2;26}$，由此得斜边（《几何原本》I.47）：
+\[
+  \gE\gXi = \sqrt{(\sexp{66;42})^2 + (\sexp{2;26})^2} = \sexp{66;45} \quad\text{（精算 $\sexp{66;44,40}$）。}
+\]
+换算至斜边 $\gE\gXi = 120^{\mathrm{p}}$ 计，则 $\gE\gTh = \sexp{4;23}$\erratanote{程序复核：$120 \times \sexp{2;26} / \sexp{66;45} = \sexp{4;22,28}$（全精算 $\sexp{4;21,15}$），托勒密略向上圆整作 $\sexp{4;23}$，对应弧 \degm{4}{12}（精算 \degms{4}{11}{12}）；与 $\angle\gE\gB\gTh = \degm{4}{24}$ 相减得 $\degm{0}{12}$（合 4 直角制 \degm{0}{06}，全精算 \degms{0}{06}{38}）。}，在 $\triangle\gE\gTh\gXi$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{4}{12}，故以 2 直角为 \dego{360} 计，$\angle\gE\gXi\gTh = \degm{4}{12}$。与前证 $\angle\gE\gB\gTh = \degm{4}{24}$ 相减（《几何原本》I.32），得：
+\begin{align*}
+  \angle\gB\gE\gXi &= \degm{0}{12} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                   &= \mathbf{\degm{0}{06}} \quad\text{（以 4 直角为 \dego{360} 计）。}
+\end{align*}
+由此在此处同样显而易见：既然在第二次平冲时土星沿视线 $\gE\gB$ 显现于\hpage{H404}\textbf{人马座 \degm{9}{40}}，那么假若它沿视线 $\gE\gXi$ 显现，就会位于\textbf{人马座 \degm{9}{46}}（偏东加 $6'$）。而先前已经证得（\textsf{H401}），在第一次平冲时它同样会位于\textbf{天秤座 \degm{1}{04}}。因此，若就等距圆 $\gN\gXi$ 而言，自第一次平冲至第二次平冲的表观黄经间距总计应为 \textbf{\degm{68}{42}}。
+\end{ptolprop}
+
+\begin{ptolprop}{第三次平冲（远地点后随方 \degm{57}{43}）的均轮—等距圆视角差（\texttt{XI.5.Shift3}）}
+同理，仿照第二次平冲的构型列出第三次平冲的图形（图~\ref{fig:b11_ch05_05}）。因为等距圆弧 $\gN\gXi$ 先前已经证得（\textsf{H399}）为 \degm{57}{43}，故角 $\angle\gN\gZ\gXi$ 及其对顶角 $\angle\gD\gZ\gH$（《几何原本》I.15）等于：
+\begin{align*}
+  \angle\gD\gZ\gH = \angle\gN\gZ\gXi &= \degm{57}{43} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                                      &= \degm{115}{26} \quad\text{（以 2 直角为 \dego{360} 计）。}
+\end{align*}
+
+\ptolfig{figures/book11/fig_b11_ch05_05.tex}{土星第三次平冲（远地点后随方 \degm{57}{43}）由均轮点 $\gG$ 移至等距圆点 $\gXi$ 的视角差 $\angle\gG\gE\gXi$（据海伯格本 \textsf{H404} 原图复原）}{fig:b11_ch05_05}
+
+于是，在直角三角形 $\triangle\gD\gZ\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{115}{26}，弦 $\gZ\gH$ 所对的弧为半周余弧（《几何原本》III.31）\degm{64}{34}。\hpage{H405}查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{101;27}$（精算 $\sexp{101;27,00}$），$\gZ\gH = \sexp{64;06}$（精算 $\sexp{64;05,34}$）。换算至 $\gD\gZ = \sexp{3;34}$、均轮半径 $\gD\gG = 60^{\mathrm{p}}$ 计：
+\begin{align*}
+  \gD\gH &= \sexp{3;01} \quad\text{（精算 $\sexp{3;00,55}$），}\\
+  \gZ\gH &= \sexp{1;54} \quad\text{（精算 $\sexp{1;54,18}$）。}
+\end{align*}
+由 $\gD\gG^2 - \gD\gH^2 = \gG\gH^2$（《几何原本》I.47），得 $\gG\gH = \sexp{59;56}$（精算 $\sexp{59;55,27}$）。又因 $\gZ\gH = \gTh\gH$ 且 $\gE\gTh = 2\,\gD\gH$（《几何原本》VI.4），故：
+\begin{align*}
+  \gG\gTh &= \gG\gH + \gH\gTh = \sexp{59;56} + \sexp{1;54} = \sexp{61;50}\text{，}\\
+  \gE\gTh &= 2\,\gD\gH = \sexp{6;02}\text{，}\\
+  \gE\gG &= \sqrt{\gG\gTh^2 + \gE\gTh^2} = \sexp{62;08} \quad\text{（《几何原本》I.47；精算 $\sexp{62;07,37}$）。}
+\end{align*}
+换算至斜边 $\gG\gE = 120^{\mathrm{p}}$ 计，则 $\gE\gTh = \sexp{11;39}$（精算 $\sexp{11;39,08}$），在 $\triangle\gG\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧近似为 \degm{11}{09}（精算 \degms{11}{08}{33}），故以 2 直角为 \dego{360} 计，$\angle\gE\gG\gTh = \degm{11}{09}$。
+
+同理，以等距圆半径 $\gXi\gZ = 60^{\mathrm{p}}$ 计，$\gZ\gTh = 2\,\gZ\gH = \sexp{3;48}$，故全段 $\gXi\gTh = 60^{\mathrm{p}} + \sexp{3;48} = \sexp{63;48}$，已知 $\gE\gTh = \sexp{6;02}$，由此得斜边（《几何原本》I.47）：
+\[
+  \gE\gXi = \sqrt{(\sexp{63;48})^2 + (\sexp{6;02})^2} = \sexp{64;05} \quad\text{（精算 $\sexp{64;05,05}$）。}
+\]
+\hpage{H406}换算至斜边 $\gE\gXi = 120^{\mathrm{p}}$ 计，则 $\gE\gTh = \sexp{11;18}$（精算 $\sexp{11;17,52}$），在 $\triangle\gE\gTh\gXi$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{10}{49}（精算 \degms{10}{48}{24}），故以 2 直角为 \dego{360} 计，$\angle\gE\gXi\gTh = \degm{10}{49}$。与前证 $\angle\gE\gG\gTh = \degm{11}{09}$ 相减（《几何原本》I.32），得：
+\begin{align*}
+  \angle\gG\gE\gXi &= \degm{0}{20} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                   &= \mathbf{\degm{0}{10}} \quad\text{（以 4 直角为 \dego{360} 计；全精算 $\degms{0}{10}{19}$）。}
+\end{align*}
+因此，既然在第三次平冲时土星沿视线 $\gE\gG$ 显现于\textbf{摩羯座 \degm{14}{14}}，那么假若它落于视线 $\gE\gXi$ 上，就会位于\textbf{摩羯座 \degm{14}{24}}（偏东加 $10'$）；从而就等距圆 $\gN\gXi$ 而言，自第二次平冲（人马座 \degm{9}{46}）至第三次平冲（摩羯座 \degm{14}{24}）的表观黄经间距便成为 \textbf{\degm{34}{38}}。
+\end{ptolprop}
+
+\subsection*{三、第二次迭代结果与最终参数核验}
+
+依据上述校正后的两段间距（\degm{68}{42} 与 \degm{34}{38}），重新套用同一三冲反演定理，我们便求得\erratanote{【未印中间步骤的独立程序复算】托勒密在此略去第二次迭代的冗长算式而直接公布结果。以校正弧距 \degm{68}{42}、\degm{34}{38} 及平弧距 \degm{75}{43}、\degm{37}{52} 独立运行完整三冲算法，程序全精算得：$2e = \gE\gZ = \mathbf{\sexp{6;49,59}}$（与托勒密 $\sexp{6;50}$ 竟精确吻合至 $0;00,01^{\mathrm{p}}$！），弧 $\gA\gL = \degm{57}{21}$、$\gL\gB = \degm{18}{22}$、$\gL\gG = \degm{56}{14}$。若直接对等距点双心模型求解精确非线性方程以严格复现观测值 \degm{68}{27} 与 \degm{34}{34}，则唯一精确解为 $e = \sexp{3;24,56}$（$2e = \sexp{6;49,52}$）、$\gA\gL = \degm{57}{24}$、$\gL\gB = \degm{18}{19}$、$\gL\gG = \degm{56}{11}$，对应远地点天蝎座 \degm{23}{18}——可见托勒密所取 $e = \sexp{3;25}$ 精确至 $0;00,04^{\mathrm{p}}$，而远地点圆整至整数度天蝎座 \dego{23}（偏西仅 $18'$）。}：
+\begin{itemize}
+  \item 以等距偏心圆直径为 $120^{\mathrm{p}}$ 计，黄道中心与包含本轮匀速运动的等距偏心圆圆心之间的距离（即等于 $\gE\gZ$）近似为 \textbf{$\sexp{6;50}$}（从而半偏心距 $\gD\gZ = \gD\gE = \mathbf{\sexp{3;25}}$）；
+  \item 该等距圆上的三段平运动圆弧分别为：
+  \begin{align*}
+    \text{第一次平冲至远地点的弧} &= \mathbf{\degm{57}{05}}\text{，}\\
+    \text{远地点至第二次平冲的弧} &= \mathbf{\degm{18}{38}}\text{，}\\
+    \text{远地点至第三次平冲的弧} &= \mathbf{\degm{56}{30}}\text{。}
+  \end{align*}
+\end{itemize}
+\hpage{H407}由此已精确获得上述各量：因为以这组参数重新计算黄道圆弧的视角差，所得结果与先前几乎完全相同，并且算出的土星表观间距与实测值严丝合缝，这一点可通过如下类似核算一目了然。
+
+\begin{ptolprop}{最终参数（$e = \sexp{3;25}$）验算之一：第一次平冲（\texttt{XI.5.Verify1}）}
+仅绘出携载本轮中心的均轮（偏心圆）上的第一次平冲构型（图~\ref{fig:b11_ch05_06}）。由于所对偏心圆弧为 \degm{57}{05}，故角 $\angle\gA\gZ\gL$ 及其对顶角 $\angle\gD\gZ\gH$（《几何原本》I.15）等于：
+\begin{align*}
+  \angle\gD\gZ\gH = \angle\gA\gZ\gL &= \degm{57}{05} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                                   &= \degm{114}{10} \quad\text{（以 2 直角为 \dego{360} 计）。}
+\end{align*}
+
+\ptolfig{figures/book11/fig_b11_ch05_06.tex}{最终参数（$e=\sexp{3;25}$）下土星第一次平冲于均轮 $\gL\gA\gM$ 上的精确验算（据海伯格本 \textsf{H407} 原图复原）}{fig:b11_ch05_06}
+
+因此，在直角三角形 $\triangle\gD\gZ\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{114}{10}，弦 $\gZ\gH$ 所对的弧为半周余弧（《几何原本》III.31）\degm{65}{50}。查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{100;44}$（精算 $\sexp{100;44,08}$），$\gZ\gH = \sexp{65;13}$（精算 $\sexp{65;12,37}$）。换算至两心距 $\gD\gZ = \sexp{3;25}$、\hpage{H408}均轮半径 $\gD\gA = 60^{\mathrm{p}}$ 计：
+\begin{align*}
+  \gD\gH &= \sexp{2;52} \quad\text{（精算 $\sexp{2;52,05}$），}\\
+  \gZ\gH &= \sexp{1;51} \quad\text{（精算 $\sexp{1;51,24}$）。}
+\end{align*}
+由 $\gA\gD^2 - \gD\gH^2 = \gA\gH^2$（《几何原本》I.47），得 $\gA\gH = \sexp{59;56}$（精算 $\sexp{59;55,53}$）。又因 $\gZ\gH = \gH\gTh$ 且 $\gE\gTh = 2\,\gD\gH$（《几何原本》VI.4），故：
+\begin{align*}
+  \gA\gTh &= \gA\gH + \gH\gTh = \sexp{59;56} + \sexp{1;51} = \sexp{61;47}\text{，}\\
+  \gE\gTh &= 2\,\gD\gH = \sexp{5;44}\text{，}\\
+  \gA\gE &= \sqrt{\gA\gTh^2 + \gE\gTh^2} = \sexp{62;03} \quad\text{（《几何原本》I.47；精算 $\sexp{62;02,56}$）。}
+\end{align*}
+换算至斜边 $\gA\gE = 120^{\mathrm{p}}$ 计，则 $\gE\gTh = \sexp{11;05}$（精算 $\sexp{11;05,16}$），在 $\triangle\gA\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{10}{36}（精算 \degms{10}{35}{56}），故以 2 直角为 \dego{360} 计，$\angle\gE\gA\gZ = \degm{10}{36}$。已知按同一单位 $\angle\gA\gZ\gL = \degm{114}{10}$，故在 $\triangle\gA\gE\gZ$ 中，余角 $\angle\gA\gE\gL$（《几何原本》I.32）为：
+\begin{align*}
+  \angle\gA\gE\gL = \angle\gA\gZ\gL - \angle\gE\gA\gZ &= \degm{103}{34} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                                                       &= \mathbf{\degm{51}{47}} \quad\text{（以 4 直角为 \dego{360} 计；全精算 $\degms{51}{46}{45}$）。}
+\end{align*}
+由此，在第一次平冲时，土星表观上位于远地点前导方（西侧）\textbf{\degm{51}{47}} 处。
+\end{ptolprop}
+
+\begin{ptolprop}{最终参数（$e = \sexp{3;25}$）验算之二：第二次平冲（\texttt{XI.5.Verify2}）}
+同理，列出第二次平冲的均轮构图（图~\ref{fig:b11_ch05_07}）。由于角 $\angle\gB\gZ\gL$ 先前已经证得（\textsf{H406}）为 \degm{18}{38}（以 4 直角为 \dego{360} 计），故以 2 直角为 \dego{360} 计，该角及其对顶角\hpage{H409} $\angle\gD\gZ\gH$（《几何原本》I.15）均为 \degm{37}{16}。因此，在直角三角形 $\triangle\gD\gZ\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \degm{37}{16}，弦 $\gZ\gH$ 所对的弧为半周余弧（《几何原本》III.31）\degm{142}{44}。查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{38;20}$（精算 $\sexp{38;20,29}$），$\gZ\gH = \sexp{113;43}$（精算 $\sexp{113;42,36}$）。
+
+\ptolfig{figures/book11/fig_b11_ch05_07.tex}{最终参数（$e=\sexp{3;25}$）下土星第二次平冲于均轮 $\gL\gB\gM$ 上的精确验算（据海伯格本 \textsf{H409} 原图复原）}{fig:b11_ch05_07}
+
+换算至 $\gD\gZ = \sexp{3;25}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 计：
+\begin{align*}
+  \gD\gH &= \sexp{1;05}\text{，}\\
+  \gZ\gH &= \sexp{3;14} \quad\text{（精算 $\sexp{3;14,15}$）。}
+\end{align*}
+由 $\gD\gB^2 - \gD\gH^2 = \gB\gH^2$（《几何原本》I.47），得 $\gB\gH = \sexp{59;59}$（精算 $\sexp{59;59,24}$）。又因 $\gZ\gH = \gH\gTh$ 且 $\gE\gTh = 2\,\gD\gH$（《几何原本》VI.4）\erratanote{程序复核：精确计算得 $\gD\gH = \sexp{1;05,30}$，托勒密截断取 $\sexp{1;05}$，从而加倍得 $\gE\gTh = \sexp{2;10}$（精确值 $\sexp{2;11,00}$），使下文 $\angle\gE\gB\gZ = \degm{3}{56}$（全精算 \degms{3}{57}{19}）且 $\angle\gB\gE\gL = \degm{16}{40}$（全精算 \degms{16}{39}{20}）。正是这一约 $+0.7'$ 的尾差吸收了圆整远地点天蝎座 \dego{23} 的微小残余，使两段表观间距精确严合实测的 \degm{68}{27} 与 \degm{34}{34}。}，故：
+\begin{align*}
+  \gB\gTh &= \gB\gH + \gH\gTh = \sexp{59;59} + \sexp{3;14} = \sexp{63;13}\text{，}\\
+  \gE\gTh &= 2\,\gD\gH = \sexp{2;10}\text{，}\\
+  \gE\gB &= \sqrt{\gB\gTh^2 + \gE\gTh^2} = \sexp{63;15} \quad\text{（《几何原本》I.47；精算 $\sexp{63;15,14}$）。}
+\end{align*}
+换算至斜边 $\gE\gB = 120^{\mathrm{p}}$ 计，则 $\gTh\gE = \sexp{4;07}$\hpage{H410}（精算 $\sexp{4;06,38}$），在 $\triangle\gB\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{3}{56}（精算 \degms{3}{55}{55}），故以 2 直角为 \dego{360} 计，$\angle\gE\gB\gZ = \degm{3}{56}$。已知按同一单位 $\angle\gB\gZ\gL = \degm{37}{16}$，故余角 $\angle\gB\gE\gL$（《几何原本》I.32）为：
+\begin{align*}
+  \angle\gB\gE\gL = \angle\gB\gZ\gL - \angle\gE\gB\gZ &= \degm{33}{20} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                                                       &= \mathbf{\degm{16}{40}} \quad\text{（以 4 直角为 \dego{360} 计）。}
+\end{align*}
+于是，在第二次平冲时，土星表观上位于远地点后随方（东侧）\textbf{\degm{16}{40}} 处。而先前已经证得（\textsf{H408}），第一次平冲时它位于同一远地点前导方 \degm{51}{47} 处；两者相加，恰好给出第一次平冲至第二次平冲的表观间距为 $\degm{51}{47} + \degm{16}{40} = \mathbf{\degm{68}{27}}$，与实测所获数据（\textsf{H393}）完全一致！
+\end{ptolprop}
+
+\begin{ptolprop}{最终参数（$e = \sexp{3;25}$）验算之三：第三次平冲与本轮平坐标（\texttt{XI.5.Verify3}）}
+现在再列出第三次平冲的均轮构图（图~\ref{fig:b11_ch05_08}）。因为角 $\angle\gG\gZ\gL$ 先前已经证得（\textsf{H406}）为 \degm{56}{30}（以 4 直角为 \dego{360} 计），故以 2 直角为 \dego{360} 计，该角及其对顶角 $\angle\gD\gZ\gH$（《几何原本》I.15）均为 \degm{113}{00}。因此，在直角三角形 $\triangle\gD\gZ\gH$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gH$ 所对的弧为 \dego{113}，\hpage{H411}弦 $\gZ\gH$ 所对的弧为半周余弧（《几何原本》III.31）\dego{67}。查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gH = \sexp{100;04}$（精算 $\sexp{100;03,59}$），$\gZ\gH = \sexp{66;14}$（精算 $\sexp{66;13,57}$）。
+
+\ptolfig{figures/book11/fig_b11_ch05_08.tex}{最终参数（$e=\sexp{3;25}$）下土星第三次平冲于均轮 $\gL\gG\gM$ 上的精确验算（据海伯格本 \textsf{H411} 原图复原）}{fig:b11_ch05_08}
+
+换算至 $\gD\gZ = \sexp{3;25}$、均轮半径 $\gD\gG = 60^{\mathrm{p}}$ 计：
+\begin{align*}
+  \gD\gH &= \sexp{2;51} \quad\text{（精算 $\sexp{2;50,57}$），}\\
+  \gZ\gH &= \sexp{1;53} \quad\text{（精算 $\sexp{1;53,09}$）。}
+\end{align*}
+由 $\gD\gG^2 - \gD\gH^2 = \gG\gH^2$（《几何原本》I.47），得 $\gG\gH = \sexp{59;56}$（精算 $\sexp{59;55,56}$）。又因 $\gZ\gH = \gH\gTh$ 且 $\gE\gTh = 2\,\gD\gH$（《几何原本》VI.4），故：
+\begin{align*}
+  \gG\gTh &= \gG\gH + \gH\gTh = \sexp{59;56} + \sexp{1;53} = \sexp{61;49}\text{，}\\
+  \gE\gTh &= 2\,\gD\gH = \sexp{5;42}\text{，}\\
+  \gE\gG &= \sqrt{\gG\gTh^2 + \gE\gTh^2} = \sexp{62;05} \quad\text{（《几何原本》I.47；精算 $\sexp{62;04,44}$）。}
+\end{align*}
+换算至斜边 $\gG\gE = 120^{\mathrm{p}}$ 计，则 $\gE\gTh = \sexp{11;01}$（精算 $\sexp{11;01,03}$），在 $\triangle\gG\gE\gTh$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{10}{32}（精算 \degms{10}{32}{06}），故以 2 直角为 \dego{360} 计，$\angle\gE\gG\gTh = \degm{10}{32}$。已知按同一单位\hpage{H412} $\angle\gG\gZ\gL = \dego{113}$，故余角 $\angle\gG\gE\gL$（《几何原本》I.32）为：
+\begin{align*}
+  \angle\gG\gE\gL = \angle\gG\gZ\gL - \angle\gE\gG\gTh &= \degm{102}{28} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                                                        &= \mathbf{\degm{51}{14}} \quad\text{（以 4 直角为 \dego{360} 计；全精算 $\degms{51}{14}{01}$）。}
+\end{align*}
+由此，在第三次平冲时，土星表观上位于远地点后随方（东侧）\textbf{\degm{51}{14}} 处。而先前已经证得（\textsf{H410}），第二次平冲时它位于同一远地点后随方 \degm{16}{40} 处；两数相减，便得第二次平冲至第三次平冲的表观间距为 $\degm{51}{14} - \degm{16}{40} = \mathbf{\degm{34}{34}}$，再次与实测数据（\textsf{H393}）完全吻合！
+
+\textbf{远地点、近地点与第三次平冲的平位置结论}：\\
+由此直接显明：既然在第三次平冲时，土星实测位于\textbf{摩羯座 \degm{14}{14}}（\textsf{H393}），且刚证得它当时处于远地点后随方 \degm{51}{14} 处，那么当时土星偏心圆的\textbf{远地点}必位于\textbf{天蝎座 \dego{23}}（$\degm{284}{14} - \degm{51}{14} = \dego{233}$），其\textbf{近地点}则位于直径相对的\textbf{金牛座 \dego{23}}。
+
+同理，若以点 $\gG$ 为圆心作本轮 $\gH\gTh$（图~\ref{fig:b11_ch05_09}；令等距点射线 $\gZ\gG$ 交本轮于平近地点 $\gK$、向外延长交本轮于平远地点 $\gH$，地心视线 $\gE\gG$ 交本轮于平冲时土星所在的真近地点 $\gTh$），则立即可得：
+\begin{itemize}
+  \item 本轮中心自偏心圆远地点起算的黄经平运动即先前已经证得（\textsf{H406}）的 \textbf{\degm{56}{30}}；
+  \item 本轮弧 $\gTh\gK$ 等于 \textbf{\degm{5}{16}}——\hpage{H413}因为先前已经证得（\textsf{H411}）$\angle\gE\gG\gZ = \degm{10}{32}$（以 2 直角为 \dego{360} 计，合 4 直角制 \degm{5}{16}），从而余弧 $\gH\gTh$（自本轮平远地点 $\gH$ 顺行至土星所在点 $\gTh$ 的本轮异常）恰好为 $\dego{180} - \degm{5}{16} = \mathbf{\degm{174}{44}}$。
+\end{itemize}
+
+\ptolfig{figures/book11/fig_b11_ch05_09.tex}{土星第三次平冲时以 $\gG$ 为圆心的本轮 $\gH\gTh\gK$ 构型：平远地点 $\gH$、平近地点 $\gK$ 与土星实位 $\gTh$（据海伯格本 \textsf{H413} 原图复原）}{fig:b11_ch05_09}
+
+综上所述，在第三次平冲时刻——即\textbf{哈德良第 20 年埃及历梅索雷月第 24 日正午}（公元 136 年 7 月 8 日 12:00）——就平运动而言，土星距偏心圆远地点的黄经平位置为 \textbf{\degm{56}{30}}（即位于\textbf{摩羯座 \degm{19}{30}}），自本轮平远地点起算的异常位置为 \textbf{\degm{174}{44}}。这正是所要推求的。
+\end{ptolprop}
+
+% =============================================================================
+\section{土星本轮大小的证明}
+\almagestmark{XI.6.SaturnEpicycle}{H414–H419}
+
+接着，为了测定土星\textbf{本轮的大小}，我们选取了亲自观测的一条非冲位置记录：
+
+\begin{ptolobs}{土星非冲位置浑仪与合月观测（托勒密，\texttt{XI.6.EpiObs}）}
+\almagestmark{XI.6.Obs}{H414–H415}
+在安东尼努斯皇帝统治第 2 年埃及历梅希尔月（Mechir）第 6 日入第 7 日\textbf{午夜之前 4 分点小时}（公元 138 年 12 月 22 日 20:00），当时按浑仪照准，\textbf{白羊座末度}（白羊座 \dego{30}）正值上中天，平太阳位于\textbf{人马座 \degm{28}{41}}\erratanote{程序复核：安东尼努斯 2 年即纳波纳萨尔 886 年，梅希尔月 6/7 日午夜前 4 小时即正午后 8 小时（公元 138 年 12 月 22 日 20:00），距历元 $885^{\mathrm{y}}\,155^{\mathrm{d}}\,8^{\mathrm{h}}$（$\mathrm{JD}=1771818.333$）。卷 III.2 平太阳为人马座 \degms{28}{41}{16}（与 \degm{28}{41} 仅差 $+0.3'$）；现代历表当时土星真回归黄经为宝瓶座 \degm{10}{05}（托勒密值宝瓶座 \degm{9}{04} 偏西 $-\dego{1.01}$，与全书春分系统差完全一致）。}。
+
+此时，我们以\textbf{毕星团亮星}（毕宿五，$\alpha$\,Tau）为基准照准土星，测得土星表观位于\textbf{宝瓶座 $9\frac{1}{15}^\circ$}（即 \degm{9}{04}）\transnote{希腊原文作 \grk{Ὑδροχόου μοίρας θ̄ καὶ ιεʹ}，其中带撇号的 \grk{ιεʹ} 表示分数 $\frac{1}{15}$ 度（即 $4'$），合宝瓶座 \degm{9}{04}（切不可误读作 \degm{9}{15}！）。下文 \textsf{H415} 视月心宝瓶座 \degm{8}{34} 加 $\frac{1}{2}^\circ$ 正得 \degm{9}{04}，且距远地点天蝎座 \dego{23} 正为 \degm{76}{04}，双双印证此数确为 \degm{9}{04}。}；同时，土星正位于\textbf{月球中心的后随方（东侧）约 $\frac{1}{2}^\circ$} 处——因为土星距月球北角（娥眉新月的北端尖角）恰好是这段距离\transnote{当时太阳在人马座末度、月球在宝瓶座 \dego{9}，距太阳东约 \dego{40}，正值农历初三、四的娥眉新月，其南北尖角连线近乎垂直于黄道，故土星位于北角以东半度，也就是位于月心以东半度。}。
+
+然而，在那一时刻，按本书月球数表算得：
+\begin{itemize}
+  \item 月球平黄经：\textbf{宝瓶座 \degm{8}{55}}；
+  \item 月球自本轮远地点起算的异常：\textbf{\degm{174}{15}}；
+  \item 因此，月球精确地心位置应为\textbf{宝瓶座 \degm{9}{40}}；
+  \item 而在亚历山大里亚计及视差后的表观位置应为\hpage{H415}\textbf{宝瓶座 \degm{8}{34}}\erratanote{程序复核：若不计卷 III.9 时差（按 $885^{\mathrm{y}}\,155^{\mathrm{d}}\,8^{\mathrm{h}}$），卷 IV.4 月球平黄经为宝瓶座 \degm{8}{58}、异常 \degm{174}{20}；若扣除卷 III.9 时差约 $-14^{\mathrm{m}}$，则得宝瓶座 \degm{8}{50}、异常 \degm{174}{12}（托勒密所取 \degm{8}{55} 与 \degm{174}{15} 相当于扣除约 $-6^{\mathrm{m}}$ 时差）。按托勒密所列平月宝瓶座 \degm{8}{55}、异常 \degm{174}{15}、双倍日月平距角 $2D = \degm{80}{28}$ 查卷 V.8 月球全异常表，算得本轮定向修正 $+11^\circ 04'$、真异常 $\degm{185}{19}$、总异常差 $+0^\circ 38'$，故真月黄经为宝瓶座 \degm{9}{33}（比托勒密 \degm{9}{40} 低 $7'$）；又按卷 V.18 在亚历山大里亚（$\varphi = \degm{30}{58}$、白羊座 \dego{30} 上中天）算得月球黄经视差为 $-\degm{1}{08}$（与托勒密所扣 $-\degm{1}{06}$ 吻合至 $2'$！）。}。
+\end{itemize}
+由此印证：既然土星位于表观月心的后随方约 $\frac{1}{2}^\circ$（$0^\circ 30'$）处，故土星确应位于\textbf{宝瓶座 $9\frac{1}{15}^\circ$}（\degm{9}{04}）；又因在如此短的时段内土星远地点（天蝎座 \dego{23}）并无值得计较的移动，故土星距同一偏心圆远地点的表观角距为 \textbf{\degm{76}{04}}（\textsf{H412}）。
+
+再者，自第三次平冲（哈德良 20 年梅索雷月 24 日正午）至此观测时刻（安东尼努斯 2 年梅希尔月 6 日正午后 8 小时），历时 \textbf{2 埃及年 167 日 8 小时}。按卷 IX.4 粗略平运动表（\textsf{H222–H225}），土星在此期间行经黄经平运动 \textbf{\degm{30}{03}}、异常平运动 \textbf{\degm{134}{24}}\erratanote{程序复核：按卷 IX.4 土星表，$2^{\mathrm{y}}\,167^{\mathrm{d}}\,8^{\mathrm{h}}$（合 $897.3333^{\mathrm{d}}$）对应精确平黄经增量 \degms{30}{03}{01}（精确吻合 \degm{30}{03}）、异常增量 \degms{134}{23}{35}（圆整为 \degm{134}{24}）。}。将这两项加于先前已经证得的第三次平冲平位置（\textsf{H413}）之上，便得此观测时刻土星的平坐标：
+\begin{align*}
+  \text{距偏心圆远地点的黄经平位置} &= \degm{56}{30} + \degm{30}{03} = \mathbf{\degm{86}{33}}\text{，}\\
+  \text{距本轮平远地点的异常平位置} &= \degm{174}{44} + \degm{134}{24} = \mathbf{\degm{309}{08}}\text{。}
+\end{align*}
+\end{ptolobs}
+
+\begin{ptolprop}{由非冲观测反演土星本轮半径 $r = \sexp{6;30}$（\texttt{XI.6.EpicycleProof}）}
+既然已经给定上述各量，再次列出先前同类证明（卷 X.8，\textsf{H349}）的几何图形（图~\ref{fig:b11_ch06_01}），按给定的平运动位置将本轮中心 $\gB$ 绘于偏心圆远地点 $\gA$ 的后随方（东侧），将土星 $\gK$ 绘于本轮平远地点 $\gH$ 的前导方（西侧）：设均轮为 $\gA\gB\gG$（圆心 $\gD$，远地点 $\gA$，近地点 $\gG$），等距点为 $\gZ$，黄道中心（地心）为 $\gE$；以 $\gB$ 为圆心作本轮 $\gH\gTh\gK$，令 $\gZ\gB$ 延长交本轮于平远地点 $\gH$，$\gE\gB$ 延长交本轮于真远地点 $\gTh$；自 $\gD$ 与 $\gE$ 向 $\gB\gZ$ 延长线作垂线 $\gD\gM$ 与 $\gE\gL$，并自 $\gB$ 向地心视线 $\gE\gK$ 作垂线 $\gB\gN$。
+
+\ptolfig{figures/book11/fig_b11_ch06_01.tex}{由公元 138 年 12 月 22 日非冲观测反演土星本轮半径 $\gB\gK = \sexp{6;30}$（据海伯格本 \textsf{H416} 原图复原）}{fig:b11_ch06_01}
+
+\begin{enumerate}
+  \item \textbf{求本轮中心地心距 $\gE\gB$ 与中心差角 $\angle\gE\gB\gZ$}：\\
+  因为角 $\angle\gA\gZ\gB$ 及其对顶角\hpage{H416} $\angle\gD\gZ\gM$（《几何原本》I.15）已知等于：
+  \begin{align*}
+    \angle\gD\gZ\gM = \angle\gA\gZ\gB &= \degm{86}{33} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                                     &= \degm{173}{06} \quad\text{（以 2 直角为 \dego{360} 计），}
+  \end{align*}
+  故在直角三角形 $\triangle\gD\gZ\gM$ 的外接圆（全周 \dego{360}）上，弦 $\gD\gM$ 所对的弧为 \degm{173}{06}，弦 $\gZ\gM$ 所对的弧为半周余弧（《几何原本》III.31）\degm{6}{54}。查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gD\gM = \sexp{119;47}$（精算 $\sexp{119;46,57}$），$\gM\gZ = \sexp{7;13}$（精算 $\sexp{7;13,17}$）。换算至两心距 $\gD\gZ = \sexp{3;25}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 计：
+  \begin{align*}
+    \gD\gM &\approx \sexp{3;25} \quad\text{（精算 $\sexp{3;24,38}$），}\\
+    \gZ\gM &= \sexp{0;12} \quad\text{（精算 $\sexp{0;12,20}$）。}
+  \end{align*}
+  \hpage{H417}在直角三角形 $\triangle\gB\gD\gM$ 中，$\gD\gB^2 - \gD\gM^2 = \gB\gM^2$（《几何原本》I.47），故得 $\gB\gM = \sexp{59;54}$（精算 $\sexp{59;54,11}$）。又因 $\gZ\gM = \gM\gL$ 且 $\gE\gL = 2\,\gD\gM$（《几何原本》VI.4），故：
+  \begin{align*}
+    \gB\gL &= \gB\gM + \gM\gL = \sexp{59;54} + \sexp{0;12} = \sexp{60;06}\text{，}\\
+    \gE\gL &= 2\,\gD\gM = \sexp{6;50}\text{，}\\
+    \gE\gB &= \sqrt{\gB\gL^2 + \gE\gL^2} = \sexp{60;29} \quad\text{（《几何原本》I.47；携带圆整值精算 $\sexp{60;29,14}$）。}
+  \end{align*}
+  换算至斜边 $\gE\gB = 120^{\mathrm{p}}$ 计，则 $\gE\gL = \sexp{13;33}$（携带圆整值精算 $\sexp{13;33,27}$），在 $\triangle\gB\gE\gL$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{12}{58}（精算 \degms{12}{58}{01}），故以 2 直角为 \dego{360} 计，$\angle\gE\gB\gZ = \degm{12}{58}$。已知按同一单位 $\angle\gA\gZ\gB = \degm{173}{06}$，故余角 $\angle\gA\gE\gB$（《几何原本》I.32）为：
+  \[
+    \angle\gA\gE\gB = \angle\gA\gZ\gB - \angle\gE\gB\gZ = \degm{173}{06} - \degm{12}{58} = \degm{160}{08} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \]
+
+  \item \textbf{求垂线段 $\gB\gN$ 与本轮半径 $\gB\gK$}：\\
+  再者，包含土星距远地点表观角距的角 $\angle\gA\gE\gK$ 已知（\textsf{H415}）等于：
+  \begin{align*}
+    \angle\gA\gE\gK &= \degm{76}{04} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                    &= \degm{152}{08} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \end{align*}
+  因此，余角（本轮异常差角）为：
+  \[
+    \angle\gK\gE\gB = \angle\gA\gE\gB - \angle\gA\gE\gK = \degm{160}{08} - \degm{152}{08} = \degm{8}{00} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \]
+  于是，在直角三角形 $\triangle\gB\gE\gN$ 的外接圆（全周 \dego{360}）上，\hpage{H418}弦 $\gB\gN$ 所对的弧为 \dego{8}；查弦表得，若斜边 $\gE\gB = 120^{\mathrm{p}}$，则 $\gB\gN = \sexp{8;22}$（精算 $\sexp{8;22,35}$）。换算至 $\gE\gB = \sexp{60;29}$、均轮半径为 $60^{\mathrm{p}}$ 计，则：
+  \[
+    \gB\gN = \frac{\sexp{60;29} \times \sexp{8;22}}{120^{\mathrm{p}}} = \sexp{4;13} \quad\text{（携带圆整值精算 $\sexp{4;13,01}$）。}
+  \]
+
+  最后，由于土星自本轮平远地点 $\gH$ 起算的异常为 \degm{309}{08}（\textsf{H415}），故剩余整周余弧 $\gH\gK = \dego{360} - \degm{309}{08} = \degm{50}{52}$。因此角 $\angle\gH\gB\gK$ 等于：
+  \begin{align*}
+    \angle\gH\gB\gK &= \degm{50}{52} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                    &= \degm{101}{44} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \end{align*}
+  又已知按同一单位，对顶角 $\angle\gH\gB\gTh = \angle\gE\gB\gZ = \degm{12}{58}$（《几何原本》I.15），从而按《几何原本》I.32（均以 2 直角为 \dego{360} 计）依次得：
+  \begin{align*}
+    \angle\gTh\gB\gK &= \angle\gH\gB\gK - \angle\gH\gB\gTh = \degm{101}{44} - \degm{12}{58} = \degm{88}{46}\text{，}\\
+    \angle\gB\gK\gN &= \angle\gTh\gB\gK - \angle\gK\gE\gB = \degm{88}{46} - \degm{8}{00} = \degm{80}{46}\text{。}
+  \end{align*}
+  于是，在直角三角形 $\triangle\gB\gK\gN$ 的外接圆（全周 \dego{360}）上，弦 $\gB\gN$ 所对的弧为 \degm{80}{46}；查弦表得，若斜边 $\gB\gK = 120^{\mathrm{p}}$，则 $\gB\gN = \sexp{77;45}$（精算 $\sexp{77;44,52}$）。换算至 $\gB\gN = \sexp{4;13}$、均轮半径为 $60^{\mathrm{p}}$ 的标准尺度下，即得本轮半径：
+  \[
+    \gB\gK = \frac{\sexp{4;13} \times 120^{\mathrm{p}}}{\sexp{77;45}} \approx \mathbf{{6\tfrac{1}{2}}^{\mathrm{p}}} \quad (\sexp{6;30})\text{。}
+  \]
+  由此完成土星本轮半径的反演测定\erratanote{程序复核：携带托勒密圆整值 $\gB\gN = \sexp{4;13}$ 算得 $\gB\gK = \sexp{6;30,29} \approx \sexp{6;30}$；若全程不作中间圆整精算，则因 $\gD\gM = \sexp{3;24,38}$ 使 $\angle\gK\gE\gB = \degms{8}{01}{07}$、$\gB\gN = \sexp{4;13,47}$，最终得 $\gB\gK = \sexp{6;31,42}$。}。
+\end{enumerate}
+
+\textbf{土星轨道核心几何参数汇总}：\\
+至此我们已全部证得：在安东尼努斯即位之初，土星的\textbf{远地点}位于\hpage{H419}\textbf{天蝎座 \dego{23}}（\textsf{H412}）；若以携载本轮的偏心圆（均轮）半径为 $60^{\mathrm{p}}$，则黄道中心与产生匀速运动的等距偏心圆圆心之间的总偏心距为 \textbf{$\sexp{6;50}$}（半偏心距 $e = \sexp{3;25}$），而土星的\textbf{本轮半径}为 \textbf{$\sexp{6;30}$}。这正是所要推求的。
+\end{ptolprop}
+
+\begin{modernnote}[土星轨道参数与现代天体力学核验]
+按现代天体力学（Simon et al. 1994 长期轨道要素），公元 133 年前后土星绕日椭圆轨道的真实参数折算为托勒密 $R = 60^{\mathrm{p}}$ 尺度如下：
+\begin{enumerate}
+  \item \textbf{本轮半径 $r/R = 1/a_{\text{土}}$}：现代半长轴 $a_{\text{土}} = 9.5553\,\mathrm{AU}$，理论对应 $r_{\text{真}} = 60 / 9.5553 = \mathbf{\sexp{6;17}}$（$6.28^{\mathrm{p}}$）。托勒密求得 $r = \mathbf{\sexp{6;30}}$（相对误差仅 $+3.5\%$），仅因公元 138 年 12 月 22 日观测中土星本轮偏角仅 \dego{4}，单次浑仪测角约 $8'$ 的误差即对应约 $0;13^{\mathrm{p}}$ 的本轮半径偏差。
+  \item \textbf{偏心率 $e$ 与远地点 $\varpi + 180^\circ$}：公元 133 年土星真实轨道偏心率 $e_{\text{土}} = 0.0618$（$60e_{\text{土}} = \mathbf{\sexp{3;42}}$），真远日点在\textbf{天蝎座 \degm{26}{42}}。托勒密求得 $e = \mathbf{\sexp{3;25}}$（$0.05694$，偏低约 $-7.8\%$）、远地点在\textbf{天蝎座 \dego{23}}（计入其星表约 $+1.1^\circ$ 春分零点偏移后实合真回归天蝎座 \dego{24.1}，与真实远日点仅差 $-\dego{2.6}$！）。这一微小偏心率低估恰好反映在三次平冲观测与现代历表的残差梯度中（$-\dego{1.56} \to -\dego{1.38} \to -\dego{1.13}$）。
+\end{enumerate}
+\end{modernnote}
+
+% =============================================================================
+\section{论土星周期运动的订正}
+\almagestmark{XI.7.SaturnPeriodic}{H419–H425}
+
+既然现在还剩下土星\textbf{周期运动的订正}有待证明，我们为此再次选取了一条确凿无疑、记录清晰无误的古代观测记录：
+
+\begin{ptolobs}{古代迦勒底土星近太微左垣二（$\gamma$\,Vir）观测记录（公元前 229 年 3 月 1 日傍晚，\texttt{XI.7.ChaldeanObs}）}
+\almagestmark{XI.7.Obs}{H419–H420}
+该记录明确载明：在\textbf{迦勒底纪元（塞琉古纪元）第 82 年克桑提科斯月（Xanthikos）第 5 日傍晚}，土星位于\textbf{室女座南肩的恒星}（太微左垣二，$\gamma$\,Vir）\textbf{下方（南侧）2 指}（\grk{δακτύλους β̄}）处\transnote{古希腊与巴比伦天文观测中，“1 指”（\grk{δάκτυλος}，阿卡德语 \textit{ubānu}）约为 $5'$（满月视直径的 $\frac{1}{6}$ 至 $\frac{1}{7}$），故“下方 2 指”即位于 $\gamma$\,Vir 正南约 $10'$，与该恒星几乎同黄经。迦勒底（塞琉古）巴比伦纪元始于公元前 311 年春季（尼散月），故第 82 年克桑提科斯月（马其顿历春月，对应巴比伦亚达月）第 5 日傍晚恰合公元前 229 年 3 月 1 日傍晚。}。
+
+此观测时刻对应\textbf{纳波纳萨尔纪元第 519 年埃及历提比月（Tybi）第 14 日傍晚}（公元前 229 年 3 月 1 日 18:00），当时我们算得平太阳位于\textbf{双鱼座 \degm{6}{10}}\erratanote{程序复核：纳波纳萨尔 519 年提比月 14 日傍晚（正午后 6 小时）距历元 $518^{\mathrm{y}}\,133^{\mathrm{d}}\,6^{\mathrm{h}}$（$\mathrm{JD} = 1637841.250$）。卷 III.2 平太阳表精确得双鱼座 \degms{6}{08}{53}，托勒密取作双鱼座 \degm{6}{10}（偏高 $+1'07''$）——正是这一 $+1.1'$ 的平太阳圆整差，与第三次平冲 $-0.7'$ 叠加，导致第 8 章由古观测反推与由第三次平冲反推的纳波纳萨尔历元产生约 $1.8'$ 的微差！}。
+
+此外，\textbf{室女座南肩恒星}（$\gamma$\,Vir）\transnote{按卷 VII.5 恒星表（安东尼努斯元年历元），该星为室女座第 7 星（“左翼四星中紧随前导星之后的星”，即 $\gamma$\,Vir / Porrima / 太微左垣二），坐标恰为室女座 \degm{13}{10}、北纬 \degm{2}{50}。}\hpage{H420}在我们观测的年代（安东尼努斯元年，纳波纳萨尔 885 年）位于\textbf{室女座 $13\frac{1}{6}^\circ$}（\degm{13}{10}）；由于其间相隔 366 年，按恒星岁差运动（每百年 \dego{1}）应扣除约 $3\frac{2}{3}^\circ$（\degm{3}{40}），故在该古代观测时刻，该恒星显然位于\textbf{室女座 $9\frac{1}{2}^\circ$}（\degm{9}{30}）——这也正是土星当时的黄经，因为土星仅位于该恒星以南 2 指处\erratanote{【现代天文学绝佳印证】按现代精确自行与岁差反推，公元前 229 年 3 月 1 日太微左垣二（$\gamma$\,Vir）的真实回归黄经为\textbf{室女座 \degm{9}{29}}，而现代历表（Simon 1994 + JPL DE405 大不等项）算得当日傍晚土星真回归黄经恰为\textbf{室女座 \degm{9}{30}}——与托勒密此处推得的室女座 \degm{9}{30} 竟近乎零误差！其奥妙在于：托勒密星表在公元 137 年的春分系统偏移（约 $-\dego{1.3}$）与其偏慢的岁差率（$1^\circ/\text{百年}$ 对比真实 $1.39^\circ/\text{百年}$）在回推 366 年时恰好彼此抵消。}。
+
+同理，既然土星偏心圆的远地点在我们时代已证得（\textsf{H412}）位于\textbf{天蝎座 \dego{23}}，那么在所论古代观测时刻，扣除 $3\frac{2}{3}^\circ$ 后，该远地点应位于\textbf{天蝎座 $19\frac{1}{3}^\circ$}（\degm{19}{20}）。由此汇总可得，在公元前 229 年 3 月 1 日傍晚这一时刻：
+\begin{align*}
+  \text{表观土星距当时远地点的黄道角距} &= \degm{159}{30} - \degm{229}{20} + \dego{360} = \mathbf{\degm{290}{10}}\text{，}\\
+  \text{平太阳距同一远地点的黄道角距} &= \degm{336}{10} - \degm{229}{20} = \mathbf{\degm{106}{50}}\text{。}
+\end{align*}
+\end{ptolobs}
+
+\begin{ptolprop}{由古代迦勒底观测反演土星平黄经与本轮异常（\texttt{XI.7.AncientInversion}）}
+既然已经给定上述条件，再次列出先前同类证明（卷 X.9，\textsf{H353}）的几何图形（图~\ref{fig:b11_ch07_01}），按实际位置将本轮中心 $\gB$ 绘于偏心圆远地点 $\gA$ 的\textbf{前导方（西侧）}，将平太阳方向射线 $\gE\gL$ 绘于近地点 $\gG$ 的\textbf{前导方（西侧）}，并使本轮中心至土星的半径 $\gB\gTh$ 与 $\gE\gL$ 严格平行：设均轮为 $\gA\gB\gG$（圆心 $\gD$，远地点 $\gA$，近地点 $\gG$），等距点为 $\gZ$，地心为 $\gE$；以 $\gB$ 为圆心作本轮，令 $\gZ\gB$ 延长交本轮于平远地点 $\gH$；自 $\gD$ 与 $\gB$ 向地心视线 $\gE\gTh$（及延长线）作垂线 $\gD\gM$ 与 $\gB\gN$，延长 $\gB\gN$ 过 $\gN$ 并自 $\gD$ 作 $\gD\gXi \perp \gB\gN$ 延长线（构成矩形 $\gD\gM\gN\gXi$），再自 $\gZ$ 向 $\gD\gB$ 作垂线 $\gZ\gK$。
+
+\ptolfig{figures/book11/fig_b11_ch07_01.tex}{由公元前 229 年 3 月 1 日古代迦勒底观测反演土星平黄经与本轮异常（据海伯格本 \textsf{H421} 原图复原；原图各抄本还附有另一添标 $\gP$ 与 $\gZ\gR \parallel \gL\gE$ 的变体图，见海伯格 \textsf{H421} 校勘注）}{fig:b11_ch07_01}
+
+\begin{enumerate}
+  \item \textbf{在 $\triangle\gB\gTh\gN$ 中求垂线段 $\gB\gN$}：\\
+  因为土星当时表观上位于远地点前导方（西侧），所余补足整周的弧为 $\dego{360} - \degm{290}{10} = \degm{69}{50}$，故位于黄道中心处的角 $\angle\gA\gE\gTh$ 等于：
+  \begin{align*}
+    \angle\gA\gE\gTh &= \degm{69}{50} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                     &= \degm{139}{40} \quad\text{（\hpage{H421}以 2 直角为 \dego{360} 计）。}
+  \end{align*}
+  又已知表示平太阳距远地点角距的角 $\angle\gA\gE\gL$ 等于：
+  \begin{align*}
+    \angle\gA\gE\gL &= \degm{106}{50} \quad\text{（以 4 直角为 \dego{360} 计）}\\
+                    &= \degm{213}{40} \quad\text{（以 2 直角为 \dego{360} 计）。}
+  \end{align*}
+  因此，因 $\gB\gTh \parallel \gE\gL$，整角 $\angle\gTh\gE\gL$ 及其内错角 $\angle\gB\gTh\gE$（《几何原本》I.29）为：
+  \[
+    \angle\gB\gTh\gE = \angle\gTh\gE\gL = \degm{139}{40} + \degm{213}{40} = \degm{353}{20} \quad\text{（以 2 直角为 \dego{360} 计），}
+  \]
+  故其邻补角 $\angle\gB\gTh\gN = \dego{360} - \degm{353}{20} = \degm{6}{40}$（以 2 直角为 \dego{360} 计）。于是，在直角三角形 $\triangle\gB\gTh\gN$ 的外接圆（全周 \dego{360}）上，弦 $\gB\gN$ 所对的弧为 \degm{6}{40}；查弦表得，若斜边 $\gB\gTh = 120^{\mathrm{p}}$，则 $\gB\gN = \sexp{6;58}$（精算 $\sexp{6;58,39}$）。\hpage{H422}换算至本轮半径 $\gB\gTh = \sexp{6;30}$ 计，则：
+  \[
+    \gB\gN = \frac{\sexp{6;30} \times \sexp{6;58}}{120^{\mathrm{p}}} = \sexp{0;23} \quad\text{（精算 $\sexp{0;22,41}$）。}
+  \]
+
+  \item \textbf{在 $\triangle\gD\gE\gM$ 与 $\triangle\gB\gD\gXi$ 中求角 $\angle\gB\gD\gA$}：\\
+  同理，以 2 直角为 \dego{360} 计，既然已知 $\angle\gA\gE\gTh = \degm{139}{40}$，则在直角三角形 $\triangle\gD\gE\gM$ 中，余角 $\angle\gE\gD\gM = \dego{180} - \degm{139}{40} = \degm{40}{20}$；在 $\triangle\gD\gE\gM$ 外接圆（全周 \dego{360}）上，弦 $\gD\gM$ 所对的弧为 \degm{139}{40}；查弦表得，若斜边 $\gE\gD = 120^{\mathrm{p}}$，则 $\gD\gM = \sexp{112;39}$（精算 $\sexp{112;38,36}$）。换算至两心距 $\gE\gD = \sexp{3;25}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 计：
+  \begin{align*}
+    \gD\gM = \gXi\gN &= \frac{\sexp{3;25} \times \sexp{112;39}}{120^{\mathrm{p}}} = \sexp{3;12} \quad\text{（《几何原本》I.34；精算 $\sexp{3;12,26}$），}\\
+    \gB\gN\gXi &= \gB\gN + \gN\gXi = \sexp{0;23} + \sexp{3;12} = \sexp{3;35} \quad\text{（精算 $\sexp{3;35,07}$）。}
+  \end{align*}
+  换算至斜边 $\gD\gB = 120^{\mathrm{p}}$ 计，则 $\gB\gXi = 2 \times \sexp{3;35} = \sexp{7;10}$；反查弦表得，在直角三角形 $\triangle\gB\gD\gXi$ 的外接圆（全周 \dego{360}）上，弦 $\gB\gXi$ 所对的弧为 \degm{6}{52}（精算 \degms{6}{51}{04}）。于是，以 2 直角为 \dego{360} 计，依次得：
+  \begin{align*}
+    \angle\gB\gD\gXi &= \degm{6}{52}\text{，}\\
+    \angle\gB\gD\gM &= \dego{180} - \degm{6}{52} = \degm{173}{08}\text{，}\\
+    \angle\gB\gD\gE &= \angle\gB\gD\gM + \angle\gE\gD\gM = \degm{173}{08} + \degm{40}{20} = \degm{213}{28}\text{，}\\
+    \angle\gB\gD\gA &= \dego{360} - \degm{213}{28} = \degm{146}{32} \quad\text{（全精算 $\degms{146}{31}{04}$）。}
+  \end{align*}
+
+  \item \textbf{在 $\triangle\gD\gZ\gK$ 与 $\triangle\gB\gZ\gK$ 中求黄经平运动角 $\angle\gA\gZ\gB$ 与本轮异常}：\\
+  因此，在直角三角形 $\triangle\gD\gZ\gK$ 的外接圆（全周 \dego{360}）上，弦 $\gZ\gK$ 所对的弧为 \degm{146}{32}，弦 $\gD\gK$ 所对的弧为半周余弧（《几何原本》III.31）\degm{33}{28}。查弦表得，若斜边 $\gD\gZ = 120^{\mathrm{p}}$，则 $\gZ\gK = \sexp{114;55}$（精算 $\sexp{114;54,50}$），\hpage{H423}$\gD\gK = \sexp{34;33}$（精算 $\sexp{34;33,56}$）。换算至两心距 $\gD\gZ = \sexp{3;25}$、均轮半径 $\gD\gB = 60^{\mathrm{p}}$ 计：
+  \begin{align*}
+    \gZ\gK &= \sexp{3;17} \quad\text{（精算 $\sexp{3;16,19}$），}\\
+    \gD\gK &= \sexp{0;59} \quad\text{（精算 $\sexp{0;59,03}$），}\\
+    \gK\gB &= \gD\gB - \gD\gK = 60^{\mathrm{p}} - \sexp{0;59} = \sexp{59;01}\text{，}\\
+    \gZ\gB &= \sqrt{\gK\gB^2 + \gZ\gK^2} = \sexp{59;06} \quad\text{（精算 $\sexp{59;06,23}$）。}
+  \end{align*}
+  换算至斜边 $\gZ\gB = 120^{\mathrm{p}}$ 计，则 $\gZ\gK = \sexp{6;40}$\erratanote{程序复核：按托勒密圆整值算得 $120 \times \sexp{3;17} / \sexp{59;06} = \sexp{6;40,00}$，对应弧 \degm{6}{22}；若全程不作中间圆整精算，则得 $\gZ\gK(\gZ\gB=120) = \sexp{6;38,33}$、$\angle\gZ\gB\gK = \degms{6}{20}{47}$、$\angle\gA\gZ\gB(4\text{R}) = \degms{76}{25}{56}$，从而古代观测时的精确平黄经为室女座 \degm{2}{54}、本轮异常为 \degm{183}{16}（较托勒密室女座 \degm{2}{53} 与 \degm{183}{17} 各差仅 $1'$）。}，在 $\triangle\gB\gZ\gK$ 外接圆（全周 \dego{360}）上所对的弧为 \degm{6}{22}，故以 2 直角为 \dego{360} 计，$\angle\gZ\gB\gK = \degm{6}{22}$。又已知按同一单位 $\angle\gA\gD\gB = \degm{146}{32}$，故包含黄经平运动的外角 $\angle\gA\gZ\gB$（《几何原本》I.32）为：
+  \begin{align*}
+    \angle\gA\gZ\gB = \angle\gA\gD\gB + \angle\gZ\gB\gK &= \degm{152}{54} \quad\text{（以 2 直角为 \dego{360} 计）}\\
+                                                         &= \mathbf{\degm{76}{27}} \quad\text{（以 4 直角为 \dego{360} 计）。}
+  \end{align*}
+  由此推得，在所论古代观测时刻，土星自当时远地点（天蝎座 \degm{19}{20}）起算的黄经平位置为 $\dego{360} - \degm{76}{27} = \mathbf{\degm{283}{33}}$，也就是位于\textbf{室女座 \degm{2}{53}}（\textsf{H420}）。又已知平太阳距同一远地点的角距为 \degm{106}{50}（\textsf{H420}），故为其加上整周 \dego{360} 得 \degm{466}{50}，\hpage{H424}再从中减去黄经平运动 \degm{283}{33}，便得同一时刻土星自本轮平远地点起算的异常位置为 \textbf{\degm{183}{17}}。
+\end{enumerate}
+
+\textbf{周期异常平运动速率的订正与核验}：\\
+综上所述，在古代观测时刻——即纳波纳萨尔第 519 年提比月第 14 日傍晚\variantnote{海伯格正本 \textsf{H424} 第 6 行误排作“提比月第 4 日”（\grk{Τυβὶ δ΄}），但 \textsf{H419} 第 16 行作“第 14 日”（\grk{Τυβὶ ιδ΄}），且 \textsf{H424} 校勘注也明载 D\textsuperscript{2} 由 \grk{δ} 校改作 \grk{ιδ΄}，按间距 $219\frac{3}{4}$ 日核验也确系提比月第 14 日无疑。}——已证得土星距本轮平远地点 \textbf{\degm{183}{17}}；而在第三次平冲时刻——即纳波纳萨尔第 883 年梅索雷月第 24 日正午——先前已经证得（\textsf{H413}）它距本轮平远地点 \textbf{\degm{174}{44}}。由此显而易见，在两次观测之间所历经的 \textbf{364 埃及年 $219\frac{3}{4}$ 日}（合 $133{,}079.75$ 日）内，土星在完成 \textbf{351 个整周异常循环}之后，又额外行经了 \textbf{\degm{351}{27}}（$\degm{174}{44} - \degm{183}{17} + \dego{360}$）。
+
+这与我们在卷 IX.4 中已编算的平运动表（\textsf{H220–H225}）所得的余度几乎完全相同：因为土星的每日异常平运动速率原本正是依据这些数据，通过将整周数与余度合算所得的总度数除以相应时间所合的总日数而确立起来的\hpage{H425}\erratanote{程序复核：按此处 $351 \times 360^\circ + \degm{351}{27} = 126{,}711.45^\circ$ 除以 $364 \times 365 + 219.75 = 133{,}079.75^{\mathrm{d}}$，得精确日异常速率为 $\sex{0;57,07,43,41,44,18}^\circ/\text{日}$，与卷 IX.4 所采用的值 $\sex{0;57,07,43,41,43,40}^\circ/\text{日}$ 仅在第五、六位六十进制微差 $0;00,00,00,00,00,38^\circ/\text{日}$（364 年累积仅 $0.04''$！）；相应黄经日速率 $\sex{0;02,00,33,31,28,51}^\circ/\text{日}$ 经 $364^{\mathrm{y}}\,219.75^{\mathrm{d}}$ 给出精确异常余度 $\degms{351}{27}{00}$。}。
+\end{ptolprop}
+
+% =============================================================================
+\section{论土星周期运动的历元}
+\almagestmark{XI.8.SaturnEpoch}{H425}
+
+\begin{ptolprop}{纳波纳萨尔元年托特月 1 日正午土星平位置历元的推算（\texttt{XI.8.EpochCalc}）}
+自纳波纳萨尔第 1 年埃及历托特月第 1 日正午起，至上述古代迦勒底观测时刻（纳波纳萨尔第 519 年提比月第 14 日傍晚），共计历时 \textbf{518 埃及年 $133\frac{1}{4}$ 日}（合 $189{,}203.25$ 日）。按卷 IX.4 平运动表（\textsf{H220–H225}），这一时段内所含的平运动余度为：
+\begin{itemize}
+  \item 黄经平运动余度：\textbf{\degm{216}{09}}\variantnote{海伯格正本此处校改作 \grk{σιϛ θ̄}（\degm{216}{09}），并相应将下文历元黄经由 \grk{μγ} 校改作 \grk{μδ}（摩羯座 \degm{26}{44}）；但各古抄本于此余度作 \grk{σιϛ}（\degm{216}{00}，ABC 本）、\grk{σιϛ ῑ}（\degm{216}{10}，G 本）或 \grk{σιϛ ο̄}（D\textsuperscript{2} 本），而于下文历元黄经则\textbf{全部抄本（ABCG 及 D\textsuperscript{2}）一致作摩羯座 \degm{26}{43}}（\grk{κϛ μγ}），且与卷 IX.4 表首（\textsf{H220}）所标历元“摩羯座 \degm{26}{43}”完全相同！}\erratanote{【卷 IX.4 表首 \degm{26}{43} 与卷 XI.8 海伯格校改 \degm{26}{44} 歧异的数学根源】程序按卷 IX.4 土星表精确核算 $518^{\mathrm{y}}\,133^{\mathrm{d}}\,6^{\mathrm{h}}$：平黄经增量为 \degms{216}{08}{26}（圆整作 \degm{216}{08}），异常增量为 \degms{149}{15}{26}（圆整作 \degm{149}{15}）。若自古观测室女座 \degm{2}{53} 减去 \degms{216}{08}{26}，得摩羯座 \degms{26}{44}{34}（按海伯格 \degm{216}{09} 得 \degm{26}{44}）；但若改由\textbf{第三次平冲}（摩羯座 \degm{19}{30}，距历元 $882^{\mathrm{y}}\,353^{\mathrm{d}}\,0^{\mathrm{h}}$）减去精确黄经增量 \degms{352}{47}{14}，则恰得\textbf{摩羯座 \degms{26}{42}{46} $\approx$ \degm{26}{43}}！两者之所以相差 $1'48''$，正是因为托勒密在古观测时所取平太阳（双鱼座 \degm{6}{10}）比表算值高 $+1'07''$，而在第三次平冲时所取平太阳（巨蟹座 \degm{14}{14}）比表算值低 $-0'40''$。由此可见，卷 IX.4 表首及全体希腊抄本的“摩羯座 \degm{26}{43}”（与 G 本 \degm{216}{10} 相配）实源于托勒密沿第三次平冲回推的值，而海伯格则依古观测算式将其强改作 \degm{26}{44}。}；
+  \item 异常平运动余度：\textbf{\degm{149}{15}}。
+\end{itemize}
+将这两项余度分别自古观测时刻已证得的平位置（室女座 \degm{2}{53} 与 \degm{183}{17}，\textsf{H423–H424}）中减去，我们便再次求得同一历元时刻（\textbf{纳波纳萨尔元年托特月第 1 日正午}，公元前 747 年 2 月 26 日 12:00）土星的各项平坐标（其中远地点依同一岁差率扣除 518 年岁差 \degm{5}{10}）：
+\begin{align*}
+  \text{黄经平位置} &= \mathbf{\text{摩羯座 }\degm{26}{44}}\text{〔各抄本及卷 IX.4 表首作摩羯座 \degm{26}{43}〕，}\\
+  \text{本轮异常位置} &= \degm{183}{17} - \degm{149}{15} = \mathbf{\degm{34}{02}}\text{，}\\
+  \text{偏心圆远地点} &= \degm{229}{20} - \degm{5}{10} = \mathbf{\text{天蝎座 }\degm{14}{10}}\text{。}
+\end{align*}
+以上正是所要推求的结果。
+\end{ptolprop}

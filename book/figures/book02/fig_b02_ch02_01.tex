@@ -1,0 +1,39 @@
+% fig_b02_ch02_01.tex — 卷二第 2–3 章：斜球子午圈、地平圈、赤道与冬至日出点（据海伯格 H90）
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\R{1.95}
+  \coordinate (O) at (0,0);
+  % Exact orientation matching Heiberg H90:
+  % Outer circle = meridian ABGD
+  % A ~ 62 deg (equator upper-right), G ~ 282 deg (equator bottom-right)
+  % B ~ 166 deg (horizon left/south), D ~ 12 deg (horizon right/north)
+  % Z ~ 188 deg (south equatorial pole, below B)
+  \coordinate (A)  at (62:\R);
+  \coordinate (G)  at (285:\R);
+  \coordinate (B)  at (166:\R);
+  \coordinate (D)  at (12:\R);
+  \coordinate (Z)  at (188:\R);
+
+  % Shared intersection points matching Heiberg H90 cleanly:
+  \coordinate (E)  at (0.08, -0.04);
+  \coordinate (H)  at (-1.28, 0.25);
+  \coordinate (Th) at (0.24, 0.94);
+
+  \draw[circleline] (O) circle (\R);
+  % Eastern horizon semicircle B - H - E - D
+  \draw[mainline]  (B) to[bend right=5] (H) to[bend right=8] (E) to[bend right=7] (D);
+  % Equator semicircle A - Th - E - G
+  \draw[eccentric] (A) to[bend right=5] (Th) to[bend right=6] (E) to[bend right=7] (G);
+  % Great-circle quadrant Z - H - Th from south pole Z through winter solstice rising point H
+  \draw[epicycle]  (Z) to[bend left=4] (H) to[bend left=11] (Th);
+
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+
+  \node[lbl, above right]        at (A)  {$\gA$};
+  \node[lbl, left]               at (B)  {$\gB$};
+  \node[lbl, below right]        at (G)  {$\gG$};
+  \node[lbl, right]              at (D)  {$\gD$};
+  \node[lbl, below left=1pt]     at (E)  {$\gE$};
+  \node[lbl, left]               at (Z)  {$\gZ$};
+  \node[lbl, below=2pt]          at (H)  {$\gH$};
+  \node[lbl, right=2pt]          at (Th) {$\gTh$};
+\end{tikzpicture}

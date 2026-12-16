@@ -1,0 +1,81 @@
+% book/figures/book05/fig_b05_ch12_01.tex
+% Book V Ch. 12 (H403-H406): Explanatory schematic of Ptolemy's 3-Rod Parallactic Instrument (Triquetrum)
+\begin{tikzpicture}[geom, scale=0.95]
+  % Geometry: vertical rod O-A of length L = 4.2 (representing 60 parts)
+  % Sighting rod O-B of equal length L = 4.2 at zenith distance z = 48° to the right
+  \def\L{4.1}
+  \def\zang{48}
+
+  \coordinate (O) at (0, \L);          % Top pivot axle
+  \coordinate (A) at (0, 0);           % Bottom mark (60p) on vertical rod
+  \coordinate (B) at ({\L*sin(\zang)}, {\L - \L*cos(\zang)}); % Mark (60p) on sighting rod
+
+  % Ground / meridian plane & wooden base pedestal
+  \draw[line width=0.65pt, ptolgray, dashed] (-1.8,-0.55) -- (4.8,-0.55)
+    node[right, font=\scriptsize, ptolgray] {子午线地平面};
+  \draw[fill=ptolobsbg, draw=ptolnavy, line width=1.0pt]
+    (-0.75,-0.55) -- (0.75,-0.55) -- (0.48,-0.20) -- (-0.48,-0.20) -- cycle;
+
+  % Rod 1: Fixed Vertical Post (graduated 0..60 parts)
+  \draw[fill=ptolbg, draw=ptolnavy, line width=1.1pt]
+    (-0.18,-0.20) rectangle (0.18, \L+0.25);
+  \draw[line width=0.7pt, ptolnavy] (0,0) -- (0,\L);
+  % Tick marks along vertical graduated line
+  \foreach \k in {1,...,11} {
+    \draw[ptolnavy, line width=0.45pt] (0, {\k*\L/12}) -- (0.12, {\k*\L/12});
+  }
+
+  % Back plumb-line & lugs (left side of vertical post)
+  \draw[ptolgray, line width=0.7pt] (-0.18, \L-0.15) -- (-0.52, \L-0.15) -- (-0.52, \L-0.30) -- (-0.18, \L-0.30);
+  \draw[ptolgray, line width=0.7pt] (-0.18, 0.35) -- (-0.52, 0.35) -- (-0.52, 0.20) -- (-0.18, 0.20);
+  \draw[ptolamber, line width=0.65pt, densely dashed] (-0.44, \L-0.22) -- (-0.44, -0.05);
+  \fill[ptolamber] (-0.44, -0.10) -- (-0.52, 0.02) -- (-0.36, 0.02) -- cycle;
+  \node[font=\scriptsize, ptolamber, left=2pt] at (-0.52, 1.95) {铅垂校直装置};
+
+  % Rod 2: Hinged Sighting Rod (pivoting at O, same length L = 60p)
+  \pgfmathsetmacro{\ux}{sin(\zang)}
+  \pgfmathsetmacro{\uy}{-cos(\zang)}
+  \pgfmathsetmacro{\nx}{cos(\zang)}
+  \pgfmathsetmacro{\ny}{sin(\zang)}
+  % Draw rectangular rod body along O->B
+  \draw[fill=ptolmodbg, draw=ptolteal, line width=1.05pt]
+    ($(O)+(-0.22*\ux-0.14*\nx, -0.22*\uy-0.14*\ny)$) --
+    ($(B)+(0.28*\ux-0.14*\nx, 0.28*\uy-0.14*\ny)$) --
+    ($(B)+(0.28*\ux+0.14*\nx, 0.28*\uy+0.14*\ny)$) --
+    ($(O)+(-0.22*\ux+0.14*\nx, -0.22*\uy+0.14*\ny)$) -- cycle;
+  \draw[line width=0.7pt, ptolteal] (O) -- (B);
+
+  % Two sighting pinnules (larger upper hole toward Moon, smaller lower hole at eye)
+  \draw[fill=white, draw=ptolteal, line width=0.8pt]
+    ($(O)+(0.14*\nx, 0.14*\ny)$) -- ($(O)+(0.44*\nx, 0.44*\ny)$) --
+    ($(O)+(0.44*\nx+0.14*\ux, 0.44*\ny+0.14*\uy)$) -- ($(O)+(0.14*\nx+0.14*\ux, 0.14*\ny+0.14*\uy)$) -- cycle;
+  \draw[fill=white, draw=ptolteal, line width=0.8pt]
+    ($(B)+(0.14*\nx, 0.14*\ny)$) -- ($(B)+(0.44*\nx, 0.44*\ny)$) --
+    ($(B)+(0.44*\nx-0.14*\ux, 0.44*\ny-0.14*\uy)$) -- ($(B)+(0.14*\nx-0.14*\ux, 0.14*\ny-0.14*\uy)$) -- cycle;
+
+  % Line of sight toward Moon (upper-left along B->O extended!)
+  \draw[line width=0.85pt, ptolamber, ->]
+    ($(B)+(0.30*\nx, 0.30*\ny)$) -- ($(O)+(-1.45*\ux+0.30*\nx, -1.45*\uy+0.30*\ny)$)
+    node[above left, font=\scriptsize, ptolamber] {照准中天月球};
+  \node[font=\scriptsize, ptolteal, below right=2pt] at ($(B)+(0.35*\nx, 0.35*\ny)$) {目测小窥孔};
+  \node[font=\scriptsize, ptolteal, above right=2pt] at ($(O)+(0.42*\nx, 0.42*\ny)$) {对月大窥孔};
+
+  % Rod 3: Thin Hinged Chord Rod (pivoting at A, reading chord AB = crd(z))
+  \draw[line width=1.6pt, ptolamber!85] (A) -- ($(A)!1.15!(B)$);
+  \draw[line width=0.5pt, white] (A) -- ($(A)!1.15!(B)$);
+  \node[font=\scriptsize, ptolamber, below=4pt, rotate=24] at ($(A)!0.42!(B)$) {弦长细尺 $\operatorname{crd}(z)$};
+
+  % Zenith angle arc z at pivot O
+  \draw[line width=0.7pt, ptolnavy] (O) ++(270:0.85) arc (270:{270+\zang}:0.85);
+  \node[font=\scriptsize, ptolnavy] at ($(O)+(294:1.12)$) {$z$};
+  \draw[auxline, ptolnavy] (O) -- ++(0, 0.95) node[above, font=\scriptsize, ptolnavy] {天顶方向};
+
+  % Pivot pins
+  \node[pt, fill=ptolnavy] at (O) {};
+  \node[pt, fill=ptolamber] at (A) {};
+  \node[pt, fill=ptolteal] at (B) {};
+
+  % Clear component labels
+  \node[font=\scriptsize, ptolnavy, left=3pt] at (-0.18, 0.95) {立柱（$60^{\mathrm{p}}$ 等分）};
+  \node[font=\scriptsize, ptolteal, above right=1pt, rotate=-42] at ($(O)!0.52!(B)+(0.22*\nx,0.22*\ny)$) {照准尺（$60^{\mathrm{p}}$）};
+\end{tikzpicture}

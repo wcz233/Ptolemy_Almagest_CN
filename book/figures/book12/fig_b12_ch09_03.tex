@@ -1,0 +1,43 @@
+% book/figures/book12/fig_b12_ch09_03.tex
+% Book XII Ch. 9 (H515, MS A fig. 15): Mercury evening greatest elongation at apogee (kappa = 0°, Libra 10°)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Vertical diameter Z-A-Th-B-G-D; epicycle centered at apogee A, tangent GH on left (evening) side
+  \def\dGA{3.30}   % GA = 69 parts scaled
+  \def\rep{1.08}   % AH = 22;30 parts scaled (exact ratio 22.5/69 = 0.326 -> 1.076)
+
+  \coordinate (G)  at (0, 0);
+  \coordinate (D)  at (0, -0.70);
+  \coordinate (B)  at (0, 0.95);
+  \coordinate (A)  at (0, \dGA);
+  \coordinate (Z)  at (0, {\dGA + \rep});
+  \coordinate (Th) at (0, {\dGA - \rep});
+
+  % Exact tangent point H on left side of epicycle from G:
+  % sin(alpha) = rep / dGA; GH = sqrt(dGA^2 - rep^2)
+  \pgfmathsetmacro{\angAGH}{asin(\rep/\dGA)}
+  \pgfmathsetmacro{\dGH}{sqrt(\dGA*\dGA - \rep*\rep)}
+  \coordinate (H) at ({-\dGH*sin(\angAGH)}, {\dGH*cos(\angAGH)});
+
+  % Draw epicycle
+  \draw[epicycle] (A) circle (\rep);
+
+  % Main lines
+  \draw[mainline] (Z) -- (D);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (A) -- (H);
+
+  % Right-angle mark at H
+  \coordinate (ra1) at ($(H)!0.13cm!(A)$);
+  \coordinate (ra2) at ($(H)!0.13cm!(G)$);
+  \draw[thinaux] (ra1) -- ($(ra1)+(ra2)-(H)$) -- (ra2);
+
+  % Points & exact Heiberg H515 labels
+  \foreach \p in {Z,A,Th,B,G,D,H} \node[pt] at (\p) {};
+  \node[lbl, below right=0pt] at (Z)  {$\gZ$};
+  \node[lbl, right=2pt]       at (A)  {$\gA$};
+  \node[lbl, above right=-1pt] at (Th) {$\gTh$};
+  \node[lbl, right=2pt]       at (B)  {$\gB$};
+  \node[lbl, right=2pt]       at (G)  {$\gG$};
+  \node[lbl, right=2pt]       at (D)  {$\gD$};
+  \node[lbl, left=2pt]        at (H)  {$\gH$};
+\end{tikzpicture}

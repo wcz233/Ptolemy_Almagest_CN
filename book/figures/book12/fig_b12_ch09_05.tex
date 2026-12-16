@@ -1,0 +1,52 @@
+% book/figures/book12/fig_b12_ch09_05.tex
+% Book XII Ch. 9 (H518, MS A fig. 17): Mercury morning greatest elongation at 39° past perigee
+\begin{tikzpicture}[geom, scale=0.98]
+  % Vertical apsidal line ABGD on left; ray BEZ goes down-right (angle DBZ = 39°, drawn ~52° as in Heiberg H518)
+  \def\dGB{0.80}
+  \def\dBE{2.85}
+  \def\rep{1.00}
+  \def\angDBZ{52.0}
+
+  \coordinate (G) at (0, 0);
+  \coordinate (B) at (0, \dGB);
+  \coordinate (A) at (0, {\dGB + 0.85});
+  \coordinate (D) at (0, -2.15);
+
+  \pgfmathsetmacro{\ex}{\dBE*sin(\angDBZ)}
+  \pgfmathsetmacro{\ey}{\dGB - \dBE*cos(\angDBZ)}
+  \coordinate (E) at (\ex, \ey);
+  \coordinate (Z) at ({(\dBE+\rep)*sin(\angDBZ)}, {\dGB - (\dBE+\rep)*cos(\angDBZ)});
+
+  % Exact tangent point H on lower-left (morning/preceding) side of epicycle from G
+  \pgfmathsetmacro{\dGE}{sqrt(\ex*\ex + \ey*\ey)}
+  \pgfmathsetmacro{\angDGE}{atan2(\ex, -\ey)}
+  \pgfmathsetmacro{\angEGH}{asin(\rep/\dGE)}
+  \pgfmathsetmacro{\angDGH}{\angDGE - \angEGH}
+  \pgfmathsetmacro{\dGH}{sqrt(\dGE*\dGE - \rep*\rep)}
+  \coordinate (H) at ({\dGH*sin(\angDGH)}, {-\dGH*cos(\angDGH)});
+
+  % Draw epicycle
+  \draw[epicycle] (E) circle (\rep);
+
+  % Main lines
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (E) -- (H);
+
+  % Right-angle mark at H
+  \coordinate (ra1) at ($(H)!0.13cm!(E)$);
+  \coordinate (ra2) at ($(H)!0.13cm!(G)$);
+  \draw[thinaux] (ra1) -- ($(ra1)+(ra2)-(H)$) -- (ra2);
+
+  % Points & exact Heiberg H518 labels
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, right=2pt]       at (A) {$\gA$};
+  \node[lbl, left=2pt]        at (B) {$\gB$};
+  \node[lbl, left=2pt]        at (G) {$\gG$};
+  \node[lbl, right=2pt]       at (D) {$\gD$};
+  \node[lbl, above right=-1pt] at (E) {$\gE$};
+  \node[lbl, below right=0pt] at (Z) {$\gZ$};
+  \node[lbl, below left=0pt]  at (H) {$\gH$};
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+% book/figures/book09/fig_b09_ch06_01.tex
+% Book IX Ch. 6 (Heiberg H253): General equant model for Saturn, Jupiter, Mars, Venus
+% (Configuration A: epicycle near perigee, matching Heiberg H253)
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.95}
+  \def\e{0.44}   % DZ = ZE = e, so DE = 2e
+  \def\repi{0.58}
+  \def\angTh{-55} % direction from D to epicycle center Theta (lower right)
+
+  \coordinate (D) at (0, \e);
+  \coordinate (Z) at (0, 0);
+  \coordinate (E) at (0, -\e);
+  \coordinate (A) at (0, \e + \R);
+  \coordinate (G) at (0, \e - \R);
+  \coordinate (H) at (0, \R);
+  \coordinate (K) at (0, -\R);
+  \coordinate (B) at ($(D) + (-10:\R)$);
+
+  % Compute Theta = intersection of ray from D at angle angTh with deferent circle (center Z, radius R)
+  % Point P(t) = (t cos a, e + t sin a); |P(t)|^2 = R^2 -> t^2 + 2 e t sin a + (e^2 - R^2) = 0
+  \pgfmathsetmacro{\bt}{\e * sin(\angTh)}
+  \pgfmathsetmacro{\tTh}{-\bt + sqrt(\bt*\bt + \R*\R - \e*\e)}
+  \coordinate (Th) at ($(D) + (\angTh:\tTh)$);
+  \coordinate (M) at ($(D) + (\angTh:{\tTh - \repi})$);
+  \coordinate (L) at ($(D) + (\angTh:{\tTh + \repi})$);
+
+  % Circles: ABG (equant circle centered at D), HThK (deferent centered at Z), epicycle LM (centered at Th)
+  \draw[circleline] (D) circle (\R);
+  \draw[eccentric] (Z) circle (\R);
+  \draw[epicycle] (Th) circle (\repi);
+
+  % Lines: apsidal line A-K, equant vector D-M-Th-L
+  \draw[mainline] (A) -- (K);
+  \draw[mainline] (D) -- (L);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H253
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, below left=1pt] at (H) {$\gH$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (Z) {$\gZ$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, above right=0pt] at (G) {$\gG$};
+  \node[lbl, above right=0pt] at (K) {$\gK$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, above right=1pt] at (M) {$\gM$};
+  \node[lbl, below left=1pt] at (Th) {$\gTh$};
+  \node[lbl, below right=1pt] at (L) {$\gL$};
+\end{tikzpicture}

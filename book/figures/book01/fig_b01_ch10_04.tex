@@ -1,0 +1,30 @@
+% Book I.10 Fig 4 — Heiberg I.1 H39: 半弧之弦（半圆 ABG，弧 BG 平分于 D）
+\begin{tikzpicture}[geom, scale=1.35]
+  \def\R{1.8}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-\R,0);
+  \coordinate (G) at (\R,0);
+  \coordinate (B) at (70:\R);
+  \coordinate (D) at (35:\R);
+  % Z is foot of perpendicular from D onto AG
+  \coordinate (Z) at ({\R*cos(35)}, 0);
+  % AE = AB => length AB = 2*R*sin((180-70)/2) = 2*R*sin(55)
+  \pgfmathsetmacro{\ab}{2*\R*sin(55)}
+  \coordinate (E) at ({-\R + \ab}, 0);
+
+  \draw[circleline] (G) arc (0:180:\R);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (A) -- (B) -- (D) -- (G);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (D) -- (Z);
+  \draw[thinaux] ($(Z)+(-0.14,0)$) -- ($(Z)+(-0.14,0.14)$) -- ($(Z)+(0,0.14)$);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+  \node[lbl, below left] at (A) {$\gA$};
+  \node[lbl, above] at (B) {$\gB$};
+  \node[lbl, above right] at (D) {$\gD$};
+  \node[lbl, below] at (E) {$\gE$};
+  \node[lbl, below] at (Z) {$\gZ$};
+  \node[lbl, below right] at (G) {$\gG$};
+\end{tikzpicture}

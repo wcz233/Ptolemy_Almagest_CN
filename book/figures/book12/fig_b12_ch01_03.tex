@@ -1,0 +1,44 @@
+% book/figures/book12/fig_b12_ch01_03.tex
+% Book XII Ch. 1 (H456): Apollonius's Lemma — GD : DB > angle(ABG) : angle(BGA)
+\begin{tikzpicture}[geom, scale=1.0]
+  % Choose triangle ABG with BG > AG, and boundary case GD = AG = AE = 2.15
+  \def\rA{2.15}
+  \def\angGA{46} % angle of GA from +x axis
+  \def\lenBG{4.10}
+
+  \coordinate (G) at (0,0);
+  \coordinate (D) at (\rA,0);
+  \coordinate (B) at (\lenBG,0);
+  \coordinate (A) at (\angGA:\rA);
+  % Complete parallelogram ADGE: E = A - (D - G)
+  \coordinate (E) at ($(A) - (D) + (G)$);
+
+  % Extend BA and GE upward-left to meet at Z
+  \path[name path=rayBA] (B) -- ($(B)!3.0!(A)$);
+  \path[name path=rayGE] (G) -- ($(G)!3.0!(E)$);
+  \path[name intersections={of=rayBA and rayGE, by=Z}];
+
+  % Angle of G, E, and Z from center A (for circular arc HEG of radius rA centered at A)
+  \pgfmathsetmacro{\xA}{\rA*cos(\angGA)}
+  \pgfmathsetmacro{\yA}{\rA*sin(\angGA)}
+  \pgfmathsetmacro{\angAG}{180 + \angGA}
+  % Vector A->Z has same direction as B->A
+  \pgfmathsetmacro{\angAZ}{atan2(\yA, \xA - \lenBG)}
+  \coordinate (H) at ($(A) + (\angAZ:\rA)$);
+
+  % Draw lines & circular arc HEG centered at A
+  \draw[mainline] (G) -- (B) -- (Z) -- (G);
+  \draw[mainline] (E) -- (A) -- (D);
+  \draw[mainline] (A) -- (G);
+  \draw[epicycle] (A) ++(\angAZ:\rA) arc (\angAZ:\angAG:\rA);
+
+  % Points & Labels matching Heiberg H456
+  \foreach \p in {A,B,G,D,E,Z,H} \node[pt] at (\p) {};
+  \node[lbl, above right=1pt] at (A) {$\gA$};
+  \node[lbl, right] at (B) {$\gB$};
+  \node[lbl, below left] at (G) {$\gG$};
+  \node[lbl, below] at (D) {$\gD$};
+  \node[lbl, left=2pt] at (E) {$\gE$};
+  \node[lbl, above left] at (Z) {$\gZ$};
+  \node[lbl, above right=1pt] at (H) {$\gH$};
+\end{tikzpicture}

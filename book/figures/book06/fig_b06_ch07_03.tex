@@ -1,0 +1,23 @@
+% book/figures/book06/fig_b06_ch07_03.tex
+% Book VI Ch. 7 (Heiberg H509): Total lunar eclipse with half-totality GD=DE and immersion BG=EZ
+\begin{tikzpicture}[geom, scale=1.05]
+  \coordinate (A) at (0, 3.10);
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (-0.65, 0);
+  \coordinate (E) at (0.65, 0);
+  \coordinate (B) at (-1.50, 0);
+  \coordinate (Z) at (1.50, 0);
+
+  \draw[mainline] (A) -- (B) -- (Z) -- cycle;
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (A) -- (E);
+
+  \foreach \p in {A,B,G,D,E,Z} \node[pt] at (\p) {};
+  \node[lbl, above=2pt] at (A) {$\gA$};
+  \node[lbl, below left=1pt] at (B) {$\gB$};
+  \node[lbl, below=2pt] at (G) {$\gG$};
+  \node[lbl, below=2pt] at (D) {$\gD$};
+  \node[lbl, below=2pt] at (E) {$\gE$};
+  \node[lbl, below right=1pt] at (Z) {$\gZ$};
+\end{tikzpicture}

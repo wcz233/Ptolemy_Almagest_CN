@@ -1,0 +1,29 @@
+% 卷二第 11 章图 3（罗得岛纬度带春分点与秋分点东升时与地平圈之交角，海伯格 H156）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.50}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (A) at (174:\R);
+  \coordinate (D) at (6:\R);
+  \coordinate (G) at (-18:\R);
+  \coordinate (Z) at (-40:\R);
+  \coordinate (B) at (-64:\R);
+
+  % 东地平半圆 Α-Ε-Δ
+  \coordinate (E) at (0.05, -0.06);
+  \draw[mainline] (A) .. controls (-0.65, -0.02) and (-0.25, -0.06) .. (E)
+                      .. controls (0.48, -0.06) and (1.02, 0.04) .. (D);
+
+  % 自 Ε 发出三条象限弧：黄道 Ε-Γ（春分）、赤道 Ε-Ζ、黄道 Ε-Β（秋分）
+  \draw[mainline] (E) .. controls (0.55, -0.22) and (1.00, -0.34) .. (G);
+  \draw[mainline] (E) .. controls (0.46, -0.42) and (0.82, -0.70) .. (Z);
+  \draw[mainline] (E) .. controls (0.28, -0.58) and (0.48, -1.00) .. (B);
+
+  \foreach \p in {A,D,G,Z,B,E}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, left] at (A) {$\gA$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, right=1pt] at (G) {$\gG$};
+  \node[lbl, below right=0.5pt] at (Z) {$\gZ$};
+  \node[lbl, below right=0.5pt] at (B) {$\gB$};
+  \node[lbl, below left=1pt] at (E) {$\gE$};
+\end{tikzpicture}

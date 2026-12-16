@@ -1,0 +1,34 @@
+% Book III.3 Fig 3 — Heiberg I.1 H221: 偏心圆最大异常差证明（B, D 处视角差最大）
+\begin{tikzpicture}[geom, scale=1.25]
+  \def\R{1.65}
+  \def\e{0.48}
+  \pgfmathsetmacro{\bx}{sqrt(\R*\R - \e*\e)}
+  \coordinate (E) at (0,0);
+  \coordinate (Z) at (0,-\e);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (B) at (-\bx,-\e);
+  \coordinate (D) at (\bx,-\e);
+  \coordinate (Th) at (-\R,0);
+  \coordinate (K) at (-122:\R);
+
+  \draw[eccentric] (E) circle (\R);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (E) -- (D);
+  \draw[thinaux] (E) -- (Th) -- (D);
+  \draw[thinaux] (Z) -- (Th);
+  \draw[thinaux] (E) -- (K) -- (D);
+  \draw[thinaux] (Z) -- (K);
+
+  \foreach \p in {A,B,G,D,E,Z,Th,K} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, left] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, above right=1pt] at (E) {$\gE$};
+  \node[lbl, below right=1pt] at (Z) {$\gZ$};
+  \node[lbl, above left] at (Th) {$\gTh$};
+  \node[lbl, below left] at (K) {$\gK$};
+\end{tikzpicture}

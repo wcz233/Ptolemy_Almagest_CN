@@ -1,0 +1,43 @@
+% book/figures/book11/fig_b11_ch01_01.tex
+% Book XI Ch. 1 (H361): Three oppositions of Jupiter on a single eccentric circle
+\begin{tikzpicture}[geom, scale=1.0]
+  \def\R{2.20}
+  \coordinate (O) at (0,0);
+  % Points on eccentric circle matching Heiberg H361 orientation
+  \coordinate (E) at (142:\R);
+  \coordinate (A) at (220:\R);
+  \coordinate (B) at (272:\R);
+  \coordinate (G) at (315:\R);
+  % Zodiac center Delta on chord EG
+  \coordinate (D) at ($(E)!0.58!(G)$);
+
+  % Exact perpendicular feet: EZ perp AD, EH perp BD extended, ATh perp EB
+  \coordinate (Z)  at ($(A)!(E)!(D)$);
+  \coordinate (H)  at ($(B)!(E)!(D)$);
+  \coordinate (Th) at ($(E)!(A)!(B)$);
+
+  % Eccentric circle
+  \draw[eccentric] (O) circle (\R);
+
+  % Chords & main rays
+  \draw[mainline] (E) -- (G);
+  \draw[mainline] (E) -- (A) -- (B) -- (E);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (H);
+
+  % Perpendiculars
+  \draw[thinaux] (E) -- (Z);
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (A) -- (Th);
+
+  % Points & Heiberg Greek labels
+  \foreach \p in {A,B,G,D,E,Z,H,Th} \node[pt] at (\p) {};
+  \node[lbl, left=2pt]       at (E)  {$\gE$};
+  \node[lbl, below left=1pt] at (A)  {$\gA$};
+  \node[lbl, below=2pt]      at (B)  {$\gB$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, right=2pt, above=0pt] at (D) {$\gD$};
+  \node[lbl, right=2pt, above=1pt] at (H) {$\gH$};
+  \node[lbl, below=3pt]      at (Z)  {$\gZ$};
+  \node[lbl, above=2pt, right=1pt] at (Th) {$\gTh$};
+\end{tikzpicture}

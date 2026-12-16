@@ -1,0 +1,73 @@
+% book/figures/book12/fig_b12_ch01_04.tex
+% Book XII Ch. 1 (H458): Apollonius's main theorem — apogee-side arc KH is prograde (direct)
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.90}
+  \def\yZ{-4.45}
+  \def\angH{-118}  % Station H on lower-left arc
+  \def\angK{-138}  % Point K above H toward apogee A
+  \def\angN{-156}  % Auxiliary point N so angle HZN > HZK and HThN > HThK
+
+  \coordinate (E) at (0,0);
+  \coordinate (A) at (0,\R);
+  \coordinate (G) at (0,-\R);
+  \coordinate (Z) at (0,\yZ);
+  \coordinate (H) at (\angH:\R);
+  \coordinate (K) at (\angK:\R);
+  \coordinate (N) at (\angN:\R);
+
+  % Exact second intersection B of ray Z->H with circle(E, R)
+  \pgfmathsetmacro{\xH}{\R*cos(\angH)}
+  \pgfmathsetmacro{\yH}{\R*sin(\angH)}
+  \pgfmathsetmacro{\tB}{(\yZ*\yZ - \R*\R)/(\xH*\xH + (\yH-\yZ)*(\yH-\yZ))}
+  \pgfmathsetmacro{\xB}{\tB*\xH}
+  \pgfmathsetmacro{\yB}{\yZ + \tB*(\yH-\yZ)}
+  \coordinate (B) at (\xB, \yB);
+  \coordinate (D) at (-\xB, \yB); % Symmetric AD = AB
+
+  % Exact second intersection L of ray Z->K with circle(E, R)
+  \pgfmathsetmacro{\xK}{\R*cos(\angK)}
+  \pgfmathsetmacro{\yK}{\R*sin(\angK)}
+  \pgfmathsetmacro{\tL}{(\yZ*\yZ - \R*\R)/(\xK*\xK + (\yK-\yZ)*(\yK-\yZ))}
+  \coordinate (L) at ({\tL*\xK}, {\yZ + \tL*(\yK-\yZ)});
+
+  % Intersection Th of chord D--H with vertical axis AG (x = 0)
+  \pgfmathsetmacro{\xD}{-\xB}
+  \pgfmathsetmacro{\yTh}{(\yB*(-\xH) + \yH*\xD)/(\xD - \xH)}
+  \coordinate (Th) at (0, \yTh);
+
+  % Exact second intersection M of ray K->Th with circle(E, R)
+  % Parametrize K + s*(Th - K); s = 0 is K; other root s = -2*(K . v)/|v|^2
+  \pgfmathsetmacro{\vx}{-\xK}
+  \pgfmathsetmacro{\vy}{\yTh - \yK}
+  \pgfmathsetmacro{\sM}{-2*(\xK*\vx + \yK*\vy)/(\vx*\vx + \vy*\vy)}
+  \coordinate (M) at ({\xK + \sM*\vx}, {\yK + \sM*\vy});
+
+  % Draw circle & lines matching Heiberg H458
+  \draw[epicycle] (E) circle (\R);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (Z) -- (B);
+  \draw[mainline] (Z) -- (L);
+  \draw[mainline] (D) -- (H);
+  \draw[mainline] (K) -- (M);
+  \draw[thinaux] (B) -- (K);
+  \draw[thinaux] (D) -- (K);
+  \draw[thinaux] (E) -- (K);
+  \draw[thinaux] (E) -- (H);
+  \draw[auxline] (Z) -- (N);
+  \draw[auxline] (Th) -- (N);
+
+  % Points & Labels matching Heiberg H458
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M,N} \node[pt] at (\p) {};
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, above left] at (B) {$\gB$};
+  \node[lbl, above right] at (D) {$\gD$};
+  \node[lbl, left=3pt] at (E) {$\gE$};
+  \node[lbl, above left=1pt] at (L) {$\gL$};
+  \node[lbl, left=2pt] at (N) {$\gN$};
+  \node[lbl, below left=1pt] at (K) {$\gK$};
+  \node[lbl, below left=1pt] at (H) {$\gH$};
+  \node[lbl, below right=1pt] at (Th) {$\gTh$};
+  \node[lbl, right=2pt] at (M) {$\gM$};
+  \node[lbl, below right=1pt] at (G) {$\gG$};
+  \node[lbl, below] at (Z) {$\gZ$};
+\end{tikzpicture}

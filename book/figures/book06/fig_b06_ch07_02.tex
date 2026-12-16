@@ -1,0 +1,18 @@
+% book/figures/book06/fig_b06_ch07_02.tex
+% Book VI Ch. 7 (Heiberg H506): Partial eclipse immersion/emersion right triangle
+\begin{tikzpicture}[geom, scale=1.05]
+  \coordinate (A) at (0, 2.55);
+  \coordinate (G) at (0, 0);
+  \coordinate (B) at (-1.25, 0);
+  \coordinate (D) at (1.25, 0);
+
+  \draw[mainline] (A) -- (B) -- (D) -- cycle;
+  \draw[mainline] (A) -- (G);
+  \draw[thinaux] (0,0.16) -- (0.16,0.16) -- (0.16,0);
+
+  \foreach \p in {A,B,G,D} \node[pt] at (\p) {};
+  \node[lbl, above=2pt] at (A) {$\gA$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, below=2pt] at (G) {$\gG$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+\end{tikzpicture}

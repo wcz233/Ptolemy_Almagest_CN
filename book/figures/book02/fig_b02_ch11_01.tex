@@ -1,0 +1,48 @@
+% 卷二第 11 章图 1（引理 1：距同一分点等距之黄道点与同一地平圈交角相等，海伯格 H154）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.55}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (A) at (84:\R);
+  \coordinate (B) at (174:\R);
+  \coordinate (G) at (-90:\R);
+  \coordinate (D) at (-4:\R);
+  \coordinate (Th) at (-146:\R);
+  \coordinate (M) at (26:\R);
+
+  % 赤道半圆 Α-Ζ-Ε-Κ-Γ
+  \path[name path=eq] (A) .. controls (-0.04, 0.45) and (-0.10, -0.50) .. (G);
+  % 地平半圆 Β-Η-Ε-Λ-Δ
+  \path[name path=hor] (B) .. controls (-0.50, -0.14) and (0.50, -0.18) .. (D);
+  \path[name intersections={of=eq and hor, by=E}];
+
+  % 取赤道上两点 Ζ（Ε 上方）与 Κ（Ε 下方）
+  \path[name path=zcut] (-1.0, 0.92) -- (1.0, 0.92);
+  \path[name path=kcut] (-1.0, -0.96) -- (1.0, -0.96);
+  \path[name intersections={of=eq and zcut, by=Z}];
+  \path[name intersections={of=eq and kcut, by=K}];
+
+  % 黄道弧段 Ζ-Η-Θ 与 Κ-Λ-Μ
+  \path[name path=ec1] (Z) .. controls (-0.55, 0.30) and (-0.98, -0.30) .. (Th);
+  \path[name path=ec2] (K) .. controls (0.30, -0.25) and (0.78, 0.32) .. (M);
+  \path[name intersections={of=ec1 and hor, by=H}];
+  \path[name intersections={of=ec2 and hor, by=L}];
+
+  \draw[mainline] (A) .. controls (-0.04, 0.45) and (-0.10, -0.50) .. (G);
+  \draw[mainline] (B) .. controls (-0.50, -0.14) and (0.50, -0.18) .. (D);
+  \draw[mainline] (Z) .. controls (-0.55, 0.30) and (-0.98, -0.30) .. (Th);
+  \draw[mainline] (K) .. controls (0.30, -0.25) and (0.78, 0.32) .. (M);
+
+  \foreach \p in {A,B,G,D,E,Z,K,H,L,Th,M}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above] at (A) {$\gA$};
+  \node[lbl, left] at (B) {$\gB$};
+  \node[lbl, below] at (G) {$\gG$};
+  \node[lbl, right] at (D) {$\gD$};
+  \node[lbl, above right=0.5pt] at (E) {$\gE$};
+  \node[lbl, right=1.5pt] at (Z) {$\gZ$};
+  \node[lbl, left=1.5pt] at (K) {$\gK$};
+  \node[lbl, below right=0.5pt] at (H) {$\gH$};
+  \node[lbl, below right=0.5pt] at (L) {$\gL$};
+  \node[lbl, below left=0.5pt] at (Th) {$\gTh$};
+  \node[lbl, above right=0.5pt] at (M) {$\gM$};
+\end{tikzpicture}

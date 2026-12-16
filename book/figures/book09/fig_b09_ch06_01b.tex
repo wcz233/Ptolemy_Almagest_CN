@@ -1,0 +1,50 @@
+% book/figures/book09/fig_b09_ch06_01b.tex
+% Book IX Ch. 6 (Heiberg H254): General equant model for Saturn, Jupiter, Mars, Venus
+% (Configuration B: epicycle near apogee, matching Heiberg H254)
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.95}
+  \def\e{0.44}   % DZ = ZE = e, so DE = 2e
+  \def\repi{0.58}
+  \def\angTh{136} % direction from D to epicycle center Theta (upper left)
+
+  \coordinate (D) at (0, \e);
+  \coordinate (Z) at (0, 0);
+  \coordinate (E) at (0, -\e);
+  \coordinate (A) at (0, \e + \R);
+  \coordinate (G) at (0, \e - \R);
+  \coordinate (H) at (0, \R);
+  \coordinate (K) at (0, -\R);
+  \coordinate (B) at ($(D) + (192:\R)$);
+
+  % Compute Theta = intersection of ray from D at angle angTh with deferent circle (center Z, radius R)
+  \pgfmathsetmacro{\bt}{\e * sin(\angTh)}
+  \pgfmathsetmacro{\tTh}{-\bt + sqrt(\bt*\bt + \R*\R - \e*\e)}
+  \coordinate (Th) at ($(D) + (\angTh:\tTh)$);
+  \coordinate (M) at ($(D) + (\angTh:{\tTh - \repi})$);
+  \coordinate (L) at ($(D) + (\angTh:{\tTh + \repi})$);
+
+  % Circles
+  \draw[circleline] (D) circle (\R);
+  \draw[eccentric] (Z) circle (\R);
+  \draw[epicycle] (Th) circle (\repi);
+
+  % Lines
+  \draw[mainline] (A) -- (K);
+  \draw[mainline] (D) -- (L);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,Z,H,Th,K,L,M} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H254
+  \node[lbl, above left=0pt] at (A) {$\gA$};
+  \node[lbl, below left=0pt] at (H) {$\gH$};
+  \node[lbl, right=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (Z) {$\gZ$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, above right=0pt] at (G) {$\gG$};
+  \node[lbl, above right=0pt] at (K) {$\gK$};
+  \node[lbl, left=2pt] at (B) {$\gB$};
+  \node[lbl, below left=1pt] at (M) {$\gM$};
+  \node[lbl, below left=1pt] at (Th) {$\gTh$};
+  \node[lbl, above left=1pt] at (L) {$\gL$};
+\end{tikzpicture}

@@ -1,0 +1,89 @@
+% book/figures/book09/fig_b09_ch10_01.tex
+% Book IX Ch. 10 (H284): Ptolemy's AD 139 May 17 observation (42°34' from perigee E)
+\begin{tikzpicture}[geom, scale=0.92]
+  % Vertical apsidal line A-B-Gamma-Delta-E; BGamma = GammaDelta = 1.45
+  \def\eUnit{1.45}
+  \def\kDeg{42.567} % 42°34'
+  \coordinate (A) at (0, 2.75);
+  \coordinate (B) at (0, 2.05);
+  \coordinate (G) at (0, 0.60);
+  \coordinate (D) at (0, -0.85);
+  \coordinate (E) at (0, -3.55);
+
+  % H at angle kDeg clockwise from BG (down-left of B), BH = BGamma = eUnit
+  \pgfmathsetmacro{\Hx}{-\eUnit * sin(\kDeg)}
+  \pgfmathsetmacro{\Hy}{2.05 - \eUnit * cos(\kDeg)}
+  \coordinate (H) at (\Hx, \Hy);
+
+  % Ray GZ down-right at angle kDeg from GE: direction u = (sin k, -cos k) = -(90 - k) deg
+  \pgfmathsetmacro{\ux}{sin(\kDeg)}
+  \pgfmathsetmacro{\uy}{-cos(\kDeg)}
+  \pgfmathsetmacro{\uAng}{atan2(\uy, \ux)}
+
+  % Foot M of H on backward extension of GZ
+  \pgfmathsetmacro{\tM}{(\Hx - 0)*\ux + (\Hy - 0.60)*\uy}
+  \coordinate (M) at ({\tM * \ux}, {0.60 + \tM * \uy});
+
+  % Foot N of D on GZ
+  \pgfmathsetmacro{\tN}{(0 - 0)*\ux + (-0.85 - 0.60)*\uy}
+  \coordinate (N) at ({\tN * \ux}, {0.60 + \tN * \uy});
+
+  % Epicycle center Z on ray GZ
+  \def\tZ{3.75}
+  \pgfmathsetmacro{\Zx}{\tZ * \ux}
+  \pgfmathsetmacro{\Zy}{0.60 + \tZ * \uy}
+  \coordinate (Z) at (\Zx, \Zy);
+  \def\rEp{1.10}
+
+  % Mean apogee Theta (on GZ extended) and true apogee K (on DZ extended)
+  \coordinate (Th) at ($(Z) + (\uAng:\rEp)$);
+  \pgfmathsetmacro{\vAng}{atan2(\Zy - (-0.85), \Zx - 0)}
+  \coordinate (K) at ($(Z) + (\vAng:\rEp)$);
+
+  % Planet Lambda at 99°27' ccw from mean apogee Theta on epicycle
+  \pgfmathsetmacro{\lamAng}{\uAng + 99.45}
+  \pgfmathsetmacro{\Lx}{\Zx + \rEp * cos(\lamAng)}
+  \pgfmathsetmacro{\Ly}{\Zy + \rEp * sin(\lamAng)}
+  \coordinate (L) at (\Lx, \Ly);
+
+  % Perpendicular ZXi from Z onto line DL
+  \pgfmathsetmacro{\dlx}{\Lx - 0}
+  \pgfmathsetmacro{\dly}{\Ly - (-0.85)}
+  \pgfmathsetmacro{\dlLenSq}{\dlx*\dlx + \dly*\dly}
+  \pgfmathsetmacro{\tXi}{((\Zx - 0)*\dlx + (\Zy - (-0.85))*\dly) / \dlLenSq}
+  \coordinate (Xi) at ({\tXi * \dlx}, {-0.85 + \tXi * \dly});
+
+  % Epicycle
+  \draw[epicycle] (Z) circle (\rEp);
+
+  % Main lines
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (H) -- (G);
+  \draw[mainline] (H) -- (Z);
+  \draw[mainline] (M) -- (Th);
+  \draw[mainline] (H) -- (M);
+  \draw[mainline] (D) -- (N);
+  \draw[mainline] (D) -- (K);
+  \draw[mainline] (D) -- (L);
+  \draw[thinaux] (Z) -- (L);
+  \draw[thinaux] (Z) -- (Xi);
+
+  % Points
+  \foreach \p in {A,B,G,D,E,H,M,N,Z,Th,K,L,Xi} \node[pt] at (\p) {};
+
+  % Labels matching Heiberg H284
+  \node[lbl, right=2pt] at (A) {$\gA$};
+  \node[lbl, right=2pt] at (B) {$\gB$};
+  \node[lbl, right=2pt, yshift=1pt] at (G) {$\gG$};
+  \node[lbl, left=2pt] at (D) {$\gD$};
+  \node[lbl, right=2pt] at (E) {$\gE$};
+  \node[lbl, left=2pt] at (H) {$\gH$};
+  \node[lbl, above left=1pt] at (M) {$\gM$};
+  \node[lbl, above right=0pt] at (N) {$\gN$};
+  \node[lbl, below left=1pt] at (Z) {$\gZ$};
+  \node[lbl, below right=1pt] at (Th) {$\gTh$};
+  \node[lbl, right=2pt, yshift=-2pt] at (K) {$\gK$};
+  \node[lbl, above right=1pt] at (L) {$\gL$};
+  \node[lbl, above=2pt] at (Xi) {$\gX$};
+\end{tikzpicture}

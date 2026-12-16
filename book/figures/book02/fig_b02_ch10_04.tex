@@ -1,0 +1,32 @@
+% 卷二第 10 章图 4（秋分点与春分点处黄道与子午圈交角，海伯格 H150）
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\R{1.48}
+  \draw[circleline] (0,0) circle (\R);
+  \coordinate (A) at (110:\R);
+  \coordinate (G) at (-70:\R);
+  \coordinate (D) at (30:\R);
+  \coordinate (B) at (210:\R);
+
+  % 赤道半圆 Α-Ε-Γ
+  \path[name path=eq] (A) .. controls (0.14, 0.32) and (0.28, -0.45) .. (G);
+  % 黄道半圆 Α-Ζ-Γ（微向左凸）
+  \path[name path=ec] (A) .. controls (-0.32, 0.25) and (-0.18, -0.60) .. (G);
+  % 极点 Α 之大圆半圆 Β-Ζ-Ε-Δ
+  \path[name path=pol] (B) .. controls (-0.25, -0.26) and (0.48, 0.16) .. (D);
+
+  \path[name intersections={of=eq and pol, by=E}];
+  \path[name intersections={of=ec and pol, by=Z}];
+
+  \draw[mainline] (A) .. controls (0.14, 0.32) and (0.28, -0.45) .. (G);
+  \draw[mainline] (A) .. controls (-0.32, 0.25) and (-0.18, -0.60) .. (G);
+  \draw[mainline] (B) .. controls (-0.25, -0.26) and (0.48, 0.16) .. (D);
+
+  \foreach \p in {A,B,G,D,E,Z}{\fill (\p) circle (1.15pt);}
+
+  \node[lbl, above left=0.5pt] at (A) {$\gA$};
+  \node[lbl, below left=0.5pt] at (B) {$\gB$};
+  \node[lbl, below right=0.5pt] at (G) {$\gG$};
+  \node[lbl, above right=0.5pt] at (D) {$\gD$};
+  \node[lbl, above right=1.5pt] at (E) {$\gE$};
+  \node[lbl, below left=2pt] at (Z) {$\gZ$};
+\end{tikzpicture}
