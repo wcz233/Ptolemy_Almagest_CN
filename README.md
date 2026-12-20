@@ -1,5 +1,7 @@
 # 托勒密《天文学大成》（*Almagest* 十三卷全本）中文全译注本
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 > **Κλαυδίου Πτολεμαίου Μαθηματικὴ Σύνταξις / Syntaxis Mathematica / Almagestum** — Claudius Ptolemaeus（约公元 147–150 年）
 
 ## 项目说明
@@ -37,3 +39,7 @@ cd book
 xelatex -interaction=nonstopmode main_public_domain.tex
 xelatex -interaction=nonstopmode main_public_domain.tex
 ```
+
+## 许可证
+
+本仓库中的中文译注、LaTeX 源码、TikZ 矢量图及脚本等原创内容采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）许可协议（历史原典底本仍属公有领域）。

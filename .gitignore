@@ -20,6 +20,7 @@
 
 # 白名单跟踪文件
 !.gitignore
+!/LICENSE
 !README.md
 !ROADMAP.md
 !/Ptolemy_Almagest_PublicDomain.pdf
