@@ -32,6 +32,14 @@
 - `book/scripts/`：数据转 LaTeX 表格自动生成与核验脚本
 - `book/public_chapters/`：卷首、全十三卷正文与四篇公共附录源码
 
+## 英文字母点标版
+
+[阅读补丁版 PDF](Ptolemy_Almagest_PublicDomain_LatinLabels.pdf)　·　[生成脚本](latin_labels.py)
+
+几何图、弦与弧的组合标记、黄极下标和观测表中的图形引用按同一顺序转写，ΖΗΘ 对应 FGH。原文引语、星名、星官、中外天文对照、天文量和数表的单位都沿用原版。
+
+在本书仓库根目录运行 `python latin_labels.py`，使用 XeLaTeX 生成独立的补丁版。原稿和原版 PDF 保持不变。`--check` 可单独检查改写，`--source 新目录` 可导出排版用的 TeX 文件。
+
 ## 本地编译
 
 进入 `book/` 目录执行两轮 XeLaTeX 编译：

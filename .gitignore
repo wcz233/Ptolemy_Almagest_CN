@@ -32,3 +32,7 @@
 !/book/data/**/*.json
 !/book/scripts/*.py
 !/book/public_chapters/**/*.tex
+
+# 独立的英文字母点标版
+!/latin_labels.py
+!/Ptolemy_Almagest_PublicDomain_LatinLabels.pdf
