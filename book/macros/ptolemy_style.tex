@@ -1,6 +1,6 @@
 % =============================================================================
 % macros/ptolemy_style.tex
-% 托勒密《天文学大成》（Almagest）排版样式、六十进制记法、语义环境与 Lean 接口宏包
+% 托勒密《天文学大成》排版、六十进制记法与篇章环境
 % 适配 XeLaTeX + ctexbook (fontset=none)，零 xeCJK 字体告警
 % =============================================================================
 
@@ -227,7 +227,7 @@
 \newcommand{\gXi}{\Xi}
 
 % =============================================================================
-% 规范锚点、海伯格边码与四类校注/形式化钩子
+% 章题编号、海伯格页码与注释
 % =============================================================================
 
 % 1. 全局唯一语义锚点：\almagestid{I.10.PtolemyThm}（采用 \marginnote，在 tcolorbox 内外均零冲突）
@@ -280,34 +280,8 @@
 % 4. 学术脚注体系（遵循 ZH-10：译者注统一标明“——译者注”，与古注/异文注严格区分）
 \newcommand{\variantnote}[1]{\footnote{【传本异文】#1}}
 \newcommand{\theonnote}[1]{\footnote{【赛翁古注】#1}}
-\newcommand{\erratanote}[1]{\footnote{【待核勘误·Lean 钩子】#1}}
+\newcommand{\calcnote}[1]{\footnote{【数值校注】#1}}
 \newcommand{\transnote}[1]{\footnote{#1——译者注}}
-
-% 4. 第三阶段 Lean 4 静默形式化接口（第一、二阶段隐藏输出；切换 \showleantrue 即可批量激活）
-\newif\ifshowlean
-\showleanfalse
-\newcommand{\leanref}[1]{%
-  \ifshowlean
-    \marginnote{\raggedright\tiny\ttfamily\color{ptolteal}Lean:\,#1}[0.8\baselineskip]%
-  \fi
-  \ignorespaces
-}
-\newenvironment{formalcomment}{%
-  \ifshowlean
-    \begin{tcolorbox}[breakable, enhanced, colback=ptolmodbg, colframe=ptolteal,
-      boxrule=0.5pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
-      fonttitle=\small\heiti\bfseries, title={【Lean 4 形式化与机器核验注记】}]
-    \small
-  \else
-    \setbox0=\vbox\bgroup
-  \fi
-}{%
-  \ifshowlean
-    \end{tcolorbox}
-  \else
-    \egroup
-  \fi
-}
 
 % =============================================================================
 % 五类《天文学大成》专属语义环境
@@ -357,7 +331,7 @@
   title={【算法规范】#2}, #1
 }
 
-% E. 现代数学 / 天体力学旁注块（严格与古文直译分层，便于第三阶段 Lean 抽取目标陈述）
+% E. 数学与天体力学旁注
 \newtcolorbox{modernnote}[1][现代数学与天体力学旁注]{
   breakable, enhanced,
   colback=ptolmodbg, colframe=ptolteal!75!black,

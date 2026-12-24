@@ -139,11 +139,11 @@ def generate_chord_table_full360():
         r'\begin{quote}\footnotesize\kaishu',
         r"\textbf{【《圆内弦表》海伯格底本校勘注】}上表全部 360 行均忠实录自海伯格 Teubner 校勘本（\textsf{H48–H63}），末栏 $\Delta''$ 为海伯格本表列值减去现代精确值 $120\sin(\alpha/2)$ 四舍五入至秒位后的差值（单位：六十进制秒）。全表除极少数传抄异文外，绝大多数条目与精确值误差均在 $\pm 1''$ 以内。表内上标校勘如下：",
         r"\textsuperscript{a} $72^\circ 00'$：海伯格据抄本 D 印作 $70;32,04$，抄本 A、B、C 及卷一第十章正文（\textsf{H35}）均作精确值 $70;32,03$。",
-        r"\textsuperscript{b} $88^\circ 30'$：海伯格 \textsf{H55} 印作 \grk{πγ μα δ}（$83;41,04$），系希腊字母 \grk{α}/\grk{δ} 混讹，原应作 \grk{πγ μδ δ}（$83;44,04$，精确值 $83;44,05$，由相邻增差 $0;0,45,06$ 也可反证）。",
+        r"\textsuperscript{b} $88^\circ 30'$：海伯格 \textsf{H55} 印作 $83;41,04$，系希腊字母 \grk{α}/\grk{δ} 混讹，原应作 $83;44,04$（精确值 $83;44,05$，由相邻增差 $0;0,45,06$ 也可反证）。",
         r"\textsuperscript{c} $97^\circ 00'$：海伯格据抄本 A、B、C 印作 $89;52,27$，抄本 D 作精确值 $89;52,29$。",
         r"\textsuperscript{d} $108^\circ 00'$：海伯格据抄本 A、B、C 印作 $97;04,56$，抄本 D 作精确值 $97;04,55$。",
-        r"\textsuperscript{e} $118^\circ 30'$：海伯格 \textsf{H58} 印作 \grk{ργ ζ μα}（$103;07,41$），同系 \grk{α}/\grk{δ} 抄讹，原应作 \grk{μδ}（精确值 $103;07,44$）。",
-        r"\textsuperscript{f} $143^\circ 00'$：海伯格 \textsf{H60} 据抄本 A、B、C 印作 \grk{ριγ μζ κς}（$113;47,26$），抄本 D 作 \grk{νς}（精确值 $113;47,56$）。",
+        r"\textsuperscript{e} $118^\circ 30'$：海伯格 \textsf{H58} 印作 $103;07,41$，同系 \grk{α}/\grk{δ} 抄讹，原应作 $103;07,44$。",
+        r"\textsuperscript{f} $143^\circ 00'$：海伯格 \textsf{H60} 据抄本 A、B、C 印作 $113;47,26$，抄本 D 作 $113;47,56$，与精确值相合。",
         r'\end{quote}',
         '',
     ]
@@ -234,9 +234,9 @@ def generate_inclination_table():
         r"\textbf{【《黄赤偏角表》海伯格底本校勘注】}本表以托勒密卷一第 12 章测定的黄赤交角 $\varepsilon = 23^\circ 51' 20''$ 为基准，给出自春分点起算的黄道弧 $\lambda$（$1^\circ\text{--}90^\circ$）对应的子午圈弧（赤纬 $\delta$）；$\Delta''$ 为表列值减去 $\arcsin(\sin 23^\circ 51' 20'' \sin\lambda)$ 精确值的角秒差。表内上标校勘如下：",
         r"\textsuperscript{a} $27^\circ$：各抄本均作 $10^\circ 34' 57''$（较精确值 $10^\circ 34' 48''$ 偏大 $9''$）。",
         r"\textsuperscript{b} $30^\circ$：海伯格据抄本 B、D 作 $11^\circ 39' 59''$（抄本 A、C 作 $11^\circ 39' 55''$；精确值 $11^\circ 40' 00''$）。",
-        r"\textsuperscript{c} $45^\circ$：海伯格 \textsf{H81} 印作 \grk{ις λζ κ}（$16^\circ 37' 20''$），系希腊字母 \grk{β}（$2$）误抄为 \grk{κ}（$20$），精确值应为 $16^\circ 37' 02''$。",
+        r"\textsuperscript{c} $45^\circ$：海伯格 \textsf{H81} 印作 $16^\circ 37' 20''$，系表示 2 的 \grk{β} 误抄为表示 20 的 \grk{κ}，精确值应为 $16^\circ 37' 02''$。",
         r"\textsuperscript{d} $51^\circ$：作 $18^\circ 19' 15''$（较精确值 $18^\circ 19' 07''$ 偏大 $8''$）。",
-        r"\textsuperscript{e} $69^\circ$：作 $22^\circ 11' 11''$（较精确值 $22^\circ 11' 00''$ 偏大 $11''$，可能系秒位受分位 \grk{ια} 沾染）。",
+        r"\textsuperscript{e} $69^\circ$：作 $22^\circ 11' 11''$（较精确值 $22^\circ 11' 00''$ 偏大 $11''$，可能系秒位受分位 11 沾染）。",
         r"\textsuperscript{f} $81^\circ$：作 $23^\circ 32' 30''$（较精确值 $23^\circ 32' 38''$ 偏小 $8''$）。",
         r'\end{quote}',
         '',
@@ -284,11 +284,11 @@ def generate_umi_star_table():
         ident = f"{r['bayer']} (HIP\\,{r['hip']})"
         tag = ''
         if r['cat_no'] == '3':
-            tag = r"\variantnote{海伯格据多数抄本作双子座 $16^\circ 00'$（\grk{ις}）；抄本 B 作 $10^\circ 10'$（\grk{ι ςʹ}）。Peters \& Knobel (1915, p.\,96) 指出 \grk{ις} 系由 \grk{ι ςʹ} 抄讹（$\varepsilon$\,UMi 实测黄经近 $10^\circ 10'$），又多数阿拉伯译本将黄纬 $74^\circ 20'$ 记作 $74^\circ 00'$。}"
+            tag = r"\variantnote{海伯格据多数抄本作双子座 $16^\circ 00'$；抄本 B 作 $10^\circ 10'$。Peters \& Knobel (1915, p.\,96) 指出 \grk{ις} 系由 \grk{ι ςʹ} 抄讹（$\varepsilon$\,UMi 实测黄经近 $10^\circ 10'$），又多数阿拉伯译本将黄纬 $74^\circ 20'$ 记作 $74^\circ 00'$。}"
         elif r['cat_no'] == '5':
-            tag = r"\variantnote{海伯格印本 \textsf{H39} 清晰作 \grk{οζ Γ\textsuperscript{ο}}（北 $77^\circ 40'$）；First1KGreek XML OCR 误作 \grk{ος}（$76^\circ 40'$），此处依海伯格原页校定。}"
+            tag = r"\variantnote{海伯格印本 \textsf{H39} 清晰作 \grk{οζ Γ\textsuperscript{ο}}（北 $77^\circ 40'$）；First1KGreek XML OCR 误作 $76^\circ 40'$，此处依海伯格原页校定。}"
         elif r['cat_no'] == '6':
-            tag = r"\variantnote{海伯格（\textsf{H39}）与马尼提乌斯作巨蟹座 $17^\circ 30'$（\grk{ιζ $\angle$ʹ}）；Peters \& Knobel (1915, p.\,96) 考订 Paris gr.\,2389、Vat. gr.\,1594 及全部阿拉伯传本均作 $17^\circ 10'$。}"
+            tag = r"\variantnote{海伯格（\textsf{H39}）与马尼提乌斯作巨蟹座 $17^\circ 30'$；Peters \& Knobel (1915, p.\,96) 考订 Paris gr.\,2389、Vat. gr.\,1594 及全部阿拉伯传本均作 $17^\circ 10'$。}"
         lines.append(
             f"{r['const_seq']} & {r['zh_desc']}{tag} & {r['sign_zh']} & {lon} & {lat} & {r['mag']} & {ident} \\\\"
         )
@@ -471,7 +471,7 @@ def generate_b02_ch08_ascensions():
         r"\textsuperscript{a} 第 9 带博里斯忒涅斯河口（即第聂伯河口，$16^{\mathrm{h}}$）：卷 II.6（\textsf{H110}）给出纬度 $48^\circ 32'$，而本表表头（\textsf{H138}）诸抄本均略作 $48^\circ$（抄本 D 作 $48^\circ 00'$）；实际表内升度系据最长白昼 $16^{\mathrm{h}}$（$\Delta H_{\max}=30^\circ$）推算。",
         r"\textsuperscript{b} 第 10 带不列颠最南端（$16\frac{1}{2}^{\mathrm{h}}$）：卷 II.6（\textsf{H111}）作 $51^\circ 40'$（$51\frac{2}{3}^\circ$），本表表头（\textsf{H140}）作 $51^\circ 30'$（按 $16\frac{1}{2}^{\mathrm{h}}$ 精确反算纬度为 $51^\circ 30' 39''$，此处表头反更精确）。",
         r"\textsuperscript{c} 第 11 带塔纳伊斯河口（即顿河入海口，$17^{\mathrm{h}}$）：本表表头（\textsf{H140}）海伯格印作 $54^\circ 01'$（抄本 D 作 $54^\circ 30'$），与卷 II.6 抄本 B、C、D 及精确反算值 $54^\circ 00' 28''$ 一致。",
-        r"\textsuperscript{d} 第 11 带金牛座 $20^\circ$ 累计值：诸古抄本 A、B、C、D 原误作 $20^\circ 45'$（\grk{κ με}），海伯格从抄本 A\textsuperscript{3} 校正为 $20^\circ 49'$（\grk{κ μθ}，$15^\circ 45' + 5^\circ 04' = 20^\circ 49'$）。",
+        r"\textsuperscript{d} 第 11 带金牛座 $20^\circ$ 累计值：诸古抄本 A、B、C、D 原误作 $20^\circ 45'$，海伯格从抄本 A\textsuperscript{3} 校正为 $20^\circ 49'$（$15^\circ 45' + 5^\circ 04' = 20^\circ 49'$）。",
         r'\end{quote}',
         '',
     ]
@@ -652,8 +652,8 @@ def generate_b02_ch13_angles():
         r"\textbf{【卷 II.13 七大气候带交角总表海伯格底本校勘注】}以上十四表完整收录自麦罗埃（$13^{\mathrm{h}}$）至博里斯忒涅斯河口（$16^{\mathrm{h}}$）七大经典气候带十二黄道宫初度共 621 行天顶距与东西高弧交角数据（海伯格本 \textsf{H174–H187}）。全表经程序验算，严格满足卷 II.12 引理 1（距二至点对称宫天顶距相等、东西交角互补）与引理 2（同宫同小时东西交角之和等于子午交角两倍或差 $\pm 180^\circ$）。",
         r"第 1 气候带麦罗埃（纬度 $16^\circ 27'$，位于北回归线以南）表中标注之“\textsuperscript{北}”“\textsuperscript{南}”严格对应海伯格底本 \grk{β\textsuperscript{ο}}（\grk{βόρειον}，该时刻黄道上中天点位于天顶以北）与 \grk{ν\textsuperscript{ο}}（\grk{νότιον}，上中天点位于天顶以南），标志发生跨越天顶之 $\pm 180^\circ$ 跳变；自第 2 气候带赛伊尼（北回归线）以北各带，黄道终年不越天顶以北，故不再另标。",
         r"表内上标校勘如下：\textsuperscript{a} 麦罗埃巨蟹座 $4^{\mathrm{h}}$ 西交角：海伯格 \textsf{H174} 印作 $4^\circ 53'$（与东交角 $175^\circ 06'$ 之和为 $179^\circ 59'$，严密对称值应为 $4^\circ 54'$）；",
-        r"\textsuperscript{b} 麦罗埃宝瓶座 $3^{\mathrm{h}}$ 西交角：海伯格 \textsf{H175} 印本失落十位字母 \grk{κ} 而作 \grk{γ νζ}（$3^\circ 57'$），据对称宫人马座东交角 $156^\circ 03'$ 反推（$180^\circ - 156^\circ 03' = 23^\circ 57'$）校定为 $23^\circ 57'$；",
-        r"\textsuperscript{c} 赫勒斯滂金牛座 $2^{\mathrm{h}}$ 西交角：海伯格 \textsf{H183} 仅印度数 \grk{λβ}（$32^\circ$）而脱漏分位 \grk{λ}，据对称宫室女座东交角 $147^\circ 30'$ 反推（$180^\circ - 147^\circ 30' = 32^\circ 30'$）校补为 $32^\circ 30'$。",
+        r"\textsuperscript{b} 麦罗埃宝瓶座 $3^{\mathrm{h}}$ 西交角：海伯格 \textsf{H175} 印本失落十位字母 \grk{κ} 而作 $3^\circ 57'$，据对称宫人马座东交角 $156^\circ 03'$ 反推（$180^\circ - 156^\circ 03' = 23^\circ 57'$）校定为 $23^\circ 57'$；",
+        r"\textsuperscript{c} 赫勒斯滂金牛座 $2^{\mathrm{h}}$ 西交角：海伯格 \textsf{H183} 仅印度数 $32^\circ$而脱漏分位 \grk{λ}，据对称宫室女座东交角 $147^\circ 30'$ 反推（$180^\circ - 147^\circ 30' = 32^\circ 30'$）校补为 $32^\circ 30'$。",
         r"此外，托勒密原算值中个别条目（如赛伊尼巨蟹座 $3^{\mathrm{h}}$、黑海中部狮子座 $1^{\mathrm{h}}$）较现代球面三角精确值偏离约 $1^\circ\text{--}2^\circ$，均属托勒密原表固有计算误差（诸古抄本及对称宫彼此吻合），本表悉依底本忠实保留。",
         r'\end{quote}',
         '',
@@ -808,7 +808,7 @@ def generate_b03_ch02_sun_mean():
         '',
         r'\begin{quote}\footnotesize\kaishu',
         r"\textbf{【《太阳平运动表》海伯格底本校勘注】}全表三组共 129 行（18 年周期 45 行、单年 18 行、小时 24 行、埃及月 12 行、单日 30 行），每行精确至六十进制第六位（$\zeta' = 60^{-6}$ 度），均以日平运动 $0^\circ 59' 08'' 17''' 13'''' 12''''' 31''''''$ 严格线性倍乘生成；小时栏全部 24 行精确等于 $\lfloor h \cdot \bar{\omega}_{\text{日}}/24 \rfloor$（向下截断至第六位，第 24 小时恰好还原日平运动末位 $31$）。",
-        r"\textsuperscript{a} 18 年周期表第 342、360、378 年的 $\delta'$ 栏：海伯格印本 \textsf{H210} 第 23–25 行将三行数值循环错位印作 $51, 12, 30$（\grk{να, ιβ, λ}），经精确倍乘核验并由第 396 年（$12+20=32$）反证，原应依次为 $30, 51, 12$（\grk{λ, να, ιβ}），此处予以校定。",
+        r"\textsuperscript{a} 18 年周期表第 342、360、378 年的 $\delta'$ 栏：海伯格印本 \textsf{H210} 第 23–25 行将三行数值循环错位印作 $51, 12, 30$，经精确倍乘核验并由第 396 年（$12+20=32$）反证，原应依次为 $30, 51, 12$，此处予以校定。",
         r"此外，海伯格本 \textsf{H210} 表头与 \textsf{H213} 表尾另附历元备忘：\grk{Ἐπουσία ἀποχῆς ἀπὸ τοῦ ἀπογείου τοῦ ἡλίου Διδύμων μ\textsuperscript{ο} ε λ ἕως τῆς κατὰ τὸ αʹ ἔτος Ναβονασσάρου μέσης ἐποχῆς τοῦ ἡλίου τῶν Ἰχθύων ο με μ\textsuperscript{ο} σξε ιε}（即自太阳远地点双子座 $5^\circ 30'$ 至纳波纳萨尔元年太阳平历元双鱼座 $0^\circ 45'$ 的距角增量为 $265^\circ 15'$，详见卷 III.7）。",
         r'\end{quote}',
         '',
@@ -865,7 +865,7 @@ def generate_b03_ch06_sun_anomaly():
         r'\toprule',
         r"\multicolumn{2}{c|}{\textbf{公共引数（平运动度数）}} & \multicolumn{2}{c}{\textbf{加减均差（\grk{προσθαφαιρέσεις}）}} \\",
         r"\cmidrule(r){1-2}\cmidrule(l){3-4}",
-        r"\textbf{第 1 栏（$\alpha'$，减）} & \textbf{第 2 栏（$\beta'$，加）} & \textbf{度（$\mu^\circ$）} & \textbf{分（$'$）} \\",
+        r"\textbf{第 1 栏（减）} & \textbf{第 2 栏（加）} & \textbf{度（$\mu^\circ$）} & \textbf{分（$'$）} \\",
         r'\midrule',
         r"\multicolumn{4}{c}{\textit{远地点侧两象限（每隔 $6^\circ$，共 15 行）}} \\",
         r'\midrule[0.25pt]',
@@ -1078,8 +1078,8 @@ def generate_b04_ch04_moon_mean():
         '',
         r'\begin{quote}\footnotesize\kaishu',
         r"\textbf{【《月球平运动表》海伯格底本校勘注】}本组三表严格依托勒密在卷 IV.3 末（\textsf{H281}）所定的“三表、每表五栏”体例排布，完整收录海伯格本 \textsf{H282–H293} 共 129 行 $\times$ 4 栏 $= 516$ 项七级六十进制数据（每项精确至 $\zeta' = 60^{-6}$ 度），均以四项日平运动速率（经度 $13;10,34,58,33,30,30^\circ$，异常 $13;03,53,56,17,51,59^\circ$，黄纬 $13;13,45,39,48,56,37^\circ$，距角 $12;11,26,41,20,17,59^\circ$）严格倍乘审计通过。其中小时栏经度采取向下截断 $\lfloor h\cdot D/24\rfloor$，而异常、黄纬、距角三栏采取四舍五入（半进位 $\lfloor (h\cdot D + 12)/24\rfloor$），第 24 小时均精确还原对应日平运动速率。",
-        r"\textsuperscript{a} 小时表第 11 小时黄纬末位：精确值为 $6;03,48,25,44,55,56;57,30^\circ$，按四舍五入（与其余 23 行一致）应作 $57$（\grk{νζ}）；海伯格本 \textsf{H289} 印作 $56$（\grk{νϛ}），疑系 \grk{ζ}/\grk{ϛ} 形近致讹，此处校定为 $57$。",
-        r"此外，海伯格本 \textsf{H282} 与 \textsf{H284} 表头注录的纳波纳萨尔元年托特月初一正午平历元为：经度金牛座 $11^\circ 22'$（\grk{Ταύρου ια κβ}）、异常 $268^\circ 49'$（\grk{σξη μθ}）、自北极限起算黄纬 $354^\circ 15'$（\grk{τνδ ιε}）、日月距角 $70^\circ 37'$（\grk{ο λζ}，即 $41^\circ 22' - 330^\circ 45' + 360^\circ = 70^\circ 37'$，其中 \grk{ο} 为数字 70 而非零），详见卷 IV.8–9 推导。",
+        r"\textsuperscript{a} 小时表第 11 小时黄纬末位：精确值为 $6;03,48,25,44,55,56;57,30^\circ$，按四舍五入（与其余 23 行一致）应作 $57$；海伯格本 \textsf{H289} 印作 $56$，疑系 \grk{ζ}/\grk{ϛ} 形近致讹，此处校定为 $57$。",
+        r"此外，海伯格本 \textsf{H282} 与 \textsf{H284} 表头注录的纳波纳萨尔元年托特月初一正午平历元为：经度金牛座 $11^\circ 22'$、异常 $268^\circ 49'$、自北极限起算黄纬 $354^\circ 15'$、日月距角 $70^\circ 37'$，即 $41^\circ 22' - 330^\circ 45' + 360^\circ = 70^\circ 37'$。此行的 \grk{ο} 表示 70，不能读作零。详见卷 IV.8–9 推导。",
         r'\end{quote}',
         '',
     ]
@@ -1136,7 +1136,7 @@ def generate_b04_ch10_moon_anomaly():
         r'\toprule',
         r"\multicolumn{2}{c|}{\textbf{公共引数（异常度数）}} & \multicolumn{2}{c}{\textbf{加减均差（\grk{προσθαφαιρέσεις}）}} \\",
         r"\cmidrule(r){1-2}\cmidrule(l){3-4}",
-        r"\textbf{第 1 栏（$\alpha'$，减）} & \textbf{第 2 栏（$\beta'$，加）} & \textbf{度（$\mu^\circ$）} & \textbf{分（$'$）} \\",
+        r"\textbf{第 1 栏（减）} & \textbf{第 2 栏（加）} & \textbf{度（$\mu^\circ$）} & \textbf{分（$'$）} \\",
         r'\midrule',
         r"\multicolumn{4}{c}{\textit{远地点侧两象限（每隔 $6^\circ$，共 15 行）}} \\",
         r'\midrule[0.25pt]',
@@ -1236,8 +1236,8 @@ def generate_b05_ch08_moon_full_anomaly():
         r"\captionof{table}{月球总体异常表（45 行，7 栏；$R=49;41^{\mathrm{p}},\, e=10;19^{\mathrm{p}},\, r=5;15^{\mathrm{p}},\, i=5^\circ$；海伯格本 \textsf{H390–H391}）}\label{tab:b05_ch08_moon_full}",
         r'\begin{tabular}{@{}rr|rrrrr@{}}',
         r'\toprule',
-        r"\multicolumn{2}{c|}{\textbf{公共引数}} & \textbf{第 3 栏 ($\gamma'$)} & \textbf{第 4 栏 ($\delta'$)} & \textbf{第 5 栏 ($\varepsilon'$)} & \textbf{第 6 栏 ($\zeta'$)} & \textbf{第 7 栏 ($\eta'$)} \\",
-        r"\textbf{$\alpha'$（行 1）} & \textbf{$\beta'$（行 2）} & \scriptsize\textbf{定向改正} & \scriptsize\textbf{远点均差} & \scriptsize\textbf{近点增量} & \scriptsize\textbf{内插六十分} & \scriptsize\textbf{黄纬（北/南）} \\",
+        r"\multicolumn{2}{c|}{\textbf{公共引数}} & \textbf{第 3 栏} & \textbf{第 4 栏} & \textbf{第 5 栏} & \textbf{第 6 栏} & \textbf{第 7 栏} \\",
+        r"\textbf{第 1 栏} & \textbf{第 2 栏} & \scriptsize\textbf{定向改正} & \scriptsize\textbf{远点均差} & \scriptsize\textbf{近点增量} & \scriptsize\textbf{内插六十分} & \scriptsize\textbf{黄纬（北/南）} \\",
         r'\midrule',
     ]
 
@@ -1268,7 +1268,7 @@ def generate_b05_ch08_moon_full_anomaly():
         r'\begin{quote}\footnotesize\kaishu',
         r"\textbf{【《月球总体异常表》海伯格底本校勘与精度审计】}本表逐行照录海伯格本 \textsf{H390–H391}（45 行、7 栏，共 225 项数值）。原表在第 1 行与第 45 行旁分别注有\grk{βόρειον πέρας}（北极限）与\grk{νότιον πέρας}（南极限）：前 15 行（$0^\circ\text{--}90^\circ$ 与 $270^\circ\text{--}360^\circ$）黄纬在北，后 30 行（$90^\circ\text{--}270^\circ$）黄纬在南。全表经程序按精确几何公式审计通过（第 3 栏最大差 $4.8'$、第 4 栏 $1.15'$、第 5 栏 $5.3'$、第 6 栏 $0;20$、第 7 栏 $1.55'$，局部线性段反映托勒密关键节点内插建表工艺）。",
         r"\textsuperscript{a} 第 4 栏 $120^\circ$ 与 $123^\circ$：本表作 $4^\circ 32'$ 与 $4^\circ 25'$（抄本 D 与卷 IV.10 \textsf{H337} 作 $4^\circ 31'$ 与 $4^\circ 24'$；精确值分别为 $4^\circ 31'51''$ 与 $4^\circ 24'23''$）；",
-        r"\textsuperscript{b} 第 7 栏 $105^\circ$（距交点 $15^\circ$）：海伯格各抄本都作 $1^\circ 16'$（\grk{α ιϛ}），精确值为 $1^\circ 17'33'' \approx 1^\circ 18'$。另据抄本 A 表末古注（\textsf{H391}），本表第 3–7 栏在托勒密晚年所著《实用天文表》（\grk{Πρόχειροι κανόνες}）中重排为“3、5、6、4、黄纬”的顺序。",
+        r"\textsuperscript{b} 第 7 栏 $105^\circ$（距交点 $15^\circ$）：海伯格各抄本都作 $1^\circ 16'$，精确值为 $1^\circ 17'33'' \approx 1^\circ 18'$。另据抄本 A 表末古注（\textsf{H391}），本表第 3–7 栏在托勒密晚年所著《实用天文表》（\grk{Πρόχειροι κανόνες}）中重排为“3、5、6、4、黄纬”的顺序。",
         r'\end{quote}',
         '',
     ]
@@ -1359,7 +1359,7 @@ def generate_b05_ch18_parallax():
         r'\begin{tabular}{@{}r|r|rr|rr|rrr@{}}',
         r'\toprule',
         r"\textbf{天顶距} & \textbf{第 2 栏} & \textbf{第 3 栏} & \textbf{第 4 栏} & \textbf{第 5 栏} & \textbf{第 6 栏} & \textbf{第 7 栏} & \textbf{第 8 栏} & \textbf{第 9 栏} \\",
-        r"\textbf{($\alpha'$)} & \textbf{太阳视差} & \textbf{月第 1 限} & \textbf{第 2 限差} & \textbf{月第 3 限} & \textbf{第 4 限差} & \textbf{远点本轮} & \textbf{近点本轮} & \textbf{偏心均轮} \\",
+        r"\textbf{第 1 栏} & \textbf{太阳视差} & \textbf{月第 1 限} & \textbf{第 2 限差} & \textbf{月第 3 限} & \textbf{第 4 限差} & \textbf{远点本轮} & \textbf{近点本轮} & \textbf{偏心均轮} \\",
         r'\midrule',
     ]
 
@@ -1496,7 +1496,7 @@ def generate_b06_ch03_syzygies():
             r'\begin{tabular}{@{}r|r|rrr@{}}',
             r'\toprule',
             f"\\textbf{{25 年期}} & \\textbf{{第 2 栏}} & \\textbf{{第 3 栏}} & \\textbf{{第 4 栏}} & \\textbf{{第 5 栏}} \\\\",
-            f"\\textbf{{($\\alpha'$ 纪年)}} & \\textbf{{{day_hdr}}} & \\textbf{{太阳距远地点}} & \\textbf{{月球本轮异常}} & \\textbf{{月球自北极黄纬}} \\\\",
+            f"\\textbf{{第 1 栏：纪年}} & \\textbf{{{day_hdr}}} & \\textbf{{太阳距远地点}} & \\textbf{{月球本轮异常}} & \\textbf{{月球自北极黄纬}} \\\\",
             r'\midrule',
         ]
         for idx, r in enumerate(tbl):
@@ -1551,7 +1551,7 @@ def generate_b06_ch03_syzygies():
         r'\captionof{table}{平朔望单年增表（1–24 埃及年，5 栏；合朔与满月通用；海伯格本 \textsf{H470–H471}）}\label{tab:b06_ch03_years}',
         r'\begin{tabular}{@{}r|r|rrr@{}}',
         r'\toprule',
-        r"\textbf{单年 ($\alpha'$)} & \textbf{第 2 栏：增日} & \textbf{第 3 栏：太阳距远地点} & \textbf{第 4 栏：月球本轮异常} & \textbf{第 5 栏：月球自北极黄纬} \\",
+        r"\textbf{第 1 栏：单年} & \textbf{第 2 栏：增日} & \textbf{第 3 栏：太阳距远地点} & \textbf{第 4 栏：月球本轮异常} & \textbf{第 5 栏：月球自北极黄纬} \\",
         r'\midrule',
     ]
     for idx, r in enumerate(yrs):
@@ -1580,7 +1580,7 @@ def generate_b06_ch03_syzygies():
         r'\captionof{table}{平朔望逐月增表（1–12 朔望月，5 栏；合朔与满月通用；海伯格本 \textsf{H471}）}\label{tab:b06_ch03_months}',
         r'\begin{tabular}{@{}r|r|rrr@{}}',
         r'\toprule',
-        r"\textbf{月数 ($\alpha'$)} & \textbf{第 2 栏：增日} & \textbf{第 3 栏：太阳距远地点} & \textbf{第 4 栏：月球本轮异常} & \textbf{第 5 栏：月球自北极黄纬} \\",
+        r"\textbf{第 1 栏：月数} & \textbf{第 2 栏：增日} & \textbf{第 3 栏：太阳距远地点} & \textbf{第 4 栏：月球本轮异常} & \textbf{第 5 栏：月球自北极黄纬} \\",
         r'\midrule',
     ]
     for idx, r in enumerate(mons):
@@ -1730,7 +1730,7 @@ def generate_b06_ch08_eclipses():
         r'\begin{tabular}{@{}rrrc||rrrc@{}}',
         r'\toprule',
         r"\multicolumn{4}{c||}{\textbf{太阳食 · 月球最远距离（$r_\odot=r_{\text{月}}=15'40''$）}} & \multicolumn{4}{c}{\textbf{太阳食 · 月球最近距离（$r_\odot=15'40'',\,r_{\text{月}}=17'40''$）}} \\",
-        r"\textbf{黄纬($\alpha'$)} & \textbf{黄纬($\beta'$)} & \textbf{食分} & \textbf{食入弧} & \textbf{黄纬($\alpha'$)} & \textbf{黄纬($\beta'$)} & \textbf{食分} & \textbf{食入弧} \\",
+        r"\textbf{黄纬 1} & \textbf{黄纬 2} & \textbf{食分} & \textbf{食入弧} & \textbf{黄纬 1} & \textbf{黄纬 2} & \textbf{食分} & \textbf{食入弧} \\",
         r'\midrule',
     ]
     # Align 25 rows of sa centered against 27 rows of sp (pad top & bottom row of sa)
@@ -1762,7 +1762,7 @@ def generate_b06_ch08_eclipses():
         r'\begin{quote}\footnotesize\kaishu',
         r"\textbf{【《日食总表》海伯格底本校勘与审计】}本表照录海伯格本 \textsf{H519}。两表除下列两处外全表与精确勾股解 $\sqrt{(r_\odot+r_{\text{月}})^2 - c^2}$ 偏差均不超过 $1''$：",
         r"\textsuperscript{a} 最远距离表第 4、5 食分处，海伯格各抄本作 $23'27''$ 与 $25'38''$（精确值分别为 $23'21''$ 与 $25'27''$，分别偏大 $6''$ 与 $11''$）；",
-        r"\textsuperscript{b} 最近距离表中心行（$90^\circ 00' / 270^\circ 00'$，食分 $12\frac{4}{5}$）为月轮全掩日轮的全食情形，初亏至食甚总行程为 $r_\odot + r_{\text{月}} = 33'20''$，半食既行程（食既至食甚）为 $r_{\text{月}} - r_\odot = 2'00''$（食入净行程 $31'20''$）；海伯格底本 \textsf{H519}（据抄本 $\mathrm{A^1BC}$）将希腊数字 \grk{λγ κ}（$33'20''$）与旁注半食既 \grk{β ο}（$2'00''$）粘连排作 \grk{λγ κβ ο}，此处析出原义并注明。",
+        r"\textsuperscript{b} 最近距离表中心行（$90^\circ 00' / 270^\circ 00'$，食分 $12\frac{4}{5}$）为月轮全掩日轮的全食情形，初亏至食甚总行程为 $r_\odot + r_{\text{月}} = 33'20''$，半食既行程（食既至食甚）为 $r_{\text{月}} - r_\odot = 2'00''$（食入净行程 $31'20''$）；海伯格底本 \textsf{H519}（据抄本 $\mathrm{A^1BC}$）将总行程 $33'20''$ 与旁注的半食既行程 $2'00''$ 连排为一项。此处按两段行程分列。",
         r'\end{quote}',
         r'\clearpage',
     ]
@@ -1779,7 +1779,7 @@ def generate_b06_ch08_eclipses():
         r'\begin{tabular}{@{}rrccc||rrccc@{}}',
         r'\toprule',
         r"\multicolumn{5}{c||}{\textbf{月食 · 月球最远距离（$r_{\text{月}}=15'40'',\,r_{\text{影}}=40'44''$）}} & \multicolumn{5}{c}{\textbf{月食 · 月球最近距离（$r_{\text{月}}=17'40'',\,r_{\text{影}}=45'56''$）}} \\",
-        r"\textbf{黄纬($\alpha'$)} & \textbf{黄纬($\beta'$)} & \textbf{食分} & \textbf{食入弧} & \textbf{半食既} & \textbf{黄纬($\alpha'$)} & \textbf{黄纬($\beta'$)} & \textbf{食分} & \textbf{食入弧} & \textbf{半食既} \\",
+        r"\textbf{黄纬 1} & \textbf{黄纬 2} & \textbf{食分} & \textbf{食入弧} & \textbf{半食既} & \textbf{黄纬 1} & \textbf{黄纬 2} & \textbf{食分} & \textbf{食入弧} & \textbf{半食既} \\",
         r'\midrule',
     ]
     for i in range(45):
@@ -1804,8 +1804,8 @@ def generate_b06_ch08_eclipses():
         r'\begin{quote}\footnotesize\kaishu',
         r"\textbf{【《月食总表》海伯格底本校勘与精度审计】}本表逐行照录海伯格本 \textsf{H520–H521}（最远距离表与最近距离表各 45 行、5 栏）。最远距离表全表 45 行与精确勾股模型偏差均不超过 $1.2''$；最近距离表除下列三处外亦均在 $1.5''$ 以内：",
         r"\textsuperscript{a} $18$ 食分处，海伯格作食入 $36'37''$、半食既 $26'01''$（精确值 $36'30''$ 与 $26'12''$）；",
-        r"\textsuperscript{b} $20$ 食分处，海伯格据多数抄本作半食既 $27'42''$（\grk{κζ μβ}），而抄本 D 改作精确值 $27'52''$（\grk{κζ νβ}）；",
-        r"\textsuperscript{c} 中心全食行（$90^\circ 00' / 270^\circ 00'$），海伯格作半食既 $28'06''$（\grk{κη ϛ}），实系脱漏字母 \grk{ι} 所致，精确值应为 $r_{\text{影}} - r_{\text{月}} = 45'56'' - 17'40'' = 28'16''$（\grk{κη ιϛ}，抄本 D 刮改残迹仍存 \grk{κη ιϛ}）。",
+        r"\textsuperscript{b} $20$ 食分处，海伯格据多数抄本作半食既 $27'42''$，而抄本 D 改作精确值 $27'52''$；",
+        r"\textsuperscript{c} 中心全食行（$90^\circ 00' / 270^\circ 00'$），海伯格作半食既 $28'06''$，漏记了 $10''$。据抄本 D 的刮改残迹和下式，半食既行程应为 $r_{\text{影}} - r_{\text{月}} = 45'56'' - 17'40'' = 28'16''$。",
         r'\end{quote}',
         r'\clearpage',
     ]
@@ -1821,7 +1821,7 @@ def generate_b06_ch08_eclipses():
         r'\captionof{table}{交食距离改正六十分表（30 行；海伯格本 \textsf{H522} 左）}\label{tab:b06_ch08_corr}',
         r'\begin{tabular}{@{}rr|r@{}}',
         r'\toprule',
-        r"\textbf{异常($\alpha'$)} & \textbf{异常($\beta'$)} & \textbf{内插六十分($\gamma'$)} \\",
+        r"\textbf{异常 1} & \textbf{异常 2} & \textbf{内插六十分} \\",
         r'\midrule',
     ]
     for idx, r in enumerate(co):
@@ -1907,7 +1907,7 @@ def generate_b06_ch12_prosneusis():
         r'\begin{tabular}{@{}c|c|cc@{}}',
         r'\toprule',
         r'\textbf{食分} & \textbf{第 2 栏：日食} & \textbf{第 3 栏：月食} & \textbf{第 4 栏：月全食} \\',
-        r"\textbf{($\alpha'$)} & \textbf{初亏与复圆} & \textbf{初亏与复圆} & \textbf{食既与生光} \\",
+        r"\textbf{第 1 栏} & \textbf{初亏与复圆} & \textbf{初亏与复圆} & \textbf{食既与生光} \\",
         r'\midrule',
     ]
     for idx, r in enumerate(rows):
@@ -1927,8 +1927,8 @@ def generate_b06_ch12_prosneusis():
         '',
         r'\begin{quote}\footnotesize\kaishu',
         r"\textbf{【《食相倾斜角总表》海伯格底本校勘与精度审计】}本表逐行照录海伯格本 \textsf{H544}（22 行，4 栏，按月球平均距离 $r_{\text{月}}=16'40''$、$r_\odot=15'40''$、$r_{\text{影}}=43'20''$ 算定）。全表 45 项角度经程序以精确公式 $\arcsin(\gA\gG/\gA\gE)$ 与 $\arcsin(\gA\gG/\gA\gD)$ 审计，除下列两处外其余 43 项误差均不超过 $1.5'$：",
-        r"\textsuperscript{a} 第 3 栏 $4$ 食分处，海伯格作 $54^\circ 27'$（\grk{νδ κζ}），精确值为 $54^\circ 34'$（分位 \grk{κζ} 疑涉上行 $59^\circ 27'$ 衍误，偏小 $7'$）；",
-        r"\textsuperscript{b} 第 4 栏 $14$ 食分处，海伯格作 $52^\circ 24'$（\grk{νβ κδ}），精确值为 $52^\circ 20'$（偏大 $4'$，抄本 D 误作 \grk{κα}）。",
+        r"\textsuperscript{a} 第 3 栏 $4$ 食分处，海伯格作 $54^\circ 27'$，精确值为 $54^\circ 34'$（分位 27 疑涉上行 $59^\circ 27'$ 衍误，偏小 $7'$）；",
+        r"\textsuperscript{b} 第 4 栏 $14$ 食分处，海伯格作 $52^\circ 24'$，精确值为 $52^\circ 20'$（偏大 $4'$，抄本 D 误作 \grk{κα}）。",
         r'\end{quote}',
         '',
     ]
