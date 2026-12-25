@@ -39,7 +39,7 @@
 
 按 `book/public_chapters/book01/` 至 `book13/` 排入正文。用 `\almagestid` 与 `\heibergref` 对照章、题、表、观测与页行，`\sex` 与 `\degms` 分别排六十进制数和角度。表格见 `book/data/`，图见 `book/figures/`。复核希腊点标、图形与表头，私用研究资料不入公开稿。
 
-[本地底本目录](sources/README.md) · [排版入口](book/main_public_domain.tex)
+重排现有译稿可直接使用[排版入口](book/main_public_domain.tex)。校译用的底本目录 `sources/README.md` 由编者在本地保存，未收入公开仓库。
 
 ## 卷篇与底本索引
 
